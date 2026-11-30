@@ -13,3 +13,4 @@
 - Renfo auto (30/11) : G des renfo S2-S4 = CHARGE FAITE (K) même ligne semaine-1 +2,5 ; sinon semaine-2 +5 ; sinon « au ressenti ». S1 de chaque bloc = au ressenti (reset). Exclus : isométrie/planche/temps. Lexique étape 4 Renforcement mis à jour.
 - Renfo paliers (30/11) : belt squat/presse +5 ; tirages/rowings/OHP/tractions/back ext/leg curl/leg ext +2,5 ; biceps/triceps/face pull +1,25 (format 0,00 kg) ; élévations latérales +1. Fallback S-2 = 2×palier. Lexique étape 4 mis à jour.
 - Renfo v3 (30/11, 3j+4j) : RPE fait ≥9 → charge identique ; fallback S-2 = +1 palier. Élév. latérales = double progression : même charge, « haltère suivant » si RPE fait ≤7. Consignes curl/triceps « au choix » (barre/poulie auto, haltères = double prog). Lexique étape 4 réécrit. Testé 4j B1.
+- Protection (30/11, 3j+4j) : K:N déprotégé sur TOUTES les lignes d'exercice de chaque jour (avant : ~1er exo seulement). Reste warningOnly.
