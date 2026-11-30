@@ -24,7 +24,7 @@ R.append({"updateCells":{"start":{"sheetId":SID,"rowIndex":1,"columnIndex":1},"f
  {"values":[{**s("BLOC"),"userEnteredFormat":{"backgroundColorStyle":{"rgbColor":NAVY},"textFormat":tf(bold=True,color=W),"verticalAlignment":"MIDDLE","horizontalAlignment":"LEFT"}}]},
  {"values":[{**s(leg),"userEnteredFormat":{"backgroundColorStyle":{"rgbColor":LIGHT},"textFormat":tf(bold=True,fontSize=11),"verticalAlignment":"BOTTOM","wrapStrategy":"WRAP"},
    "textFormatRuns":[{"startIndex":0,"format":{"foregroundColorStyle":{"rgbColor":BLUE}}},{"startIndex":1,"format":{"foregroundColorStyle":{"rgbColor":NAVY}}},{"startIndex":8,"format":{"foregroundColorStyle":{"rgbColor":AMB}}},{"startIndex":9,"format":{"foregroundColorStyle":{"rgbColor":NAVY}}}]}]},
-]+[{"values":[{**s(t),"userEnteredFormat":{"backgroundColorStyle":{"rgbColor":LIGHT},"textFormat":tf(bold=True),"verticalAlignment":"MIDDLE"}}]} for t in ["Tonnage prévu","Tonnage réalisé","Réalisé / prévu","Prévu vs bloc précédent"]]}})
+]+[{"values":[{**s(t),"userEnteredFormat":{"backgroundColorStyle":{"rgbColor":LIGHT},"textFormat":tf(bold=True),"verticalAlignment":"MIDDLE"}}]} for t in ["Tonnage prévu","Tonnage réalisé","% du programme fait","Volume vs bloc d'avant"]]}})
 # sparkline options (hidden rows 20-25)
 opts=[("charttype","column"),("ymin",0),("ymax","=MAX(BILAN!P7:Q200)*1,05"),("color","#2E6FD5"),("firstcolor","#2E6FD5"),("lastcolor","#F5B941")]
 rows=[]
