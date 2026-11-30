@@ -59,7 +59,8 @@ function monterRpeOnglet(prev, sh) {
   for (let r = 0; r < n; r++) {
     const h = nv[r].map(v => String(v).replace(/\s+/g, ' ').trim().toUpperCase());
     if (h.indexOf('RPE CIBLE') !== -1) { col = h.indexOf('RPE CIBLE'); continue; }
-    if (col < 0 || nf[r][col]) continue;
+    if (h.indexOf('RENFO') !== -1) { col = -1; continue; } // renfo : RPE fixe
+    if (col < 0 || nf[r][col] || !/SQUAT|BENCH|DEADLIFT|COUCH|SOULEV/.test(h[2])) continue;
     if (String(nv[r][col]) !== String(pv[r][col])) continue; // déjà modifié à la main
     const v = plusRpe(pv[r][col]);
     if (v !== null) sh.getRange(r + 1, col + 1).setValue(v);
