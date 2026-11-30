@@ -1,4 +1,4 @@
-# plan.json (+ vlead/vtail : images hors caméra en bord de plan remplacées par image figée regard caméra) -> assets/facecam.mp4 (1080x1920 30fps, haut étiré pour place du titre, netteté, son padé, -14 LUFS)
+# plan.json -> assets/facecam.mp4 (1080x1920 30fps, haut étiré pour place du titre, netteté, son padé, -14 LUFS)
 import json, subprocess, os
 B='/home/user/Vid-o/ne-pas-faire-muscle/'; R=B+'raw/'; os.makedirs(B+'assets',exist_ok=True); os.makedirs(R+'seg',exist_ok=True)
 P=json.load(open(B+'plan.json'))
@@ -9,7 +9,7 @@ L=[]
 for s in P:
     d=s['src_out']-s['src_in']; o=R+f"seg/{s['id']}.mp4"
     subprocess.run(['ffmpeg','-v','error','-y','-ss',str(s['src_in']),'-t',f'{d:.3f}','-i',R+s.get('src','IMG_1487.MOV'),
-      '-filter_complex',f"[0:v]trim=start={min(s.get('vlead',0),0.27):.3f}:end={d-min(s.get('vtail',0),0.27):.3f},setpts=PTS-STARTPTS,tpad=start_mode=clone:start_duration={min(s.get('vlead',0),0.27):.3f}:stop_mode=clone:stop_duration={min(s.get('vtail',0),0.27):.3f},{geo};[0:a]aresample=48000,apad,atrim=0:{d:.3f}[au]",'-map','[v]','-map','[au]',
+      '-filter_complex',f"[0:v]{geo};[0:a]aresample=48000,apad,atrim=0:{d:.3f}[au]",'-map','[v]','-map','[au]',
       '-c:v','libx264','-crf','12','-preset','medium','-c:a','pcm_s16le',o],check=True)
     L.append(f"file '{o}'")
 open(R+'seg/list.txt','w').write('\n'.join(L))
