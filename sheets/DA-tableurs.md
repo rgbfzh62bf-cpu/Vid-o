@@ -54,6 +54,8 @@ Batches Sheets : rester sous ~300 KB ; insérer des lignes de bas en haut.
 - Nouveau bloc : copier la mise en forme du 1er bloc (lignes 6-10), ne jamais laisser les libellés vides.
 
 ## Logo
-- Fichier Drive « Logo Alexis Coaching (tableurs).png » (id 1hS5qbbzq971jyeAtchlY7zwdNl6YJl8A), fond transparent, partagé par lien.
-- Onglets semaine : B2:C3 fusionné, centré, formule `=IMAGE("https://lh3.googleusercontent.com/d/1hS5qbbzq971jyeAtchlY7zwdNl6YJl8A";1)`.
-- Jamais d'image flottante (non déplaçable par l'API).
+- Logo officiel = « Alexis Powerlifting Coach » (APC), image intégrée dans la cellule ATHLETE!B2 du Bloc Valentin.
+- Copie : copyPaste PASTE_VALUES de ATHLETE!B2 vers B2 (même fichier). Autre fichier : copier l'onglet ATHLETE
+  (copy_sheet_to_another_spreadsheet), coller, puis supprimer la copie.
+- Emplacement : onglets semaine B2:C3 fusionné ; LEXIQUE / MES 1RM / VARIANTES / BILAN B2:B3 fusionné ; centré.
+- Jamais d'image flottante, jamais de =IMAGE() (bloqué tant que l'accès aux URL externes n'est pas autorisé).
