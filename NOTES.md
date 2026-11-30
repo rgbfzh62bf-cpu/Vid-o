@@ -1,5 +1,5 @@
 # NOTES
 ## Programmes force (Google Sheets)
 - Fichiers : Fondations 3j, Fondations 4j, Bloc Valentin 4j.
-- Script `scripts/semaine-suivante.gs` (à coller dans Apps Script de chaque fichier) : menu Programme > Dupliquer en semaine suivante → RPE +0,5, O1 +1, charges B1 Fondations +5/+2,5/+7,5, titre/nom SEMAINE n+1.
-- Charges Valentin = saisies à la main (le script n'y touche pas).
+- Code.gs (Apps Script existant, onChange `traiter`) monte charges +2,5 bench/+5 squat/+7,5 DL sur dupli+renommage.
+- `scripts/rpe.gs` = fichier RPE.gs à ajouter à côté : trigger `traiterRpe`, RPE semaine n = n-1 +0,5. Lancer `activerRpe` une fois. Si "Activer la progression" relancé → relancer activerRpe (Code.gs efface tous les triggers).
