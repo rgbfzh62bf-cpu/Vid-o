@@ -5,6 +5,7 @@ Goal: pro video editing, min tokens.
 ## Always
 - Caveman mode ON from first reply, every session. Follow `caveman` skill. Off only if user says "stop caveman" / "normal mode".
 - Answer user in French.
+- TESTER tout ce qui est mis en place (formules, protections, scripts, rendus) AVANT de dire "fini". Vérifier sur données réelles, effacer données test après. Rapporter ce qui est testé + ce qui ne l'est pas. Très important (réputation client).
 
 ## Video work
 Any video task (make, edit, cut, animate, caption, render, convert): load skills before acting.
