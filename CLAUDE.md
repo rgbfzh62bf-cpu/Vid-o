@@ -15,10 +15,10 @@ Any video task (make, edit, cut, animate, caption, render, convert): load skills
 5. `reverse-any-video` when user gives a video to copy or recreate.
 New skill needed? Use `find-skills`.
 
-## Instagram : zone sûre (TOUTES les vidéos)
-- Reel ouvert (plein écran, interface IG par-dessus) : rien d'important (texte, mots, visage) au-dessus de y=220, sous y=1500, à droite de x=950 (boutons) ni à gauche de x=60. Le graphisme entier doit tenir dans ce cadre (mettre à l'échelle si besoin).
-- Aperçu grille profil 3:4 : y 240–1680, le sujet doit y rester lisible.
-- Vérifier chaque rendu avec une image de contrôle zones tracées (ex. `ne-pas-faire-muscle/tools/safecheck.sh`).
+## Instagram : rien de mangé quand on ouvre le Reel (TOUTES les vidéos)
+- Reel ouvert sur iPhone : IG affiche la vidéo en hauteur ~1730/1920 et RECADRE ~47 px de chaque côté (1080 px). Aucun texte/visuel à moins de 70 px des bords gauche/droit.
+- Copie d'un réel de référence (enregistrement d'écran IG) : mesurer en tenant compte de ce recadrage (X = (x+42,5)×1,11 ; Y = y×1,11 pour un écran 888×1920), jamais à pleine largeur.
+- Contrôle obligatoire : simuler l'affichage IG (`scale=-1:1730,crop=888:1730`) et comparer côte à côte avec la référence avant de livrer.
 
 ## Formats sauvegardés
 - « Ne jamais faire / Plutôt faire » : lire `formats/ne-jamais-faire/DA.md` et partir de `formats/ne-jamais-faire/template/`. DA identique, seuls texte et temps changent.

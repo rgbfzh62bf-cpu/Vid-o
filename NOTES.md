@@ -8,3 +8,4 @@
 - DA format « Ne jamais faire / Plutôt faire » sauvegardée : formats/ne-jamais-faire/ (DA.md + template/), lien dans CLAUDE.md.
 - RÈGLE légendes : phrase très courte + CTA mot-clé « Commente « CHANGEMENT » … » (toujours) + 3 # à forte audience liés au sujet. Pas de « je t'envoie un programme ».
 - V5 : zone sûre IG (graphisme ×0,797 dans x60–950 y220–1500, visage remonté). Règle zone sûre ajoutée à CLAUDE.md pour TOUTES les vidéos.
+- V6 : mise en page = réf « déficit calorique » telle qu'IG l'affiche (IG recadre ~4 %/côté ; V4 était ~9 % trop grande). #safe translate(47.2,44.4) scale(0.9127), titre 192 px, bande haute 288→384. Vérifié côte à côte (raw/compare.png).

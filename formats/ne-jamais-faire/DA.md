@@ -3,10 +3,10 @@ Réf validée : `ne-pas-faire-muscle/renders/ne-pas-faire-muscle.mp4` (V4, 30/11
 Déclencheur : user demande une vidéo « ne jamais faire / plutôt faire » → copier `template/` dans `<sujet>/`, ne changer QUE le texte et les temps.
 
 ## Écran (1080×1920, 30 i/s)
-- ZONE SÛRE IG : tout le graphisme (titre → 6e ligne) est dans `#safe`, mis à l'échelle 0,797 dans x 60–950 / y 220–1500 (`transform: translate(73.9px,86.1px) scale(0.797)`). Les cotes ci-dessous sont AVANT cette mise à l'échelle. Visage : bouche ≈ y 850 (bande haute du rush 288→334 px).
+- MISE EN PAGE = vidéo « déficit calorique » telle qu'IG l'affiche : tout le graphisme (titre → 6e ligne) est dans `#safe` avec `transform: translate(47.2px,44.4px) scale(0.9127)` ; titre « 5 CHOSES » 192 px. Les cotes ci-dessous sont AVANT ce transform. Visage : bande haute du rush 288→384 px (bouche ≈ y 880). Valider par comparaison côte à côte avec la réf (simulation IG).
 - Face cam plein cadre, bouche à ~50 % de la hauteur. Si besoin, bande haute du rush (mur) étirée verticalement pour descendre le visage (render_cam.py : 288→440 px).
 - Dégradé noir haut (0→760 px, 55 %→0) + bas (900→1920 px, 0→45 %) pour lisibilité.
-- Titre ligne 1 : « 5 CHOSES » Montserrat 900, 186 px, jaune #FFB200, top 168 px (on garde « 5 » même avec 6 paires, comme l'original).
+- Titre ligne 1 : « 5 CHOSES » Montserrat 900, 192 px, jaune #FFB200, top 168 px (on garde « 5 » même avec 6 paires, comme l'original).
 - Titre lignes 2-3 : « À NE PAS FAIRE / EN <SUJET> » Montserrat 900, 78 px, blanc, top 398 px.
 - « @ALEXISBLQ_COACHING » Montserrat 700, 30 px, blanc 80 %, aligné droite (18 px), top 596 px.
 - En-têtes top 980 px, Montserrat 800, 60 px : « **Ne jamais** faire » (rouge #FF2B1C + blanc) à x 42 ; « **Plutôt** faire » (vert #22D11E + blanc) à x 600.
