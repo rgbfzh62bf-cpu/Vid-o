@@ -47,3 +47,8 @@ Consignes, explications et en-têtes (EXERCICE, TOTAL SÉANCE) restent en franç
 ## Scripts
 `sheets/scripts/` : build.py (mise en forme), explode2.py (éclater séries), pack.py (découper batches < 300 KB), verify.py (contrôle).
 Batches Sheets : rester sous ~300 KB ; insérer des lignes de bas en haut.
+
+## Onglet VARIANTES
+- Chaque exercice = 1 bloc : titre (B:J fusionné) + 4 lignes « C'est quoi ? / Comment faire / Pourquoi / À éviter »
+  (libellé B:C fusionné, texte D:M fusionné). Toutes les lignes du bloc à 34 px.
+- Nouveau bloc : copier la mise en forme du 1er bloc (lignes 6-10), ne jamais laisser les libellés vides.
