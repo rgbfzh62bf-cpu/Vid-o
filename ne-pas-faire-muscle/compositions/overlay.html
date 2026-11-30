@@ -1,0 +1,74 @@
+<template>
+  <style>
+    #overlay { position: absolute; inset: 0; overflow: hidden; font-family: "Montserrat", sans-serif; color: #fff; }
+    #overlay .abs { position: absolute; }
+    #shadeTop { left: 0; top: 0; width: 1080px; height: 760px; background: linear-gradient(to bottom, rgba(0,0,0,.55), rgba(0,0,0,.30) 55%, rgba(0,0,0,0)); }
+    #shadeBot { left: 0; top: 900px; width: 1080px; height: 1020px; background: linear-gradient(to bottom, rgba(0,0,0,0), rgba(0,0,0,.35) 25%, rgba(0,0,0,.45)); }
+    .sh { text-shadow: 0 6px 18px rgba(0,0,0,.55), 0 2px 4px rgba(0,0,0,.6); }
+    #t1 { left: 0; top: 168px; width: 1080px; text-align: center; font-weight: 900; font-size: 186px; line-height: 1; color: var(--yellow); letter-spacing: -0.01em; }
+    #t2 { left: 0; top: 398px; width: 1080px; text-align: center; font-weight: 900; font-size: 78px; line-height: 1.1; }
+    #handle { right: 18px; top: 596px; font-weight: 700; font-size: 30px; letter-spacing: .02em; opacity: .8; }
+    .hd { top: 980px; font-weight: 800; font-size: 60px; white-space: nowrap; }
+    #hdL { left: 42px; } #hdR { left: 600px; }
+    .red { color: var(--red); } .green { color: var(--green); }
+    .cell { width: 486px; height: 96px; display: flex; align-items: center; justify-content: center; }
+    .word { font-weight: 900; color: #fff; text-align: center; line-height: .98; white-space: nowrap;
+      -webkit-mask-image: linear-gradient(to right, #000 calc(var(--p) - 18%), transparent var(--p)); mask-image: linear-gradient(to right, #000 calc(var(--p) - 18%), transparent var(--p)); --p: 0%; }
+    .bar { width: 486px; height: 96px;
+      -webkit-mask-image: linear-gradient(to right, transparent calc(var(--p) - 18%), #000 var(--p)); mask-image: linear-gradient(to right, transparent calc(var(--p) - 18%), #000 var(--p)); --p: 0%; }
+    .bar.r { background: var(--barRed); } .bar.g { background: var(--barGreen); }
+    #dark { left: 0; top: 0; width: 1080px; height: 1920px; background: #000; opacity: 0; }
+    #end1 { left: 0; top: 690px; width: 1080px; text-align: center; font-weight: 800; font-size: 54px; opacity: 0; }
+    #end2 { left: 0; top: 768px; width: 1080px; text-align: center; font-weight: 500; font-size: 32px; color: #d6d6d6; opacity: 0; }
+  </style>
+  <div id="overlay" data-composition-id="overlay" data-width="1080" data-height="1920"
+       style="--yellow:#FFB200; --red:#FF2B1C; --green:#22D11E; --barRed:#FF1E00; --barGreen:#00C800;">
+    <div id="shadeTop" class="abs"></div>
+    <div id="shadeBot" class="abs"></div>
+    <div id="t1" class="abs sh" data-var-text="5 CHOSES">5 CHOSES</div>
+    <div id="t2" class="abs sh">À NE PAS FAIRE<br>EN PRISE DE MUSCLE</div>
+    <div id="handle" class="abs sh">@ALEXISBLQ_COACHING</div>
+    <div id="hdL" class="abs hd sh"><span class="red">Ne jamais</span> faire</div>
+    <div id="hdR" class="abs hd sh"><span class="green">Plutôt</span> faire</div>
+    <div id="rows"></div>
+    <div id="dark" class="abs"></div>
+    <div id="end1" class="abs sh">@alexisblq_coaching</div>
+    <div id="end2" class="abs sh">Abonne-toi pour plus de conseils</div>
+  </div>
+  <script>
+    (function () {
+      // [gauche, droite, t gauche, t droite] — t = début du mot dans la voix (s)
+      var R = [
+        ["IMPROVISER", "PLANIFIER", 1.04, 2.58],
+        ["MANGER<br>PEU", "VISER UN<br>SURPLUS", 4.34, 5.94],
+        ["BÂCLER", "CONTRÔLER", 7.96, 9.32],
+        ["COPIER", "ADAPTER", 10.86, 12.30],
+        ["ABANDONNER", "PERSÉVÉRER", 13.82, 16.90],
+        ["S'ACHARNER", "RÉCUPÉRER", 18.72, 22.30]
+      ];
+      var X = [34, 560], Y0 = 1102, PITCH = 115, END = 27.98;
+      var host = document.getElementById("rows"), html = "";
+      R.forEach(function (r, i) {
+        [0, 1].forEach(function (c) {
+          var y = Y0 + i * PITCH, two = r[c].indexOf("<br>") > -1, n = r[c].replace("<br>", " ").length;
+          var fs = two ? 54 : Math.min(76, Math.floor(470 / (n * 0.74)));
+          html += '<div id="w' + i + c + '" class="abs cell" style="left:' + X[c] + 'px;top:' + y + 'px">' +
+                  '<div id="x' + i + c + '" class="word sh" style="font-size:' + fs + 'px">' + r[c] + '</div></div>' +
+                  '<div id="b' + i + c + '" class="abs bar ' + (c ? 'g' : 'r') + '" style="left:' + X[c] + 'px;top:' + y + 'px"></div>';
+        });
+      });
+      host.innerHTML = html;
+      var tl = gsap.timeline({ paused: true });
+      R.forEach(function (r, i) {
+        [0, 1].forEach(function (c) {
+          var t = r[2 + c] - 0.06;
+          tl.fromTo("#b" + i + c, { "--p": "0%" }, { "--p": "118%", duration: 0.34, ease: "none" }, t);
+          tl.fromTo("#x" + i + c, { "--p": "0%" }, { "--p": "118%", duration: 0.34, ease: "none" }, t);
+        });
+      });
+      tl.to("#dark", { opacity: 0.82, duration: 0.45, ease: "power1.out" }, END);
+      tl.to(["#end1", "#end2"], { opacity: 1, duration: 0.4, ease: "power1.out" }, END + 0.2);
+      window.__timelines["overlay"] = tl;
+    })();
+  </script>
+</template>

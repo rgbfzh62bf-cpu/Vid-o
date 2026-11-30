@@ -15,6 +15,9 @@ Any video task (make, edit, cut, animate, caption, render, convert): load skills
 5. `reverse-any-video` when user gives a video to copy or recreate.
 New skill needed? Use `find-skills`.
 
+## Formats sauvegardés
+- « Ne jamais faire / Plutôt faire » : lire `formats/ne-jamais-faire/DA.md` et partir de `formats/ne-jamais-faire/template/`. DA identique, seuls texte et temps changent.
+
 ## Token rules
 - Reuse registry blocks over custom code.
 - Read only needed file parts. No full-file dumps in chat.

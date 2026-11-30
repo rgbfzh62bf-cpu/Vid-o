@@ -1,0 +1,154 @@
+[
+ {
+  "id": "a1_0",
+  "src": "IMG_1488.MOV",
+  "src_in": 17.79,
+  "src_out": 18.78,
+  "start": 0,
+  "end": 0.99
+ },
+ {
+  "id": "a1_1",
+  "src": "IMG_1488.MOV",
+  "src_in": 18.94,
+  "src_out": 19.83,
+  "start": 0.99,
+  "end": 1.88
+ },
+ {
+  "id": "a2_0",
+  "src": "IMG_1488.MOV",
+  "src_in": 25.33,
+  "src_out": 26.78,
+  "start": 1.88,
+  "end": 3.33
+ },
+ {
+  "id": "b1_0",
+  "src": "IMG_1488.MOV",
+  "src_in": 28.94,
+  "src_out": 30.61,
+  "start": 3.33,
+  "end": 5.0
+ },
+ {
+  "id": "b2_0",
+  "src": "IMG_1488.MOV",
+  "src_in": 32.99,
+  "src_out": 34.87,
+  "start": 5.0,
+  "end": 6.88
+ },
+ {
+  "id": "c1_0",
+  "src": "IMG_1488.MOV",
+  "src_in": 36.95,
+  "src_out": 38.54,
+  "start": 6.88,
+  "end": 8.47
+ },
+ {
+  "id": "c2_0",
+  "src": "IMG_1488.MOV",
+  "src_in": 40.28,
+  "src_out": 41.08,
+  "start": 8.47,
+  "end": 9.27
+ },
+ {
+  "id": "c2_1",
+  "src": "IMG_1488.MOV",
+  "src_in": 41.28,
+  "src_out": 41.94,
+  "start": 9.27,
+  "end": 9.93
+ },
+ {
+  "id": "d1_0",
+  "src": "IMG_1488.MOV",
+  "src_in": 44.29,
+  "src_out": 45.22,
+  "start": 9.93,
+  "end": 10.86
+ },
+ {
+  "id": "d1_1",
+  "src": "IMG_1488.MOV",
+  "src_in": 45.45,
+  "src_out": 46.0,
+  "start": 10.86,
+  "end": 11.41
+ },
+ {
+  "id": "d2_0",
+  "src": "IMG_1488.MOV",
+  "src_in": 47.25,
+  "src_out": 48.06,
+  "start": 11.41,
+  "end": 12.22
+ },
+ {
+  "id": "d2_1",
+  "src": "IMG_1488.MOV",
+  "src_in": 48.22,
+  "src_out": 48.9,
+  "start": 12.22,
+  "end": 12.9
+ },
+ {
+  "id": "e1_0",
+  "src": "IMG_1488.MOV",
+  "src_in": 54.45,
+  "src_out": 55.29,
+  "start": 12.9,
+  "end": 13.74
+ },
+ {
+  "id": "e1_1",
+  "src": "IMG_1488.MOV",
+  "src_in": 55.6,
+  "src_out": 57.81,
+  "start": 13.74,
+  "end": 15.95
+ },
+ {
+  "id": "e2_0",
+  "src": "IMG_1488.MOV",
+  "src_in": 65.18,
+  "src_out": 66.11,
+  "start": 15.95,
+  "end": 16.88
+ },
+ {
+  "id": "e2_1",
+  "src": "IMG_1488.MOV",
+  "src_in": 66.31,
+  "src_out": 67.08,
+  "start": 16.88,
+  "end": 17.65
+ },
+ {
+  "id": "f1_0",
+  "src": "IMG_1488.MOV",
+  "src_in": 73.19,
+  "src_out": 76.91,
+  "start": 17.65,
+  "end": 21.37
+ },
+ {
+  "id": "f2_0",
+  "src": "IMG_1488.MOV",
+  "src_in": 78.8,
+  "src_out": 80.32,
+  "start": 21.37,
+  "end": 22.89
+ },
+ {
+  "id": "cta_0",
+  "src": "IMG_1488.MOV",
+  "src_in": 86.16,
+  "src_out": 91.3,
+  "start": 22.89,
+  "end": 28.03
+ }
+]
