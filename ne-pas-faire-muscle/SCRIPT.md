@@ -8,9 +8,9 @@ Titre gardé « 5 CHOSES » comme la réf (choix user), même si 6 paires.
 1. Ne jamais faire : restreindre. Plutôt faire : manger.
 2. Ne jamais faire : manger léger. Plutôt faire : viser un surplus.
 3. Ne pas faire : papillonner. Plutôt faire : progresser.
-4. Ne pas faire : frimer. Plutôt faire : contrôler.
+4. Ne pas faire : bâcler. Plutôt faire : contrôler.
 5. Ne pas faire : abandonner, les résultats viennent après des mois. Plutôt faire : s'accrocher.
-6. Ne pas faire : s'épuiser, en faire plus n'est pas mieux. Plutôt faire : récupérer.
+6. Ne pas faire : s'acharner, en faire plus n'est pas mieux. Plutôt faire : récupérer.
 
 Nb de mots calé sur la réf : 1/1 · 2/3 · 1/1 · 1/1 · 1+6/1 · 1+6/1 (affamer/rassasier · grignoter souvent/remplir son assiette · … · paniquer « c'est là que tout se joue » · veiller « c'est la clé de la récupération »).
 
