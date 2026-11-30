@@ -12,6 +12,9 @@ Titre gardé « 5 CHOSES » comme la réf (choix user), même si 6 paires.
 5. Ne pas faire : abandonner, les vrais résultats prennent des mois. Plutôt faire : persévérer.
 6. Ne pas faire : s'acharner, le muscle pousse pendant le repos. Plutôt faire : récupérer.
 
+7. CTA (juste après « récupérer », face cam, ~5 s) : « Si tu veux prendre du muscle sans perdre des années, abonne-toi et enregistre cette vidéo pour ta prochaine séance. »
+   (Format repris de la réf Drive ScreenRecording_11-30-2026 21-50-55_1.mp4 : leçon finie → « follow + commente » ; ici pas de « je t'envoie » car pas de programme à envoyer.)
+
 Sens : 1 programme écrit · 2 surplus calorique · 3 technique/tempo · 4 prog d'influenceur vs adapté à soi · 5 patience · 6 récup.
 
 Nb de mots calé sur la réf : 1/1 · 2/3 · 1/1 · 1/1 · 1+6/1 · 1+6/1 (affamer/rassasier · grignoter souvent/remplir son assiette · … · paniquer « c'est là que tout se joue » · veiller « c'est la clé de la récupération »).
