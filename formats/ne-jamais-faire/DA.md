@@ -20,7 +20,7 @@ Déclencheur : user demande une vidéo « ne jamais faire / plutôt faire » →
 - Lignes 1-2 « Ne jamais faire », 3-6 « Ne pas faire » à l'oral (à l'écran l'en-tête reste « Ne jamais faire »).
 - Mots pertinents, crédibles, accrocheurs (vrais principes, pas de mots flous). Jamais reprendre une phrase d'une autre vidéo.
 - CTA final face cam ~5 s : « Si tu veux <résultat> sans <douleur>, abonne-toi et enregistre cette vidéo pour <usage>. » Pas de « je t'envoie ».
-- Légende : 1 ligne accroche + CTA court + 3 # liés au sujet.
+- Légende : phrase très courte + CTA mot-clé « Commente « CHANGEMENT » pour être accompagné » + 3 # à forte audience liés au sujet.
 
 ## Montage (règles)
 - Rush 4K vertical, une prise ; user laisse ≥ 2 s entre phrases.
