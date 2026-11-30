@@ -15,6 +15,11 @@ Any video task (make, edit, cut, animate, caption, render, convert): load skills
 5. `reverse-any-video` when user gives a video to copy or recreate.
 New skill needed? Use `find-skills`.
 
+## Instagram : zone sûre (TOUTES les vidéos)
+- Reel ouvert (plein écran, interface IG par-dessus) : rien d'important (texte, mots, visage) au-dessus de y=220, sous y=1500, à droite de x=950 (boutons) ni à gauche de x=60. Le graphisme entier doit tenir dans ce cadre (mettre à l'échelle si besoin).
+- Aperçu grille profil 3:4 : y 240–1680, le sujet doit y rester lisible.
+- Vérifier chaque rendu avec une image de contrôle zones tracées (ex. `ne-pas-faire-muscle/tools/safecheck.sh`).
+
 ## Formats sauvegardés
 - « Ne jamais faire / Plutôt faire » : lire `formats/ne-jamais-faire/DA.md` et partir de `formats/ne-jamais-faire/template/`. DA identique, seuls texte et temps changent.
 

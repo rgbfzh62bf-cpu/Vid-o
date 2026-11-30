@@ -3,8 +3,8 @@ import json, subprocess, os
 B='/home/user/Vid-o/ne-pas-faire-muscle/'; R=B+'raw/'; os.makedirs(B+'assets',exist_ok=True); os.makedirs(R+'seg',exist_ok=True)
 P=json.load(open(B+'plan.json'))
 geo=("scale=1080:1920:flags=lanczos,split[a][b];"
-     "[a]crop=1080:288:0:0,scale=1080:440:flags=lanczos[t];"
-     "[b]crop=1080:1480:0:288[m];[t][m]vstack,unsharp=5:5:0.6:5:5:0,fps=30,format=yuv420p[v]")
+     "[a]crop=1080:288:0:0,scale=1080:334:flags=lanczos[t];"
+     "[b]crop=1080:1586:0:288[m];[t][m]vstack,unsharp=5:5:0.6:5:5:0,fps=30,format=yuv420p[v]")
 L=[]
 for s in P:
     d=s['src_out']-s['src_in']; o=R+f"seg/{s['id']}.mp4"

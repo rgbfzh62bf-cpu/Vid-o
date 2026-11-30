@@ -17,6 +17,8 @@
     .bar { width: 486px; height: 96px;
       -webkit-mask-image: linear-gradient(to right, transparent calc(var(--p) - 18%), #000 var(--p)); mask-image: linear-gradient(to right, transparent calc(var(--p) - 18%), #000 var(--p)); --p: 0%; }
     .bar.r { background: var(--barRed); } .bar.g { background: var(--barGreen); }
+    /* Zone sûre Reel ouvert : x 60–950, y 220–1500. Tout le graphisme y est mis à l'échelle (0,797). */
+    #safe { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 0 0; transform: translate(73.9px, 86.1px) scale(0.797); }
     #dark { left: 0; top: 0; width: 1080px; height: 1920px; background: #000; opacity: 0; }
     #end1 { left: 0; top: 690px; width: 1080px; text-align: center; font-weight: 800; font-size: 54px; opacity: 0; }
     #end2 { left: 0; top: 768px; width: 1080px; text-align: center; font-weight: 500; font-size: 32px; color: #d6d6d6; opacity: 0; }
@@ -25,12 +27,14 @@
        style="--yellow:#FFB200; --red:#FF2B1C; --green:#22D11E; --barRed:#FF1E00; --barGreen:#00C800;">
     <div id="shadeTop" class="abs"></div>
     <div id="shadeBot" class="abs"></div>
+    <div id="safe">
     <div id="t1" class="abs sh" data-var-text="5 CHOSES">5 CHOSES</div>
     <div id="t2" class="abs sh">À NE PAS FAIRE<br>EN PRISE DE MUSCLE</div>
     <div id="handle" class="abs sh">@ALEXISBLQ_COACHING</div>
     <div id="hdL" class="abs hd sh"><span class="red">Ne jamais</span> faire</div>
     <div id="hdR" class="abs hd sh"><span class="green">Plutôt</span> faire</div>
     <div id="rows"></div>
+    </div>
     <div id="dark" class="abs"></div>
     <div id="end1" class="abs sh">@alexisblq_coaching</div>
     <div id="end2" class="abs sh">Abonne-toi pour plus de conseils</div>

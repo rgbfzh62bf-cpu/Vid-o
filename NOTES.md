@@ -7,3 +7,4 @@
 - V4 : cut3 (pauses internes >0.22 s coupées) + marges silencieuses rognées si regard hors caméra. AUCUNE image figée (user : ça fait bug). RÈGLE : jamais de freeze pour masquer un regard ; regards légers en milieu de phrase acceptés. 30.3 s.
 - DA format « Ne jamais faire / Plutôt faire » sauvegardée : formats/ne-jamais-faire/ (DA.md + template/), lien dans CLAUDE.md.
 - RÈGLE légendes : phrase très courte + CTA mot-clé « Commente « CHANGEMENT » … » (toujours) + 3 # à forte audience liés au sujet. Pas de « je t'envoie un programme ».
+- V5 : zone sûre IG (graphisme ×0,797 dans x60–950 y220–1500, visage remonté). Règle zone sûre ajoutée à CLAUDE.md pour TOUTES les vidéos.
