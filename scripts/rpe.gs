@@ -24,8 +24,13 @@ function traiterRpe() {
   try {
     const ss = SpreadsheetApp.getActive();
     const props = PropertiesService.getDocumentProperties();
-    const faits = JSON.parse(props.getProperty(RPE_KEY) || '[]');
     const sheets = ss.getSheets();
+    const brut = props.getProperty(RPE_KEY);
+    if (brut === null) { // 1er passage : onglets existants = déjà faits
+      props.setProperty(RPE_KEY, JSON.stringify(sheets.filter(s => RPE_RE.test(s.getName().trim())).map(s => s.getSheetId())));
+      return;
+    }
+    const faits = JSON.parse(brut);
     sheets.forEach(sh => {
       const m = sh.getName().trim().match(RPE_RE);
       if (!m || faits.indexOf(sh.getSheetId()) !== -1) return;
