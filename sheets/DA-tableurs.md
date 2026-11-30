@@ -52,3 +52,8 @@ Batches Sheets : rester sous ~300 KB ; insérer des lignes de bas en haut.
 - Chaque exercice = 1 bloc : titre (B:J fusionné) + 4 lignes « C'est quoi ? / Comment faire / Pourquoi / À éviter »
   (libellé B:C fusionné, texte D:M fusionné). Toutes les lignes du bloc à 34 px.
 - Nouveau bloc : copier la mise en forme du 1er bloc (lignes 6-10), ne jamais laisser les libellés vides.
+
+## Logo
+- Fichier Drive « Logo Alexis Coaching (tableurs).png » (id 1hS5qbbzq971jyeAtchlY7zwdNl6YJl8A), fond transparent, partagé par lien.
+- Onglets semaine : B2:C3 fusionné, centré, formule `=IMAGE("https://lh3.googleusercontent.com/d/1hS5qbbzq971jyeAtchlY7zwdNl6YJl8A";1)`.
+- Jamais d'image flottante (non déplaçable par l'API).
