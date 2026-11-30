@@ -9,8 +9,10 @@ Titre gardé « 5 CHOSES » comme la réf (choix user), même si 6 paires.
 2. Ne jamais faire : zapper les protéines. Plutôt faire : en mettre partout.
 3. Ne pas faire : tout changer. Plutôt faire : progresser.
 4. Ne pas faire : frimer. Plutôt faire : contrôler.
-5. Ne pas faire : s'impatienter, c'est là que tout se joue. Plutôt faire : persévérer.
-6. Ne pas faire : veiller, c'est la nuit que le muscle se construit. Plutôt faire : dormir.
+5. Ne pas faire : abandonner, le muscle prend des mois. Plutôt faire : s'accrocher.
+6. Ne pas faire : s'épuiser, en faire plus n'est pas mieux. Plutôt faire : récupérer.
+
+RÈGLE : aucune phrase/mot repris de la réf (seuls « Ne jamais faire / Ne pas faire / Plutôt faire » = format).
 
 ## Tournage
 - Vertical, 4K, 30 ou 60 i/s, objectif arrière si possible (plus net), téléphone posé.
