@@ -15,6 +15,10 @@ Any video task (make, edit, cut, animate, caption, render, convert): load skills
 5. `reverse-any-video` when user gives a video to copy or recreate.
 New skill needed? Use `find-skills`.
 
+## Spreadsheets (programmes)
+- Any new or edited training-program sheet: apply `sheets/DA-tableurs.md` exactly (Valentin style). Read it first.
+- Load `google-workspace` skill before Sheets edits. Never change text unless asked.
+
 ## Token rules
 - Reuse registry blocks over custom code.
 - Read only needed file parts. No full-file dumps in chat.

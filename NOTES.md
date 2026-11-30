@@ -12,3 +12,4 @@
   exercice (mêmes totaux qu'avant). Totaux semaine (B7/D7) recalés automatiquement. Vérif : 0 écart.
 - 2026-11-30 (3) : noms d'exercices traduits en anglais (Bench 3CT, Squat 2CT, Deadlift, Lat pulldown…)
   dans les onglets semaine, MES 1RM (SQUAT/BENCH/DEADLIFT) et titres VARIANTES. Consignes/explications restent en FR.
+- DA complète sauvegardée : sheets/DA-tableurs.md (règle par défaut pour tout nouveau tableur).
