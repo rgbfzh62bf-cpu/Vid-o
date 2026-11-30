@@ -15,3 +15,4 @@
 - DA complète sauvegardée : sheets/DA-tableurs.md (règle par défaut pour tout nouveau tableur).
 - 2026-11-30 (4) : colonne JOUR fusionnée par jour (comme Valentin), plus de colonnes figées ; VARIANTES : libellés manquants ajoutés (Squat tempo → fin), lignes 34 px.
 - 2026-11-30 (5) : logo en =IMAGE() centré dans B2:C3 (24 onglets). En attente : partage public du PNG + suppression de l'ancien logo flottant (à faire par l'utilisateur).
+- 2026-11-30 (6) : logo =IMAGE() centré B2:C3 ajouté aussi au Bloc Valentin (47 semaines + MODÈLE).
