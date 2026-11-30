@@ -39,14 +39,14 @@
     (function () {
       // [gauche, droite, t gauche, t droite] — t = début du mot dans la voix (s)
       var R = [
-        ["IMPROVISER", "PLANIFIER", 1.24, 2.82],
-        ["MANGER<br>PEU", "VISER UN<br>SURPLUS", 4.70, 6.38],
-        ["BÂCLER", "CONTRÔLER", 8.42, 10.02],
-        ["COPIER", "ADAPTER", 11.88, 13.56],
-        ["ABANDONNER", "PERSÉVÉRER", 15.48, 18.82],
-        ["S'ACHARNER", "RÉCUPÉRER", 20.72, 24.30]
+        ["IMPROVISER", "PLANIFIER", 1.10, 2.68],
+        ["MANGER<br>PEU", "VISER UN<br>SURPLUS", 4.56, 6.20],
+        ["BÂCLER", "CONTRÔLER", 8.26, 9.68],
+        ["COPIER", "ADAPTER", 11.34, 12.84],
+        ["ABANDONNER", "PERSÉVÉRER", 14.60, 17.72],
+        ["S'ACHARNER", "RÉCUPÉRER", 19.60, 23.16]
       ];
-      var X = [34, 560], Y0 = 1102, PITCH = 115, END = 30.05;
+      var X = [34, 560], Y0 = 1102, PITCH = 115, END = 28.9;
       var host = document.getElementById("rows"), html = "";
       R.forEach(function (r, i) {
         [0, 1].forEach(function (c) {
