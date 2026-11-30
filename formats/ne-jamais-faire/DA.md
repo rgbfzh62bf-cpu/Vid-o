@@ -28,6 +28,7 @@ Déclencheur : user demande une vidéo « ne jamais faire / plutôt faire » →
 - Couper TOUS les blancs (entre et dans les phrases > 0,22 s), marges 0,04/0,07 s : tout s'enchaîne.
 - Retirer répétitions / phrases ratées. Retirer les moments hors caméra quand c'est dans un silence.
 - JAMAIS d'image figée pour masquer un regard (ça fait bug). Regards légers en milieu de phrase acceptés.
+- Synchro : chaque plan coupé à un nombre entier d'images (son = image), sinon dérive lèvres/voix cumulée.
 - Vérifier par transcription que tous les mots sont là, puis caler les temps des mots dans overlay.html.
 
 ## Pipeline

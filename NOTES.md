@@ -9,3 +9,4 @@
 - RÈGLE légendes : phrase très courte + CTA mot-clé « Commente « CHANGEMENT » … » (toujours) + 3 # à forte audience liés au sujet. Pas de « je t'envoie un programme ».
 - V5 : zone sûre IG (graphisme ×0,797 dans x60–950 y220–1500, visage remonté). Règle zone sûre ajoutée à CLAUDE.md pour TOUTES les vidéos.
 - V6 : mise en page = réf « déficit calorique » telle qu'IG l'affiche (IG recadre ~4 %/côté ; V4 était ~9 % trop grande). #safe translate(47.2,44.4) scale(0.9127), titre 192 px, bande haute 288→384. Vérifié côte à côte (raw/compare.png).
+- V7 : désynchro lèvres corrigée. Cause : chaque plan avait son ≠ image (±10–30 ms, arrondi images) → dérive cumulée ~0,1 s. RÈGLE : durée de plan = nb entier d'images (d=round(d*30)/30, -frames:v) dans render_cam.py ; vérifier par synccheck/vidcheck (scratchpad) : 0 ms partout.

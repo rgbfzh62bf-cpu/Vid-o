@@ -7,10 +7,10 @@ geo=("scale=1080:1920:flags=lanczos,split[a][b];"
      "[b]crop=1080:1536:0:288[m];[t][m]vstack,unsharp=5:5:0.6:5:5:0,fps=30,format=yuv420p[v]")
 L=[]
 for s in P:
-    d=s['src_out']-s['src_in']; o=R+f"seg/{s['id']}.mp4"
+    d=round((s['src_out']-s['src_in'])*30)/30; o=R+f"seg/{s['id']}.mp4"
     subprocess.run(['ffmpeg','-v','error','-y','-ss',str(s['src_in']),'-t',f'{d:.3f}','-i',R+s.get('src','IMG_1487.MOV'),
       '-filter_complex',f"[0:v]{geo};[0:a]aresample=48000,apad,atrim=0:{d:.3f}[au]",'-map','[v]','-map','[au]',
-      '-c:v','libx264','-crf','12','-preset','medium','-c:a','pcm_s16le',o],check=True)
+      '-frames:v',str(round(d*30)),'-c:v','libx264','-crf','12','-preset','medium','-c:a','pcm_s16le',o],check=True)
     L.append(f"file '{o}'")
 open(R+'seg/list.txt','w').write('\n'.join(L))
 subprocess.run(['ffmpeg','-v','error','-y','-f','concat','-safe','0','-i',R+'seg/list.txt','-vf','tpad=stop_mode=clone:stop_duration=2.0','-c:v','libx264','-crf','12','-preset','medium','-pix_fmt','yuv420p',
