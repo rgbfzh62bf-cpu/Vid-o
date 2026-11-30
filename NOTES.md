@@ -7,3 +7,6 @@
   colonne JOUR (B) non fusionnée ; C:M centré ; 8 règles de couleur conditionnelle
   (squat / bench = DÉVELOPPÉ COUCHÉ / deadlift = SOULEVÉ DE TERRE, back-off plus clair, RENFO).
 - Non touchés : LEXIQUE, MES 1RM, VARIANTES, BILAN.
+- 2026-11-30 (2) : séries éclatées dans les 24 onglets semaine Fondations (ex. 5×5 → 5 lignes 1×5),
+  texte inchangé et recopié sur chaque ligne. Tonnages réécrits en SUMPRODUCT sur les lignes de chaque
+  exercice (mêmes totaux qu'avant). Totaux semaine (B7/D7) recalés automatiquement. Vérif : 0 écart.
