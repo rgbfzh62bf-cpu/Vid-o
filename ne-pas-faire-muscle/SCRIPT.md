@@ -5,12 +5,14 @@ Montage identique : titre jaune « 5 CHOSES » + blanc « À NE PAS FAIRE / EN P
 Titre gardé « 5 CHOSES » comme la réf (choix user), même si 6 paires.
 
 ## Texte à dire (face cam, 1 prise, ~25 s)
-1. Ne jamais faire : restreindre. Plutôt faire : manger.
-2. Ne jamais faire : manger léger. Plutôt faire : viser un surplus.
-3. Ne pas faire : papillonner. Plutôt faire : progresser.
-4. Ne pas faire : bâcler. Plutôt faire : contrôler.
-5. Ne pas faire : abandonner, les résultats viennent après des mois. Plutôt faire : s'accrocher.
-6. Ne pas faire : s'acharner, en faire plus n'est pas mieux. Plutôt faire : récupérer.
+1. Ne jamais faire : improviser. Plutôt faire : planifier.
+2. Ne jamais faire : manger peu. Plutôt faire : viser un surplus.
+3. Ne pas faire : bâcler. Plutôt faire : contrôler.
+4. Ne pas faire : copier. Plutôt faire : adapter.
+5. Ne pas faire : abandonner, les vrais résultats prennent des mois. Plutôt faire : persévérer.
+6. Ne pas faire : s'acharner, le muscle pousse pendant le repos. Plutôt faire : récupérer.
+
+Sens : 1 programme écrit · 2 surplus calorique · 3 technique/tempo · 4 prog d'influenceur vs adapté à soi · 5 patience · 6 récup.
 
 Nb de mots calé sur la réf : 1/1 · 2/3 · 1/1 · 1/1 · 1+6/1 · 1+6/1 (affamer/rassasier · grignoter souvent/remplir son assiette · … · paniquer « c'est là que tout se joue » · veiller « c'est la clé de la récupération »).
 
