@@ -15,8 +15,8 @@ En cas de doute, relire l'onglet semaine Valentin le plus récent et copier.
 
 ## Mise en page (onglets semaine)
 - Quadrillage masqué. Aucune colonne figée.
-- Colonne B (JOUR) : fusionnée verticalement de la ligne JOUR à TOTAL SÉANCE de chaque jour ; Manrope 11 gras blanc, fond #0b1628, centré, bordures fines.
-- Largeurs px : A 2, B 20, C 150, D 48, E 48, F 48, G 54, H 55, I 62, J 237, K 83, L 55, M 209, N 13.
+- Colonne B (JOUR) : fusionnée verticalement de la ligne JOUR à TOTAL SÉANCE de chaque jour ; Manrope 11 gras blanc, fond #0b1628, centré, bordures fines, texte tourné à 90° (sinon invisible). Largeur B = 28 px.
+- Largeurs px : A 2, B 28, C 150, D 48, E 48, F 48, G 54, H 55, I 62, J 237, K 83, L 55, M 209, N 13.
 - Hauteurs px : 1:13, 2:56, 3:34, 4:13, 5:20, 6:24, 7:45, 8:13, 9:40, lignes exercice 46.
 - Titre D2:I2 et D3:I3 fusionnés ; colonne JOUR (B) non fusionnée. C:M centré, wrap.
 
