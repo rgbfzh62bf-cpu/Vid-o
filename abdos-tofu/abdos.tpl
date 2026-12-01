@@ -57,6 +57,19 @@
             <polyline id="arm" stroke="#fff" stroke-width="18" />
             <circle id="head" r="31" fill="#fff" stroke="none" />
           </g>
+          <g id="front" opacity="0" stroke-linecap="round" stroke-linejoin="round" fill="none" filter="url(#bodyglow)">
+            <path d="M430 895 Q540 845 650 895 M430 895 l8 -26 M430 895 l26 6 M650 895 l-8 -26 M650 895 l-26 6" stroke="#c8ff2e" stroke-width="7" opacity="0.8" />
+            <line id="f-torso" stroke="#fff" stroke-width="40" />
+            <line id="f-oblL" stroke="#c8ff2e" stroke-width="16" opacity="0" filter="url(#glow)" />
+            <line id="f-oblR" stroke="#c8ff2e" stroke-width="16" opacity="0" filter="url(#glow)" />
+            <line id="f-sh" stroke="#fff" stroke-width="28" />
+            <circle id="f-head" r="31" fill="#fff" stroke="none" />
+            <polyline id="f-legL" stroke="#d6d7dd" stroke-width="24" />
+            <polyline id="f-legR" stroke="#d6d7dd" stroke-width="24" />
+            <polyline id="f-armL" stroke="#fff" stroke-width="17" />
+            <polyline id="f-armR" stroke="#fff" stroke-width="17" />
+            <circle id="f-hand" r="17" fill="#c8ff2e" stroke="none" />
+          </g>
         </g>
       </g>
     </svg>
@@ -103,10 +116,28 @@
           el = lerp(sh, hand, 0.5);
         } else {
           knee = [700, G - 14]; ank = [815, G - 12]; toe = [835, G - 8];
-          wc = [600 - 250 * d, G - 30]; hand = [wc[0] + 4, wc[1] - 10];
-          hip = pol(knee, THIGH, 100 + 62 * d);
-          sh = ik(hip, hand, TORSO, UA + FA - 4, -1); if (sh[1] > hip[1] + 40) sh = ik(hip, hand, TORSO, UA + FA - 4, 1);
+          hip = pol(knee, THIGH, 90 + 72 * d); sh = pol(hip, TORSO, 160 + 8 * d);
+          var hy = G - 42, dyy = hy - sh[1], AL = UA + FA - 5;
+          hand = [sh[0] - Math.sqrt(Math.max(0, AL * AL - dyy * dyy)), hy]; wc = [hand[0], G - 30];
           el = lerp(sh, hand, 0.5); F = 1;
+        }
+        var fr = m === "twist";
+        $("body").setAttribute("opacity", fr ? 0 : 1); $("front").setAttribute("opacity", fr ? 1 : 0);
+        if (fr) {
+          var s2 = d, as = Math.abs(d), Pv = [540, G - 34], N = [540 + 40 * s2, G - 196], w = 78 * (1 - 0.45 * as);
+          var sL = [N[0] - w, N[1] + 8 * s2], sR = [N[0] + w, N[1] - 8 * s2], hn = [540 + 160 * s2, G - 155 + 110 * as];
+          L2("f-torso", Pv, N); L2("f-sh", sL, sR);
+          $("f-head").setAttribute("cx", N[0] + 20 * s2); $("f-head").setAttribute("cy", N[1] - 48);
+          $("f-armL").setAttribute("points", pts([sL, lerp(sL, hn, 0.5), hn])); $("f-armR").setAttribute("points", pts([sR, lerp(sR, hn, 0.5), hn]));
+          $("f-hand").setAttribute("cx", hn[0]); $("f-hand").setAttribute("cy", hn[1]);
+          $("f-legL").setAttribute("points", pts([[515, G - 34], [492, G - 122], [474, G - 80]]));
+          $("f-legR").setAttribute("points", pts([[565, G - 34], [588, G - 122], [606, G - 80]]));
+          L2("f-oblL", [Pv[0] - 22, Pv[1] - 24], [lerp(Pv, N, 0.7)[0] - 24, lerp(Pv, N, 0.7)[1]]);
+          L2("f-oblR", [Pv[0] + 22, Pv[1] - 24], [lerp(Pv, N, 0.7)[0] + 24, lerp(Pv, N, 0.7)[1]]);
+          $("f-oblL").setAttribute("opacity", A.obl * (0.35 + 0.65 * Math.max(0, -s2)));
+          $("f-oblR").setAttribute("opacity", A.obl * (0.35 + 0.65 * Math.max(0, s2)));
+          $("wheel").setAttribute("opacity", 0); $("fig").setAttribute("opacity", P.show);
+          return;
         }
         $("leg").setAttribute("points", pts([toe, ank, knee, hip]));
         $("leg-far").setAttribute("points", pts([[toe[0] - 6, toe[1]], [ank[0] - 6, ank[1]], [knee[0] - 6, knee[1]], [hip[0] - 4, hip[1]]]));

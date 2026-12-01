@@ -27,7 +27,7 @@ D = round(t + 0.9, 2); LOOP = 0.4
 W = {n: (C[k], C[k + 1] if k + 1 < len(C) else D) for k, n in enumerate(["hook", "intro", "crunch", "legs", "plank", "twist", "wheel", "outro"])}
 TEASE = 0
 D = round(D + TEASE, 2)
-PER = {"bad": 0.45, "crunch": 1.1, "legs": 1.4, "plank": 1.6, "twist": 1.0, "wheel": 2.2}
+PER = {"bad": 0.45, "crunch": 1.1, "legs": 1.4, "plank": 1.6, "twist": 1.2, "wheel": 2.2}
 VAR = [("crunch", "01", "CRUNCH", ["HAUT DES ABDOS"]), ("legs", "02", "RELEVÉS DE JAMBES", ["BAS DU VENTRE"]),
        ("plank", "03", "PLANCHE", ["SANGLE PROFONDE", "DOS PROTÉGÉ"]), ("twist", "04", "RUSSIAN TWIST", ["OBLIQUES", "TAILLE"]),
        ("wheel", "05", "ROUE ABDOMINALE", ["TOUT LE VENTRE"])]
@@ -62,15 +62,6 @@ for vi, (n, num, title, chips) in enumerate(VAR):
         pt = round(b - 2.4, 2)
         clip("poll", pt, b, '<div class="pq">TU OSES ?</div><div class="pr"><span>OUI</span><span>NON</span></div>', "poll", 3)
         js.append(f'tl.from("#poll .pq, #poll .pr span", {{ scale: 0.5, opacity: 0, duration: 0.25, stagger: 0.12, ease: "back.out(2.4)" }}, {pt});')
-    if n == "twist":
-        clips.append(f'<svg id="in-twist" class="clip full" data-start="{a}" data-duration="{round(b-a,2)}" data-track-index="3" viewBox="0 0 1080 1920"><g id="ig-twist"><rect x="130" y="660" width="230" height="210" rx="20" fill="#15161a" stroke="#2a2c33" stroke-width="3" /><circle cx="245" cy="752" r="58" fill="none" stroke="#2a2c33" stroke-width="3" stroke-dasharray="8 8" /><g id="tw-rot"><rect x="185" y="740" width="120" height="24" rx="12" fill="#fff" /><circle cx="245" cy="752" r="20" fill="#fff" /><rect x="236" y="700" width="18" height="40" rx="9" fill="#c8ff2e" /></g><text x="245" y="852" text-anchor="middle" class="inset-lbl">VUE DE DESSUS</text></g></svg>')
-        js.append(f'tl.from("#ig-twist", {{ opacity: 0, x: -40, duration: 0.25 }}, {a+0.1});')
-        js.append(f'tl.set("#tw-rot", {{ svgOrigin: "245 752" }}, {a});')
-        tt = a + 0.2
-        while tt + PER["twist"] * 0.9 < b:
-            js.append(f'tl.to("#tw-rot", {{ rotation: 35, duration: {PER["twist"]*0.45}, ease: "power2.inOut" }}, {round(tt,2)});')
-            js.append(f'tl.to("#tw-rot", {{ rotation: -35, duration: {PER["twist"]*0.45}, ease: "power2.inOut" }}, {round(tt+PER["twist"]*0.5,2)});')
-            tt += PER["twist"] + 0.1
 a, b = W["outro"]
 clip("t-outro", a, round(D - LOOP - TEASE, 2), '<span class="a">LEQUEL</span><br />TU AJOUTES ?', "ttl big", 1, "top:300px")
 rows = "".join(f'<div class="row"><b>{i}</b>{t}</div>' for i, t in enumerate(["CRUNCH", "RELEVÉS DE JAMBES", "PLANCHE", "RUSSIAN TWIST", "ROUE ABDOMINALE"], 1))
@@ -126,12 +117,4 @@ open("index.html", "w").write(f'''<!doctype html>
   </body>
 </html>
 ''')
-G = []; g = []
-for k, w in enumerate(words):
-    g.append(k)
-    if len(g) == 3 or w["text"][-1] in ".?!,:…" or k == len(words) - 1 or (k + 1 < len(words) and words[k + 1]["start"] - w["end"] > 0.15): G.append([g[0], g[-1]]); g = []
-c = open("compositions/captions.html").read()
-c = re.sub(r"var WORDS = \[.*?\];", "var WORDS = " + json.dumps(words, ensure_ascii=False) + ";", c, flags=re.S)
-c = re.sub(r"var RAW_GROUPS = \[.*?\];", "var RAW_GROUPS = " + json.dumps(G) + ";", c, flags=re.S)
-open("compositions/captions.html", "w").write(c)
 print(W, "D", D)
