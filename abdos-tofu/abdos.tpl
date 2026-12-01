@@ -26,6 +26,8 @@
     .poll .pr { margin-top: 18px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
     .poll .pr span { font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 40px; padding: 12px 40px; border-radius: 999px; border: 4px solid #c8ff2e; color: #c8ff2e; }
     .poll .pr span:last-child { border-color: #ff3b3b; color: #ff3b3b; }
+    .lr { position: absolute; left: 150px; width: 780px; top: 1360px; display: flex; justify-content: center; gap: 40px; }
+    .lr span { display: inline-block; font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 40px; color: #c8ff2e; padding: 12px 28px; border-radius: 999px; border: 3px solid #c8ff2e; opacity: 0.3; }
     .tease { position: absolute; left: 150px; width: 780px; top: 640px; text-align: center; }
     .tease .tk { font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 36px; color: #c8ff2e; letter-spacing: 0.14em; }
     .tease .tt { margin-top: 16px; font-size: 96px; line-height: 0.95; }
@@ -121,7 +123,7 @@
           hand = [sh[0] - Math.sqrt(Math.max(0, AL * AL - dyy * dyy)), hy]; wc = [hand[0], G - 30];
           el = lerp(sh, hand, 0.5); F = 1;
         }
-        var fr = m === "twist";
+        var fr = false;
         $("body").setAttribute("opacity", fr ? 0 : 1); $("front").setAttribute("opacity", fr ? 1 : 0);
         if (fr) {
           var s2 = d, as = Math.abs(d), Pv = [540, G - 34], N = [540 + 40 * s2, G - 196], w = 78 * (1 - 0.45 * as);

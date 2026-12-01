@@ -26,6 +26,8 @@
     .poll .pr { margin-top: 18px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
     .poll .pr span { font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 40px; padding: 12px 40px; border-radius: 999px; border: 4px solid #c8ff2e; color: #c8ff2e; }
     .poll .pr span:last-child { border-color: #ff3b3b; color: #ff3b3b; }
+    .lr { position: absolute; left: 150px; width: 780px; top: 1360px; display: flex; justify-content: center; gap: 40px; }
+    .lr span { display: inline-block; font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 40px; color: #c8ff2e; padding: 12px 28px; border-radius: 999px; border: 3px solid #c8ff2e; opacity: 0.3; }
     .tease { position: absolute; left: 150px; width: 780px; top: 640px; text-align: center; }
     .tease .tk { font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 36px; color: #c8ff2e; letter-spacing: 0.14em; }
     .tease .tt { margin-top: 16px; font-size: 96px; line-height: 0.95; }
@@ -85,6 +87,8 @@
     <div id="c-plank" class="clip chips" data-start="16.84" data-duration="6.73" data-track-index="2" style=""><span class="chip">SANGLE PROFONDE</span><span class="chip">DOS PROTÉGÉ</span></div>
     <div id="t-twist" class="clip ttl big" data-start="23.57" data-duration="6.74" data-track-index="1" style="top:330px"><span class="num">04</span>RUSSIAN TWIST</div>
     <div id="c-twist" class="clip chips" data-start="23.57" data-duration="6.74" data-track-index="2" style=""><span class="chip">OBLIQUES</span><span class="chip">TAILLE</span></div>
+    <svg id="in-twist" class="clip full" data-start="23.57" data-duration="6.74" data-track-index="3" viewBox="0 0 1080 1920"><g id="ig-twist"><rect x="130" y="660" width="230" height="210" rx="20" fill="#15161a" stroke="#2a2c33" stroke-width="3" /><circle cx="245" cy="752" r="58" fill="none" stroke="#2a2c33" stroke-width="3" stroke-dasharray="8 8" /><g id="tw-rot"><rect x="185" y="740" width="120" height="24" rx="12" fill="#fff" /><circle cx="245" cy="752" r="20" fill="#fff" /><rect x="236" y="700" width="18" height="40" rx="9" fill="#c8ff2e" /></g><text x="245" y="852" text-anchor="middle" class="inset-lbl">VUE DE DESSUS</text></g></svg>
+    <div id="lr" class="clip lr" data-start="23.57" data-duration="6.74" data-track-index="4" style=""><span id="lr-l">◀ GAUCHE</span><span id="lr-r">DROITE ▶</span></div>
     <div id="t-wheel" class="clip ttl big" data-start="30.31" data-duration="8.08" data-track-index="1" style="top:330px"><span class="num">05</span>ROUE ABDOMINALE</div>
     <div id="c-wheel" class="clip chips" data-start="30.31" data-duration="8.08" data-track-index="2" style=""><span class="chip">TOUT LE VENTRE</span></div>
     <div id="poll" class="clip poll" data-start="35.99" data-duration="2.4" data-track-index="3" style=""><div class="pq">TU OSES ?</div><div class="pr"><span>OUI</span><span>NON</span></div></div>
@@ -138,7 +142,7 @@
           hand = [sh[0] - Math.sqrt(Math.max(0, AL * AL - dyy * dyy)), hy]; wc = [hand[0], G - 30];
           el = lerp(sh, hand, 0.5); F = 1;
         }
-        var fr = m === "twist";
+        var fr = false;
         $("body").setAttribute("opacity", fr ? 0 : 1); $("front").setAttribute("opacity", fr ? 1 : 0);
         if (fr) {
           var s2 = d, as = Math.abs(d), Pv = [540, G - 34], N = [540 + 40 * s2, G - 196], w = 78 * (1 - 0.45 * as);
@@ -227,8 +231,47 @@
       tl.fromTo("#pf-3", { scaleX: 0 }, { scaleX: 1, duration: 6.74, ease: "none" }, 23.57);
       tl.from("#t-twist", { x: -120, opacity: 0, duration: 0.25, ease: "power3.out" }, 23.59);
       tl.from("#c-twist .chip", { y: 40, opacity: 0, duration: 0.22, stagger: 0.1, ease: "back.out(2)" }, 23.82);
-      reps(23.57, 30.31, "twist", 1.2);
+      reps(23.57, 30.31, "twist", 1.0);
       lights(23.57, ["obl"]);
+      tl.from("#ig-twist", { opacity: 0, x: -40, duration: 0.25 }, 23.67);
+      tl.set("#tw-rot", { svgOrigin: "245 752" }, 23.57);
+      tl.to("#tw-rot", { rotation: 35, duration: 0.45, ease: "power2.inOut" }, 23.77);
+      tl.to("#tw-rot", { rotation: -35, duration: 0.45, ease: "power2.inOut" }, 24.27);
+      tl.to("#lr-l", { opacity: 1, scale: 1.15, duration: 0.2 }, 23.77);
+      tl.to("#lr-l", { opacity: 0.3, scale: 1, duration: 0.2 }, 24.27);
+      tl.to("#lr-r", { opacity: 1, scale: 1.15, duration: 0.2 }, 24.27);
+      tl.to("#lr-r", { opacity: 0.3, scale: 1, duration: 0.2 }, 24.77);
+      tl.to("#tw-rot", { rotation: 35, duration: 0.45, ease: "power2.inOut" }, 24.87);
+      tl.to("#tw-rot", { rotation: -35, duration: 0.45, ease: "power2.inOut" }, 25.37);
+      tl.to("#lr-l", { opacity: 1, scale: 1.15, duration: 0.2 }, 24.87);
+      tl.to("#lr-l", { opacity: 0.3, scale: 1, duration: 0.2 }, 25.37);
+      tl.to("#lr-r", { opacity: 1, scale: 1.15, duration: 0.2 }, 25.37);
+      tl.to("#lr-r", { opacity: 0.3, scale: 1, duration: 0.2 }, 25.87);
+      tl.to("#tw-rot", { rotation: 35, duration: 0.45, ease: "power2.inOut" }, 25.97);
+      tl.to("#tw-rot", { rotation: -35, duration: 0.45, ease: "power2.inOut" }, 26.47);
+      tl.to("#lr-l", { opacity: 1, scale: 1.15, duration: 0.2 }, 25.97);
+      tl.to("#lr-l", { opacity: 0.3, scale: 1, duration: 0.2 }, 26.47);
+      tl.to("#lr-r", { opacity: 1, scale: 1.15, duration: 0.2 }, 26.47);
+      tl.to("#lr-r", { opacity: 0.3, scale: 1, duration: 0.2 }, 26.97);
+      tl.to("#tw-rot", { rotation: 35, duration: 0.45, ease: "power2.inOut" }, 27.07);
+      tl.to("#tw-rot", { rotation: -35, duration: 0.45, ease: "power2.inOut" }, 27.57);
+      tl.to("#lr-l", { opacity: 1, scale: 1.15, duration: 0.2 }, 27.07);
+      tl.to("#lr-l", { opacity: 0.3, scale: 1, duration: 0.2 }, 27.57);
+      tl.to("#lr-r", { opacity: 1, scale: 1.15, duration: 0.2 }, 27.57);
+      tl.to("#lr-r", { opacity: 0.3, scale: 1, duration: 0.2 }, 28.07);
+      tl.to("#tw-rot", { rotation: 35, duration: 0.45, ease: "power2.inOut" }, 28.17);
+      tl.to("#tw-rot", { rotation: -35, duration: 0.45, ease: "power2.inOut" }, 28.67);
+      tl.to("#lr-l", { opacity: 1, scale: 1.15, duration: 0.2 }, 28.17);
+      tl.to("#lr-l", { opacity: 0.3, scale: 1, duration: 0.2 }, 28.67);
+      tl.to("#lr-r", { opacity: 1, scale: 1.15, duration: 0.2 }, 28.67);
+      tl.to("#lr-r", { opacity: 0.3, scale: 1, duration: 0.2 }, 29.17);
+      tl.to("#tw-rot", { rotation: 35, duration: 0.45, ease: "power2.inOut" }, 29.27);
+      tl.to("#tw-rot", { rotation: -35, duration: 0.45, ease: "power2.inOut" }, 29.77);
+      tl.to("#lr-l", { opacity: 1, scale: 1.15, duration: 0.2 }, 29.27);
+      tl.to("#lr-l", { opacity: 0.3, scale: 1, duration: 0.2 }, 29.77);
+      tl.to("#lr-r", { opacity: 1, scale: 1.15, duration: 0.2 }, 29.77);
+      tl.to("#lr-r", { opacity: 0.3, scale: 1, duration: 0.2 }, 30.27);
+      tl.from("#lr", { y: 40, opacity: 0, duration: 0.25, ease: "power3.out" }, 23.87);
       tl.fromTo("#pf-4", { scaleX: 0 }, { scaleX: 1, duration: 8.08, ease: "none" }, 30.31);
       tl.from("#t-wheel", { x: -120, opacity: 0, duration: 0.25, ease: "power3.out" }, 30.33);
       tl.from("#c-wheel .chip", { y: 40, opacity: 0, duration: 0.22, stagger: 0.1, ease: "back.out(2)" }, 30.56);
