@@ -6,3 +6,4 @@
 - V2 (rush IMG_1488) : tools/cut2.py = îlots parole vérifiés (whisper par îlot + regard mediapipe gaze.py, libEGL installé), marges 0.04/0.07 s, doublon « plutôt faire » + « récupérer » erroné retirés → 32.3 s. Haut étiré 288→440. Parole toute face caméra (lecture = pendant pauses, coupées).
 - V4 : cut3 (pauses internes >0.22 s coupées) + marges silencieuses rognées si regard hors caméra. AUCUNE image figée (user : ça fait bug). RÈGLE : jamais de freeze pour masquer un regard ; regards légers en milieu de phrase acceptés. 30.3 s.
 - DA format « Ne jamais faire / Plutôt faire » sauvegardée : formats/ne-jamais-faire/ (DA.md + template/), lien dans CLAUDE.md.
+- 01/12 : abdos-tofu/script.md = épisode suivant tractions-tofu (format 5 variantes 5 résultats, code sur origin/claude/clever-cray-r3mplw tractions-tofu/). Attente voix off user (1 fichier, 8 phrases) → découpe whisper + montage comme tractions.
