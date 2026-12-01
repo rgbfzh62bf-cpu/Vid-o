@@ -144,6 +144,7 @@
         $("leg").setAttribute("points", pts([toe, ank, knee, hip]));
         $("leg-far").setAttribute("points", pts([[toe[0] - 6, toe[1]], [ank[0] - 6, ank[1]], [knee[0] - 6, knee[1]], [hip[0] - 4, hip[1]]]));
         L2("torso", hip, sh);
+        if (m === "twist" && $("lr-l")) { var on = d >= 0; $("lr-l").style.opacity = on ? 1 : 0.3; $("lr-r").style.opacity = on ? 0.3 : 1; }
         var far = 1;
         if (m === "twist" && P.d < 0) { far = -1; }
         $("arm").setAttribute("points", pts([sh, el, hand]));

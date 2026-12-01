@@ -1,7 +1,7 @@
 {
   "version": 1,
   "historyId": "801927ec-dd05-41c8-978f-8c6105d41744",
-  "currentRevision": "6029d7e1-9f8b-4fcd-bd29-b04111864eb5",
+  "currentRevision": "3da42e8e-70b4-4013-a4e7-b357621d6784",
   "pendingChanges": false,
   "files": {
     "AGENTS.md": {
@@ -17,8 +17,8 @@
       "content": "/root/.cache/hyperframes/history/801927ec-dd05-41c8-978f-8c6105d41744/blobs/17/17ddf77c7c0455e8ef802e0a91c08153354464abecfe0e6a4395c811d6570072"
     },
     "abdos.tpl": {
-      "hash": "c14cdaf8f541ef752898bcde82c63b3b775d97f1e0b3452486066935ce21d457",
-      "content": "/root/.cache/hyperframes/history/801927ec-dd05-41c8-978f-8c6105d41744/blobs/c1/c14cdaf8f541ef752898bcde82c63b3b775d97f1e0b3452486066935ce21d457"
+      "hash": "8e2ab1b61de2ab51ea76488334e8422ddbd8d3925702cde866b48b51a7289a4a",
+      "content": "/root/.cache/hyperframes/history/801927ec-dd05-41c8-978f-8c6105d41744/blobs/8e/8e2ab1b61de2ab51ea76488334e8422ddbd8d3925702cde866b48b51a7289a4a"
     },
     "assets/music/bed.mp3": {
       "hash": "df2930df09d88617e2ab130df42d873d4d1a254886c1722a35181760af8eb993",
@@ -69,16 +69,16 @@
       "content": "/root/.cache/hyperframes/history/801927ec-dd05-41c8-978f-8c6105d41744/blobs/60/6001bfea62b637a3f20c597349d54bab06bd5149920c5b9e778f21cee2bbd5c0"
     },
     "build.py": {
-      "hash": "bf20bbe777fa25e6a36b973205f7397cd683198a733b4342ec07625ef459be6e",
-      "content": "/root/.cache/hyperframes/history/801927ec-dd05-41c8-978f-8c6105d41744/blobs/bf/bf20bbe777fa25e6a36b973205f7397cd683198a733b4342ec07625ef459be6e"
+      "hash": "d3bb86f1d5d0fe1283d3a775bb27445959f34fecb8e8ff5ade6517dce9c67d59",
+      "content": "/root/.cache/hyperframes/history/801927ec-dd05-41c8-978f-8c6105d41744/blobs/d3/d3bb86f1d5d0fe1283d3a775bb27445959f34fecb8e8ff5ade6517dce9c67d59"
     },
     "caption.txt": {
       "hash": "09beab0cc7f85926e1e93d7c66d2b3485e6871d54aea8af8140889805ea7031f",
       "content": "/root/.cache/hyperframes/history/801927ec-dd05-41c8-978f-8c6105d41744/blobs/09/09beab0cc7f85926e1e93d7c66d2b3485e6871d54aea8af8140889805ea7031f"
     },
     "compositions/abdos.html": {
-      "hash": "5a5b33edf6de63ba4116164f68a51b42c0a6b4bdcbf165b15d512cfddc122f2b",
-      "content": "/root/.cache/hyperframes/history/801927ec-dd05-41c8-978f-8c6105d41744/blobs/5a/5a5b33edf6de63ba4116164f68a51b42c0a6b4bdcbf165b15d512cfddc122f2b"
+      "hash": "e58295190de1f087dd4953653e10b898ac33a523f0ddae92d7346a6f555b94d0",
+      "content": "/root/.cache/hyperframes/history/801927ec-dd05-41c8-978f-8c6105d41744/blobs/e5/e58295190de1f087dd4953653e10b898ac33a523f0ddae92d7346a6f555b94d0"
     },
     "hyperframes.json": {
       "hash": "3ce7be09e36d2a48a8b8133e3248689f452a1e06eb2bb9afb0dc1d333e53ad18",
@@ -282,12 +282,54 @@
           "after": "/root/.cache/hyperframes/history/801927ec-dd05-41c8-978f-8c6105d41744/blobs/d1/d16d87343666d5d7e8c357b4263d0261ea9c3e3e312facd830069956f4b8c370"
         }
       }
+    },
+    "acd21431-8b5b-435a-b7db-de9cc8157fbe": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796162100116,
+      "endedAt": 1796162100119,
+      "files": {
+        "build.py": {
+          "before": "/root/.cache/hyperframes/history/801927ec-dd05-41c8-978f-8c6105d41744/blobs/bf/bf20bbe777fa25e6a36b973205f7397cd683198a733b4342ec07625ef459be6e",
+          "after": "/root/.cache/hyperframes/history/801927ec-dd05-41c8-978f-8c6105d41744/blobs/7b/7bcd409605953b1005caa96940a05ba3a1182e9b3459b9f6fc66a62837290742"
+        },
+        "compositions/abdos.html": {
+          "before": "/root/.cache/hyperframes/history/801927ec-dd05-41c8-978f-8c6105d41744/blobs/5a/5a5b33edf6de63ba4116164f68a51b42c0a6b4bdcbf165b15d512cfddc122f2b",
+          "after": "/root/.cache/hyperframes/history/801927ec-dd05-41c8-978f-8c6105d41744/blobs/24/24a2542538ef91c721f7b6c1eed731ca2f8d48a5c06646d8c177f2efece07d24"
+        }
+      }
+    },
+    "3da42e8e-70b4-4013-a4e7-b357621d6784": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796162229858,
+      "endedAt": 1796162229894,
+      "files": {
+        "abdos.tpl": {
+          "before": "/root/.cache/hyperframes/history/801927ec-dd05-41c8-978f-8c6105d41744/blobs/c1/c14cdaf8f541ef752898bcde82c63b3b775d97f1e0b3452486066935ce21d457",
+          "after": "/root/.cache/hyperframes/history/801927ec-dd05-41c8-978f-8c6105d41744/blobs/8e/8e2ab1b61de2ab51ea76488334e8422ddbd8d3925702cde866b48b51a7289a4a"
+        },
+        "build.py": {
+          "before": "/root/.cache/hyperframes/history/801927ec-dd05-41c8-978f-8c6105d41744/blobs/7b/7bcd409605953b1005caa96940a05ba3a1182e9b3459b9f6fc66a62837290742",
+          "after": "/root/.cache/hyperframes/history/801927ec-dd05-41c8-978f-8c6105d41744/blobs/d3/d3bb86f1d5d0fe1283d3a775bb27445959f34fecb8e8ff5ade6517dce9c67d59"
+        },
+        "compositions/abdos.html": {
+          "before": "/root/.cache/hyperframes/history/801927ec-dd05-41c8-978f-8c6105d41744/blobs/24/24a2542538ef91c721f7b6c1eed731ca2f8d48a5c06646d8c177f2efece07d24",
+          "after": "/root/.cache/hyperframes/history/801927ec-dd05-41c8-978f-8c6105d41744/blobs/e5/e58295190de1f087dd4953653e10b898ac33a523f0ddae92d7346a6f555b94d0"
+        }
+      }
     }
   },
   "checks": {
     "latest": {
-      "revision": "6029d7e1-9f8b-4fcd-bd29-b04111864eb5",
-      "id": "fd915f28-8bb8-4740-a8ed-902e7a06397b"
+      "revision": "3da42e8e-70b4-4013-a4e7-b357621d6784",
+      "id": "21e8cab3-b11b-48fd-9dce-f54577f6dc13"
     },
     "revisions": {
       "85814de3-5b54-431d-b52b-b971202d7484": [
@@ -332,7 +374,6 @@
         {
           "id": "7f668444-09c0-40c9-8439-430c4d9eb274",
           "scope": "project",
-          "report": "/home/user/Vid-o/abdos-tofu/.hyperframes/artifacts/checks/7f668444-09c0-40c9-8439-430c4d9eb274.json",
           "metadata": {
             "ok": true,
             "browserSkipped": false,
@@ -362,14 +403,15 @@
           "revision": "bb101a58-e429-4708-bf4e-29143c08d8fa",
           "inputFingerprint": "0b0706ff5ee2be6d4692723e73f1c1b78937e43408a4fe89b457b9b205b68ce9",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "379eaf72-8ea3-4c63-9168-12bc3d6e3573"
         }
       ],
       "6029d7e1-9f8b-4fcd-bd29-b04111864eb5": [
         {
           "id": "fd915f28-8bb8-4740-a8ed-902e7a06397b",
           "scope": "project",
-          "report": "/home/user/Vid-o/abdos-tofu/.hyperframes/artifacts/checks/fd915f28-8bb8-4740-a8ed-902e7a06397b.json",
           "metadata": {
             "ok": true,
             "browserSkipped": false,
@@ -398,6 +440,45 @@
           "contentHash": "6432aa57a9da7658e744d6466ce7a1d2a488dd27d6d61a100d02ddf33a9a9ae7",
           "revision": "6029d7e1-9f8b-4fcd-bd29-b04111864eb5",
           "inputFingerprint": "6c2db26004926c3222b04009ff9770111cefb1c93a5eb18fb55ba97863817495",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "58f2f51f-325d-4597-9f8b-a3f8eed28ec2"
+        }
+      ],
+      "3da42e8e-70b4-4013-a4e7-b357621d6784": [
+        {
+          "id": "21e8cab3-b11b-48fd-9dce-f54577f6dc13",
+          "scope": "project",
+          "report": "/home/user/Vid-o/abdos-tofu/.hyperframes/artifacts/checks/21e8cab3-b11b-48fd-9dce-f54577f6dc13.json",
+          "metadata": {
+            "ok": true,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1796162234500,
+          "contentHash": "037281597c079b7be53fd5059167ec6430da8ee30402446adee734ebc07d1d45",
+          "revision": "3da42e8e-70b4-4013-a4e7-b357621d6784",
+          "inputFingerprint": "8ac66cbecb5610acdb9d9dbdb0000c221c4137f6c5f386fa28b948bb1169bfc7",
           "inputScope": "local-project-files",
           "attribution": "recorded-revision"
         }
@@ -922,15 +1003,15 @@
   },
   "renders": {
     "latest": {
-      "id": "0838f56c-b2d3-49b9-82a1-312b54d8f7ec",
-      "completedAt": 1796162077969,
+      "id": "58f2f51f-325d-4597-9f8b-a3f8eed28ec2",
+      "completedAt": 1796162347558,
       "output": "/home/user/Vid-o/abdos-tofu/renders/raw.mp4",
       "status": "completed",
-      "revision": "6029d7e1-9f8b-4fcd-bd29-b04111864eb5"
+      "revision": "3da42e8e-70b4-4013-a4e7-b357621d6784"
     },
     "retainedRevisions": [
-      "6029d7e1-9f8b-4fcd-bd29-b04111864eb5",
-      "bb101a58-e429-4708-bf4e-29143c08d8fa"
+      "3da42e8e-70b4-4013-a4e7-b357621d6784",
+      "acd21431-8b5b-435a-b7db-de9cc8157fbe"
     ]
   },
   "pendingArtifactCleanup": []

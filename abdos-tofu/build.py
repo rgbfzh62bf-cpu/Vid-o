@@ -70,10 +70,6 @@ for vi, (n, num, title, chips) in enumerate(VAR):
         while tt + PER["twist"] * 0.9 < b:
             js.append(f'tl.to("#tw-rot", {{ rotation: 35, duration: {PER["twist"]*0.45}, ease: "power2.inOut" }}, {round(tt,2)});')
             js.append(f'tl.to("#tw-rot", {{ rotation: -35, duration: {PER["twist"]*0.45}, ease: "power2.inOut" }}, {round(tt+PER["twist"]*0.5,2)});')
-            js.append(f'tl.to("#lr-l", {{ opacity: 1, scale: 1.15, duration: 0.2 }}, {round(tt,2)});')
-            js.append(f'tl.to("#lr-l", {{ opacity: 0.3, scale: 1, duration: 0.2 }}, {round(tt+PER["twist"]*0.5,2)});')
-            js.append(f'tl.to("#lr-r", {{ opacity: 1, scale: 1.15, duration: 0.2 }}, {round(tt+PER["twist"]*0.5,2)});')
-            js.append(f'tl.to("#lr-r", {{ opacity: 0.3, scale: 1, duration: 0.2 }}, {round(tt+PER["twist"],2)});')
             tt += PER["twist"] + 0.1
         clip("lr", a, b, '<span id="lr-l">◀ GAUCHE</span><span id="lr-r">DROITE ▶</span>', "lr", 4)
         js.append(f'tl.from("#lr", {{ y: 40, opacity: 0, duration: 0.25, ease: "power3.out" }}, {a+0.3});')
