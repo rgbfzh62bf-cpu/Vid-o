@@ -3,6 +3,7 @@ import cv2, numpy as np, sys, subprocess
 src, d, out, f0, f1 = sys.argv[1], sys.argv[2], sys.argv[3], int(sys.argv[4]), int(sys.argv[5])
 P = cv2.imread(d + "/plate1080.png"); U = cv2.imread(d + "/uimask.png", 0)
 ry0, ry1, rx0 = 820, 1480, 730
+U = U | np.roll(U, -3, axis=0)   # 2e enregistrement : icônes ~2 px plus haut
 Ur = U[ry0:ry1, rx0:]
 a = np.zeros((1920, 1, 1), np.float32)
 a[:328] = 1; a[328:352, 0, 0] = np.linspace(1, 0, 24)

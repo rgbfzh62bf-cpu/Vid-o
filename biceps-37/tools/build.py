@@ -6,8 +6,8 @@ import json, re, sys, difflib, html, os
 
 MODE = sys.argv[1] if len(sys.argv) > 1 else "guide"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-INTRO = 1.3          # gros plan d'ouverture (début du réel absent de l'enregistrement)
-REC0 = 0.9           # début de assets/base.mp4 dans l'enregistrement
+INTRO = 0.0          # assets/base_full.mp4 commence au 1er frame du réel (gros plan réel récupéré)
+REC0 = -0.1333       # temps « enregistrement 1 » du 1er frame de base_full.mp4 (intro = 2e enregistrement)
 REC_END = 77.73      # fin du réel dans l'enregistrement
 
 NUM = {"2": "deux", "3": "trois", "4": "quatre", "5": "cinq", "6": "six", "7": "sept", "8": "huit", "9": "neuf",
@@ -40,7 +40,6 @@ def T(rec):
 
 
 DUR = round(T(REC_END), 3)
-if MODE != "guide": INTRO = round(T(REC0), 3)   # gros plan jusqu'au début de base_voice.mp4
 
 # ---------- groupes de sous-titres ----------
 groups = []
@@ -162,7 +161,7 @@ open(f"{ROOT}/compositions/captions.html", "w").write(f"""<template>
 
 # ---------- overlay.html (éléments sous l'interface IG, refaits) ----------
 X = 96  # décalage 888 -> 1080
-ts = {"hook_end": T(3.8), "src1": (T(22.4), T(28.0)), "src2": (T(58.6), T(62.4)), "label": (T(62.8), T(71.13)),
+ts = {"hook": T(1.8), "hook_end": T(3.8), "src1": (T(22.4), T(28.0)), "src2": (T(58.6), T(62.4)), "label": (T(62.8), T(71.13)),
       "timer": (T(64.53), T(71.13)), "bubble": T(73.75), "pill": T(74.4), "sub": T(75.0)}
 cd = []
 t0, t1 = ts["timer"]; n = int((t1 - t0) * 30)
@@ -193,7 +192,7 @@ open(f"{ROOT}/compositions/overlay.html", "w").write(f"""<template>
     #sub {{ left: 0; top: 1530px; width: 1080px; text-align: center; font-weight: 700; font-size: 26px; color: #6e6762; }}
   </style>
   <div id="root" data-composition-id="overlay" data-width="1080" data-height="1920">
-    <div id="hook" class="a clip" data-start="0" data-duration="{F(ts['hook_end'])}" data-track-index="0">
+    <div id="hook" class="a clip" data-start="{F(ts['hook'])}" data-duration="{F(ts['hook_end'] - ts['hook'])}" data-track-index="0">
       <div id="hook1" data-var-text="BICEPS PRESQUE ×2">BICEPS PRESQUE ×2</div>
       <div id="hook2">EN TE REPOSANT MOINS</div>
     </div>
@@ -210,8 +209,9 @@ open(f"{ROOT}/compositions/overlay.html", "w").write(f"""<template>
   <script>
     (function () {{
       var tl = gsap.timeline({{ paused: true }});
-      tl.from("#hook1", {{ scale: 0.85, opacity: 0, duration: 0.25, ease: "back.out(2)" }}, 0.05);
-      tl.from("#hook2", {{ y: 14, opacity: 0, duration: 0.25, ease: "power2.out" }}, 0.2);
+      tl.from("#hook1", {{ y: 40, opacity: 0, duration: 0.25, ease: "power3.out" }}, {F(ts['hook'])});
+      tl.to("#hook1, #hook2", {{ y: 30, opacity: 0, duration: 0.2, ease: "power2.in" }}, {F(ts['hook_end'] - 0.22)});
+      tl.from("#hook2", {{ y: 40, opacity: 0, duration: 0.25, ease: "power3.out" }}, {F(ts['hook'] + 0.05)});
       tl.from("#tval", {{ scale: 0.6, duration: 0.2, ease: "back.out(2)" }}, {F(t0)});
       {chr(10).join("      " + x for x in cd).strip()}
       {chr(10).join("      " + x for x in typing).strip()}
@@ -224,7 +224,7 @@ open(f"{ROOT}/compositions/overlay.html", "w").write(f"""<template>
 """)
 
 # ---------- index.html ----------
-base = "assets/base.mp4" if MODE == "guide" else "assets/base_voice.mp4"
+base = "assets/base_full.mp4" if MODE == "guide" else "assets/base_voice.mp4"
 audio = ('<audio id="guide" class="clip" src="assets/guide.m4a" data-start="{0}" data-duration="{1}" data-media-start="0" data-track-index="5" data-volume="1"></audio>'
          .format(F(INTRO - REC0), F(DUR - (INTRO - REC0)))) if MODE == "guide" else \
         f'<audio id="voice" class="clip" src="assets/voice.m4a" data-start="0" data-duration="{F(DUR)}" data-track-index="5" data-volume="1"></audio>'
@@ -239,20 +239,17 @@ open(f"{ROOT}/index.html", "w").write(f"""<!doctype html>
       html, body {{ width: 1080px; height: 1920px; overflow: hidden; background: #000; }}
       #root {{ position: relative; width: 100%; height: 100%; overflow: hidden; }}
       video {{ position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }}
-      #intro {{ transform-origin: 360px 700px; }}
     </style>
   </head>
   <body>
     <div id="root" data-composition-id="main" data-start="0" data-duration="{F(DUR)}" data-width="1080" data-height="1920">
-      <video id="intro" class="clip" src="{base}" muted playsinline data-start="0" data-duration="{F(INTRO)}" data-media-start="0" data-track-index="0"></video>
-      <video id="base" class="clip" src="{base}" muted playsinline data-start="{F(INTRO)}" data-duration="{F(DUR - INTRO)}" data-media-start="0" data-track-index="0"></video>
+      <video id="base" class="clip" src="{base}" muted playsinline data-start="0" data-duration="{F(DUR)}" data-media-start="0" data-track-index="0"></video>
       <div id="ov" data-composition-id="overlay" data-composition-src="compositions/overlay.html" data-start="0" data-duration="{F(DUR)}" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:2"></div>
       <div id="cap" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="{F(DUR)}" data-track-index="2" data-track-kind="captions" data-width="1080" data-height="1920" style="z-index:3"></div>
       {audio}
     </div>
     <script>
       var tl = gsap.timeline({{ paused: true }});
-      tl.fromTo("#intro", {{ scale: 2.3 }}, {{ scale: 2.15, duration: {F(INTRO)}, ease: "none" }}, 0);
       window.__timelines["main"] = tl;
     </script>
   </body>

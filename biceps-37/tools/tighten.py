@@ -2,8 +2,9 @@
 #   python3 tools/tighten.py raw/voix_brute.m4a raw/brute_words_m.json raw/voix_montee.wav  (mots whisper medium)
 import sys, json, subprocess, numpy as np
 src, words_f, out = sys.argv[1:4]
-CUTS = [(44.70, 48.45),   # « Tu en as fait 3, » (prise ratée, on garde « tu en fais 3 »)
-        (34.15, 36.05)]   # lapsus « contre vingt » (on garde « contre cinq virgule cinq », qui démarre ~36.25)
+# prises ratées à retirer (s) : argv[4] = JSON, ex. '[[44.70, 48.45]]'
+#   voix v1 : [[44.70, 48.45], [34.15, 36.05]]  (« Tu en as fait 3 », lapsus « contre vingt »)
+CUTS = [tuple(c) for c in json.loads(sys.argv[4])] if len(sys.argv) > 4 else []
 SIL = 0.14                # tout blanc plus long est raccourci : 0.26 s fin de phrase, 0.16 s virgule, 0.08 s sinon
 sr = 48000
 DENOISE = "highpass=f=80,afftdn=nr=18:nf=-40:tn=1"   # réduit le souffle / bruit de fond
@@ -13,7 +14,6 @@ hop = int(0.01 * sr)
 e = np.array([np.sqrt((a[i:i + hop] ** 2).mean()) for i in range(0, len(a) - hop, hop)])
 thr = max(0.006, np.percentile(e, 20) * 3.5)
 speech = np.convolve(e > thr, np.ones(5), "same") > 0          # parole (10 ms), lissée
-speech[3605:3630] = True   # attaque douce de « contre »
 for c0, c1 in CUTS: speech[int(c0 * 100):int(c1 * 100)] = False
 # segments de parole avec marges ; blancs > SIL raccourcis à GAP
 idx = np.flatnonzero(np.diff(np.r_[0, speech.astype(int), 0]))
