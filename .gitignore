@@ -9,3 +9,5 @@ biceps-37/renders/
 biceps-37/.hyperframes/
 __pycache__/
 biceps-37/raw/*.wav
+biceps-37/raw/**/*.wav
+biceps-37/raw/**/*.log
