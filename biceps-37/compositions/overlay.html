@@ -1,0 +1,157 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Poppins", sans-serif; }
+    .a { position: absolute; }
+    #hook { left: 0; top: 1520px; width: 1080px; text-align: center; }
+    #hook1 { font-weight: 900; font-size: 79px; line-height: 100px; color: #fff; letter-spacing: 0.01em; }
+    #hook2 { font-weight: 800; font-size: 43px; line-height: 60px; color: #e3b04b; letter-spacing: 0.06em; }
+    .src { left: 0; top: 1547px; width: 1080px; text-align: center; font-weight: 600; font-size: 19px; color: #77706b; }
+    #label { left: 758px; top: 1366px; font-weight: 800; font-size: 25px; color: #fff; letter-spacing: 0.06em; }
+    #timer { left: 724px; top: 1444px; width: 226px; height: 108px; border-radius: 16px; background: linear-gradient(#f4efea, #e4ddd6);
+      border: 4px solid #c8463d; box-shadow: 0 6px 16px rgba(0,0,0,.35); display: flex; align-items: center; justify-content: center; }
+    #tval { font-weight: 800; font-size: 64px; color: #c23a31; letter-spacing: 0.01em; }
+    #bubble { left: 256px; top: 480px; width: 586px; height: 117px; border-radius: 22px; background: #efe9e3; text-align: center; }
+    #bubble::after { content: ""; position: absolute; left: 62px; top: 112px; border: 15px solid transparent; border-top: 24px solid #efe9e3; border-bottom: 0; }
+    #bsmall { position: absolute; left: 0; top: 10px; width: 100%; font-weight: 600; font-size: 21px; color: #6b6560; }
+    #bword { position: absolute; left: 0; top: 40px; width: 100%; font-weight: 800; font-size: 50px; line-height: 70px; color: #1d1a17; letter-spacing: 0.03em; }
+    #pill { left: 274px; top: 1395px; width: 544px; height: 95px; border-radius: 48px; background: linear-gradient(#f3c75a, #d9a53a);
+      box-shadow: 0 8px 22px rgba(0,0,0,.4); display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 34px; color: #3a2a10; letter-spacing: 0.01em; white-space: nowrap; }
+    #sub { left: 0; top: 1530px; width: 1080px; text-align: center; font-weight: 700; font-size: 26px; color: #6e6762; }
+  </style>
+  <div id="root" data-composition-id="overlay" data-width="1080" data-height="1920">
+    <div id="hook" class="a clip" data-start="0" data-duration="4.2" data-track-index="0">
+      <div id="hook1" data-var-text="BICEPS PRESQUE ×2">BICEPS PRESQUE ×2</div>
+      <div id="hook2">EN TE REPOSANT MOINS</div>
+    </div>
+    <div id="src1" class="a src clip" data-start="22.8" data-duration="5.6" data-track-index="1">Stragier et al., Eur J Appl Physiol, 2019 · 31 débutants, 12 semaines</div>
+    <div id="src2" class="a src clip" data-start="59" data-duration="3.8" data-track-index="1">Stragier et al., Eur J Appl Physiol, 2019 · 31 débutants, 12 semaines</div>
+    <div id="label" class="a clip" data-start="63.2" data-duration="8.33" data-track-index="2">SÉRIE 3 / 8</div>
+    <div id="timer" class="a clip" data-start="64.93" data-duration="6.6" data-track-index="3"><span id="tval">2:14</span></div>
+    <div id="bubble" class="a clip" data-start="74.15" data-duration="3.98" data-track-index="4">
+      <div id="bsmall">Commente</div><div id="bword"></div>
+    </div>
+    <div id="pill" class="a clip" data-start="74.73" data-duration="3.4" data-track-index="5"><span id="ptxt">COMMENTE « CHANGEMENT »</span></div>
+    <div id="sub" class="a clip" data-start="75.4" data-duration="2.73" data-track-index="6">si tu veux changer physiquement</div>
+  </div>
+  <script>
+    (function () {
+      var tl = gsap.timeline({ paused: true });
+      tl.from("#hook1", { scale: 0.85, opacity: 0, duration: 0.25, ease: "back.out(2)" }, 0.05);
+      tl.from("#hook2", { y: 14, opacity: 0, duration: 0.25, ease: "power2.out" }, 0.2);
+      tl.from("#tval", { scale: 0.6, duration: 0.2, ease: "back.out(2)" }, 64.93);
+      tl.set("#tval",{textContent:"2:14"},64.93);
+      tl.set("#tval",{textContent:"2:14"},64.997);
+      tl.set("#tval",{textContent:"2:13"},65.063);
+      tl.set("#tval",{textContent:"2:13"},65.13);
+      tl.set("#tval",{textContent:"2:12"},65.197);
+      tl.set("#tval",{textContent:"2:12"},65.263);
+      tl.set("#tval",{textContent:"2:11"},65.33);
+      tl.set("#tval",{textContent:"2:11"},65.397);
+      tl.set("#tval",{textContent:"2:10"},65.463);
+      tl.set("#tval",{textContent:"2:10"},65.53);
+      tl.set("#tval",{textContent:"2:10"},65.597);
+      tl.set("#tval",{textContent:"2:09"},65.663);
+      tl.set("#tval",{textContent:"2:09"},65.73);
+      tl.set("#tval",{textContent:"2:08"},65.797);
+      tl.set("#tval",{textContent:"2:08"},65.863);
+      tl.set("#tval",{textContent:"2:07"},65.93);
+      tl.set("#tval",{textContent:"2:07"},65.997);
+      tl.set("#tval",{textContent:"2:06"},66.063);
+      tl.set("#tval",{textContent:"2:06"},66.13);
+      tl.set("#tval",{textContent:"2:06"},66.197);
+      tl.set("#tval",{textContent:"2:05"},66.263);
+      tl.set("#tval",{textContent:"2:05"},66.33);
+      tl.set("#tval",{textContent:"2:04"},66.397);
+      tl.set("#tval",{textContent:"2:04"},66.463);
+      tl.set("#tval",{textContent:"2:03"},66.53);
+      tl.set("#tval",{textContent:"2:03"},66.597);
+      tl.set("#tval",{textContent:"2:02"},66.663);
+      tl.set("#tval",{textContent:"2:02"},66.73);
+      tl.set("#tval",{textContent:"2:01"},66.797);
+      tl.set("#tval",{textContent:"2:01"},66.863);
+      tl.set("#tval",{textContent:"2:01"},66.93);
+      tl.set("#tval",{textContent:"2:00"},66.997);
+      tl.set("#tval",{textContent:"2:00"},67.063);
+      tl.set("#tval",{textContent:"1:59"},67.13);
+      tl.set("#tval",{textContent:"1:59"},67.197);
+      tl.set("#tval",{textContent:"1:58"},67.263);
+      tl.set("#tval",{textContent:"1:58"},67.33);
+      tl.set("#tval",{textContent:"1:57"},67.397);
+      tl.set("#tval",{textContent:"1:57"},67.463);
+      tl.set("#tval",{textContent:"1:57"},67.53);
+      tl.set("#tval",{textContent:"1:56"},67.597);
+      tl.set("#tval",{textContent:"1:56"},67.663);
+      tl.set("#tval",{textContent:"1:55"},67.73);
+      tl.set("#tval",{textContent:"1:55"},67.797);
+      tl.set("#tval",{textContent:"1:54"},67.863);
+      tl.set("#tval",{textContent:"1:54"},67.93);
+      tl.set("#tval",{textContent:"1:53"},67.997);
+      tl.set("#tval",{textContent:"1:53"},68.063);
+      tl.set("#tval",{textContent:"1:53"},68.13);
+      tl.set("#tval",{textContent:"1:52"},68.197);
+      tl.set("#tval",{textContent:"1:52"},68.263);
+      tl.set("#tval",{textContent:"1:51"},68.33);
+      tl.set("#tval",{textContent:"1:51"},68.397);
+      tl.set("#tval",{textContent:"1:50"},68.463);
+      tl.set("#tval",{textContent:"1:50"},68.53);
+      tl.set("#tval",{textContent:"1:49"},68.597);
+      tl.set("#tval",{textContent:"1:49"},68.663);
+      tl.set("#tval",{textContent:"1:49"},68.73);
+      tl.set("#tval",{textContent:"1:48"},68.797);
+      tl.set("#tval",{textContent:"1:48"},68.863);
+      tl.set("#tval",{textContent:"1:47"},68.93);
+      tl.set("#tval",{textContent:"1:47"},68.997);
+      tl.set("#tval",{textContent:"1:46"},69.063);
+      tl.set("#tval",{textContent:"1:46"},69.13);
+      tl.set("#tval",{textContent:"1:45"},69.197);
+      tl.set("#tval",{textContent:"1:45"},69.263);
+      tl.set("#tval",{textContent:"1:45"},69.33);
+      tl.set("#tval",{textContent:"1:44"},69.397);
+      tl.set("#tval",{textContent:"1:44"},69.463);
+      tl.set("#tval",{textContent:"1:43"},69.53);
+      tl.set("#tval",{textContent:"1:43"},69.597);
+      tl.set("#tval",{textContent:"1:42"},69.663);
+      tl.set("#tval",{textContent:"1:42"},69.73);
+      tl.set("#tval",{textContent:"1:41"},69.797);
+      tl.set("#tval",{textContent:"1:41"},69.863);
+      tl.set("#tval",{textContent:"1:40"},69.93);
+      tl.set("#tval",{textContent:"1:40"},69.997);
+      tl.set("#tval",{textContent:"1:40"},70.063);
+      tl.set("#tval",{textContent:"1:39"},70.13);
+      tl.set("#tval",{textContent:"1:39"},70.197);
+      tl.set("#tval",{textContent:"1:38"},70.263);
+      tl.set("#tval",{textContent:"1:38"},70.33);
+      tl.set("#tval",{textContent:"1:37"},70.397);
+      tl.set("#tval",{textContent:"1:37"},70.463);
+      tl.set("#tval",{textContent:"1:36"},70.53);
+      tl.set("#tval",{textContent:"1:36"},70.597);
+      tl.set("#tval",{textContent:"1:36"},70.663);
+      tl.set("#tval",{textContent:"1:35"},70.73);
+      tl.set("#tval",{textContent:"1:35"},70.797);
+      tl.set("#tval",{textContent:"1:34"},70.863);
+      tl.set("#tval",{textContent:"1:34"},70.93);
+      tl.set("#tval",{textContent:"1:33"},70.997);
+      tl.set("#tval",{textContent:"1:33"},71.063);
+      tl.set("#tval",{textContent:"1:32"},71.13);
+      tl.set("#tval",{textContent:"1:32"},71.197);
+      tl.set("#tval",{textContent:"1:32"},71.263);
+      tl.set("#tval",{textContent:"1:31"},71.33);
+      tl.set("#tval",{textContent:"1:31"},71.397);
+      tl.set("#tval",{textContent:"1:30"},71.463);
+      tl.set("#bword",{textContent:"C"},74.47);
+      tl.set("#bword",{textContent:"CH"},74.54);
+      tl.set("#bword",{textContent:"CHA"},74.61);
+      tl.set("#bword",{textContent:"CHAN"},74.68);
+      tl.set("#bword",{textContent:"CHANG"},74.75);
+      tl.set("#bword",{textContent:"CHANGE"},74.82);
+      tl.set("#bword",{textContent:"CHANGEM"},74.89);
+      tl.set("#bword",{textContent:"CHANGEME"},74.96);
+      tl.set("#bword",{textContent:"CHANGEMEN"},75.03);
+      tl.set("#bword",{textContent:"CHANGEMENT"},75.1);
+      tl.from("#ptxt", { scale: 0.7, opacity: 0, duration: 0.25, ease: "back.out(2)" }, 74.8);
+      tl.from("#sub", { opacity: 0, duration: 0.25 }, 75.4);
+      window.__timelines["overlay"] = tl;
+    })();
+  </script>
+</template>
