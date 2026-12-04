@@ -2,12 +2,12 @@
   <style>
     #root { position: absolute; inset: 0; overflow: hidden; }
     .grp { position: absolute; left: 110px; top: 133px; width: 860px; display: flex; flex-wrap: wrap; justify-content: center;
-      column-gap: 18px; font-family: "Poppins", sans-serif; font-weight: 700; font-size: 60px; line-height: 88px; color: #fff;
+      column-gap: 19px; font-family: "Poppins", sans-serif; font-weight: 700; font-size: 66px; line-height: 89px; color: #fff;
       letter-spacing: -0.005em; text-shadow: 0 2px 6px rgba(0,0,0,.35); white-space: nowrap; }
     .w, .box { opacity: 0; }
     .box { position: relative; padding: 0 12px; outline: 2.5px solid #4669dd; outline-offset: -2px; color: #fff; }
-    .hd { position: absolute; width: 15px; height: 15px; border-radius: 50%; background: #3868ea; border: 2.5px solid #fff; box-sizing: border-box; }
-    .hd.tl { left: -7px; top: -7px; } .hd.br { right: -7px; bottom: -7px; }
+    .hd { position: absolute; width: 19px; height: 19px; border-radius: 50%; background: #3868ea; border: 2.5px solid #fff; box-sizing: border-box; }
+    .hd.tl { left: -9px; top: -9px; } .hd.br { right: -9px; bottom: -9px; }
   </style>
   <div id="root" data-composition-id="captions" data-width="1080" data-height="1920" data-layout-allow-overflow>
     <div class="grp clip" id="g0" data-start="0.1" data-duration="1.06" data-track-index="0"><span class="w" id="g0w0">Ton</span><span class="w" id="g0w1">biceps</span><span class="w" id="g0w2">peut</span><span class="w" id="g0w3">grossir</span></div>
@@ -87,7 +87,7 @@
   <script>
     (function () {
       document.querySelectorAll("#root .grp > span").forEach(function (el) {
-        var w = el.offsetWidth; if (w > 860) el.style.fontSize = (60 * 860 / w).toFixed(1) + "px";
+        var w = el.offsetWidth; if (w > 860) el.style.fontSize = (66 * 860 / w).toFixed(1) + "px";
       });
       var tl = gsap.timeline({ paused: true });
       tl.set("#g0w0",{opacity:1},0.12);

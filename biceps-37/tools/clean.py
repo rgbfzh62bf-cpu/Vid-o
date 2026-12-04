@@ -33,6 +33,8 @@ for i in range(f0, f1):
     D[:, :96] = D[:, 96:97] * sg[None, :, None]; D[:, 984:] = D[:, 983:984] * sg[None, ::-1, None]
     F = P.astype(np.float32) * k * (1 - w) + D * w
     g = f.astype(np.float32) * (1 - a) + F[:, 96:984] * a
+    if i < f0 + 180:   # barre de défilement IG (gauche, début) -> fond
+        g[480:870, 0:36] = F[480:870, 96:132]
     if int(62.7 * 30) <= i <= int(71.2 * 30):   # label « SÉRIE 3 / 8 » abîmé par l'icône IG : refait en HTML
         g[1356:1408, 640:820] = F[1356:1408, 96 + 640:96 + 820]
     O[:] = F.astype(np.uint8)

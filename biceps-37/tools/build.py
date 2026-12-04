@@ -137,12 +137,12 @@ open(f"{ROOT}/compositions/captions.html", "w").write(f"""<template>
   <style>
     #root {{ position: absolute; inset: 0; overflow: hidden; }}
     .grp {{ position: absolute; left: 110px; top: 133px; width: 860px; display: flex; flex-wrap: wrap; justify-content: center;
-      column-gap: 18px; font-family: "Poppins", sans-serif; font-weight: 700; font-size: 60px; line-height: 88px; color: #fff;
+      column-gap: 19px; font-family: "Poppins", sans-serif; font-weight: 700; font-size: 66px; line-height: 89px; color: #fff;
       letter-spacing: -0.005em; text-shadow: 0 2px 6px rgba(0,0,0,.35); white-space: nowrap; }}
     .w, .box {{ opacity: 0; }}
     .box {{ position: relative; padding: 0 12px; outline: 2.5px solid #4669dd; outline-offset: -2px; color: #fff; }}
-    .hd {{ position: absolute; width: 15px; height: 15px; border-radius: 50%; background: #3868ea; border: 2.5px solid #fff; box-sizing: border-box; }}
-    .hd.tl {{ left: -7px; top: -7px; }} .hd.br {{ right: -7px; bottom: -7px; }}
+    .hd {{ position: absolute; width: 19px; height: 19px; border-radius: 50%; background: #3868ea; border: 2.5px solid #fff; box-sizing: border-box; }}
+    .hd.tl {{ left: -9px; top: -9px; }} .hd.br {{ right: -9px; bottom: -9px; }}
   </style>
   <div id="root" data-composition-id="captions" data-width="1080" data-height="1920" data-layout-allow-overflow>
     {chr(10).join(cap_html)}
@@ -150,7 +150,7 @@ open(f"{ROOT}/compositions/captions.html", "w").write(f"""<template>
   <script>
     (function () {{
       document.querySelectorAll("#root .grp > span").forEach(function (el) {{
-        var w = el.offsetWidth; if (w > 860) el.style.fontSize = (60 * 860 / w).toFixed(1) + "px";
+        var w = el.offsetWidth; if (w > 860) el.style.fontSize = (66 * 860 / w).toFixed(1) + "px";
       }});
       var tl = gsap.timeline({{ paused: true }});
       {chr(10).join("      " + x for x in tl).strip()}
@@ -178,7 +178,7 @@ open(f"{ROOT}/compositions/overlay.html", "w").write(f"""<template>
     #hook {{ left: 0; top: 1520px; width: 1080px; text-align: center; }}
     #hook1 {{ font-weight: 900; font-size: 79px; line-height: 100px; color: #fff; letter-spacing: 0.01em; }}
     #hook2 {{ font-weight: 800; font-size: 43px; line-height: 60px; color: #e3b04b; letter-spacing: 0.06em; }}
-    .src {{ left: 0; top: 1547px; width: 1080px; text-align: center; font-weight: 600; font-size: 19px; color: #77706b; }}
+    .src {{ left: 0; top: 1547px; width: 1080px; text-align: center; font-weight: 600; font-size: 19.7px; color: #77706b; }}
     #label {{ left: {X + 662}px; top: 1366px; font-weight: 800; font-size: 25px; color: #fff; letter-spacing: 0.06em; }}
     #timer {{ left: {X + 628}px; top: 1444px; width: 226px; height: 108px; border-radius: 16px; background: linear-gradient(#f4efea, #e4ddd6);
       border: 4px solid #c8463d; box-shadow: 0 6px 16px rgba(0,0,0,.35); display: flex; align-items: center; justify-content: center; }}
