@@ -28,8 +28,11 @@ for i in range(len(P)):
     if ds>0:
         if i>0 and clean(V[i-1]['vout'],V[i-1]['vout']+ds): V[i-1]['vout']+=ds
         elif i+1<len(P) and clean(V[i+1]['vin']-ds,V[i+1]['vin']): V[i+1]['vin']-=ds
-        else: rest.append((P[i]['id'],'debut',round(ds,2)))
-tv_extra=sum(v['extra'][1]-v['extra'][0] for v in V if 'extra' in v)
+        else:
+            w=next((t for t in np.arange(P[i]['src_in']-ds,P[i]['src_in']-10,-0.1) if clean(t,t+ds)),None)
+            if w is not None: V[i]['pre']=[round(w,3),round(w+ds,3)]
+            else: rest.append((P[i]['id'],'debut',round(ds,2)))
+tv_extra=sum(v[k][1]-v[k][0] for v in V for k in ('extra','pre') if k in v)
 ta=sum(p['src_out']-p['src_in'] for p in P); tv=sum(v['vout']-v['vin'] for v in V)+tv_extra
 for v in V: v['vin']=round(v['vin'],3); v['vout']=round(v['vout'],3)
 json.dump(V,open(B+'vplan.json','w'),indent=1)
