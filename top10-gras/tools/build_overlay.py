@@ -7,22 +7,31 @@ D=round(float(subprocess.run(['ffprobe','-v','error','-show_entries','format=dur
 T=json.load(open(B+'raw/fc.json'))
 FIX={'tés':'thés','tédétox':'thés détox','tédés':'thés','tox':'détox','écrits':'écris','quotidiens':'quotidien',"l'églucide":'les glucides','écriz':'écris','Vis':'Vise','packs':'pas','marché':'Marcher','fin':'faim','2g':'2 grammes','kg':'kilo'}
 SEQ=[(["l'églucide"],['les','glucides']),(['Pour','ton','sang','lui,'],['Pourtant,','sans','lui,']),(['toujours','protège'],['toujours.','Elle','protège'])]
+# texte exact dit (raw/said.json) calé sur les temps whisper du groupe de plans
+P=json.load(open(B+'plan.json')); SAID=json.load(open(B+'raw/said.json'))
+SPAN={}
+for p in P:
+    g=re.match(r'p\d+[a-z]?',p['id']).group(0); s,e=SPAN.get(g,(1e9,0)); SPAN[g]=(min(s,p['start']),max(e,p['end']))
+WW=[w for s in T for w in s['w'] if w[2].strip()]
 W=[]
-for si,s in enumerate(T):
-    ws=[[w[0],w[1],w[2].strip()] for w in s['w'] if w[2].strip()]
-    if len(ws)==1 and re.fullmatch(r'\d+\.?',ws[0][2]):    # whisper a mangé « Numéro »
-        ws=[[ws[0][0]-0.45,ws[0][1]+0.2,'N°'+ws[0][2].rstrip('.')]]
-    for w in ws:
-        t=w[2]; core=t.strip('.,!?')
-        if core in FIX: t=t.replace(core,FIX[core])
-        if W and (t.startswith('-') or t.startswith("'")): W[-1][1]=w[1]; W[-1][2]+=t
-        elif W and W[-1][2]=='Numéro' and re.fullmatch(r'\d+\.?,?',t): W[-1][1]=w[1]; W[-1][2]='N°'+t.rstrip('.,')
-        else: W.append([w[0],w[1],t])
-for old,new in SEQ:
-    for i in range(len(W)-len(old)+1):
-        if [x[2] for x in W[i:i+len(old)]]==old:
-            a0,b0=W[i][0],W[i+len(old)-1][1]; st=(b0-a0)/len(new)
-            W[i:i+len(old)]=[[a0+j*st,a0+(j+1)*st,t] for j,t in enumerate(new)]; break
+for g,(gs,ge) in SPAN.items():
+    said=SAID[g].split(); ws=[w for w in WW if gs-0.05<=(w[0]+w[1])/2<=ge+0.05]
+    if not ws:
+        print('vide',g); ws=[[gs,ge,'']]
+    import difflib,unicodedata
+    nz=lambda t:''.join(c for c in unicodedata.normalize('NFD',t.lower()) if c.isalnum())
+    sm=difflib.SequenceMatcher(None,[nz(w[2]) for w in ws],[nz(t) for t in said],autojunk=False)
+    tm=[None]*len(said)
+    for op,i1,i2,j1,j2 in sm.get_opcodes():
+        if op=='equal':
+            for d in range(i2-i1): tm[j1+d]=(ws[i1+d][0],ws[i1+d][1])
+        else:   # bloc non aligné : répartir le temps whisper du bloc par longueur
+            s0=ws[i1][0] if i1<len(ws) else ws[-1][1]; e0=ws[i2-1][1] if i2>i1 else s0
+            L=sum(len(said[j])+1 for j in range(j1,j2)) or 1; c=0
+            for j in range(j1,j2): tm[j]=(s0+(e0-s0)*c/L,s0+(e0-s0)*(c+len(said[j]))/L); c+=len(said[j])+1
+    W+=[[a,b,t] for (a,b),t in zip(tm,said)]
+for i in range(len(W)-1,0,-1):
+    if W[i-1][2]=='Numéro' and re.fullmatch(r'\d+\.?,?',W[i][2]): W[i-1][1]=W[i][1]; W[i-1][2]='N°'+W[i][2].rstrip('.'); del W[i]
 W.sort(key=lambda x:x[0])
 W=[[a/SP,b/SP,t] for a,b,t in W]
 G=[];cur=[]
@@ -38,16 +47,10 @@ for i,g in enumerate(G):
     caps.append((round(s,3),round(max(e-s,0.1),3),txt))
 # rangs : (apparition, envol)
 RK={}
-SG=[(x['s'],x['e'],x['t'].strip()) for x in T]
-for i,(s0,e0,t) in enumerate(SG):
-    m=re.match(r"Num[ée]ro (\d+)",t)
-    if not m: continue
-    k=int(m.group(1)); ws=[w for w in T[i]['w'] if w[2].strip()]
-    a=next((w[0] for j,w in enumerate(ws) if j>0 and not re.fullmatch(r"\d+,?\.?",w[2].strip()) and w[2].strip()!='Numéro'),ws[-1][1])
-    if k==1: RK[1]=(a,e0+0.15); continue
-    j=i
-    while j+1<len(SG) and not re.match(r"(Num[ée]ro|Si tu mises|Avant|Les trois|Pour le)",SG[j+1][2]): j+=1
-    RK[k]=(a,SG[j][1])
+RG={10:('p02','p04'),9:('p05','p07'),8:('p08','p09'),7:('p11','p12c'),6:('p13','p14b'),5:('p17','p18b'),4:('p19','p20b'),3:('p24','p26'),2:('p27','p29'),1:('p33','p33')}
+for k,(g0,g1) in RG.items():
+    gs,ge=SPAN[g0]; a=next(w[0] for w in W if w[0]*SP>=gs-0.05 and not w[2].startswith('N°'))*SP
+    RK[k]=(a,SPAN[g1][1]+(0.15 if k==1 else 0))
 print('RK',RK)
 RK={k:(round(a/SP,3),round(f/SP,3)) for k,(a,f) in RK.items()}
 IMG={k:f'assets/cards_ref/c{k}.png' for k in RK}
@@ -61,7 +64,7 @@ for k,(a,f) in RK.items():
     dy=TOP(k)+37-1255
 
 capd=''.join(f'<div id="k{i}" class="clip abs cap" data-start="{s}" data-duration="{d}" data-track-index="4">{html.escape(t)}</div>\n' for i,(s,d,t) in enumerate(caps))
-END=round(next(x['s'] for x in T if x['t'].strip().startswith('Si tu veux'))/SP,3)
+END=round(SPAN['p34a'][0]/SP,3)
 ov=f'''<template>
 <style>
 #overlay{{position:absolute;inset:0;overflow:hidden;color:#fff}}
