@@ -2,9 +2,10 @@
 import json, subprocess, os, re
 B='/home/user/Vid-o/top10-gras/'; R=B+'raw/'; os.makedirs(R+'vseg',exist_ok=True)
 P=json.load(open(B+'plan.json')); V=json.load(open(B+'vplan.json'))
-FX,FY=1040,1420
-def geo(z):
-    W=int(1500/z)//2*2; H=int(W*16/9)//2*2; x=int(FX-0.64*W); y=int(FY-0.37*H)
+O=91.106667   # début du 2e fichier dans rush.MOV
+def geo(z,t):
+    FX,FY=(941,1260) if t<O else (1070,1300)   # yeux mesurés par fichier
+    W=int(1500/z)//2*2; H=int(W*16/9)//2*2; x=max(0,int(FX-0.62*W)); y=max(0,int(FY-0.39*H))
     return f"crop={W}:{H}:{x}:{y},scale=1080:1920:flags=lanczos,unsharp=5:5:0.5:5:5:0,fps=30,format=yuv420p"
 sent=[];VL=[];AL=[];NF=[];cumA=0.0
 for p,v in zip(P,V):
@@ -16,7 +17,7 @@ for p,v in zip(P,V):
         if n<=0: continue
         o=R+f"vseg/{a:.3f}_{b:.3f}_{z}.mp4"
         if not os.path.exists(o):
-            subprocess.run(['ffmpeg','-v','error','-y','-ss',f'{a:.3f}','-t',f'{b-a:.3f}','-i',R+'rush.MOV','-an','-vf',geo(z),'-c:v','libx264','-crf','14','-preset','fast',o],check=True)
+            subprocess.run(['ffmpeg','-v','error','-y','-ss',f'{a:.3f}','-t',f'{b-a:.3f}','-i',R+'rush.MOV','-an','-vf',geo(z,a),'-c:v','libx264','-crf','14','-preset','fast',o],check=True)
         VL.append(o); NF.append(n)
     AL.append(f"[0:a:0]atrim={p['src_in']}:{p['src_out']},asetpts=PTS-STARTPTS[a{len(AL)}]")
 vf=''.join(f'[{i}:v]tpad=stop_mode=clone:stop=3,trim=end_frame={n},setpts=PTS-STARTPTS[v{i}];' for i,n in enumerate(NF))+''.join(f'[v{i}]' for i in range(len(NF)))+f'concat=n={len(NF)}:v=1:a=0[v]'

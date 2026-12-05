@@ -2,7 +2,8 @@
 import json, re, html
 B='/home/user/Vid-o/top10-gras/'
 SP=1.15
-D=round(149.49/SP,3)
+import subprocess
+D=round(float(subprocess.run(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',B+'raw/a_all.wav'],capture_output=True,text=True).stdout)/SP,3)
 T=json.load(open(B+'raw/fc.json'))
 FIX={'tés':'thés','tédétox':'thés détox','tédés':'thés','tox':'détox','écrits':'écris','quotidiens':'quotidien',"l'églucide":'les glucides','écriz':'écris','Vis':'Vise','packs':'pas','marché':'Marcher','fin':'faim','2g':'2 grammes','kg':'kilo'}
 SEQ=[(["l'églucide"],['les','glucides']),(['Pour','ton','sang','lui,'],['Pourtant,','sans','lui,']),(['toujours','protège'],['toujours.','Elle','protège'])]
@@ -60,7 +61,7 @@ for k,(a,f) in RK.items():
     dy=TOP(k)+37-1255
 
 capd=''.join(f'<div id="k{i}" class="clip abs cap" data-start="{s}" data-duration="{d}" data-track-index="4">{html.escape(t)}</div>\n' for i,(s,d,t) in enumerate(caps))
-END=round(141.01/SP,3)
+END=round(next(x['s'] for x in T if x['t'].strip().startswith('Si tu veux'))/SP,3)
 ov=f'''<template>
 <style>
 #overlay{{position:absolute;inset:0;overflow:hidden;color:#fff}}
