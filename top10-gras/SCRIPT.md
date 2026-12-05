@@ -31,7 +31,8 @@ Même structure et même nb de mots par phrase que la réf (crochets). 1 phrase 
 | 26 | Elle protège ton muscle en déficit. | 6 |  |
 | 27 | Chaque séance rend tes muscles plus sensibles à l'insuline : tu gères mieux tes glucides. | 14 | → case 2 |
 | 28 | Pour le numéro 1, tout le monde le connaît mais presque personne ne l'applique vraiment au quotidien, pourtant sans lui, tu peux faire tout le reste et ne jamais rien perdre, alors qu'avec lui, même l'insuline et les glucides deviennent simplement un faux problème. | 18+13+13 | suspense, pas de carte |
-| 29 | Numéro 1 : un déficit calorique régulier. | 6 | carte balance → case 1, fin sèche (boucle) |
+| 29 | Numéro 1 : un déficit calorique régulier. | 6 | carte balance → case 1 |
+| 30 | Si tu veux perdre du gras sans te priver de tout, abonne-toi et enregistre cette vidéo pour ta prochaine sèche. | CTA ~5 s | face cam + carton @alexisblq_coaching |
 
 À valider : phrase 15 (un classement par semaine) et 21 (vidéo questions/réponses) t'engagent.
 Fond scientifique : n°7 nuancé exprès (l'insuline monte après chaque repas puis redescend ; ce qui fait perdre du gras = déficit ; muscu, marche et sommeil améliorent la sensibilité à l'insuline).
