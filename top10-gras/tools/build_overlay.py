@@ -2,10 +2,10 @@
 import json, re, html
 B='/home/user/Vid-o/top10-gras/'
 SP=1.15
-D=round(139.7/SP,3)
+D=round(149.49/SP,3)
 T=json.load(open(B+'raw/fc.json'))
-FIX={'tés':'thés','tédétox':'thés détox','écriz':'écris','Vis':'Vise','packs':'pas','marché':'Marcher','fin':'faim','2g':'2 grammes','kg':'kilo'}
-SEQ=[(['Pour','ton','sang','lui,'],['Pourtant,','sans','lui,'])]
+FIX={'tés':'thés','tédétox':'thés détox','tédés':'thés','tox':'détox','écrits':'écris','quotidiens':'quotidien',"l'églucide":'les glucides','écriz':'écris','Vis':'Vise','packs':'pas','marché':'Marcher','fin':'faim','2g':'2 grammes','kg':'kilo'}
+SEQ=[(["l'églucide"],['les','glucides']),(['Pour','ton','sang','lui,'],['Pourtant,','sans','lui,']),(['toujours','protège'],['toujours.','Elle','protège'])]
 W=[]
 for si,s in enumerate(T):
     ws=[[w[0],w[1],w[2].strip()] for w in s['w'] if w[2].strip()]
@@ -22,8 +22,6 @@ for old,new in SEQ:
         if [x[2] for x in W[i:i+len(old)]]==old:
             a0,b0=W[i][0],W[i+len(old)-1][1]; st=(b0-a0)/len(new)
             W[i:i+len(old)]=[[a0+j*st,a0+(j+1)*st,t] for j,t in enumerate(new)]; break
-for t0,t1,txt in [(37.6,38.3,'N°6'),(94.5,95.3,'N°3')]:
-    W.append([t0,t1,txt])
 W.sort(key=lambda x:x[0])
 W=[[a/SP,b/SP,t] for a,b,t in W]
 G=[];cur=[]
@@ -38,7 +36,18 @@ for i,g in enumerate(G):
     e=min(e,g[-1][1]+0.6); txt=' '.join(x[2] for x in g).upper().rstrip(',')
     caps.append((round(s,3),round(max(e-s,0.1),3),txt))
 # rangs : (apparition, envol)
-RK={10:(4.24,10.54),9:(11.74,17.12),8:(18.18,23.78),7:(29.26,37.5),6:(38.36,46.24),5:(58.18,66.68),4:(67.76,75.08),3:(95.34,104.52),2:(105.64,113.74),1:(129.74,132.0)}
+RK={}
+SG=[(x['s'],x['e'],x['t'].strip()) for x in T]
+for i,(s0,e0,t) in enumerate(SG):
+    m=re.match(r"Num[ée]ro (\d+)",t)
+    if not m: continue
+    k=int(m.group(1)); ws=[w for w in T[i]['w'] if w[2].strip()]
+    a=next((w[0] for j,w in enumerate(ws) if j>0 and not re.fullmatch(r"\d+,?\.?",w[2].strip()) and w[2].strip()!='Numéro'),ws[-1][1])
+    if k==1: RK[1]=(a,e0+0.15); continue
+    j=i
+    while j+1<len(SG) and not re.match(r"(Num[ée]ro|Si tu mises|Avant|Les trois|Pour le)",SG[j+1][2]): j+=1
+    RK[k]=(a,SG[j][1])
+print('RK',RK)
 RK={k:(round(a/SP,3),round(f/SP,3)) for k,(a,f) in RK.items()}
 IMG={k:f'assets/cards_ref/c{k}.png' for k in RK}
 COL=['#2BFF2B','#5CFF2E','#8CFA2E','#B8F52F','#E0F230','#F2E030','#F2B530','#F28A2E','#EE5A2C','#E8182A']
@@ -51,7 +60,7 @@ for k,(a,f) in RK.items():
     dy=TOP(k)+37-1255
 
 capd=''.join(f'<div id="k{i}" class="clip abs cap" data-start="{s}" data-duration="{d}" data-track-index="4">{html.escape(t)}</div>\n' for i,(s,d,t) in enumerate(caps))
-END=round(132.02/SP,3)
+END=round(141.01/SP,3)
 ov=f'''<template>
 <style>
 #overlay{{position:absolute;inset:0;overflow:hidden;color:#fff}}
