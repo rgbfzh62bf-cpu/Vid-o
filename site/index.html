@@ -385,6 +385,23 @@ section{padding-block:40px}
 .hero-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 15%}
 .hero .lead,.hero .trust,.hero .ctas{grid-column:1/-1}
 }
+
+/* TEST rubrique avis : un avis à la fois, points pour choisir */
+.avis-piste{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;cursor:grab;align-items:stretch;outline:none}
+.avis-piste::-webkit-scrollbar{display:none}
+.avis-piste.glisse{scroll-snap-type:none;cursor:grabbing;user-select:none}
+.avis-car.seul .avis-piste{justify-content:center;cursor:auto}
+.avis{flex:0 0 calc((100% - 16px)/2);scroll-snap-align:start;margin:0;display:grid;grid-template-rows:auto 1fr auto;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px;min-width:0}
+.avis .q{width:30px;height:30px;color:var(--accent)}
+.avis blockquote{margin:0;font-weight:700;font-size:1.05rem;line-height:1.55}
+.avis figcaption{display:grid;gap:2px;padding-top:14px;border-top:1px solid var(--line)}
+.avis figcaption b{font-size:1rem}.avis figcaption span{font-size:.82rem;color:var(--muted)}
+.avis-dots{display:flex;justify-content:center;gap:4px;margin-top:16px}
+.avis-dots:empty{display:none}
+.avis-dots button{width:28px;height:28px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.avis-dots button::before{content:"";width:8px;height:8px;border-radius:999px;background:var(--line);transition:width .3s,background .3s}
+.avis-dots button.on::before{width:26px;background:var(--accent)}
+@media (max-width:700px){.avis-piste{gap:10px}.avis{flex-basis:100%;padding:18px;gap:10px;border-radius:14px}.avis .q{width:24px;height:24px}.avis blockquote{font-size:.98rem}.avis-dots{margin-top:12px}}
 </style>
 
 <nav class="nav" aria-label="Navigation principale">
@@ -409,9 +426,10 @@ section{padding-block:40px}
     <a href="#parcours"><small>01</small>Qui suis-je</a>
     <a href="#methode"><small>02</small>Approche</a>
     <a href="#appli"><small>03</small>L'appli</a>
-    <a href="#formules"><small>04</small>Tarifs</a>
-    <a href="#faq"><small>05</small>FAQ</a>
-    <a href="#appel"><small>06</small>Commencer</a>
+    <a href="#avis"><small>04</small>Avis</a>
+    <a href="#formules"><small>05</small>Tarifs</a>
+    <a href="#faq"><small>06</small>FAQ</a>
+    <a href="#appel"><small>07</small>Commencer</a>
   </nav>
 </div>
 
@@ -523,6 +541,37 @@ section{padding-block:40px}
     </div>
   </div>
 </section>
+
+<section id="avis">
+  <div class="wrap">
+    <div class="head reveal"><div><p class="eyebrow">Avis clients</p><h2 style="margin-top:10px">Ce qu'ils en disent</h2></div><p>Les retours des personnes que j'accompagne, publiés tels quels.</p></div>
+    <div class="avis-car"><div class="avis-piste" tabindex="0" aria-label="Avis clients, faire glisser pour voir les autres"><figure class="avis"><svg class="q" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 21v-7.5C3 8.6 5.4 5.3 10.2 3.6l1 1.9C8.4 6.7 7 8.6 6.8 11H10v10H3zm11 0v-7.5c0-4.9 2.4-8.2 7.2-9.9l1 1.9c-2.8 1.2-4.2 3.1-4.4 5.5H21v10h-7z"/></svg><blockquote>Super coach ! Je fais du renfo avec lui depuis septembre et j'ai déjà bien progressé. Il est pédagogue, motivant, et il sait adapter les séances à mes besoins. Je le recommande vivement.</blockquote><figcaption><b>Romain</b><span>Renforcement musculaire · depuis septembre 2026</span></figcaption></figure></div></div>
+    <div class="avis-dots" role="group" aria-label="Choisir un avis"></div>
+  </div>
+</section>
+<script>
+(function(){
+var car=document.querySelector('.avis-car'),pi=car.querySelector('.avis-piste'),dots=document.querySelector('.avis-dots'),cs=[].slice.call(pi.children),
+pause=false,vu=false,n=0,cur=0,red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function pas(){return cs.length>1?cs[1].offsetLeft-cs[0].offsetLeft:pi.clientWidth}
+function pages(){return Math.max(1,cs.length-Math.round(pi.clientWidth/pas())+1)}
+function va(k,inst){cur=(k+n)%n;majDots();pi.scrollTo({left:cur*pas(),behavior:inst||red?'auto':'smooth'})}
+function majDots(){[].forEach.call(dots.children,function(d,k){d.classList.toggle('on',k===cur);d.setAttribute('aria-current',k===cur)})}
+function construire(){n=pages();car.classList.toggle('seul',n<2);dots.innerHTML='';if(n<2)return;
+for(var k=0;k<n;k++){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Avis '+(k+1));(function(k){b.onclick=function(){va(k);redemarre()}})(k);dots.appendChild(b)}
+cur=Math.min(cur,n-1);majDots()}
+var st;pi.addEventListener('scroll',function(){clearTimeout(st);st=setTimeout(function(){var k=Math.min(n-1,Math.round(pi.scrollLeft/pas()));if(k!==cur){cur=k;majDots()}},80)},{passive:true});
+var t;function redemarre(){clearInterval(t);if(red)return;t=setInterval(function(){if(!pause&&vu&&n>1&&!document.hidden)va(cur+1)},7000)}
+car.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')pause=true});car.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse'){pause=false;redemarre()}});
+car.addEventListener('touchstart',function(){pause=true},{passive:true});car.addEventListener('touchend',function(){setTimeout(function(){pause=false;redemarre()},4000)});
+var dx=null,sl=0;pi.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse'||n<2)return;dx=e.clientX;sl=pi.scrollLeft;pi.classList.add('glisse')});
+addEventListener('pointermove',function(e){if(dx===null)return;pi.scrollLeft=sl-(e.clientX-dx)});
+addEventListener('pointerup',function(e){if(dx===null)return;var d=e.clientX-dx,k=Math.round(sl/pas());dx=null;pi.classList.remove('glisse');
+if(d<-40)k++;else if(d>40)k--;va(Math.max(0,Math.min(n-1,k)))});
+new IntersectionObserver(function(es){vu=es[0].isIntersecting},{threshold:.4}).observe(car);
+construire();redemarre();var rt;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){construire();va(cur,true)},150)});
+})();
+</script>
 
 <section id="formules">
   <div class="wrap">
