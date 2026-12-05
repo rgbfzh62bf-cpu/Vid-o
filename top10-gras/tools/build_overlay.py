@@ -56,13 +56,18 @@ def split(ph):
         c=[]
         for j in range(i+1,n+1):
             if j>i+1 and (L(i,j)>20 or j-i>4): break
-            k,m,_=best[j]; c.append((k+1,max(m,L(i,j)),j))
+            k,m,_=best[j]; c.append((k+1,m+L(i,j)**2,j))   # moins de blocs, puis blocs les plus égaux
         best[i]=min(c)
     out=[];i=0
     while i<n: j=best[i][2]; out.append(ph[i:j]); i=j
     return out
 G=[g for ph in PH for g in split(ph)]
 for g in G: g[0][0]=onset(g[0][0]*SP)/SP
+M=[]   # bloc trop bref (<0,35 s) : fusion avec le suivant de la même phrase si ≤22 car.
+for g in G:
+    if M and M[-1][-1][2][-1] not in '.,!?:' and g[0][0]-M[-1][0][0]<0.35 and len(' '.join(x[2] for x in M[-1]+g))<=22: M[-1]=M[-1]+g
+    else: M.append(g)
+G=M
 caps=[]
 for i,g in enumerate(G):
     s=g[0][0]; e=G[i+1][0][0] if i+1<len(G) else D
