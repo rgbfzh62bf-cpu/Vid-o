@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 576"><rect width="768" height="576" fill="#fff"/>
+<line x1="90" y1="480" x2="700" y2="480" stroke="#333" stroke-width="6"/><line x1="90" y1="480" x2="90" y2="80" stroke="#333" stroke-width="6"/>
+<path d="M90 420 C170 420 190 130 260 130 C330 130 330 400 420 410 C480 416 500 200 560 200 C620 200 620 410 700 415" fill="none" stroke="#E8182A" stroke-width="14" stroke-linecap="round"/>
+<circle cx="140" cy="500" r="0" /><g fill="#F2A33A"><rect x="230" y="500" width="60" height="36" rx="8"/><rect x="530" y="500" width="60" height="36" rx="8"/></g>
+<text x="384" y="60" font-family="Inter,Arial" font-weight="900" font-size="48" fill="#333" text-anchor="middle">INSULINE</text></svg>

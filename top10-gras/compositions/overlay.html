@@ -1,0 +1,234 @@
+<template>
+<style>
+#overlay{position:absolute;inset:0;overflow:hidden;color:#fff}
+#overlay .abs{position:absolute}
+#title{left:0;top:300px;width:1080px;text-align:center;font-family:"Inter",sans-serif;font-weight:700;font-size:54px;text-shadow:0 2px 6px rgba(0,0,0,.7),0 0 18px rgba(0,0,0,.55)}
+#shade{left:0;top:0;width:1080px;height:560px;background:linear-gradient(to bottom,rgba(0,0,0,.45),rgba(0,0,0,.25) 60%,rgba(0,0,0,0))}
+#title svg{vertical-align:-6px;margin-left:10px}
+.cell{left:8px;width:214px;height:74px;border-radius:10px;border:2px solid rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;font-family:"Inter",sans-serif;font-weight:900;font-style:italic;font-size:40px;color:#111}
+.slot{left:232px;width:230px;height:74px;border-radius:8px;background:rgba(40,40,40,.42)}
+.thumb{left:232px;width:230px;height:74px;display:flex;align-items:center;justify-content:center}
+.tin{width:99px;height:74px;background:#fff;border-radius:4px;overflow:hidden;display:flex}
+.tin img,.card img{width:100%;height:100%;object-fit:contain}
+.cardHost{left:560px;top:1090px;width:440px;height:330px}
+.card{width:440px;height:330px;background:#fff;border-radius:14px;padding:8px;box-shadow:0 10px 30px rgba(0,0,0,.35);display:flex}
+.cap{left:40px;top:1450px;width:1000px;text-align:center;font-family:"Montserrat",sans-serif;font-weight:900;font-style:italic;font-size:66px;line-height:1.05;-webkit-text-stroke:3px #000;paint-order:stroke fill;text-shadow:0 4px 10px rgba(0,0,0,.6)}
+#handle{left:0;top:1580px;width:1080px;text-align:center}
+#handle span{display:inline-block;font-family:"Montserrat",sans-serif;font-weight:800;font-size:44px;padding:12px 30px;border-radius:40px;background:rgba(0,0,0,.6);opacity:0}
+</style>
+<div id="overlay" data-composition-id="overlay" data-width="1080" data-height="1920" data-layout-allow-overlap>
+<div id="shade" class="abs"></div>
+<div id="title" class="abs">Top 10 pour perdre du gras<svg width="52" height="44" viewBox="0 0 52 44"><rect x="1" y="1" width="50" height="42" rx="8" fill="#fff"/><path d="M8 10 L20 22 L28 16 L44 34" fill="none" stroke="#E8182A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M36 34 H44 V26" fill="none" stroke="#E8182A" stroke-width="5" stroke-linecap="round"/></svg></div>
+<div class="cell abs" style="top:500px;background:#2BFF2B">1</div><div class="slot abs" style="top:500px"></div><div class="cell abs" style="top:584px;background:#5CFF2E">2</div><div class="slot abs" style="top:584px"></div><div class="cell abs" style="top:668px;background:#8CFA2E">3</div><div class="slot abs" style="top:668px"></div><div class="cell abs" style="top:752px;background:#B8F52F">4</div><div class="slot abs" style="top:752px"></div><div class="cell abs" style="top:836px;background:#E0F230">5</div><div class="slot abs" style="top:836px"></div><div class="cell abs" style="top:920px;background:#F2E030">6</div><div class="slot abs" style="top:920px"></div><div class="cell abs" style="top:1004px;background:#F2B530">7</div><div class="slot abs" style="top:1004px"></div><div class="cell abs" style="top:1088px;background:#F28A2E">8</div><div class="slot abs" style="top:1088px"></div><div class="cell abs" style="top:1172px;background:#EE5A2C">9</div><div class="slot abs" style="top:1172px"></div><div class="cell abs" style="top:1256px;background:#E8182A">10</div><div class="slot abs" style="top:1256px"></div>
+<div id="th10" class="clip abs thumb" style="top:1256px" data-start="10.89" data-duration="126.71" data-track-index="2"><div class="tin"><img src="assets/cards/c10.png"></div></div>
+<div id="th9" class="clip abs thumb" style="top:1172px" data-start="17.43" data-duration="120.17" data-track-index="2"><div class="tin"><img src="assets/cards/c9.png"></div></div>
+<div id="th8" class="clip abs thumb" style="top:1088px" data-start="24.09" data-duration="113.51" data-track-index="2"><div class="tin"><img src="assets/cards/c8.png"></div></div>
+<div id="th7" class="clip abs thumb" style="top:1004px" data-start="37.55" data-duration="100.05" data-track-index="2"><div class="tin"><img src="assets/cards/c7.svg"></div></div>
+<div id="th6" class="clip abs thumb" style="top:920px" data-start="46.25" data-duration="91.35" data-track-index="2"><div class="tin"><img src="assets/cards/c6.png"></div></div>
+<div id="th5" class="clip abs thumb" style="top:836px" data-start="66.39" data-duration="71.21" data-track-index="2"><div class="tin"><img src="assets/cards/c5.png"></div></div>
+<div id="th4" class="clip abs thumb" style="top:752px" data-start="74.83" data-duration="62.77" data-track-index="2"><div class="tin"><img src="assets/cards/c4.png"></div></div>
+<div id="th3" class="clip abs thumb" style="top:668px" data-start="103.55" data-duration="34.05" data-track-index="2"><div class="tin"><img src="assets/cards/c3.png"></div></div>
+<div id="th2" class="clip abs thumb" style="top:584px" data-start="112.65" data-duration="24.95" data-track-index="2"><div class="tin"><img src="assets/cards/c2.svg"></div></div>
+<div id="th1" class="clip abs thumb" style="top:500px" data-start="130.17" data-duration="7.43" data-track-index="2"><div class="tin"><img src="assets/cards/c1.svg"></div></div>
+<div id="card10" class="clip abs cardHost" data-start="3.35" data-duration="7.56" data-track-index="3"><div class="card" id="cc10"><img src="assets/cards/c10.png"></div></div>
+<div id="card9" class="clip abs cardHost" data-start="10.65" data-duration="6.8" data-track-index="3"><div class="card" id="cc9"><img src="assets/cards/c9.png"></div></div>
+<div id="card8" class="clip abs cardHost" data-start="16.95" data-duration="7.16" data-track-index="3"><div class="card" id="cc8"><img src="assets/cards/c8.png"></div></div>
+<div id="card7" class="clip abs cardHost" data-start="28.3" data-duration="9.27" data-track-index="3"><div class="card" id="cc7"><img src="assets/cards/c7.svg"></div></div>
+<div id="card6" class="clip abs cardHost" data-start="37.55" data-duration="8.72" data-track-index="3"><div class="card" id="cc6"><img src="assets/cards/c6.png"></div></div>
+<div id="card5" class="clip abs cardHost" data-start="56.4" data-duration="10.01" data-track-index="3"><div class="card" id="cc5"><img src="assets/cards/c5.png"></div></div>
+<div id="card4" class="clip abs cardHost" data-start="66.1" data-duration="8.75" data-track-index="3"><div class="card" id="cc4"><img src="assets/cards/c4.png"></div></div>
+<div id="card3" class="clip abs cardHost" data-start="93.3" data-duration="10.27" data-track-index="3"><div class="card" id="cc3"><img src="assets/cards/c3.png"></div></div>
+<div id="card2" class="clip abs cardHost" data-start="103.2" data-duration="9.47" data-track-index="3"><div class="card" id="cc2"><img src="assets/cards/c2.svg"></div></div>
+<div id="card1" class="clip abs cardHost" data-start="126.4" data-duration="3.79" data-track-index="3"><div class="card" id="cc1"><img src="assets/cards/c1.svg"></div></div>
+<div id="k0" class="clip abs cap" data-start="0.05" data-duration="1.2" data-track-index="4">VOICI MON TOP 10</div>
+<div id="k1" class="clip abs cap" data-start="1.25" data-duration="0.72" data-track-index="4">POUR PERDRE DU</div>
+<div id="k2" class="clip abs cap" data-start="1.97" data-duration="0.96" data-track-index="4">GRAS DU PIRE AU</div>
+<div id="k3" class="clip abs cap" data-start="2.93" data-duration="0.41" data-track-index="4">MEILLEUR.</div>
+<div id="k4" class="clip abs cap" data-start="3.34" data-duration="1.07" data-track-index="4">NUMÉRO 10 LES</div>
+<div id="k5" class="clip abs cap" data-start="4.41" data-duration="0.42" data-track-index="4">BRÛLEURS DE</div>
+<div id="k6" class="clip abs cap" data-start="4.83" data-duration="0.5" data-track-index="4">GRAISSE.</div>
+<div id="k7" class="clip abs cap" data-start="5.33" data-duration="0.6" data-track-index="4">LA PLUPART NE FONT</div>
+<div id="k8" class="clip abs cap" data-start="5.93" data-duration="0.98" data-track-index="4">PRESQUE RIEN</div>
+<div id="k9" class="clip abs cap" data-start="6.91" data-duration="0.64" data-track-index="4">À PART VIDER TON</div>
+<div id="k10" class="clip abs cap" data-start="7.55" data-duration="0.72" data-track-index="4">PORTEFEUILLE ET</div>
+<div id="k11" class="clip abs cap" data-start="8.27" data-duration="1.14" data-track-index="4">PARFOIS GÂCHER TON</div>
+<div id="k12" class="clip abs cap" data-start="9.41" data-duration="0.48" data-track-index="4">SOMMEIL.</div>
+<div id="k13" class="clip abs cap" data-start="9.89" data-duration="0.75" data-track-index="4">GARDE TON ARGENT.</div>
+<div id="k14" class="clip abs cap" data-start="10.64" data-duration="1.43" data-track-index="4">NUMÉRO 9 LES THÉS</div>
+<div id="k15" class="clip abs cap" data-start="12.07" data-duration="0.68" data-track-index="4">DÉTOX.</div>
+<div id="k16" class="clip abs cap" data-start="12.75" data-duration="1.02" data-track-index="4">TON FOIE FAIT LE</div>
+<div id="k17" class="clip abs cap" data-start="13.77" data-duration="0.32" data-track-index="4">TRAVAIL</div>
+<div id="k18" class="clip abs cap" data-start="14.09" data-duration="0.9" data-track-index="4">GRATUITEMENT TOUS</div>
+<div id="k19" class="clip abs cap" data-start="14.99" data-duration="0.6" data-track-index="4">LES JOURS</div>
+<div id="k20" class="clip abs cap" data-start="15.59" data-duration="0.6" data-track-index="4">TU PERDS JUSTE DE</div>
+<div id="k21" class="clip abs cap" data-start="16.19" data-duration="0.44" data-track-index="4">L&#x27;EAU</div>
+<div id="k22" class="clip abs cap" data-start="16.63" data-duration="0.29" data-track-index="4">PAS DU GRAS.</div>
+<div id="k23" class="clip abs cap" data-start="16.92" data-duration="1.49" data-track-index="4">NUMÉRO 8 ZÉRO</div>
+<div id="k24" class="clip abs cap" data-start="18.41" data-duration="1.18" data-track-index="4">GLUCIDE LE SOIR.</div>
+<div id="k25" class="clip abs cap" data-start="19.59" data-duration="0.9" data-track-index="4">TON CORPS NE</div>
+<div id="k26" class="clip abs cap" data-start="20.49" data-duration="0.6" data-track-index="4">STOCKE PAS PLUS</div>
+<div id="k27" class="clip abs cap" data-start="21.09" data-duration="1.22" data-track-index="4">APRÈS 18 HEURES</div>
+<div id="k28" class="clip abs cap" data-start="22.31" data-duration="0.68" data-track-index="4">C&#x27;EST LE TOTAL DE</div>
+<div id="k29" class="clip abs cap" data-start="22.99" data-duration="0.52" data-track-index="4">LA JOURNÉE QUI</div>
+<div id="k30" class="clip abs cap" data-start="23.51" data-duration="0.52" data-track-index="4">COMPTE.</div>
+<div id="k31" class="clip abs cap" data-start="24.03" data-duration="0.58" data-track-index="4">SI TU MISES SUR</div>
+<div id="k32" class="clip abs cap" data-start="24.61" data-duration="0.74" data-track-index="4">UN DE CES TROIS</div>
+<div id="k33" class="clip abs cap" data-start="25.35" data-duration="0.7" data-track-index="4">TU PERDS TON TEMPS</div>
+<div id="k34" class="clip abs cap" data-start="26.05" data-duration="0.74" data-track-index="4">ET TON ÉNERGIE</div>
+<div id="k35" class="clip abs cap" data-start="26.79" data-duration="0.82" data-track-index="4">MAIS LA SUITE VA</div>
+<div id="k36" class="clip abs cap" data-start="27.61" data-duration="0.69" data-track-index="4">TOUT CHANGER.</div>
+<div id="k37" class="clip abs cap" data-start="28.3" data-duration="1.39" data-track-index="4">NUMÉRO 7 LES PICS</div>
+<div id="k38" class="clip abs cap" data-start="29.69" data-duration="1.06" data-track-index="4">D&#x27;INSULINE.</div>
+<div id="k39" class="clip abs cap" data-start="30.75" data-duration="0.52" data-track-index="4">OUI</div>
+<div id="k40" class="clip abs cap" data-start="31.27" data-duration="1.24" data-track-index="4">L&#x27;INSULINE FREINE</div>
+<div id="k41" class="clip abs cap" data-start="32.51" data-duration="0.88" data-track-index="4">LE DÉSTOCKAGE DU</div>
+<div id="k42" class="clip abs cap" data-start="33.39" data-duration="0.28" data-track-index="4">GRAS</div>
+<div id="k43" class="clip abs cap" data-start="33.67" data-duration="0.24" data-track-index="4">MAIS ELLE</div>
+<div id="k44" class="clip abs cap" data-start="33.91" data-duration="0.66" data-track-index="4">REDESCEND APRÈS</div>
+<div id="k45" class="clip abs cap" data-start="34.57" data-duration="0.9" data-track-index="4">CHAQUE REPAS.</div>
+<div id="k46" class="clip abs cap" data-start="35.47" data-duration="0.74" data-track-index="4">CE QUI COMPTE</div>
+<div id="k47" class="clip abs cap" data-start="36.21" data-duration="0.7" data-track-index="4">C&#x27;EST SURTOUT TA</div>
+<div id="k48" class="clip abs cap" data-start="36.91" data-duration="0.29" data-track-index="4">SENSIBILITÉ.</div>
+<div id="k49" class="clip abs cap" data-start="37.2" data-duration="1.33" data-track-index="4">NUMÉRO 6 LE CARDIO</div>
+<div id="k50" class="clip abs cap" data-start="38.53" data-duration="0.9" data-track-index="4">À JEUN.</div>
+<div id="k51" class="clip abs cap" data-start="39.43" data-duration="0.8" data-track-index="4">LE MATIN À JEUN</div>
+<div id="k52" class="clip abs cap" data-start="40.23" data-duration="0.62" data-track-index="4">TON INSULINE EST</div>
+<div id="k53" class="clip abs cap" data-start="40.85" data-duration="0.88" data-track-index="4">BASSE.</div>
+<div id="k54" class="clip abs cap" data-start="41.99" data-duration="0.88" data-track-index="4">TON CORPS PUISE</div>
+<div id="k55" class="clip abs cap" data-start="42.87" data-duration="0.46" data-track-index="4">PLUS DANS SES</div>
+<div id="k56" class="clip abs cap" data-start="43.33" data-duration="0.5" data-track-index="4">RÉSERVES DE</div>
+<div id="k57" class="clip abs cap" data-start="43.83" data-duration="0.48" data-track-index="4">GRAISSE</div>
+<div id="k58" class="clip abs cap" data-start="44.31" data-duration="1.02" data-track-index="4">ÇA T&#x27;AIDE À RESTER</div>
+<div id="k59" class="clip abs cap" data-start="45.33" data-duration="0.58" data-track-index="4">EN DÉFICIT.</div>
+<div id="k60" class="clip abs cap" data-start="45.91" data-duration="1.1" data-track-index="4">AVANT LE TOP 5</div>
+<div id="k61" class="clip abs cap" data-start="47.01" data-duration="0.9" data-track-index="4">PETITE PARENTHÈSE</div>
+<div id="k62" class="clip abs cap" data-start="47.91" data-duration="0.46" data-track-index="4">ENREGISTRE LA</div>
+<div id="k63" class="clip abs cap" data-start="48.37" data-duration="0.64" data-track-index="4">VIDÉO MAINTENANT</div>
+<div id="k64" class="clip abs cap" data-start="49.01" data-duration="0.68" data-track-index="4">ET ABONNE-TOI AU</div>
+<div id="k65" class="clip abs cap" data-start="49.69" data-duration="0.48" data-track-index="4">COMPTE POUR AVOIR</div>
+<div id="k66" class="clip abs cap" data-start="50.17" data-duration="0.94" data-track-index="4">LA SUITE.</div>
+<div id="k67" class="clip abs cap" data-start="51.11" data-duration="1.0" data-track-index="4">CHAQUE SEMAINE</div>
+<div id="k68" class="clip abs cap" data-start="52.11" data-duration="0.76" data-track-index="4">JE SORS UN NOUVEAU</div>
+<div id="k69" class="clip abs cap" data-start="52.87" data-duration="0.66" data-track-index="4">CLASSEMENT COMPLET</div>
+<div id="k70" class="clip abs cap" data-start="53.53" data-duration="0.82" data-track-index="4">ET JE TE DONNE</div>
+<div id="k71" class="clip abs cap" data-start="54.35" data-duration="1.0" data-track-index="4">TOUT GRATUITEMENT</div>
+<div id="k72" class="clip abs cap" data-start="55.35" data-duration="0.48" data-track-index="4">ALORS RESTE DANS</div>
+<div id="k73" class="clip abs cap" data-start="55.83" data-duration="0.55" data-track-index="4">LE COIN.</div>
+<div id="k74" class="clip abs cap" data-start="56.38" data-duration="1.89" data-track-index="4">NUMÉRO 5 DORMIR 7</div>
+<div id="k75" class="clip abs cap" data-start="58.27" data-duration="1.38" data-track-index="4">HEURES MINIMUM.</div>
+<div id="k76" class="clip abs cap" data-start="59.75" data-duration="0.4" data-track-index="4">UNE SEULE NUIT</div>
+<div id="k77" class="clip abs cap" data-start="60.15" data-duration="0.92" data-track-index="4">COURTE ET TA FAIM</div>
+<div id="k78" class="clip abs cap" data-start="61.07" data-duration="0.9" data-track-index="4">GRIMPE.</div>
+<div id="k79" class="clip abs cap" data-start="62.13" data-duration="0.48" data-track-index="4">TES ENVIES DE</div>
+<div id="k80" class="clip abs cap" data-start="62.61" data-duration="1.38" data-track-index="4">SUCRE EXPLOSENT ET</div>
+<div id="k81" class="clip abs cap" data-start="63.99" data-duration="0.64" data-track-index="4">TON CORPS GÈRE</div>
+<div id="k82" class="clip abs cap" data-start="64.63" data-duration="0.44" data-track-index="4">MOINS BIEN</div>
+<div id="k83" class="clip abs cap" data-start="65.07" data-duration="0.62" data-track-index="4">L&#x27;INSULINE LE</div>
+<div id="k84" class="clip abs cap" data-start="65.69" data-duration="0.9" data-track-index="4">LENDEMAIN.</div>
+<div id="k85" class="clip abs cap" data-start="66.99" data-duration="0.86" data-track-index="4">LE NOMBRE DE PAS</div>
+<div id="k86" class="clip abs cap" data-start="67.85" data-duration="0.52" data-track-index="4">QUOTIDIEN.</div>
+<div id="k87" class="clip abs cap" data-start="68.37" data-duration="0.48" data-track-index="4">MARCHER BRÛLE</div>
+<div id="k88" class="clip abs cap" data-start="68.85" data-duration="0.94" data-track-index="4">SOUVENT PLUS QUE</div>
+<div id="k89" class="clip abs cap" data-start="69.79" data-duration="0.64" data-track-index="4">TES SÉANCES DE</div>
+<div id="k90" class="clip abs cap" data-start="70.43" data-duration="0.36" data-track-index="4">CARDIO.</div>
+<div id="k91" class="clip abs cap" data-start="70.79" data-duration="0.7" data-track-index="4">ET LA MARCHE</div>
+<div id="k92" class="clip abs cap" data-start="71.49" data-duration="1.12" data-track-index="4">APRÈS UN REPAS</div>
+<div id="k93" class="clip abs cap" data-start="72.61" data-duration="0.7" data-track-index="4">AIDE TES MUSCLES À</div>
+<div id="k94" class="clip abs cap" data-start="73.31" data-duration="0.78" data-track-index="4">ABSORBER LE SUCRE</div>
+<div id="k95" class="clip abs cap" data-start="74.09" data-duration="0.64" data-track-index="4">DU SANG.</div>
+<div id="k96" class="clip abs cap" data-start="74.73" data-duration="0.74" data-track-index="4">LES TROIS SUIVANTS</div>
+<div id="k97" class="clip abs cap" data-start="75.47" data-duration="0.36" data-track-index="4">SONT LES</div>
+<div id="k98" class="clip abs cap" data-start="75.83" data-duration="0.68" data-track-index="4">FONDATIONS.</div>
+<div id="k99" class="clip abs cap" data-start="76.51" data-duration="0.74" data-track-index="4">SANS EUX</div>
+<div id="k100" class="clip abs cap" data-start="77.25" data-duration="0.64" data-track-index="4">TOUT LE RESTE NE</div>
+<div id="k101" class="clip abs cap" data-start="77.89" data-duration="0.84" data-track-index="4">SERT VRAIMENT À</div>
+<div id="k102" class="clip abs cap" data-start="78.73" data-duration="0.64" data-track-index="4">RIEN.</div>
+<div id="k103" class="clip abs cap" data-start="79.37" data-duration="0.54" data-track-index="4">APPLIQUE-LES TOUS</div>
+<div id="k104" class="clip abs cap" data-start="79.91" data-duration="0.62" data-track-index="4">LES TROIS DÈS</div>
+<div id="k105" class="clip abs cap" data-start="80.53" data-duration="1.0" data-track-index="4">AUJOURD&#x27;HUI ET TU</div>
+<div id="k106" class="clip abs cap" data-start="81.53" data-duration="0.78" data-track-index="4">VERRAS CLAIREMENT</div>
+<div id="k107" class="clip abs cap" data-start="82.31" data-duration="2.16" data-track-index="4">LA DIFFÉRENCE EN</div>
+<div id="k108" class="clip abs cap" data-start="84.47" data-duration="0.64" data-track-index="4">QUELQUES SEMAINES.</div>
+<div id="k109" class="clip abs cap" data-start="85.11" data-duration="0.78" data-track-index="4">AU FAIT</div>
+<div id="k110" class="clip abs cap" data-start="85.89" data-duration="0.3" data-track-index="4">ÉCRIS EN</div>
+<div id="k111" class="clip abs cap" data-start="86.19" data-duration="0.44" data-track-index="4">COMMENTAIRE</div>
+<div id="k112" class="clip abs cap" data-start="86.63" data-duration="0.86" data-track-index="4">COMBIEN DE KILOS</div>
+<div id="k113" class="clip abs cap" data-start="87.49" data-duration="1.1" data-track-index="4">TU VEUX PERDRE ET</div>
+<div id="k114" class="clip abs cap" data-start="88.59" data-duration="0.8" data-track-index="4">D&#x27;ICI QUAND</div>
+<div id="k115" class="clip abs cap" data-start="89.39" data-duration="0.84" data-track-index="4">JE FERAI UNE VIDÉO</div>
+<div id="k116" class="clip abs cap" data-start="90.23" data-duration="0.6" data-track-index="4">POUR RÉPONDRE AUX</div>
+<div id="k117" class="clip abs cap" data-start="90.83" data-duration="0.38" data-track-index="4">QUESTIONS QUI</div>
+<div id="k118" class="clip abs cap" data-start="91.21" data-duration="0.58" data-track-index="4">TOMBENT LE PLUS</div>
+<div id="k119" class="clip abs cap" data-start="91.79" data-duration="0.44" data-track-index="4">SOUVENT EN</div>
+<div id="k120" class="clip abs cap" data-start="92.23" data-duration="0.84" data-track-index="4">COMMENTAIRE.</div>
+<div id="k121" class="clip abs cap" data-start="93.28" data-duration="1.21" data-track-index="4">NUMÉRO 3 MANGER</div>
+<div id="k122" class="clip abs cap" data-start="94.49" data-duration="0.52" data-track-index="4">ASSEZ DE</div>
+<div id="k123" class="clip abs cap" data-start="95.01" data-duration="1.04" data-track-index="4">PROTÉINES.</div>
+<div id="k124" class="clip abs cap" data-start="96.41" data-duration="2.86" data-track-index="4">VISE ENVIRON 2</div>
+<div id="k125" class="clip abs cap" data-start="99.27" data-duration="0.54" data-track-index="4">GRAMMES PAR KILO</div>
+<div id="k126" class="clip abs cap" data-start="99.81" data-duration="0.58" data-track-index="4">DE POIDS DE CORPS</div>
+<div id="k127" class="clip abs cap" data-start="100.39" data-duration="0.9" data-track-index="4">CHAQUE JOUR.</div>
+<div id="k128" class="clip abs cap" data-start="101.29" data-duration="0.94" data-track-index="4">MOINS DE FAIM ET</div>
+<div id="k129" class="clip abs cap" data-start="102.23" data-duration="0.83" data-track-index="4">TON MUSCLE RESTE.</div>
+<div id="k130" class="clip abs cap" data-start="103.06" data-duration="1.41" data-track-index="4">NUMÉRO 2 LA</div>
+<div id="k131" class="clip abs cap" data-start="104.47" data-duration="0.44" data-track-index="4">MUSCULATION</div>
+<div id="k132" class="clip abs cap" data-start="104.91" data-duration="0.58" data-track-index="4">LOURDE</div>
+<div id="k133" class="clip abs cap" data-start="105.49" data-duration="0.62" data-track-index="4">TOUJOURS</div>
+<div id="k134" class="clip abs cap" data-start="106.11" data-duration="0.62" data-track-index="4">ELLE PROTÈGE TON</div>
+<div id="k135" class="clip abs cap" data-start="106.73" data-duration="1.32" data-track-index="4">MUSCLE EN DÉFICIT.</div>
+<div id="k136" class="clip abs cap" data-start="108.05" data-duration="1.06" data-track-index="4">CHAQUE SÉANCE REND</div>
+<div id="k137" class="clip abs cap" data-start="109.11" data-duration="0.78" data-track-index="4">TES MUSCLES PLUS</div>
+<div id="k138" class="clip abs cap" data-start="109.89" data-duration="0.46" data-track-index="4">SENSIBLES À</div>
+<div id="k139" class="clip abs cap" data-start="110.35" data-duration="0.66" data-track-index="4">L&#x27;INSULINE</div>
+<div id="k140" class="clip abs cap" data-start="111.01" data-duration="0.66" data-track-index="4">TU GÈRES MIEUX TES</div>
+<div id="k141" class="clip abs cap" data-start="111.67" data-duration="1.08" data-track-index="4">GLUCIDES.</div>
+<div id="k142" class="clip abs cap" data-start="112.75" data-duration="1.4" data-track-index="4">POUR LE NUMÉRO 1</div>
+<div id="k143" class="clip abs cap" data-start="114.15" data-duration="0.52" data-track-index="4">TOUT LE MONDE LE</div>
+<div id="k144" class="clip abs cap" data-start="114.67" data-duration="0.44" data-track-index="4">CONNAÎT</div>
+<div id="k145" class="clip abs cap" data-start="115.11" data-duration="0.6" data-track-index="4">MAIS PRESQUE</div>
+<div id="k146" class="clip abs cap" data-start="115.71" data-duration="0.56" data-track-index="4">PERSONNE NE</div>
+<div id="k147" class="clip abs cap" data-start="116.27" data-duration="0.34" data-track-index="4">L&#x27;APPLIQUE</div>
+<div id="k148" class="clip abs cap" data-start="116.61" data-duration="0.5" data-track-index="4">VRAIMENT AU</div>
+<div id="k149" class="clip abs cap" data-start="117.11" data-duration="0.92" data-track-index="4">QUOTIDIEN.</div>
+<div id="k150" class="clip abs cap" data-start="118.03" data-duration="0.32" data-track-index="4">POURTANT</div>
+<div id="k151" class="clip abs cap" data-start="118.35" data-duration="0.58" data-track-index="4">SANS LUI</div>
+<div id="k152" class="clip abs cap" data-start="118.93" data-duration="0.92" data-track-index="4">TU PEUX FAIRE TOUT</div>
+<div id="k153" class="clip abs cap" data-start="119.85" data-duration="0.92" data-track-index="4">LE RESTE ET NE</div>
+<div id="k154" class="clip abs cap" data-start="120.77" data-duration="0.44" data-track-index="4">JAMAIS RIEN</div>
+<div id="k155" class="clip abs cap" data-start="121.21" data-duration="0.68" data-track-index="4">PERDRE.</div>
+<div id="k156" class="clip abs cap" data-start="121.89" data-duration="1.26" data-track-index="4">ALORS QU&#x27;AVEC LUI</div>
+<div id="k157" class="clip abs cap" data-start="123.15" data-duration="0.7" data-track-index="4">MÊME L&#x27;INSULINE ET</div>
+<div id="k158" class="clip abs cap" data-start="123.85" data-duration="0.78" data-track-index="4">LES GLUCIDES</div>
+<div id="k159" class="clip abs cap" data-start="124.63" data-duration="0.48" data-track-index="4">DEVIENNENT</div>
+<div id="k160" class="clip abs cap" data-start="125.11" data-duration="1.02" data-track-index="4">SIMPLEMENT UN FAUX</div>
+<div id="k161" class="clip abs cap" data-start="126.13" data-duration="0.23" data-track-index="4">PROBLÈME.</div>
+<div id="k162" class="clip abs cap" data-start="126.36" data-duration="1.59" data-track-index="4">NUMÉRO 1 UN</div>
+<div id="k163" class="clip abs cap" data-start="127.95" data-duration="1.24" data-track-index="4">DÉFICIT CALORIQUE</div>
+<div id="k164" class="clip abs cap" data-start="129.19" data-duration="0.72" data-track-index="4">RÉGULIER.</div>
+<div id="k165" class="clip abs cap" data-start="129.91" data-duration="0.42" data-track-index="4">SI TU VEUX PERDRE</div>
+<div id="k166" class="clip abs cap" data-start="130.33" data-duration="2.92" data-track-index="4">DU GRAS SANS TE</div>
+<div id="k167" class="clip abs cap" data-start="133.25" data-duration="1.38" data-track-index="4">PRIVER DE TOUT</div>
+<div id="k168" class="clip abs cap" data-start="134.69" data-duration="0.82" data-track-index="4">ABONNE-TOI ET</div>
+<div id="k169" class="clip abs cap" data-start="135.51" data-duration="0.56" data-track-index="4">ENREGISTRE CETTE</div>
+<div id="k170" class="clip abs cap" data-start="136.07" data-duration="0.68" data-track-index="4">VIDÉO POUR TA</div>
+<div id="k171" class="clip abs cap" data-start="136.75" data-duration="0.85" data-track-index="4">PROCHAINE SÈCHE.</div>
+
+<div id="handleHost" class="clip abs" data-start="129.9" data-duration="7.7" data-track-index="5" style="left:0;top:0;width:1080px;height:1920px"><div id="handle" class="abs"><span id="hs">@alexisblq_coaching</span></div></div>
+</div>
+<script>
+const tl=gsap.timeline({paused:true});
+tl.fromTo("#cc10",{scale:.5,opacity:0},{scale:1,opacity:1,duration:.25,ease:"back.out(1.7)"},3.35);tl.to("#cc10",{x:-433,y:38,scale:.224,duration:.4,ease:"power2.inOut"},10.49);
+tl.fromTo("#cc9",{scale:.5,opacity:0},{scale:1,opacity:1,duration:.25,ease:"back.out(1.7)"},10.65);tl.to("#cc9",{x:-433,y:-46,scale:.224,duration:.4,ease:"power2.inOut"},17.03);
+tl.fromTo("#cc8",{scale:.5,opacity:0},{scale:1,opacity:1,duration:.25,ease:"back.out(1.7)"},16.95);tl.to("#cc8",{x:-433,y:-130,scale:.224,duration:.4,ease:"power2.inOut"},23.69);
+tl.fromTo("#cc7",{scale:.5,opacity:0},{scale:1,opacity:1,duration:.25,ease:"back.out(1.7)"},28.3);tl.to("#cc7",{x:-433,y:-214,scale:.224,duration:.4,ease:"power2.inOut"},37.15);
+tl.fromTo("#cc6",{scale:.5,opacity:0},{scale:1,opacity:1,duration:.25,ease:"back.out(1.7)"},37.55);tl.to("#cc6",{x:-433,y:-298,scale:.224,duration:.4,ease:"power2.inOut"},45.85);
+tl.fromTo("#cc5",{scale:.5,opacity:0},{scale:1,opacity:1,duration:.25,ease:"back.out(1.7)"},56.4);tl.to("#cc5",{x:-433,y:-382,scale:.224,duration:.4,ease:"power2.inOut"},65.99);
+tl.fromTo("#cc4",{scale:.5,opacity:0},{scale:1,opacity:1,duration:.25,ease:"back.out(1.7)"},66.1);tl.to("#cc4",{x:-433,y:-466,scale:.224,duration:.4,ease:"power2.inOut"},74.43);
+tl.fromTo("#cc3",{scale:.5,opacity:0},{scale:1,opacity:1,duration:.25,ease:"back.out(1.7)"},93.3);tl.to("#cc3",{x:-433,y:-550,scale:.224,duration:.4,ease:"power2.inOut"},103.15);
+tl.fromTo("#cc2",{scale:.5,opacity:0},{scale:1,opacity:1,duration:.25,ease:"back.out(1.7)"},103.2);tl.to("#cc2",{x:-433,y:-634,scale:.224,duration:.4,ease:"power2.inOut"},112.25);
+tl.fromTo("#cc1",{scale:.5,opacity:0},{scale:1,opacity:1,duration:.25,ease:"back.out(1.7)"},126.4);tl.to("#cc1",{x:-433,y:-718,scale:.224,duration:.4,ease:"power2.inOut"},129.77);
+tl.to("#hs",{opacity:1,y:-10,duration:.35,ease:"power2.out"},129.9);
+tl.set({},{},137.6);
+window.__timelines["overlay"]=tl;
+</script>
+</template>
