@@ -4,3 +4,5 @@ snaps/
 .hyperframes/artifacts/
 .hyperframes/render-outputs.json
 renders/*.mp4
+renders/.*
+renders/work-*
