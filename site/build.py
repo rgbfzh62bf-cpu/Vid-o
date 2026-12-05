@@ -31,7 +31,7 @@ def wrap(name,split):
 ''')
 wrap('index.html','<nav class="nav"'); wrap('liens.html','<main>')
 for f in os.listdir(here):
-    if f.endswith(('.jpg','.png')): shutil.copy(os.path.join(here,f),out)
+    if f.endswith(('.jpg','.png','.mp4')): shutil.copy(os.path.join(here,f),out)
     elif f in ('mentions-legales.html','cgv.html'):
         t=open(os.path.join(here,f)).read().replace('</head>',ICONS+'\n</head>',1)
         open(os.path.join(out,f),'w').write(t)

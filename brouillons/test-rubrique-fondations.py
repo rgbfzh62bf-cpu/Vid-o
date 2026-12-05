@@ -15,7 +15,7 @@ def inline(h):
         if p.startswith(('http', 'data:', '#', 'mailto', 'tel')) or not os.path.isfile(p):
             return m.group(0)
         t = mimetypes.guess_type(p)[0] or ''
-        if not t.startswith(('image', 'font')):
+        if not t.startswith(('image', 'font', 'video')):
             return m.group(0)
         return m.group(1) + 'data:' + t + ';base64,' + base64.b64encode(open(p, 'rb').read()).decode() + m.group(3)
     h = re.sub(r'''((?:src|href|content)=["'])([^"']+)(["'])''', rep, h)
@@ -370,18 +370,18 @@ QUESTION_CSS = """
 
 h = open('index.html').read()
 k = h.index('</style>', h.index('/* Tablette'))
-h = h[:k] + CSS + AVIS_CSS + TEASER_CSS + OUTILS_CSS + QUESTION_CSS + h[k:]
+h = h[:k] + CSS + ('' if 'id="avis"' in h else AVIS_CSS) + TEASER_CSS + OUTILS_CSS + QUESTION_CSS + h[k:]
 base = h  # page commune avant les ajouts propres à l'accueil
 
 # ---- Accueil : avis + bandeau, sans la rubrique complète
-h = h.replace('<section id="formules">', AVIS + '<section id="formules">', 1)
+if 'id="avis"' not in h: h = h.replace('<section id="formules">', AVIS + '<section id="formules">', 1)
 h = h.replace('<section id="faq">', TEASER + '<section id="faq">', 1)
 h = h.replace('<li><a href="#formules">Tarifs</a></li>', '<li><a href="#formules">Tarifs</a></li>\n      <li><a href="programmes.html">Programmes</a></li>', 1)
-MENU_OLD = '<a href="#formules"><small>04</small>Tarifs</a>'
-MENU_NEW = '<a href="#avis"><small>04</small>Avis</a>\n    <a href="#formules"><small>05</small>Tarifs</a>\n    <a href="programmes.html"><small>06</small>Programmes</a>'
+MENU_OLD = '<a href="#formules"><small>05</small>Tarifs</a>'
+MENU_NEW = '<a href="#formules"><small>05</small>Tarifs</a>\n    <a href="programmes.html"><small>06</small>Programmes</a>'
 def menu(x):
-    return (x.replace(MENU_OLD, MENU_NEW).replace('<small>05</small>FAQ', '<small>07</small>FAQ')
-             .replace('<small>06</small>Commencer', '<small>08</small>Commencer'))
+    return (x.replace(MENU_OLD, MENU_NEW).replace('<small>06</small>FAQ', '<small>07</small>FAQ')
+             .replace('<small>07</small>Commencer', '<small>08</small>Commencer'))
 h = menu(h)
 open(os.path.join(out, 'index.html'), 'w').write(inline(h))
 
