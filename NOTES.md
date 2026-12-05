@@ -7,3 +7,4 @@
 - V4 : cut3 (pauses internes >0.22 s coupées) + marges silencieuses rognées si regard hors caméra. AUCUNE image figée (user : ça fait bug). RÈGLE : jamais de freeze pour masquer un regard ; regards légers en milieu de phrase acceptés. 30.3 s.
 - DA format « Ne jamais faire / Plutôt faire » sauvegardée : formats/ne-jamais-faire/ (DA.md + template/), lien dans CLAUDE.md.
 - 05/12 : réf Drive ScreenRecording_12-05-2026 09-11-54_1.mp4 (id 1He7Ogs-zb5t8_r69iNAri0G0yO89CTvt) = Top 10 épaules du pire au meilleur (ibraheem.fit). DA → formats/top-10/DA.md. Règle copier-réf → formats/copier-reference/REGLE.md. Script réadapté → top10-epaules/SCRIPT.md (mêmes nb de mots). EN ATTENTE : rush user, 10 illustrations d'exercices (style anatomique fond blanc), puis overlay HyperFrames + side_by_side.sh.
+- 05/12 : script Top 10 perte de gras → top10-gras/SCRIPT.md (n°7 insuline nuancé). Attente rush.
