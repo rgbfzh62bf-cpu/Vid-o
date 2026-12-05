@@ -81,3 +81,9 @@ Netlify déploie le dossier `site-en-ligne/` depuis la branche `claude/exciting-
 - 28/11 : FAQ OUI/NON (gras 900, majuscules, bleu) dans site/index.html. AVIS : format VALIDÉ par Alexis (1 avis à la fois sur tél., 2 côte à côte tablette/PC, points + glisser, auto 7 s, avis en gras, prénom + « type · depuis mois année »). Manque : prénom + accord écrit du client. ATTENTION aperçu site = version DÉMO (4 copies de l'avis, AVIS_DEMO=1) : republier sans AVIS_DEMO avant tout go. Avis pas encore dans site/index.html (seulement brouillons).
 - 05/12 : GO d'Alexis (sauf page Programmes Fondations). Mis en ligne : hero, contact, FAQ OUI/NON, rubrique Avis (avis de Romain, accord confirmé par Alexis). PAS en ligne : programmes.html, bandeau Programmes, lien Programmes (menu + page liens).
 - 05/12 (suite) : rubrique Avis = titre « Résultats » (avant/après soulevé de terre 160→200 kg en 7 mois, 2 vidéos synchronisées en boucle, bouton Voir la comparaison/Pause, VALIDÉ sur iPhone par Alexis) + titre « Avis » (Romain). Fichiers site/res-avant|res-apres .mp4/.webm/.jpg. Projet vidéo : videos/avant-apres-deadlift (rushs non versionnés). Manque : accord de l'athlète pour publier sa vidéo, puis go (sans page Programmes).
+
+## RÈGLE D'ALEXIS (05/12) : TESTER AVANT DE MONTRER — à appliquer à CHAQUE fois, pour TOUT
+- Ne jamais envoyer un aperçu « final » sans l'avoir testé à fond soi-même : 8 tailles, comportements dans la durée (boucles, plusieurs tours, pause/reprise, défilement), cas iPhone/Safari.
+- Si un test n'est pas possible ici (ex. moteur Safari absent), choisir la solution la plus robuste plutôt qu'une solution fragile, et le dire.
+- Garder la même DA partout : toute nouvelle rubrique reprend les styles existants (mêmes titres, même gras, mêmes signatures que les avis, mêmes cartes).
+- Alexis ne doit pas avoir à dire « recorrige » pour une erreur qui vient de moi : ça lui coûte des tokens.

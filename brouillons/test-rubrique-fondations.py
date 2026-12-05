@@ -18,7 +18,7 @@ def inline(h):
         if not t.startswith(('image', 'font', 'video')):
             return m.group(0)
         return m.group(1) + 'data:' + t + ';base64,' + base64.b64encode(open(p, 'rb').read()).decode() + m.group(3)
-    h = re.sub(r'''((?:src|href|content)=["'])([^"']+)(["'])''', rep, h)
+    h = re.sub(r'''((?:src|href|content|data-anim)=["'])([^"']+)(["'])''', rep, h)
     h = re.sub(r'''(url\(["']?)([^"')]+)(["']?\))''', rep, h)
     return re.sub(r'<link rel="preload"[^>]*>\n?', '', h)
 

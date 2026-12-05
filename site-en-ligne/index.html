@@ -428,7 +428,7 @@ section{padding-block:40px}
 .res{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr) minmax(0,1fr);grid-template-areas:"av mid ap";gap:20px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px}
 .res-av{grid-area:av}.res-ap{grid-area:ap}
 .res-f{margin:0;position:relative;aspect-ratio:4/5;border-radius:14px;overflow:hidden;background:var(--bg)}
-.res-f video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;display:block}
+.res-f img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;display:block}
 .res-f figcaption{position:absolute;left:0;right:0;bottom:0;padding:48px 16px 14px;background:linear-gradient(to bottom,rgba(11,22,40,0),rgba(11,22,40,.94) 60%);display:flex;align-items:flex-end;justify-content:space-between;gap:8px}
 .res-tag{font-family:var(--f-mono);font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:var(--ink);color:var(--bg);white-space:nowrap}
 .res-ap .res-tag{background:var(--accent);color:var(--on-accent)}
@@ -438,13 +438,11 @@ section{padding-block:40px}
 .res-mid .eyebrow{margin:0 0 6px}
 .res-big{margin:0;font-family:var(--f-display);font-weight:900;font-size:clamp(3.4rem,8vw,6.5rem);line-height:1;color:var(--accent)}
 .res-sub{margin:0;font-family:var(--f-display);font-weight:800;font-size:clamp(1.2rem,2.4vw,2rem);text-transform:uppercase;line-height:1}
-.res-prog{position:absolute;left:12px;right:12px;top:12px;height:4px;border-radius:2px;background:rgba(255,255,255,.25);overflow:hidden;z-index:2}
-.res-prog i{position:absolute;inset:0;background:var(--accent);transform-origin:left;transform:scaleX(0)}
 .res-play{margin:16px 0 0;align-self:center;justify-content:center;gap:8px}
 .res-play svg{width:18px;height:18px;flex:none}
-.res-who{margin:12px 0 0;display:grid;gap:2px}.res-who b{font-size:1.05rem}.res-who span{font-size:.82rem;color:var(--muted)}
+.res-who{margin:16px 0 0;padding-top:14px;border-top:1px solid var(--line);display:grid;gap:2px;justify-items:center;min-width:min(100%,260px)}.res-who b{font-size:1rem}.res-who span{font-size:.82rem;color:var(--muted)}
 .res-note{margin:14px 0 0;font-size:.8rem;color:var(--muted);line-height:1.45;max-width:26ch}
-@media (max-width:700px){.res{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"av ap" "mid mid";gap:12px 10px;padding:10px;border-radius:14px}.res-mid{padding:4px 6px 8px}.res-note{max-width:none;margin-top:8px;font-size:.74rem}.res-play{margin-top:10px;width:100%}.res-who{margin-top:8px}.res-prog{left:8px;right:8px;top:8px;height:3px}.res-f figcaption{padding:30px 10px 10px}.res-tag{font-size:.58rem;padding:4px 7px;letter-spacing:.06em}.res-f figcaption b{font-size:1.6rem}.res-big{font-size:3.2rem}.res-sub{font-size:1.2rem}}
+@media (max-width:700px){.res{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"av ap" "mid mid";gap:12px 10px;padding:10px;border-radius:14px}.res-mid{padding:4px 6px 8px}.res-note{max-width:none;margin-top:8px;font-size:.74rem}.res-play{margin-top:10px;width:100%}.res-who{margin-top:8px}.res-f figcaption{padding:30px 10px 10px}.res-tag{font-size:.58rem;padding:4px 7px;letter-spacing:.06em}.res-f figcaption b{font-size:1.6rem}.res-big{font-size:3.2rem}.res-sub{font-size:1.2rem}}
 @media (min-width:701px) and (max-width:900px){.res{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"av ap" "mid mid";gap:18px 16px}.res-mid{padding:4px 0 6px}.res-note{max-width:48ch}}
 @media (max-width:429px){.res-f figcaption{flex-direction:column;align-items:flex-start;gap:6px}}
 </style>
@@ -595,14 +593,14 @@ section{padding-block:40px}
     <div class="head reveal"><div><p class="eyebrow">Résultats &amp; avis clients</p><h2 style="margin-top:10px">Ce qu'ils en disent</h2></div><p>Des progrès réels et les retours des personnes que j'accompagne, publiés tels quels.</p></div>
     <h3 class="row-t reveal">Résultats</h3>
     <div class="res reveal">
-      <figure class="res-f res-av"><video poster="res-avant.jpg" muted loop playsinline preload="none" aria-label="Soulevé de terre à 160 kg, au début du coaching"><source src="res-avant.webm" type="video/webm"><source src="res-avant.mp4" type="video/mp4"></video><span class="res-prog"><i></i></span><figcaption><span class="res-tag">Avant</span><b>160<small>kg</small></b></figcaption></figure>
+      <figure class="res-f res-av"><img class="res-anim" src="res-avant.jpg" data-anim="res-avant.webp" width="360" height="450" alt="Soulevé de terre à 160 kg, au début du coaching"><figcaption><span class="res-tag">Avant</span><b>160<small>kg</small></b></figcaption></figure>
       <div class="res-mid">
         <p class="eyebrow">Soulevé de terre</p>
         <p class="res-big">+40<small>kg</small></p>
         <p class="res-sub">en 7 mois</p>
-        <p class="res-who"><b>Valentin</b><span>accompagné en force athlétique depuis&nbsp;septembre&nbsp;2025</span></p>
+        <p class="res-who"><b>Valentin</b><span>Force athlétique · depuis septembre&nbsp;2025</span></p>
       </div>
-      <figure class="res-f res-ap"><video poster="res-apres.jpg" muted loop playsinline preload="none" aria-label="Soulevé de terre à 200 kg, sept mois plus tard"><source src="res-apres.webm" type="video/webm"><source src="res-apres.mp4" type="video/mp4"></video><span class="res-prog"><i></i></span><figcaption><span class="res-tag">Après · 7 mois</span><b>200<small>kg</small></b></figcaption></figure>
+      <figure class="res-f res-ap"><img class="res-anim" src="res-apres.jpg" data-anim="res-apres.webp" width="360" height="450" alt="Soulevé de terre à 200 kg, sept mois plus tard"><figcaption><span class="res-tag">Après · 7 mois</span><b>200<small>kg</small></b></figcaption></figure>
     </div>
     <h3 class="row-t row-t2 reveal">Avis</h3>
     <div class="avis-car"><div class="avis-piste" tabindex="0" aria-label="Avis clients, faire glisser pour voir les autres"><figure class="avis"><svg class="q" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 21v-7.5C3 8.6 5.4 5.3 10.2 3.6l1 1.9C8.4 6.7 7 8.6 6.8 11H10v10H3zm11 0v-7.5c0-4.9 2.4-8.2 7.2-9.9l1 1.9c-2.8 1.2-4.2 3.1-4.4 5.5H21v10h-7z"/></svg><blockquote>Super coach ! Je fais du renfo avec lui depuis septembre et j'ai déjà bien progressé. Il est pédagogue, motivant, et il sait adapter les séances à mes besoins. Je le recommande vivement.</blockquote><figcaption><b>Romain</b><span>Renforcement musculaire · depuis septembre 2026</span></figcaption></figure></div></div>
@@ -610,13 +608,10 @@ section{padding-block:40px}
   </div>
 </section>
 <script>
-(function(){var vs=[].slice.call(document.querySelectorAll('.res-f video'));if(vs.length<2)return;
-var bars=[].slice.call(document.querySelectorAll('.res-prog i')),parti=false;
-if(matchMedia('(prefers-reduced-motion: reduce)').matches){vs.forEach(function(v){v.controls=true});return}
-function anim(){vs.forEach(function(v,k){bars[k].style.transform='scaleX('+(v.duration?Math.min(1,v.currentTime/v.duration):0)+')'});requestAnimationFrame(anim)}
-vs[0].addEventListener('timeupdate',function(){var D=vs[0].duration||3,d=vs[1].currentTime-vs[0].currentTime;if(d>D/2)d-=D;else if(d<-D/2)d+=D;vs[1].playbackRate=Math.abs(d)<.05?1:(d>0?.9:1.1)});
-var io=new IntersectionObserver(function(es){if(!es[0].isIntersecting||parti)return;parti=true;io.disconnect();
-vs.forEach(function(v){v.preload='auto';var p=v.play();if(p&&p.catch)p.catch(function(){})});anim()},{threshold:.3});
+(function(){var ims=[].slice.call(document.querySelectorAll('.res-anim'));if(!ims.length)return;
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var io=new IntersectionObserver(function(es){if(!es[0].isIntersecting)return;io.disconnect();var n=0;
+var pre=ims.map(function(im){var x=new Image();x.onload=function(){if(++n===ims.length)requestAnimationFrame(function(){ims.forEach(function(im,k){im.src=pre[k].src})})};x.src=im.getAttribute('data-anim');return x})},{rootMargin:'200px 0px'});
 io.observe(document.querySelector('.res'));})();
 </script>
 <script>
