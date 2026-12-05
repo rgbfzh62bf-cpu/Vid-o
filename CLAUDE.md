@@ -28,6 +28,10 @@ New skill needed? Use `find-skills`.
 - Regard ailleurs en bord de plan : retirer l'IMAGE seulement (L/J-cut, `tools/vplan.py`), le son garde tous les mots ; combler avec l'image du plan voisin ou d'un silence face caméra proche. Jamais de mot coupé, jamais d'image figée.
 - Prendre une autre prise si le regard part au milieu d'une phrase.
 
+## Contrôle qualité (TOUJOURS, toute demande, pour toujours)
+- Avant d'envoyer quoi que ce soit : tout revérifier soi-même contre TOUTES les demandes de l'user (passées + actuelles). Un seul défaut = corriger, re-rendre, re-vérifier, en boucle jusqu'à nickel. Jamais envoyer « presque bon ».
+- Vidéo : vitesse de parole constante du début à la fin (débit mesuré par phrase, vitesse ajustée par phrase) ; regard caméra vérifié aussi en haut/bas (blendshapes mediapipe eyeLookDown/Up/In/Out) + contrôle à l'œil de chaque alerte ; mots non coupés ; sous-titres calés ; aucun freeze ; comparaison réf.
+
 ## Token rules
 - Reuse registry blocks over custom code.
 - Read only needed file parts. No full-file dumps in chat.

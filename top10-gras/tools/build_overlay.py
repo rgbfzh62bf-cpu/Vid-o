@@ -1,30 +1,43 @@
 # raw/fc.json (mots du montage) -> compositions/overlay.html + index.html
 import json, re, html
 B='/home/user/Vid-o/top10-gras/'
-SP=1.15
 import subprocess
-D=round(float(subprocess.run(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',B+'raw/a_all.wav'],capture_output=True,text=True).stdout)/SP,3)
+D=None   # fixé après lecture du plan
 T=json.load(open(B+'raw/fc.json'))
 FIX={'tés':'thés','tédétox':'thés détox','tédés':'thés','tox':'détox','écrits':'écris','quotidiens':'quotidien',"l'églucide":'les glucides','écriz':'écris','Vis':'Vise','packs':'pas','marché':'Marcher','fin':'faim','2g':'2 grammes','kg':'kilo'}
 SEQ=[(["l'églucide"],['les','glucides']),(['Pour','ton','sang','lui,'],['Pourtant,','sans','lui,']),(['toujours','protège'],['toujours.','Elle','protège'])]
 # texte exact dit (raw/said.json) calé sur les temps whisper du groupe de plans
 P=json.load(open(B+'plan.json')); SAID=json.load(open(B+'raw/said.json'))
+D=round(P[-1]['f1'],3)
+def F(u):   # temps monté (avant vitesse) -> temps final (vitesse 'sp' par plan)
+    for p in P:
+        if u<p['end']+1e-6: return p['f0']+(max(u,p['start'])-p['start'])/p['sp']
+    return P[-1]['f1']
+def s2u(t):  # temps rush -> temps monté
+    for p in P:
+        if t<=p['src_out']: return p['start']+max(0,t-p['src_in'])
+    return P[-1]['end']
+def u2s(u):
+    for p in P:
+        if u<p['end']+1e-6: return p['src_in']+max(0,u-p['start'])
+    return P[-1]['src_out']
 SPAN={}
 for p in P:
     g=re.match(r'p\d+[a-z]?',p['id']).group(0); s,e=SPAN.get(g,(1e9,0)); SPAN[g]=(min(s,p['start']),max(e,p['end']))
 WW=[w for s in T for w in s['w'] if w[2].strip()]
 import os,wave,numpy as np
-GW=json.load(open(B+'raw/gw.json')) if os.path.exists(B+'raw/gw.json') else {}
-_w=wave.open(B+'raw/a_all16.wav'); _a=np.frombuffer(_w.readframes(_w.getnframes()),np.int16).astype(np.float32)/32768
+WS=json.load(open(B+'raw/words_src.json'))   # mots horodatés (temps rush), transcription courte par phrase
+_w=wave.open(B+'raw/a.wav'); _a=np.frombuffer(_w.readframes(_w.getnframes()),np.int16).astype(np.float32)/32768
 _e=20*np.log10(np.sqrt(np.convolve(_a**2,np.ones(160)/160,'same')[::160])+1e-9); _th=np.percentile(_e,10)+8
-def onset(t):   # début réel du son du mot (énergie), à ±0,1/0,25 s des temps whisper
-    for i in range(max(3,int((t-0.1)*100)),int((t+0.25)*100)):
-        if i<len(_e) and _e[i]>=_th and (_e[i-3:i]<_th).all(): return i/100
-    return t
+def onset(u):   # début réel du son du mot (énergie du rush), à -0,1/+0,25 s des temps whisper
+    t=u2s(u)
+    for i in range(int((t-0.1)*100),int((t+0.25)*100)):
+        if _e[i]>=_th and (_e[i-3:i]<_th).all(): return u+(i/100-t)
+    return u
 W=[]
 for g,(gs,ge) in SPAN.items():
     said=SAID[g].split(); ws=[w for w in WW if gs-0.05<=(w[0]+w[1])/2<=ge+0.05]
-    if g in GW: ws=[[gs+w[0],gs+w[1],w[2]] for w in GW[g]['cut']]   # transcription courte du groupe monté : temps précis
+    if g in WS: ws=[[s2u(w[0]),s2u(w[1]),w[2]] for w in WS[g]]
     if not ws:
         print('vide',g); ws=[[gs,ge,'']]
     import difflib,unicodedata
@@ -42,7 +55,8 @@ for g,(gs,ge) in SPAN.items():
 for i in range(len(W)-1,0,-1):
     if W[i-1][2]=='Numéro' and re.fullmatch(r'\d+\.?,?',W[i][2]): W[i-1][1]=W[i][1]; W[i-1][2]='N°'+W[i][2].rstrip('.'); del W[i]
 W.sort(key=lambda x:x[0])
-W=[[a/SP,b/SP,t] for a,b,t in W]
+WU=[[onset(a),b,t] for a,b,t in W]
+W=[[F(a),F(b),t] for a,b,t in WU]
 # sous-titres : phrase (jusqu'à la ponctuation) coupée en blocs ≤20 car., le moins de blocs possible, équilibrés (pas de mot orphelin)
 PH=[];cur=[]
 for w in W:
@@ -62,7 +76,6 @@ def split(ph):
     while i<n: j=best[i][2]; out.append(ph[i:j]); i=j
     return out
 G=[g for ph in PH for g in split(ph)]
-for g in G: g[0][0]=onset(g[0][0]*SP)/SP
 M=[]   # bloc trop bref (<0,35 s) : fusion avec le suivant de la même phrase si ≤22 car.
 for g in G:
     if M and M[-1][-1][2][-1] not in '.,!?:' and g[0][0]-M[-1][0][0]<0.35 and len(' '.join(x[2] for x in M[-1]+g))<=22: M[-1]=M[-1]+g
@@ -77,10 +90,10 @@ for i,g in enumerate(G):
 RK={}
 RG={10:('p02','p04'),9:('p05','p07'),8:('p08','p09'),7:('p11','p12c'),6:('p13','p14b'),5:('p17','p18b'),4:('p19','p20b'),3:('p24','p26'),2:('p27','p29'),1:('p33','p33')}
 for k,(g0,g1) in RG.items():
-    gs,ge=SPAN[g0]; a=next(w[0] for w in W if w[0]*SP>=gs-0.05 and not w[2].startswith('N°'))*SP
+    gs,ge=SPAN[g0]; a=next(w[0] for w in WU if w[0]>=gs-0.05 and not w[2].startswith('N°'))
     RK[k]=(a,SPAN[g1][1]+(0.15 if k==1 else 0))
 print('RK',RK)
-RK={k:(round(a/SP,3),round(f/SP,3)) for k,(a,f) in RK.items()}
+RK={k:(round(F(a),3),round(F(f),3)) for k,(a,f) in RK.items()}
 IMG={k:f'assets/cards_ref/c{k}.png' for k in RK}
 COL=['#2BFF2B','#5CFF2E','#8CFA2E','#B8F52F','#E0F230','#F2E030','#F2B530','#F28A2E','#EE5A2C','#E8182A']
 TOP=lambda k:528+(k-1)*82
@@ -92,7 +105,7 @@ for k,(a,f) in RK.items():
     dy=TOP(k)+37-1255
 
 capd=''.join(f'<div id="k{i}" class="clip abs cap" data-start="{s}" data-duration="{d}" data-track-index="4">{html.escape(t)}</div>\n' for i,(s,d,t) in enumerate(caps))
-END=round(SPAN['p34a'][0]/SP,3)
+END=round(F(SPAN['p34a'][0]),3)
 ov=f'''<template>
 <style>
 #overlay{{position:absolute;inset:0;overflow:hidden;color:#fff}}
