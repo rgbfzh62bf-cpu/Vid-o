@@ -32,7 +32,7 @@ for i,g in enumerate(G):
 # rangs : (apparition, envol)
 RK={10:(4.23,10.49),9:(11.69,17.03),8:(18.09,23.69),7:(29.15,37.59),6:(38.03,45.85),5:(57.27,65.99),4:(66.99,74.43),3:(94.19,103.15),2:(104.25,112.25),1:(127.77,130.2)}
 RK={k:(round(a/SP,3),round(f/SP,3)) for k,(a,f) in RK.items()}
-IMG={k:f'assets/cards/c{k}.'+('svg' if k in (7,2,1) else 'png') for k in RK}
+IMG={k:f'assets/cards_ref/c{k}.png' for k in RK}
 COL=['#2BFF2B','#5CFF2E','#8CFA2E','#B8F52F','#E0F230','#F2E030','#F2B530','#F28A2E','#EE5A2C','#E8182A']
 TOP=lambda k:528+(k-1)*82
 cells=''.join(f'<div class="cell abs" style="top:{TOP(k)}px;background:{COL[k-1]}">{k}</div><div class="slot abs" style="top:{TOP(k)}px"></div>' for k in range(1,11))
@@ -54,10 +54,10 @@ ov=f'''<template>
 .cell{{left:8px;width:186px;height:74px;border-radius:10px;border:2px solid rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;font-family:"Inter",sans-serif;font-weight:900;font-style:italic;font-size:32px;color:#111}}
 .slot{{left:202px;width:186px;height:74px;border-radius:8px;background:rgba(40,40,40,.42)}}
 .thumb{{left:202px;width:186px;height:74px;display:flex;align-items:center;justify-content:center}}
-.tin{{width:82px;height:74px;background:#fff;border-radius:4px;overflow:hidden;display:flex}}
+.tin{{width:100px;height:70px;background:#fff;border-radius:4px;overflow:hidden;display:flex}}
 .tin img,.card img{{width:100%;height:100%;object-fit:cover}}
-.cardHost{{left:590px;top:1094px;width:340px;height:310px}}
-.card{{width:340px;height:310px;background:#fff;border-radius:6px;padding:4px;box-shadow:0 10px 30px rgba(0,0,0,.35);display:flex}}
+.cardHost{{left:575px;top:1092px;width:420px;height:290px}}
+.card{{width:420px;height:290px;background:#fff;border-radius:6px;padding:4px;box-shadow:0 10px 30px rgba(0,0,0,.35);display:flex}}
 .cap{{left:40px;top:1392px;width:1000px;text-align:center;font-family:"Montserrat",sans-serif;font-weight:900;font-style:italic;font-size:58px;line-height:1.05;-webkit-text-stroke:2px #000;paint-order:stroke fill;text-shadow:0 4px 10px rgba(0,0,0,.6)}}
 #handle{{left:0;top:1580px;width:1080px;text-align:center}}
 #handle span{{display:inline-block;font-family:"Montserrat",sans-serif;font-weight:800;font-size:44px;padding:12px 30px;border-radius:40px;background:rgba(0,0,0,.6);opacity:0}}
