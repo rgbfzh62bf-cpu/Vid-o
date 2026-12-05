@@ -10,13 +10,13 @@ sent=[];L=[]
 for s in P:
     k=re.match(r'p\d+',s['id']).group(0)
     if k not in sent: sent.append(k)
-    z=1.1 if sent.index(k)%2 else 1.0
+    z=1.15 if sent.index(k)%2 else 1.0
     d=s['src_out']-s['src_in']; o=R+f"seg/{s['id']}_{s['src_in']}_{s['src_out']}_{z}.mp4"
     if not os.path.exists(o): subprocess.run(['ffmpeg','-v','error','-y','-ss',str(s['src_in']),'-t',f'{d:.3f}','-i',R+'rush.MOV',
       '-filter_complex',f"[0:v]{geo(z)}[v];[0:a:0]aresample=48000,apad,atrim=0:{d:.3f}[au]",'-map','[v]','-map','[au]',
       '-c:v','libx264','-crf','14','-preset','fast','-c:a','pcm_s16le',o],check=True)
     L.append(f"file '{o}'")
 open(R+'seg/list.txt','w').write('\n'.join(L))
-subprocess.run(['ffmpeg','-v','error','-y','-f','concat','-safe','0','-i',R+'seg/list.txt','-c:v','libx264','-crf','14','-preset','medium','-pix_fmt','yuv420p',
-  '-af','loudnorm=I=-14:TP=-1.5:LRA=11','-ar','48000','-c:a','aac','-b:a','256k',B+'assets/facecam.mp4'],check=True)
+subprocess.run(['ffmpeg','-v','error','-y','-f','concat','-safe','0','-i',R+'seg/list.txt','-vf','setpts=PTS/1.15,fps=30','-c:v','libx264','-crf','14','-preset','medium','-pix_fmt','yuv420p',
+  '-af','atempo=1.15,loudnorm=I=-14:TP=-1.5:LRA=11','-ar','48000','-c:a','aac','-b:a','256k',B+'assets/facecam.mp4'],check=True)
 print('ok')

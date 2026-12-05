@@ -1,7 +1,8 @@
 # raw/fc.json (mots du montage) -> compositions/overlay.html + index.html
 import json, re, html
 B='/home/user/Vid-o/top10-gras/'
-D=137.6
+SP=1.15
+D=round(137.6/SP,3)
 T=json.load(open(B+'raw/fc.json'))
 FIX={'tés':'thés','écriz':'écris','Vis':'Vise','packs':'pas','marché':'Marcher','fin':'faim'}
 W=[]
@@ -9,13 +10,15 @@ for si,s in enumerate(T):
     ws=[[w[0],w[1],w[2].strip()] for w in s['w'] if w[2].strip()]
     if si==32 and ws and ws[0][2]=='Le': ws=ws[1:]
     if len(ws)==1 and re.fullmatch(r'\d+\.?',ws[0][2]):    # whisper a mangé « Numéro »
-        ws=[[ws[0][0]-0.45,ws[0][0]-0.05,'Numéro'],[ws[0][0],ws[0][1]+0.2,ws[0][2].rstrip('.')]]
+        ws=[[ws[0][0]-0.45,ws[0][1]+0.2,'N°'+ws[0][2].rstrip('.')]]
+    if si==31: ws=[[66.15,66.9,'N°4']]+ws
     for w in ws:
         t=w[2]; core=t.strip('.,!?'); 
         if core in FIX: t=t.replace(core,FIX[core])
         if W and (t.startswith('-') or t.startswith("'")) : W[-1][1]=w[1]; W[-1][2]+=t
         else: W.append([w[0],w[1],t])
 G=[];cur=[]
+W=[[a/SP,b/SP,t] for a,b,t in W]
 for w in W:
     if cur and (len(' '.join(x[2] for x in cur+[w]))>18 or len(cur)>=4): G.append(cur); cur=[]
     cur.append(w)
@@ -27,20 +30,20 @@ for i,g in enumerate(G):
     e=min(e,g[-1][1]+0.6); txt=' '.join(x[2] for x in g).upper().rstrip(',')
     caps.append((round(s,3),round(max(e-s,0.1),3),txt))
 # rangs : (apparition, envol)
-RK={10:(3.35,10.49),9:(10.65,17.03),8:(16.95,23.69),7:(28.3,37.15),6:(37.55,45.85),5:(56.4,65.99),4:(66.1,74.43),3:(93.3,103.15),2:(103.2,112.25),1:(126.4,129.77)}
+RK={10:(4.23,10.49),9:(11.69,17.03),8:(18.09,23.69),7:(29.15,37.59),6:(38.03,45.85),5:(57.27,65.99),4:(66.99,74.43),3:(94.19,103.15),2:(104.25,112.25),1:(127.77,130.2)}
+RK={k:(round(a/SP,3),round(f/SP,3)) for k,(a,f) in RK.items()}
 IMG={k:f'assets/cards/c{k}.'+('svg' if k in (7,2,1) else 'png') for k in RK}
 COL=['#2BFF2B','#5CFF2E','#8CFA2E','#B8F52F','#E0F230','#F2E030','#F2B530','#F28A2E','#EE5A2C','#E8182A']
-TOP=lambda k:500+(k-1)*84
+TOP=lambda k:528+(k-1)*82
 cells=''.join(f'<div class="cell abs" style="top:{TOP(k)}px;background:{COL[k-1]}">{k}</div><div class="slot abs" style="top:{TOP(k)}px"></div>' for k in range(1,11))
 cards='';thumbs='';js=''
 for k,(a,f) in RK.items():
-    cards+=f'<div id="card{k}" class="clip abs cardHost" data-start="{a}" data-duration="{round(f+0.42-a,3)}" data-track-index="3"><div class="card" id="cc{k}"><img src="{IMG[k]}"></div></div>\n'
-    thumbs+=f'<div id="th{k}" class="clip abs thumb" style="top:{TOP(k)}px" data-start="{round(f+0.4,3)}" data-duration="{round(D-f-0.4,3)}" data-track-index="2"><div class="tin"><img src="{IMG[k]}"></div></div>\n'
+    cards+=f'<div id="card{k}" class="clip abs cardHost" data-start="{a}" data-duration="{round(f-a,3)}" data-track-index="3"><div class="card" id="cc{k}"><img src="{IMG[k]}"></div></div>\n'
+    thumbs+=f'<div id="th{k}" class="clip abs thumb" style="top:{TOP(k)}px" data-start="{f}" data-duration="{round(D-f,3)}" data-track-index="2"><div class="tin"><img src="{IMG[k]}"></div></div>\n'
     dy=TOP(k)+37-1255
-    js+=f'tl.fromTo("#cc{k}",{{scale:.5,opacity:0}},{{scale:1,opacity:1,duration:.25,ease:"back.out(1.7)"}},{a});'
-    js+=f'tl.to("#cc{k}",{{x:-433,y:{dy},scale:.224,duration:.4,ease:"power2.inOut"}},{f});\n'
+
 capd=''.join(f'<div id="k{i}" class="clip abs cap" data-start="{s}" data-duration="{d}" data-track-index="4">{html.escape(t)}</div>\n' for i,(s,d,t) in enumerate(caps))
-END=129.9
+END=round(129.9/SP,3)
 ov=f'''<template>
 <style>
 #overlay{{position:absolute;inset:0;overflow:hidden;color:#fff}}
@@ -48,14 +51,14 @@ ov=f'''<template>
 #title{{left:0;top:300px;width:1080px;text-align:center;font-family:"Inter",sans-serif;font-weight:700;font-size:54px;text-shadow:0 2px 6px rgba(0,0,0,.7),0 0 18px rgba(0,0,0,.55)}}
 #shade{{left:0;top:0;width:1080px;height:560px;background:linear-gradient(to bottom,rgba(0,0,0,.45),rgba(0,0,0,.25) 60%,rgba(0,0,0,0))}}
 #title svg{{vertical-align:-6px;margin-left:10px}}
-.cell{{left:8px;width:214px;height:74px;border-radius:10px;border:2px solid rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;font-family:"Inter",sans-serif;font-weight:900;font-style:italic;font-size:40px;color:#111}}
-.slot{{left:232px;width:230px;height:74px;border-radius:8px;background:rgba(40,40,40,.42)}}
-.thumb{{left:232px;width:230px;height:74px;display:flex;align-items:center;justify-content:center}}
-.tin{{width:99px;height:74px;background:#fff;border-radius:4px;overflow:hidden;display:flex}}
-.tin img,.card img{{width:100%;height:100%;object-fit:contain}}
-.cardHost{{left:560px;top:1090px;width:440px;height:330px}}
-.card{{width:440px;height:330px;background:#fff;border-radius:14px;padding:8px;box-shadow:0 10px 30px rgba(0,0,0,.35);display:flex}}
-.cap{{left:40px;top:1450px;width:1000px;text-align:center;font-family:"Montserrat",sans-serif;font-weight:900;font-style:italic;font-size:66px;line-height:1.05;-webkit-text-stroke:3px #000;paint-order:stroke fill;text-shadow:0 4px 10px rgba(0,0,0,.6)}}
+.cell{{left:8px;width:186px;height:74px;border-radius:10px;border:2px solid rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;font-family:"Inter",sans-serif;font-weight:900;font-style:italic;font-size:32px;color:#111}}
+.slot{{left:202px;width:186px;height:74px;border-radius:8px;background:rgba(40,40,40,.42)}}
+.thumb{{left:202px;width:186px;height:74px;display:flex;align-items:center;justify-content:center}}
+.tin{{width:82px;height:74px;background:#fff;border-radius:4px;overflow:hidden;display:flex}}
+.tin img,.card img{{width:100%;height:100%;object-fit:cover}}
+.cardHost{{left:590px;top:1094px;width:340px;height:310px}}
+.card{{width:340px;height:310px;background:#fff;border-radius:6px;padding:4px;box-shadow:0 10px 30px rgba(0,0,0,.35);display:flex}}
+.cap{{left:40px;top:1392px;width:1000px;text-align:center;font-family:"Montserrat",sans-serif;font-weight:900;font-style:italic;font-size:58px;line-height:1.05;-webkit-text-stroke:2px #000;paint-order:stroke fill;text-shadow:0 4px 10px rgba(0,0,0,.6)}}
 #handle{{left:0;top:1580px;width:1080px;text-align:center}}
 #handle span{{display:inline-block;font-family:"Montserrat",sans-serif;font-weight:800;font-size:44px;padding:12px 30px;border-radius:40px;background:rgba(0,0,0,.6);opacity:0}}
 </style>
