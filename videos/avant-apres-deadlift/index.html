@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="fr" data-composition-variables='[{"id":"poids-avant","type":"string","label":"Poids avant","default":"160"},{"id":"poids-apres","type":"string","label":"Poids après","default":"200"},{"id":"duree","type":"string","label":"Durée","default":"7 mois"}]'>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Big Shoulders Display"; src: url("assets/fonts/big-shoulders-display.woff2") format("woff2"); font-weight: 100 900; }
+      @font-face { font-family: "Manrope"; src: url("assets/fonts/manrope.woff2") format("woff2"); font-weight: 200 800; }
+      :root { --bg: #0b1628; --ink: #ffffff; --accent: #5b9bef; --muted: #a9b6c9; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; font-family: "Manrope", sans-serif; color: var(--ink); }
+      video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+      /* Bandeau bas : cache aussi le texte incrusté de la 2e vidéo */
+      .band { position: absolute; left: 0; right: 0; bottom: 0; height: 880px; z-index: 3;
+        background: linear-gradient(to bottom, rgba(11,22,40,0) 0px, rgba(11,22,40,.9) 120px, #0b1628 190px); }
+      .lab { position: absolute; left: 0; right: 0; bottom: 430px; z-index: 4; text-align: center; }
+      .lab-in { display: inline-block; }
+      .tag { display: inline-block; font-family: "Big Shoulders Display", sans-serif; font-weight: 800; font-size: 54px; letter-spacing: .08em;
+        text-transform: uppercase; padding: 10px 30px 12px; border-radius: 999px; background: var(--ink); color: var(--bg); }
+      .tag.blue { background: var(--accent); color: #0b1628; }
+      .kg { display: block; font-family: "Big Shoulders Display", sans-serif; font-weight: 900; font-size: 230px; line-height: .9; margin-top: 18px; letter-spacing: .01em; }
+      .kg small { font-size: 110px; margin-left: 10px; }
+      .sub { display: block; font-size: 38px; font-weight: 700; color: var(--muted); margin-top: 14px; }
+      .brand { position: absolute; top: 230px; left: 0; right: 0; z-index: 4; text-align: center; font-family: "Big Shoulders Display", sans-serif;
+        font-weight: 800; font-size: 44px; letter-spacing: .14em; text-transform: uppercase; }
+      .brand span { display: inline-block; padding: 14px 34px 16px; border-radius: 999px; background: rgba(11,22,40,.88); }
+      .brand b { color: var(--accent); font-weight: 800; }
+      #flash { position: absolute; inset: 0; z-index: 9; background: #fff; opacity: 0; }
+      #fin { position: absolute; inset: 0; z-index: 6; background: var(--bg); }
+      .fin-in { position: absolute; inset: 0 0 260px 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 90px; }
+      .f-eb { font-family: "Big Shoulders Display", sans-serif; font-weight: 800; font-size: 46px; letter-spacing: .16em; color: var(--accent); text-transform: uppercase; }
+      .f-big { font-family: "Big Shoulders Display", sans-serif; font-weight: 900; font-size: 270px; line-height: 1; margin-top: 10px; color: var(--accent); }
+      .f-mid { font-family: "Big Shoulders Display", sans-serif; font-weight: 900; font-size: 120px; line-height: 1; text-transform: uppercase; margin-top: 10px; }
+      .f-row { display: flex; align-items: center; gap: 34px; margin-top: 50px; font-family: "Big Shoulders Display", sans-serif; font-weight: 800; font-size: 86px; }
+      .f-row .a { color: var(--muted); }
+      .f-row .ar { color: var(--accent); font-size: 80px; }
+      .f-cap { font-size: 38px; font-weight: 700; color: var(--muted); margin-top: 18px; }
+      .f-foot { position: absolute; left: 0; right: 0; bottom: 440px; text-align: center; }
+      .f-name { font-family: "Big Shoulders Display", sans-serif; font-weight: 800; font-size: 64px; letter-spacing: .1em; text-transform: uppercase; }
+      .f-name b { color: var(--accent); }
+      .f-ig { font-size: 40px; font-weight: 700; color: var(--muted); margin-top: 10px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="12.4" data-width="1080" data-height="1920">
+
+      <!-- AVANT : 160 kg, début du coaching -->
+      <video id="v-avant" class="clip" src="assets/avant-160.mp4" data-start="0" data-duration="4.6" data-media-start="0" data-track-index="0" muted playsinline></video>
+      <!-- APRÈS : 200 kg, 7 mois plus tard (s'arrête avant l'essai à 210) -->
+      <video id="v-apres" class="clip" src="assets/apres-200.mp4" data-start="4.6" data-duration="4.1" data-media-start="0" data-track-index="0" muted playsinline></video>
+
+      <div id="band" class="band clip" data-start="0" data-duration="8.7" data-track-index="1"></div>
+      <div id="brand" class="brand clip" data-start="0" data-duration="8.7" data-track-index="2"><span>Soulevé de terre · <b>avant / après</b></span></div>
+
+      <div id="lab-avant" class="lab clip" data-start="0" data-duration="4.6" data-track-index="3">
+        <div class="lab-in" id="la-in">
+          <span class="tag">Avant</span>
+          <span class="kg"><span data-var-text="poids-avant">160</span><small>kg</small></span>
+          <span class="sub">Début du coaching</span>
+        </div>
+      </div>
+
+      <div id="lab-apres" class="lab clip" data-start="4.6" data-duration="4.1" data-track-index="3">
+        <div class="lab-in" id="lp-in">
+          <span class="tag blue">Après · <span data-var-text="duree">7 mois</span></span>
+          <span class="kg"><span id="kg-count">200</span><small>kg</small></span>
+          <span class="sub">Même athlète, 7 mois plus tard</span>
+        </div>
+      </div>
+
+      <div id="fin" class="clip" data-start="8.7" data-duration="3.7" data-track-index="4">
+        <div class="fin-in" id="fin-in">
+          <p class="f-eb" id="f-eb">Soulevé de terre</p>
+          <p class="f-big" id="f-big">+40 kg</p>
+          <p class="f-mid" id="f-mid">en 7 mois</p>
+          <div class="f-row" id="f-row"><span class="a">160 kg</span><span class="ar">→</span><span>200 kg</span></div>
+        </div>
+        <div class="f-foot" id="f-foot">
+          <p class="f-name">Alexis <b>Coaching</b></p>
+          <p class="f-ig">@alexisblq_coaching</p>
+        </div>
+      </div>
+
+      <div id="flash" class="clip" data-start="4.45" data-duration="0.4" data-track-index="5"></div>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const E = "power3.out";
+      // Intro
+      tl.fromTo("#brand span", { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: 0.5, ease: E }, 0.1);
+      tl.fromTo("#la-in", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.55, ease: E }, 0.25);
+      // Coupe flash
+      tl.fromTo("#flash", { opacity: 0 }, { opacity: 0.85, duration: 0.12, ease: "none" }, 4.47);
+      tl.to("#flash", { opacity: 0, duration: 0.22, ease: "power2.in" }, 4.6);
+      // Après : le chiffre monte de 160 à 200
+      tl.fromTo("#lp-in", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.6)" }, 4.62);
+      const n = { v: 160 };
+      tl.fromTo(n, { v: 160 }, { v: 200, duration: 1.1, ease: "power2.out",
+        onUpdate: () => { document.getElementById("kg-count").textContent = Math.round(n.v); } }, 4.75);
+      // Carte de fin
+      tl.fromTo("#f-eb", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4, ease: E }, 8.8);
+      tl.fromTo("#f-big", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.55, ease: "back.out(1.8)" }, 8.9);
+      tl.fromTo("#f-mid", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.45, ease: E }, 9.2);
+      tl.fromTo("#f-row", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.45, ease: E }, 9.5);
+      tl.fromTo("#f-foot", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: E }, 9.9);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

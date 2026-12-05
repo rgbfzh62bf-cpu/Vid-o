@@ -1,0 +1,5 @@
+# Vidéos : pas de rushs ni de rendus dans le dépôt
+videos/**/assets/*.mp4
+videos/**/*.mp4
+videos/**/.hyperframes/
+videos/**/node_modules/
