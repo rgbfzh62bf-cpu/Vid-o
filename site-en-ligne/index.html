@@ -593,7 +593,7 @@ section{padding-block:40px}
     <div class="head reveal"><div><p class="eyebrow">Résultats &amp; avis clients</p><h2 style="margin-top:10px">Ce qu'ils en disent</h2></div><p>Des progrès réels et les retours des personnes que j'accompagne, publiés tels quels.</p></div>
     <h3 class="row-t reveal">Résultats</h3>
     <div class="res reveal">
-      <figure class="res-f res-av"><video poster="res-avant.jpg" muted playsinline preload="none" aria-label="Soulevé de terre à 160 kg, au début du coaching"><source src="res-avant.webm" type="video/webm"><source src="res-avant.mp4" type="video/mp4"></video><span class="res-prog"><i></i></span><figcaption><span class="res-tag">Avant</span><b>160<small>kg</small></b></figcaption></figure>
+      <figure class="res-f res-av"><video poster="res-avant.jpg" muted loop playsinline preload="none" aria-label="Soulevé de terre à 160 kg, au début du coaching"><source src="res-avant.webm" type="video/webm"><source src="res-avant.mp4" type="video/mp4"></video><span class="res-prog"><i></i></span><figcaption><span class="res-tag">Avant</span><b>160<small>kg</small></b></figcaption></figure>
       <div class="res-mid">
         <p class="eyebrow">Soulevé de terre</p>
         <p class="res-big">+40<small>kg</small></p>
@@ -601,7 +601,7 @@ section{padding-block:40px}
         <button type="button" class="btn res-play" id="resPlay"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13l10.5-6.5z"/></svg><span>Voir la comparaison</span></button>
         <p class="res-note">Les deux vidéos démarrent en même temps : regarde la vitesse de la barre. Vidéos réelles d'un athlète que j'accompagne, chaque progression est différente.</p>
       </div>
-      <figure class="res-f res-ap"><video poster="res-apres.jpg" muted playsinline preload="none" aria-label="Soulevé de terre à 200 kg, sept mois plus tard"><source src="res-apres.webm" type="video/webm"><source src="res-apres.mp4" type="video/mp4"></video><span class="res-prog"><i></i></span><figcaption><span class="res-tag">Après · 7 mois</span><b>200<small>kg</small></b></figcaption></figure>
+      <figure class="res-f res-ap"><video poster="res-apres.jpg" muted loop playsinline preload="none" aria-label="Soulevé de terre à 200 kg, sept mois plus tard"><source src="res-apres.webm" type="video/webm"><source src="res-apres.mp4" type="video/mp4"></video><span class="res-prog"><i></i></span><figcaption><span class="res-tag">Après · 7 mois</span><b>200<small>kg</small></b></figcaption></figure>
     </div>
     <h3 class="row-t row-t2 reveal">Avis</h3>
     <div class="avis-car"><div class="avis-piste" tabindex="0" aria-label="Avis clients, faire glisser pour voir les autres"><figure class="avis"><svg class="q" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 21v-7.5C3 8.6 5.4 5.3 10.2 3.6l1 1.9C8.4 6.7 7 8.6 6.8 11H10v10H3zm11 0v-7.5c0-4.9 2.4-8.2 7.2-9.9l1 1.9c-2.8 1.2-4.2 3.1-4.4 5.5H21v10h-7z"/></svg><blockquote>Super coach ! Je fais du renfo avec lui depuis septembre et j'ai déjà bien progressé. Il est pédagogue, motivant, et il sait adapter les séances à mes besoins. Je le recommande vivement.</blockquote><figcaption><b>Romain</b><span>Renforcement musculaire · depuis septembre 2026</span></figcaption></figure></div></div>
@@ -616,7 +616,7 @@ var ico=btn.querySelector('path');function maj(){lbl.textContent=on?'Pause':'Voi
 function anim(){vs.forEach(function(v,k){bars[k].style.transform='scaleX('+(v.duration?Math.min(1,v.currentTime/v.duration):0)+')'});if(on)raf=requestAnimationFrame(anim)}
 function go(){clearTimeout(tm);vs.forEach(function(v){v.preload='auto';try{v.currentTime=0}catch(e){}var p=v.play();if(p&&p.catch)p.catch(function(){})});on=true;maj();cancelAnimationFrame(raf);anim()}
 function stop(){clearTimeout(tm);vs.forEach(function(v){v.pause()});on=false;maj();anim()}
-vs[1].addEventListener('ended',function(){if(on)tm=setTimeout(function(){if(on&&vu)go()},1000)});
+var der=0;vs[0].addEventListener('timeupdate',function(){var t=vs[0].currentTime;if(t<der||Math.abs(vs[1].currentTime-t)>.15){try{vs[1].currentTime=t}catch(e){}}der=t});
 btn.addEventListener('click',function(){if(on){stopUser=true;stop()}else{stopUser=false;go()}});
 new IntersectionObserver(function(es){vu=es[0].isIntersecting;if(vu&&!on&&!stopUser&&!red)go();else if(!vu&&on)stop()},{threshold:.4}).observe(document.querySelector('.res'));
 maj();})();
