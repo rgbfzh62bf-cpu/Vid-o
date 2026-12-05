@@ -7,16 +7,16 @@ Même structure et même nb de mots par phrase que la réf (crochets). 1 phrase 
 | 2 | Numéro 10 : les brûleurs de graisse. | 6 | carte gélules |
 | 3 | La plupart ne font presque rien, à part vider ton portefeuille et parfois t'empêcher de dormir. | 16 |  |
 | 4 | Garde ton argent. | 3 | → case 10 |
-| 5 | Numéro 9 : cardio à jeun. | 5 | carte course + estomac vide |
-| 6 | Sur 24 heures, le bilan reste exactement le même. | 9 |  |
-| 7 | Fais-le si tu aimes ça, sinon zappe tranquille. | 8 | → case 9 |
+| 5 | Numéro 9 : les thés détox. | 5 | carte thé détox |
+| 6 | Ton foie fait le travail, gratuitement, tous les jours. | 9 |  |
+| 7 | Tu perds juste de l'eau, pas du gras. | 8 | → case 9 |
 | 8 | Numéro 8 : zéro glucide le soir. | 6 | carte assiette + lune |
 | 9 | Ton corps ne stocke pas plus après 18h, c'est le total de ta journée qui compte. | 16 | → case 8 |
 | 10 | Si tu mises sur un de ces trois, tu perds ton temps et ton énergie, mais la suite va tout changer. | 15+6 | relance |
 | 11 | Numéro 7 : les pics d'insuline. | 5 | carte courbe d'insuline |
 | 12 | Oui, l'insuline freine le déstockage du gras, mais elle redescend après chaque repas, ce qui compte c'est surtout ta sensibilité. | 20 | → case 7 |
-| 13 | Numéro 6 : fibres et légumes. | 5 | carte légumes |
-| 14 | Elles calment la faim, ralentissent la digestion et lissent bien ta glycémie, mais seules elles ne te feront pas perdre un seul kilo. | 23 | → case 6 |
+| 13 | Numéro 6 : cardio à jeun. | 5 | carte course + soleil levant |
+| 14 | Le matin à jeun, ton insuline est basse, ton corps puise plus dans ses réserves de gras, ça t'aide à rester en déficit. | 23 | → case 6 |
 | 15 | Avant le top 5, petite parenthèse : si tu apprends quelque chose ici, enregistre la vidéo maintenant et abonne-toi au compte pour avoir la suite, chaque semaine je sors un nouveau classement complet et je te donne tout gratuitement, alors reste dans le coin. | 24+19 | CTA milieu |
 | 16 | Numéro 5 : dormir 7 heures minimum. | 6 | carte lit / lune |
 | 17 | Une seule nuit courte et ta faim grimpe, tes envies de sucre explosent et ton corps gère moins bien l'insuline le lendemain. | 22 | → case 5 |
