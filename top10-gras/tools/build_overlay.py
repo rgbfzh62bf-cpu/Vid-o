@@ -13,9 +13,18 @@ SPAN={}
 for p in P:
     g=re.match(r'p\d+[a-z]?',p['id']).group(0); s,e=SPAN.get(g,(1e9,0)); SPAN[g]=(min(s,p['start']),max(e,p['end']))
 WW=[w for s in T for w in s['w'] if w[2].strip()]
+import os,wave,numpy as np
+GW=json.load(open(B+'raw/gw.json')) if os.path.exists(B+'raw/gw.json') else {}
+_w=wave.open(B+'raw/a_all16.wav'); _a=np.frombuffer(_w.readframes(_w.getnframes()),np.int16).astype(np.float32)/32768
+_e=20*np.log10(np.sqrt(np.convolve(_a**2,np.ones(160)/160,'same')[::160])+1e-9); _th=np.percentile(_e,10)+8
+def onset(t):   # début réel du son du mot (énergie), à ±0,1/0,25 s des temps whisper
+    for i in range(max(3,int((t-0.1)*100)),int((t+0.25)*100)):
+        if i<len(_e) and _e[i]>=_th and (_e[i-3:i]<_th).all(): return i/100
+    return t
 W=[]
 for g,(gs,ge) in SPAN.items():
     said=SAID[g].split(); ws=[w for w in WW if gs-0.05<=(w[0]+w[1])/2<=ge+0.05]
+    if g in GW: ws=[[gs+w[0],gs+w[1],w[2]] for w in GW[g]['cut']]   # transcription courte du groupe monté : temps précis
     if not ws:
         print('vide',g); ws=[[gs,ge,'']]
     import difflib,unicodedata
@@ -34,12 +43,26 @@ for i in range(len(W)-1,0,-1):
     if W[i-1][2]=='Numéro' and re.fullmatch(r'\d+\.?,?',W[i][2]): W[i-1][1]=W[i][1]; W[i-1][2]='N°'+W[i][2].rstrip('.'); del W[i]
 W.sort(key=lambda x:x[0])
 W=[[a/SP,b/SP,t] for a,b,t in W]
-G=[];cur=[]
+# sous-titres : phrase (jusqu'à la ponctuation) coupée en blocs ≤20 car., le moins de blocs possible, équilibrés (pas de mot orphelin)
+PH=[];cur=[]
 for w in W:
-    if cur and (len(' '.join(x[2] for x in cur+[w]))>18 or len(cur)>=4): G.append(cur); cur=[]
     cur.append(w)
-    if w[2][-1] in '.,!?:': G.append(cur); cur=[]
-if cur: G.append(cur)
+    if w[2][-1] in '.,!?:': PH.append(cur); cur=[]
+if cur: PH.append(cur)
+def split(ph):
+    n=len(ph); L=lambda i,j:len(' '.join(x[2] for x in ph[i:j]))
+    best={n:(0,0,None)}
+    for i in range(n-1,-1,-1):
+        c=[]
+        for j in range(i+1,n+1):
+            if j>i+1 and (L(i,j)>20 or j-i>4): break
+            k,m,_=best[j]; c.append((k+1,max(m,L(i,j)),j))
+        best[i]=min(c)
+    out=[];i=0
+    while i<n: j=best[i][2]; out.append(ph[i:j]); i=j
+    return out
+G=[g for ph in PH for g in split(ph)]
+for g in G: g[0][0]=onset(g[0][0]*SP)/SP
 caps=[]
 for i,g in enumerate(G):
     s=g[0][0]; e=G[i+1][0][0] if i+1<len(G) else D
