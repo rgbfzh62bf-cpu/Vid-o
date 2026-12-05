@@ -17,9 +17,9 @@ def s2u(t):  # temps rush -> temps monté
     for p in P:
         if t<=p['src_out']: return p['start']+max(0,t-p['src_in'])
     return P[-1]['end']
-def u2s(u):
+def u2s(u):   # frontière exacte : appartient au plan qui commence
     for p in P:
-        if u<p['end']+1e-6: return p['src_in']+max(0,u-p['start'])
+        if u<p['end']-1e-6: return p['src_in']+max(0,u-p['start'])
     return P[-1]['src_out']
 SPAN={}
 for p in P:
@@ -59,12 +59,12 @@ for g,(gs,ge) in SPAN.items():
             L=sum(len(said[j])+1 for j in range(j1,j2)) or 1; c=0
             for j in range(j1,j2): tm[j]=(s0+(e0-s0)*c/L,s0+(e0-s0)*(c+len(said[j]))/L); c+=len(said[j])+1
     tm[0]=(vonset(tm[0][0]),tm[0][1])   # 1er mot de phrase : whisper le colle au début du clip -> vrai début du son
-    W+=[[a,b,t] for (a,b),t in zip(tm,said)]
+    W+=[[a,b,t,j==0] for j,((a,b),t) in enumerate(zip(tm,said))]   # j==0 : 1er mot de phrase (déjà calé sur la voix)
 for i in range(len(W)-1,0,-1):
     if W[i-1][2]=='Numéro' and re.fullmatch(r'\d+\.?,?',W[i][2]): W[i-1][1]=W[i][1]; W[i-1][2]='N°'+W[i][2].rstrip('.'); del W[i]
 for i in range(1,len(W)):   # ordre du texte dit conservé, temps croissants
     if W[i][0]<=W[i-1][0]: W[i][0]=W[i-1][0]+0.02
-WU=[[onset(a),b,t] for a,b,t in W]
+WU=[[a if f else onset(a),b,t] for a,b,t,f in W]
 W=[[F(a),F(b),t] for a,b,t in WU]
 # sous-titres : phrase (jusqu'à la ponctuation) coupée en blocs ≤20 car., le moins de blocs possible, équilibrés (pas de mot orphelin)
 PH=[];cur=[]

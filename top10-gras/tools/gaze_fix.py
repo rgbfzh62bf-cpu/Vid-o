@@ -48,7 +48,15 @@ for k,p in enumerate(P):
     if en is not None and en<p['src_out']-0.02:
         if lvl(en,p['src_out'])<6: log.append((p['id'],'fin coupée',round(p['src_out']-en,2))); p['src_out']=p['vout']=max(en,p['src_in'])
         else: p['vout']=max(en,p['vin']); log.append((p['id'],'fin image',round(p['src_out']-en,2)))
-P=[p for p in P if p['src_out']-p['src_in']>=0.08 or log.append((p['id'],'supprimé',0))]
+P=[p for p in P if (p['src_out']-p['src_in']>=0.08 and lvl(p['src_in'],p['src_out'])>=15) or log.append((p['id'],'supprimé (court ou sans voix)',round(lvl(p['src_in'],p['src_out']),1)))]   # zéro blanc
+# zéro blanc : silence de tête > 0,06 s et de queue > 0,12 s rognés (seuil bruit+8 dB : garde s/f)
+for p in P:
+    x=db[int(p['src_in']*100):int(p['src_out']*100)]
+    hs=next((i for i,v in enumerate(x) if v>=th+4),len(x))/100; ts=next((i for i,v in enumerate(x[::-1]) if v>=th+4),len(x))/100
+    if hs>0.06:
+        d=hs-0.06; p['src_in']=round(p['src_in']+d,3); p['vin']=max(p['vin'],p['src_in']); log.append((p['id'],'silence tête',round(d,2)))
+    if ts>0.12:
+        d=ts-0.12; p['src_out']=round(p['src_out']-d,3); p['vout']=min(p['vout'],p['src_out']); log.append((p['id'],'silence queue',round(d,2)))
 # image manquante : prise sur le voisin (pré/post-roll regard caméra), sinon décalage dans le plan
 for i,p in enumerate(P):
     ds=p['vin']-p['src_in']; de=p['src_out']-p['vout']
