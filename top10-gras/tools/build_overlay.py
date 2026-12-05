@@ -29,9 +29,16 @@ import os,wave,numpy as np
 WS=json.load(open(B+'raw/words_src.json'))   # mots horodatés (temps rush), transcription courte par phrase
 _w=wave.open(B+'raw/a.wav'); _a=np.frombuffer(_w.readframes(_w.getnframes()),np.int16).astype(np.float32)/32768
 _e=20*np.log10(np.sqrt(np.convolve(_a**2,np.ones(160)/160,'same')[::160])+1e-9); _th=np.percentile(_e,10)+8
-def onset(u):   # début réel du son du mot (énergie du rush), à -0,1/+0,25 s des temps whisper
+def vonset(u):   # début de phrase : 1re image de VOIX franche (pas le souffle), puis on recule jusqu'au début de l'attaque
     t=u2s(u)
-    for i in range(int((t-0.1)*100),int((t+0.25)*100)):
+    for i in range(int((t-0.05)*100),int((t+0.6)*100)):
+        if _e[i]>=_th+17:
+            while _e[i-1]>=_th+6: i-=1
+            return u+(i/100-t)
+    return u
+def onset(u,hi=0.25):   # début réel du son du mot (énergie du rush), à -0,1/+0,25 s des temps whisper
+    t=u2s(u)
+    for i in range(int((t-0.1)*100),int((t+hi)*100)):
         if _e[i]>=_th and (_e[i-3:i]<_th).all(): return u+(i/100-t)
     return u
 W=[]
@@ -51,10 +58,12 @@ for g,(gs,ge) in SPAN.items():
             s0=ws[i1][0] if i1<len(ws) else ws[-1][1]; e0=ws[i2-1][1] if i2>i1 else s0
             L=sum(len(said[j])+1 for j in range(j1,j2)) or 1; c=0
             for j in range(j1,j2): tm[j]=(s0+(e0-s0)*c/L,s0+(e0-s0)*(c+len(said[j]))/L); c+=len(said[j])+1
+    tm[0]=(vonset(tm[0][0]),tm[0][1])   # 1er mot de phrase : whisper le colle au début du clip -> vrai début du son
     W+=[[a,b,t] for (a,b),t in zip(tm,said)]
 for i in range(len(W)-1,0,-1):
     if W[i-1][2]=='Numéro' and re.fullmatch(r'\d+\.?,?',W[i][2]): W[i-1][1]=W[i][1]; W[i-1][2]='N°'+W[i][2].rstrip('.'); del W[i]
-W.sort(key=lambda x:x[0])
+for i in range(1,len(W)):   # ordre du texte dit conservé, temps croissants
+    if W[i][0]<=W[i-1][0]: W[i][0]=W[i-1][0]+0.02
 WU=[[onset(a),b,t] for a,b,t in W]
 W=[[F(a),F(b),t] for a,b,t in WU]
 # sous-titres : phrase (jusqu'à la ponctuation) coupée en blocs ≤20 car., le moins de blocs possible, équilibrés (pas de mot orphelin)
@@ -69,7 +78,7 @@ def split(ph):
     for i in range(n-1,-1,-1):
         c=[]
         for j in range(i+1,n+1):
-            if j>i+1 and (L(i,j)>20 or j-i>4): break
+            if j>i+1 and (L(i,j)>22 or j-i>4): break
             k,m,_=best[j]; c.append((k+1,m+L(i,j)**2,j))   # moins de blocs, puis blocs les plus égaux
         best[i]=min(c)
     out=[];i=0
