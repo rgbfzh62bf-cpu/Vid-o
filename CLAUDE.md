@@ -20,6 +20,12 @@ New skill needed? Use `find-skills`.
 - « Top 10 du pire au meilleur » : `formats/top-10/DA.md`.
 - Vidéo de réf déposée dans le Drive (« reprends les critères de viralité ») : suivre `formats/copier-reference/REGLE.md` (analyse → DA → script réadapté + guide tournage → montage → côte à côte réf | user).
 
+## Règles montage (TOUJOURS, toute vidéo face cam)
+- Zéro blanc : couper toute pause > 0,12 s (entre ET dans les phrases), marges 0,03/0,05 s.
+- Zéro regard hors caméra : mesurer le regard image par image (mediapipe face landmarker, `top10-gras/tools/gaze_rush.py` : hors caméra = tête tournée > 17° ou iris décalé, ratio < 0,45 ; tête un peu tournée mais yeux caméra = OK). Vérifier à l'œil quelques images.
+- Regard ailleurs en bord de plan : retirer l'IMAGE seulement (L/J-cut, `tools/vplan.py`), le son garde tous les mots ; combler avec l'image du plan voisin ou d'un silence face caméra proche. Jamais de mot coupé, jamais d'image figée.
+- Prendre une autre prise si le regard part au milieu d'une phrase.
+
 ## Token rules
 - Reuse registry blocks over custom code.
 - Read only needed file parts. No full-file dumps in chat.
