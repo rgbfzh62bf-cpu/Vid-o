@@ -1,0 +1,9 @@
+# Règle « Copier une vidéo de référence » (user, 05/12/2026)
+Déclencheur : user dépose une vidéo de réf dans le Drive et demande de « reprendre les critères de viralité ».
+
+1. Télécharger la réf (Drive) → `raw/` (ignoré git). Planches 1 i/s + transcription mots (faster-whisper) + détection des coupes.
+2. Relever À L'IDENTIQUE : titre (texte, police, place), sous-titres (style, nb de mots/écran, position), images/illustrations (type, place, animation), format (ratio, cadrage, fond, tenue, gestuelle), rythme des rushs (coupe tous les combien), structure (hook, ordre, CTA milieu/fin).
+3. Écrire `formats/<format>/DA.md` (DA figée, réutilisable).
+4. Réadapter le script À LA MANIÈRE DU USER (coach force athlé, tutoiement, @alexisblq_coaching) : même structure, même nb de mots par phrase, JAMAIS une phrase copiée. Ajouter un guide de tournage (cadrage, fond, tenue, pauses 2 s, regard caméra).
+5. Au retour du rush : monter avec la même DA, puis rendu CÔTE À CÔTE réf | version user (`formats/top-10/side_by_side.sh`) pour comparer, corriger les écarts, livrer la meilleure version.
+6. Règles montage existantes toujours valables : couper tous les blancs, jamais de regard hors caméra gardé, jamais de mot répété, jamais d'image figée.

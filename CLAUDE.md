@@ -17,6 +17,8 @@ New skill needed? Use `find-skills`.
 
 ## Formats sauvegardés
 - « Ne jamais faire / Plutôt faire » : lire `formats/ne-jamais-faire/DA.md` et partir de `formats/ne-jamais-faire/template/`. DA identique, seuls texte et temps changent.
+- « Top 10 du pire au meilleur » : `formats/top-10/DA.md`.
+- Vidéo de réf déposée dans le Drive (« reprends les critères de viralité ») : suivre `formats/copier-reference/REGLE.md` (analyse → DA → script réadapté + guide tournage → montage → côte à côte réf | user).
 
 ## Token rules
 - Reuse registry blocks over custom code.
