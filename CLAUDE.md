@@ -19,6 +19,7 @@ New skill needed? Use `find-skills`.
 
 ## Formats sauvegardés
 - « Ne jamais faire / Plutôt faire » : lire `formats/ne-jamais-faire/DA.md` et partir de `formats/ne-jamais-faire/template/`. DA identique, seuls texte et temps changent.
+- « Bonhomme dessiné » (perso dessiné = user, 3 exos, CTA abonnement) : lire `formats/bonhomme-dessine/DA.md` et partir de `formats/bonhomme-dessine/template/`. DA identique ; script, dessins d'exos et scènes changent.
 
 ## Token rules
 - Reuse registry blocks over custom code.
