@@ -16,7 +16,7 @@ def E(line,key,n=1):
         if x['line']==line and norm(x['w']).startswith(k):
             c+=1
             if c==n: return x['e']
-END=round(W[-1]['e']+0.9,3)
+END=round(W[-1]['e']+1.7,3)
 import subprocess
 VD=round(float(subprocess.run(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0','hf/assets/'+VOICE],capture_output=True,text=True).stdout),3)
 END=max(END,VD)
@@ -98,10 +98,10 @@ S=[]  # (start) list to compute ends
 def sc(*k): return T(*k)
 A={}
 A['l1']=0; A['vs']=sc(1,'des'); A['abs']=sc(1,'zappent'); A['zoom']=sc(1,'ces'); A['trash']=sc(1,'enorme')
-A['potato']=sc(2,'pourtant'); A['front']=sc(3,'si'); A['side']=sc(3,'il'); A['zones']=sc(4,'les')
+A['potato']=sc(2,'votre'); A['front']=sc(3,'si'); A['side']=sc(3,'il'); A['zones']=sc(4,'les')
 A['hand']=sc(5,'pour'); A['t1']=sc(6,'un'); A['plank']=sc(7,'oubliez'); A['t2']=sc(10,'deux')
 A['scap']=sc(11,'parfait'); A['push']=sc(12,'en'); A['disco']=sc(13,'daccord'); A['t3']=sc(14,'trois')
-A['hang']=sc(14,'accroche'); A['best']=sc(16,'des'); A['abo']=sc(17,'abonnez'); A['bonus']=sc(17,'lexercice'); A['seance']=sc(17,'la'); A['yt']=sc(17,'je')
+A['hang']=sc(14,'corps'); A['best']=sc(16,'des'); A['abo']=sc(17,'abonnez'); A['bonus']=sc(17,'lexercice'); A['seance']=sc(17,'la'); A['yt']=sc(17,'je')
 order=sorted(A.items(),key=lambda kv:kv[1]); nxt={k:(order[i+1][1] if i+1<len(order) else END) for i,(k,v) in enumerate(order)}
 def R(k): return A[k],nxt[k]
 # 1 — 90%
@@ -123,11 +123,11 @@ c=circ('04_front_red_obliques',s,e,540,700,420,50,78,2.6,4); TW.append(f'tl.from
 xmark(T(1,'erreur'),e,700,880,150)
 # 2 patate
 s,e=R('potato'); bg(s,e,'#000'); img('02_potato',s,e,540,560,640,2,'pop')
-text('POMME DE TERRE',T(2,'pomme'),e,330,120,5,'pop',color='#fff',italic=True)
+text('POMME DE TERRE',s+0.15,e,330,120,5,'pop',color='#fff',italic=True)
 text('TOUTE MOLLE',T(2,'toute'),e,1330,120,5,'pop',color='#fff',italic=True)
 # 3 face + ABDOS
 s,e=R('front'); bg(s,e,'#fff'); img('03_front_hands_head',s,e,540,-60,1650,2,'zoomout')
-chevrons(T(3,'serree'),e,1420,'#2ecc40'); text('ABDOS',T(3,'abdos'),e,150,190)
+chevrons(T(3,'serree'),e,1420,'#2ecc40'); text('ABDOS',T(3,'abdos'),e,1580,150,color='#fff')
 s,e=R('side'); bg(s,e,'#fff'); img('06_torso_side',s,e,600,560,1300,2,'up',extra="-webkit-mask-image:linear-gradient(#0000 0,#000 22%)")
 text('3',T(3,'trois'),e,90,300,5,'pop'); text('ZONES',T(3,'zones'),e,420,130); glow(T(3,'zones'),e,720,1350,300,500)
 # 4 trois zones
@@ -153,7 +153,7 @@ for k in range(secs):
     t0=s+k; t1=min(s+k+1,calez)
     if t1>t0: clip(f'<div class="t" style="font-family:DSEG7;font-size:200px;font-weight:700;letter-spacing:0">00:{k:02d}</div>',t0,t1,5,"left:0;width:1080px;top:300px;text-align:center;")
 text('CALEZ-VOUS',calez,au,380,130,grey=calez+1.2)
-dash(T(8,'pieds'),lai,120,1120,520,980); tri(lai,pou,620,1240,110,'down'); tri(pou,au,620,1240,110,'up',"#888"); glow(T(8,'serrant'),au,560,970,380,240)
+dash(T(8,'pieds'),lai,120,1120,520,980); tri(lai,pou,640,930,110,'down'); tri(pou,au,640,930,110,'up',"#888"); glow(T(8,'serrant'),au,560,970,380,240)
 circ('10_regret',au,e,420,640,520,50,40,1.3,5)
 img('obj_fire',bru,e,540,600,800,2,'pop')
 for k,(cx,cy) in enumerate(((150,250),(900,330),(170,1450),(880,1500),(540,1650))):
@@ -172,10 +172,11 @@ tri(la,rp,540,330,140,'down'); circ('01_hang_back',T(12,'omoplates'),rp,540,240,
 tri(rp,e,540,330,140,'up'); text('REPOUSSEZ',rp,e,1300,140); circ('06_torso_side',T(12,'arrondir'),e,540,200,330,55,30,2.2)
 # 13 disco
 s,e=R('disco'); bg(s,e,'#fff'); img('obj_disco',s,e,540,0,520,3,'down')
-for k in range(int((e-s)/0.35)+1):
-    t0=s+k*0.35; t1=min(t0+0.35,e)
+ma=T(13,'mais')
+for k in range(int((ma-s)/0.35)+1):
+    t0=s+k*0.35; t1=min(t0+0.35,ma)
     if t1>t0: clip(f'<img src="assets/cut/{"11_pushup_top" if k%2==0 else "12_pushup_scap"}.png" style="width:760px">',t0,t1,2,"left:160px;top:700px;")
-img('perso_ref',T(13,'mais'),e,820,900,760,6,'right')
+img('perso_ref',ma,e,540,640,900,6,'right')
 # 14 #3
 s,e=R('t3'); bg(s,e,'#fff'); text('#3',s,e,650,230,5,'pop'); text('RELEVÉS DE GENOUX',min(s+0.2,e-0.35),e,920,85); text('OBLIQUES',min(s+0.4,e-0.2),e,1020,85)
 # hang
@@ -187,26 +188,26 @@ img(H,lr,ch,540,180,1000,2,None)
 img(H,ch,cf,540,180,1000,2,None,extra=RO.format(9)); arrow(ch,cf,180,1250,flip=True); glow(ch,cf,380,900,260,420)
 img(H,cf,e,540,180,1000,2,None)
 # 16 meilleur
-s,e=R('best'); bg(s,e,'#fff'); img('01_hang_back',s,e,540,180,1000,2,None)
+s,e=R('best'); bg(s,e,'#fff'); img('01_hang_back',s,e,540,330,900,2,None)
 text('RIEN NE BAT',T(16,'rien'),e,120,150,grey=T(16,'rien')+1.4)
 ob=T(16,'obliques'); de=T(16,'dentel')
-dash(ob,e,600,950,850,1450); circ('04_front_red_obliques',ob,e,850,1500,330,72,72,2.6)
-dash(de,e,480,650,230,350); circ('05_front_red_serratus',de,e,230,300,330,72,42,2.6)
+dash(ob,e,690,930,850,1450); circ('04_front_red_obliques',ob,e,850,1500,330,72,72,2.6)
+dash(de,e,486,753,330,800); circ('05_front_red_serratus',de,e,190,880,330,72,42,2.6)
 # 17 bonus / séance / youtube
 s,e=R('bonus'); bg(s,e,'#fff'); circ('bonus_sil',s,e,540,800,460,50,50,1.0,q=True); text('BONUS',T(17,'bonus'),e,1080,120)
 s,e=R('seance'); bg(s,e,'#fff'); circ('bonus_sil',s,e,540,1500,400,50,50,1.0,a=None,q=True); text('SÉANCE',s,e,180,170)
 for k,(src,x) in enumerate((('08_plank_up',250),('11_pushup_top',540),('01_hang_back',830))):
-    t0=min(T(17,'complete')+0.2*k,e-0.25); img(src,t0,e,x,60,330,4)
-    i=clip(f'<div class="num">{k+1}</div>',t0,e,6,f"left:{x-55}px;top:440px;"); anim(i,t0,'pop')
+    t0=min(s+0.15+0.18*k,e-0.5); img(src,t0,e,x,470,330,4)
+    i=clip(f'<div class="num">{k+1}</div>',t0,e,6,f"left:{x-55}px;top:930px;"); anim(i,t0,'pop')
 def subbtn(start,end,x,y,z=8,size=70):
     i=clip(f'<div class="sub" style="font-size:{size}px">S\'ABONNER</div>',start,end,z,f"left:0;width:1080px;top:{y}px;text-align:center;"); anim(i,start,'pop'); return i
 s,e=R('abo'); bg(s,e,'#fff'); img('perso_ref',s,e,540,520,1100,3,'up'); subbtn(s+0.15,e,540,260,8,90)
 s,e=R('yt'); bg(s,e,'#fff')
-th=''.join(f'<div style="width:150px;height:150px;background:#eee url(assets/cut/{n}.png) 50% {y}%/{z}% auto no-repeat"></div>' for n,y,z in (('08_plank_up',60,170),('11_pushup_top',50,160),('01_hang_back',30,150),('04_front_red_obliques',60,190),('02_potato',40,140),('06_torso_side',50,160)))
+th=''.join(f'<div style="width:190px;height:190px;background:#eee url(assets/cut/{n}.png) 50% {y}%/{z}% auto no-repeat"></div>' for n,y,z in (('08_plank_up',60,170),('11_pushup_top',50,160),('01_hang_back',30,150),('04_front_red_obliques',60,190),('02_potato',40,140),('06_torso_side',50,160),('09_plank_down',60,170),('12_pushup_scap',50,160),('03_front_hands_head',30,150),('05_front_red_serratus',40,190),('perso_ref',20,150),('10_regret',50,130)))
 ph=f'''<div class="phone"><div class="scr"><div style="display:flex;align-items:center;gap:28px;padding:40px 30px 20px">
 <div style="width:170px;height:170px;border-radius:50%;border:5px solid #e01b24;background:#ddd url(assets/cut/perso_ref.png) 50% 4%/260% auto no-repeat"></div>
 <div style="font:800 34px Montserrat;color:#111">@alexis_blqcoaching</div></div>
-<div style="display:grid;grid-template-columns:repeat(3,150px);gap:6px;justify-content:center;margin-top:150px">{th}</div></div></div>'''
+<div style="display:grid;grid-template-columns:repeat(3,190px);gap:6px;justify-content:center;margin-top:130px">{th}</div></div></div>'''
 i=clip(ph,s,e,4,"left:220px;top:560px;"); anim(i,s,'up',0.4)
 text('PLUS DE CONSEILS',T(17,'plein'),e,150,92,5,'type')
 b=subbtn(T(17,'compte')-0.2,e,540,860,8,62); TW.append(f'tl.to("#{b}i",{{scale:0.88,yoyo:true,repeat:1,duration:0.12}},{T(17,"compte")+0.25});')
@@ -230,7 +231,7 @@ html,body{{width:1080px;height:1920px;overflow:hidden;background:#fff}}
 </style></head><body>
 <div id="root" data-composition-id="main" data-start="0" data-duration="{END}" data-width="1080" data-height="1920" data-fps="30" data-layout-allow-overlap data-layout-allow-overflow>
 <audio id="voix" class="clip" data-start="0" data-duration="{VD}" data-track-index="90" src="assets/{VOICE}"></audio>
-<audio id="musique" class="clip" data-start="0" data-duration="{END}" data-track-index="91" data-volume="0.12" data-fade-out="1" src="assets/music/beat.mp3"></audio>
+<audio id="musique" class="clip" data-start="0" data-duration="{END}" data-track-index="91" data-volume="0.12" data-fade-out="1" src="assets/music/beat_loop.mp3"></audio>
 {chr(10).join(AU)}
 {chr(10).join(EL)}
 </div>

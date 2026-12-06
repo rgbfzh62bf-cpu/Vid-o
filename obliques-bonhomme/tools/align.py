@@ -9,12 +9,26 @@ lines=[l.strip() for l in open(scr,encoding='utf8') if l.strip()]
 S=[(li,w) for li,l in enumerate(lines) for w in l.split()]
 a=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',wav,'-ac','1','-ar','16000','-f','s16le','-'],capture_output=True).stdout,np.int16).astype(np.float32)/32768
 m=WhisperModel('small',compute_type='int8')
-segs,_=m.transcribe(a,language='fr',word_timestamps=True,initial_prompt=' '.join(lines)[:800])
+segs,_=m.transcribe(a,language='fr',word_timestamps=True)
 W=[(w.word.strip(),w.start,w.end) for s in segs for w in s.words]
-A=[norm(w) for _,w in S]; B=[norm(w[0]) for w in W]
+# alignement caractère par caractère (robuste aux mots coupés / mal transcrits)
+ca,ia=[],[]
+for k,(_,w) in enumerate(S):
+    for c in norm(w): ca.append(c); ia.append(k)
+cb,ib,fb=[],[],[]
+for k,(w,_,_) in enumerate(W):
+    n=norm(w)
+    for j,c in enumerate(n): cb.append(c); ib.append(k); fb.append((j,len(n)))
+def tt(bi,end=False):
+    k=ib[bi]; j,n=fb[bi]; s,e=W[k][1],W[k][2]
+    return s+(e-s)*((j+1 if end else j)/max(n,1))
+first={};last={};cnt={}
+for blk in difflib.SequenceMatcher(None,''.join(ca),''.join(cb),autojunk=False).get_matching_blocks():
+    for q in range(blk.size):
+        k=ia[blk.a+q]; first.setdefault(k,tt(blk.b+q)); last[k]=tt(blk.b+q,True); cnt[k]=cnt.get(k,0)+1
 t=[None]*len(S)
-for blk in difflib.SequenceMatcher(None,A,B,autojunk=False).get_matching_blocks():
-    for k in range(blk.size): t[blk.a+k]=(W[blk.b+k][1],W[blk.b+k][2])
+for k in first:
+    if cnt[k]>=max(1,len(norm(S[k][1]))//2): t[k]=(first[k],last[k])
 # interpolate gaps
 known=[i for i,x in enumerate(t) if x]
 for i in range(len(t)):
