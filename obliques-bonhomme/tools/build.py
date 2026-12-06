@@ -104,17 +104,17 @@ A['hang']=sc(14,'accroche'); A['best']=sc(16,'des'); A['bonus']=sc(17,'lexercice
 order=sorted(A.items(),key=lambda kv:kv[1]); nxt={k:(order[i+1][1] if i+1<len(order) else END) for i,(k,v) in enumerate(order)}
 def R(k): return A[k],nxt[k]
 # 1 — 90%
-s,e=R('l1'); bg(s,e,'#fff'); img('01_hang_back',s,e,540,330,1000,2,None); text('90%',s+0.05,e,180,230,5,'pop',color='#8a8a8a')
+s,e=R('l1'); bg(s,e,'#fff'); h=img('01_hang_back',s,e,540,330,1000,2,None); TW.append(f'tl.to("#{h}i",{{opacity:0.3,duration:0.25}},{s+0.05});'); text('90%',s+0.05,e,300,300,5,'pop',color='#8a8a8a')
 # VS
 s,e=R('vs'); bg(s,e,'#fff')
 clip('<div style="width:1080px;height:1920px;background:#2b2b2b;clip-path:polygon(0 0,100% 0,100% 18%,0 82%)"><img src="assets/cut/obj_barbell.png" style="width:900px;margin:160px 0 0 40px"></div>',s,e,2,"left:0;top:0;")
 i=clip('<div class="t" style="font-size:330px;font-style:italic;background:linear-gradient(90deg,#fff,#111);-webkit-background-clip:text;color:transparent">VS</div>',s,e,5,"left:420px;top:1250px;"); anim(i,s+0.1,'right',0.3)
 # abdos rouges + flèches
-s,e=R('abs'); bg(s,e,'#fff'); img('04_front_red_obliques',s,e,540,120,1250,2,'zoomout'); chevrons(s+0.1,e,1150,'#111')
+s,e=R('abs'); bg(s,e,'#fff'); img('04_front_red_obliques',s,e,540,-60,1650,2,'zoomout'); chevrons(s+0.1,e,1420,'#111')
 # zoom cercle + flèches rouges
 s,e=R('zoom'); bg(s,e,'#fff')
 for x in (220,540,860): clip('<div style="width:120px;height:900px;background:linear-gradient(#fff0,#f0505088)"></div><svg width="200" height="120" style="margin-left:-40px"><polygon points="0,0 200,0 100,110" fill="#f05050aa"/></svg>',s,e,1,f"left:{x-60}px;top:250px;")
-circ('04_front_red_obliques',s,e,540,1120,720,50,78,2.6,4)
+circ('04_front_red_obliques',s,e,540,1150,860,50,78,2.6,4)
 # poubelle
 s,e=R('trash'); bg(s,e,'#fff'); img('03_front_hands_head',s,e,250,500,650,1,None,extra="opacity:.18"); img('obj_trash',s,e,540,900,600,3)
 label('<span style="color:#e01b24;font-size:80px;vertical-align:middle">✕</span> JAMAIS TRAVAILLÉS',s+0.2,e,190,1380,6)
@@ -125,8 +125,8 @@ s,e=R('potato'); bg(s,e,'#000'); img('02_potato',s,e,540,560,640,2,'pop')
 text('POMME DE TERRE',T(2,'pomme'),e,330,120,5,'pop',color='#fff',italic=True)
 text('TOUTE MOLLE',T(2,'toute'),e,1330,120,5,'pop',color='#fff',italic=True)
 # 3 face + ABDOS
-s,e=R('front'); bg(s,e,'#fff'); img('03_front_hands_head',s,e,540,260,1250,2,'zoomout')
-chevrons(T(3,'serree'),e,1330,'#2ecc40'); text('ABDOS',T(3,'abdos'),e,150,190)
+s,e=R('front'); bg(s,e,'#fff'); img('03_front_hands_head',s,e,540,-60,1650,2,'zoomout')
+chevrons(T(3,'serree'),e,1420,'#2ecc40'); text('ABDOS',T(3,'abdos'),e,150,190)
 s,e=R('side'); bg(s,e,'#fff'); img('06_torso_side',s,e,600,560,1300,2,'up',extra="-webkit-mask-image:linear-gradient(#0000 0,#000 22%)")
 text('3',T(3,'trois'),e,90,300,5,'pop'); text('ZONES',T(3,'zones'),e,420,130); glow(T(3,'zones'),e,720,1350,300,500)
 # 4 trois zones
@@ -135,22 +135,22 @@ circ('05_front_red_serratus',s,e,250,420,380,72,42,2.4); label('DENTELÉ ANTÉRI
 circ('04_front_red_obliques',T(4,'loblique'),e,830,900,380,75,72,2.4); label('OBLIQUE EXTERNE',T(4,'loblique')+0.1,e,110,870)
 circ('04_front_red_obliques',T(4,'linterne'),e,250,1380,380,28,72,2.4); label('OBLIQUE INTERNE',T(4,'linterne')+0.1,e,470,1350)
 # 5 main 3
-s,e=R('hand'); bg(s,e,'#fff'); img('07_hand_three',s,e,540,820,1100,2,'up')
+s,e=R('hand'); bg(s,e,'#fff'); img('07_hand_three',s,e,540,620,1500,2,'up')
 text('3',T(5,'trois'),e,90,300,5,'pop'); text('EXERCICES',T(5,'exercices'),e,410,140)
 # 6 titre #1
 s,e=R('t1'); bg(s,e,'#fff'); text('#1',s,e,650,230,5,'pop'); text('PLANCHE LATÉRALE',T(6,'planche'),e,920,80); text('AVEC DESCENTE',T(6,'avec'),e,1020,80)
 # 7-9 planche
 s,e=R('plank'); bg(s,e,'#fff')
 calez=T(8,'calez'); lai=T(8,'laissez'); pou=T(8,'poussez'); au=T(9,'au'); bru=T(9,'brule'); chg=T(9,'changer')
-img('08_plank_up',s,lai,540,700,1150,3,'left'); img('09_plank_down',lai,pou,540,700,1150,3,'fade')
-img('08_plank_up',pou,chg,540,700,1150,3,'fade'); img('08_plank_up',chg,e,540,700,1150,3,'fade',flip=True)
+img('08_plank_up',s,lai,540,520,1150,3,'left'); img('09_plank_down',lai,pou,540,520,1150,3,'fade')
+img('08_plank_up',pou,chg,540,520,1150,3,'fade'); img('08_plank_up',chg,e,540,520,1150,3,'fade',flip=True)
 secs=int(calez-s)+1
 for k in range(secs):
     t0=s+k; t1=min(s+k+1,calez)
-    if t1>t0: clip(f'<div class="t" style="font-family:\'Space Mono\',monospace;font-size:230px;font-weight:700;letter-spacing:-8px">00:{k:02d}</div>',t0,t1,5,"left:0;width:1080px;top:300px;text-align:center;")
+    if t1>t0: clip(f'<div class="t" style="font-family:DSEG7;font-size:200px;font-weight:700;letter-spacing:0">00:{k:02d}</div>',t0,t1,5,"left:0;width:1080px;top:300px;text-align:center;")
 text('CALEZ-VOUS',calez,au,380,130,grey=calez+1.2)
-dash(T(8,'pieds'),lai,120,1300,520,1160); tri(lai,pou,620,1420,110,'down'); tri(pou,au,620,1420,110,'up',"#888"); glow(T(8,'serrant'),au,560,1150,380,240)
-circ('10_regret',au,e,300,420,430,50,40,1.3,5)
+dash(T(8,'pieds'),lai,120,1120,520,980); tri(lai,pou,620,1240,110,'down'); tri(pou,au,620,1240,110,'up',"#888"); glow(T(8,'serrant'),au,560,970,380,240)
+circ('10_regret',au,e,420,640,520,50,40,1.3,5)
 img('obj_fire',bru,e,540,600,800,2,'pop')
 for k,(cx,cy) in enumerate(((150,250),(900,330),(170,1450),(880,1500),(540,1650))):
     circ('10_regret',bru+0.08*k,e,cx,cy,300,50,40,1.3,5)
@@ -191,8 +191,8 @@ dash(de,e,480,650,230,350); circ('05_front_red_serratus',de,e,230,300,330,72,42,
 s,e=R('bonus'); bg(s,e,'#fff'); circ('bonus_sil',s,e,540,800,460,50,50,1.0); text('BONUS',T(17,'bonus'),e,1080,120)
 s,e=R('seance'); bg(s,e,'#fff'); circ('bonus_sil',s,e,540,1500,400,50,50,1.0,a=None); text('SÉANCE',s,e,180,170)
 for k,(src,x) in enumerate((('08_plank_up',250),('11_pushup_top',540),('14_hang_front',830))):
-    t0=T(17,'complete')+0.25*k; img(src,t0,e,x,520,330,4)
-    i=clip(f'<div class="num">{k+1}</div>',t0,e,6,f"left:{x-55}px;top:900px;"); anim(i,t0,'pop')
+    t0=T(17,'complete')+0.25*k; img(src,t0,e,x,60,330,4)
+    i=clip(f'<div class="num">{k+1}</div>',t0,e,6,f"left:{x-55}px;top:440px;"); anim(i,t0,'pop')
 s,e=R('yt'); bg(s,e,'#fff'); ytlogo(s,e,540,250); img('19_phone',T(17,'video'),e,540,700,1150,4,'up')
 text('LIEN EN BIO',T(17,'lien'),e,520,110,5,'pop')
 
@@ -200,6 +200,7 @@ html=f'''<!doctype html>
 <html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=1080, height=1920">
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
 <style>
+@font-face{{font-family:DSEG7;src:url('assets/fonts/DSEG7Classic-Bold.woff2')}}
 *{{margin:0;padding:0;box-sizing:border-box}}
 html,body{{width:1080px;height:1920px;overflow:hidden;background:#fff}}
 #root{{position:relative;width:1080px;height:1920px;overflow:hidden;background:#fff;font-family:'Montserrat',sans-serif}}
