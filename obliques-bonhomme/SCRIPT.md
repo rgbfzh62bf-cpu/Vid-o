@@ -18,4 +18,4 @@ Phrases réécrites, même nb de mots que la réf. Visuel prévu entre [].
 14. [3 / barre] Trois. Accroché à la barre, corps bien gainé, montez les genoux en diagonale, puis laissez-les redescendre sans élan.
 15. Changez de côté chaque fois.
 16. [flèche] Dès la première série, vous sentirez que rien ne bat ce mouvement pour travailler vos obliques et vos dentelés en même temps.
-17. [SÉANCE + BONUS] L'exercice bonus et la séance complète avec les trois mouvements, je vous les montre en détail dans ma vidéo YouTube, lien dans ma bio.
+17. [S'ABONNER + BONUS + SÉANCE + téléphone profil] Abonnez-vous pour ne pas rater l'exercice bonus et la séance complète, et je continue à partager plein de conseils comme ceux-là sur mon compte.

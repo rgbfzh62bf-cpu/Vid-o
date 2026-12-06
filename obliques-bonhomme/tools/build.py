@@ -100,7 +100,7 @@ A['l1']=0; A['vs']=sc(1,'des'); A['abs']=sc(1,'zappent'); A['zoom']=sc(1,'ces');
 A['potato']=sc(2,'pourtant'); A['front']=sc(3,'si'); A['side']=sc(3,'il'); A['zones']=sc(4,'les')
 A['hand']=sc(5,'pour'); A['t1']=sc(6,'un'); A['plank']=sc(7,'oubliez'); A['t2']=sc(10,'deux')
 A['scap']=sc(11,'parfait'); A['push']=sc(12,'en'); A['disco']=sc(13,'daccord'); A['t3']=sc(14,'trois')
-A['hang']=sc(14,'accroche'); A['best']=sc(16,'des'); A['bonus']=sc(17,'lexercice'); A['seance']=sc(17,'la'); A['yt']=sc(17,'je')
+A['hang']=sc(14,'accroche'); A['best']=sc(16,'des'); A['abo']=sc(17,'abonnez'); A['bonus']=sc(17,'lexercice'); A['seance']=sc(17,'la'); A['yt']=sc(17,'je')
 order=sorted(A.items(),key=lambda kv:kv[1]); nxt={k:(order[i+1][1] if i+1<len(order) else END) for i,(k,v) in enumerate(order)}
 def R(k): return A[k],nxt[k]
 # 1 — 90%
@@ -191,10 +191,14 @@ dash(de,e,480,650,230,350); circ('05_front_red_serratus',de,e,230,300,330,72,42,
 s,e=R('bonus'); bg(s,e,'#fff'); circ('bonus_sil',s,e,540,800,460,50,50,1.0); text('BONUS',T(17,'bonus'),e,1080,120)
 s,e=R('seance'); bg(s,e,'#fff'); circ('bonus_sil',s,e,540,1500,400,50,50,1.0,a=None); text('SÉANCE',s,e,180,170)
 for k,(src,x) in enumerate((('08_plank_up',250),('11_pushup_top',540),('14_hang_front',830))):
-    t0=T(17,'complete')+0.25*k; img(src,t0,e,x,60,330,4)
+    t0=min(T(17,'complete')+0.2*k,e-0.25); img(src,t0,e,x,60,330,4)
     i=clip(f'<div class="num">{k+1}</div>',t0,e,6,f"left:{x-55}px;top:440px;"); anim(i,t0,'pop')
-s,e=R('yt'); bg(s,e,'#fff'); ytlogo(s,e,540,250); img('19_phone',T(17,'video'),e,540,700,1150,4,'up')
-text('LIEN EN BIO',T(17,'lien'),e,520,110,5,'pop')
+def subbtn(start,end,x,y,z=8,size=70):
+    i=clip(f'<div class="sub" style="font-size:{size}px">S\'ABONNER</div>',start,end,z,f"left:0;width:1080px;top:{y}px;text-align:center;"); anim(i,start,'pop'); return i
+s,e=R('abo'); bg(s,e,'#fff'); img('13_point',s,e,540,560,1250,3,'up'); subbtn(s+0.15,e,540,260,8,90)
+s,e=R('yt'); bg(s,e,'#fff'); img('19_phone',s,e,540,520,1250,4,'up')
+text('PLUS DE CONSEILS',T(17,'plein'),e,150,92,5,'type')
+b=subbtn(T(17,'compte')-0.2,e,540,330,8,90); TW.append(f'tl.to("#{b}i",{{scale:0.88,yoyo:true,repeat:1,duration:0.12}},{T(17,"compte")+0.25});')
 
 html=f'''<!doctype html>
 <html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=1080, height=1920">
@@ -209,6 +213,7 @@ html,body{{width:1080px;height:1920px;overflow:hidden;background:#fff}}
 .lab{{background:#fff;border:6px solid #111;box-shadow:9px 9px 0 #111;padding:16px 26px;font:900 52px 'Montserrat',sans-serif;white-space:nowrap}}
 .num{{width:110px;height:110px;border-radius:50%;border:7px solid #111;background:#fff;font:900 64px/96px 'Montserrat',sans-serif;text-align:center}}
 .in{{transform-origin:50% 50%}}
+.sub{{display:inline-block;background:#e01b24;color:#fff;font-family:'Montserrat';font-weight:900;padding:28px 70px;border-radius:999px;box-shadow:0 10px 0 #8f0f15}}
 </style></head><body>
 <div id="root" data-composition-id="main" data-start="0" data-duration="{END}" data-width="1080" data-height="1920" data-fps="30" data-layout-allow-overlap data-layout-allow-overflow>
 <audio id="voix" class="clip" data-start="0" data-duration="{VD}" data-track-index="90" src="assets/{VOICE}"></audio>
