@@ -29,7 +29,8 @@ New skill needed? Use `find-skills`.
 - Prendre une autre prise si le regard part au milieu d'une phrase.
 
 ## Légende Insta (TOUJOURS)
-- Format unique : 1 phrase d'accroche COURTE + 1 call to action COURT avec un MOT-CLÉ à commenter (ex. « Commente GRAS ») + hashtags performants (mix gros/moyens/niche, ~8-10). Rien d'autre.
+- Format unique : 1 phrase d'accroche COURTE + 1 call to action COURT avec un MOT-CLÉ à commenter (ex. « Commente GRAS si… ») + 5 hashtags MAX, toujours performants. Rien d'autre.
+- Le CTA ne promet jamais d'envoi (pas de plan, guide, programme : l'user n'envoie rien).
 
 ## Contrôle qualité (TOUJOURS, toute demande, pour toujours)
 - Avant d'envoyer quoi que ce soit : tout revérifier soi-même contre TOUTES les demandes de l'user (passées + actuelles). Un seul défaut = corriger, re-rendre, re-vérifier, en boucle jusqu'à nickel. Jamais envoyer « presque bon ».
