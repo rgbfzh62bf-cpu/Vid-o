@@ -58,10 +58,11 @@ def text(t,start,end,y,size=150,z=5,a='type',color="#0a0a0a",italic=False,x=540,
     anim(i,start,a,dur or (0.28 if a=='type' else 0.2))
     if grey: anim(i,grey,'grey')
     return i
-def circ(src,start,end,cx,cy,d,fx,fy,zoom,z=4,a='pop',red=False):
+def circ(src,start,end,cx,cy,d,fx,fy,zoom,z=4,a='pop',red=False,q=False):
     st=f"left:{cx-d/2}px;top:{cy-d/2}px;width:{d}px;height:{d}px;"
     bg=f"background:#fff url(assets/cut/{src}.png) no-repeat;background-size:{zoom*100}% auto;background-position:{fx}% {fy}%;"
-    i=clip(f'<div class="circ" style="width:{d}px;height:{d}px;{bg}"></div>',start,end,z,st)
+    qq=f'<div style="position:absolute;left:0;top:{d*0.27}px;width:{d}px;text-align:center;color:#fff;font:900 {int(d*0.38)}px Montserrat">?</div>' if q else ''
+    i=clip(f'<div class="circ" style="position:relative;width:{d}px;height:{d}px;{bg}">{qq}</div>',start,end,z,st)
     if a: anim(i,start,a)
     return i
 def label(t,start,end,x,y,z=6):
@@ -107,7 +108,7 @@ def R(k): return A[k],nxt[k]
 s,e=R('l1'); bg(s,e,'#fff'); h=img('01_hang_back',s,e,540,330,1000,2,None); TW.append(f'tl.to("#{h}i",{{opacity:0.3,duration:0.25}},{s+0.05});'); text('90%',s+0.05,e,300,300,5,'pop',color='#8a8a8a')
 # VS
 s,e=R('vs'); bg(s,e,'#fff')
-clip('<div style="width:1080px;height:1920px;background:#2b2b2b;clip-path:polygon(0 0,100% 0,100% 18%,0 82%)"><img src="assets/cut/obj_barbell.png" style="width:900px;margin:160px 0 0 40px"></div>',s,e,2,"left:0;top:0;")
+clip('<div style="width:1080px;height:1920px;background:#8a8a8a;clip-path:polygon(0 0,100% 0,100% 18%,0 82%)"><img src="assets/cut/obj_barbell.png" style="width:900px;margin:160px 0 0 40px"></div>',s,e,2,"left:0;top:0;")
 i=clip('<div class="t" style="font-size:330px;font-style:italic;background:linear-gradient(90deg,#fff,#111);-webkit-background-clip:text;color:transparent">VS</div>',s,e,5,"left:420px;top:1250px;"); anim(i,s+0.1,'right',0.3)
 # abdos rouges + flèches
 s,e=R('abs'); bg(s,e,'#fff'); img('04_front_red_obliques',s,e,540,-60,1650,2,'zoomout'); chevrons(s+0.1,e,1420,'#111')
@@ -135,8 +136,11 @@ circ('05_front_red_serratus',s,e,250,420,380,72,42,2.4); label('DENTELÉ ANTÉRI
 circ('04_front_red_obliques',T(4,'loblique'),e,830,900,380,75,72,2.4); label('OBLIQUE EXTERNE',T(4,'loblique')+0.1,e,110,870)
 circ('04_front_red_obliques',T(4,'linterne'),e,250,1380,380,28,72,2.4); label('OBLIQUE INTERNE',T(4,'linterne')+0.1,e,470,1350)
 # 5 main 3
-s,e=R('hand'); bg(s,e,'#fff'); img('07_hand_three',s,e,540,620,1500,2,'up')
-text('3',T(5,'trois'),e,90,300,5,'pop'); text('EXERCICES',T(5,'exercices'),e,410,140)
+s,e=R('hand'); bg(s,e,'#fff')
+text('3',s,e,90,300,5,'pop'); text('EXERCICES',T(5,'exercices'),e,410,140)
+for k,(src,cy,zx,zy,zm) in enumerate((('08_plank_up',800,50,60,1.25),('11_pushup_top',1180,50,55,1.3),('01_hang_back',1560,50,30,1.15))):
+    t0=min(s+0.15+0.2*k,e-0.2); circ(src,t0,e,540,cy,360,zx,zy,zm,4)
+    i=clip(f'<div class="num">{k+1}</div>',t0,e,6,f'left:{300 if k%2==0 else 670}px;top:{cy-55}px;'); anim(i,t0,'pop')
 # 6 titre #1
 s,e=R('t1'); bg(s,e,'#fff'); text('#1',s,e,650,230,5,'pop'); text('PLANCHE LATÉRALE',T(6,'planche'),e,920,80); text('AVEC DESCENTE',T(6,'avec'),e,1020,80)
 # 7-9 planche
@@ -159,7 +163,7 @@ s,e=R('t2'); bg(s,e,'#fff'); text('#2',s,e,650,230,5,'pop'); text("POMPES D'OMOP
 # 11 dentelés
 s,e=R('scap'); bg(s,e,'#fff'); label("POMPE D'OMOPLATES",s,e,250,180); img('11_pushup_top',s,e,540,300,560,2)
 text('=',s+0.3,e,820,200,5,'pop'); circ('05_front_red_serratus',s+0.5,e,540,1350,520,72,42,2.4)
-img('18_crossed_arms',T(11,'confond'),e,540,850,1150,7,'up')
+cf=T(11,'confond'); bg(cf,e,'#fff'); img('06_torso_side',cf,e,540,380,1250,7,'up'); xmark(cf+0.25,e,640,1000,420,8); label('CÔTES',cf+0.25,e,640,1300,8)
 # 12 pompe
 s,e=R('push'); bg(s,e,'#fff'); la=T(12,'laissez'); rp=T(12,'repoussez')
 img('11_pushup_top',s,la,540,500,900,2,'zoomout'); img('12_pushup_scap',la,rp,540,500,900,2,None); img('11_pushup_top',rp,e,540,500,900,2,None)
@@ -171,34 +175,41 @@ s,e=R('disco'); bg(s,e,'#fff'); img('obj_disco',s,e,540,0,520,3,'down')
 for k in range(int((e-s)/0.35)+1):
     t0=s+k*0.35; t1=min(t0+0.35,e)
     if t1>t0: clip(f'<img src="assets/cut/{"11_pushup_top" if k%2==0 else "12_pushup_scap"}.png" style="width:760px">',t0,t1,2,"left:160px;top:700px;")
-img('13_point',T(13,'mais'),e,780,1050,800,6,'right')
+img('perso_ref',T(13,'mais'),e,820,900,760,6,'right')
 # 14 #3
 s,e=R('t3'); bg(s,e,'#fff'); text('#3',s,e,650,230,5,'pop'); text('RELEVÉS DE GENOUX',min(s+0.2,e-0.35),e,920,85); text('OBLIQUES',min(s+0.4,e-0.2),e,1020,85)
 # hang
 s,e=R('hang'); bg(s,e,'#fff'); mo=T(14,'montez'); lr=T(14,'laissezles'); ch=T(15,'changez'); cf=E(15,'fois')
-img('14_hang_front',s,mo,540,180,950,2,'fade'); tri(s+0.1,mo,170,330,120,'left'); dash(T(14,'gaine'),mo,330,700,330,1500)
-img('15_knees_left',mo,lr,540,180,950,2,None); arrow(mo,lr,640,1150)
-img('14_hang_front',lr,ch,540,180,950,2,None)
-img('15_knees_left',ch,cf,540,180,950,2,None,flip=True); arrow(ch,cf,140,1150,flip=True)
-img('14_hang_front',cf,e,540,180,950,2,None)
+H='01_hang_back'; RO="transform-origin:50% 9%;transform:rotate({}deg)"
+img(H,s,mo,540,180,1000,2,'fade'); tri(s+0.1,mo,150,330,120,'left'); dash(T(14,'gaine'),mo,330,700,330,1500)
+img(H,mo,lr,540,180,1000,2,None,extra=RO.format(-9)); arrow(mo,lr,600,1250); glow(mo,lr,700,900,260,420)
+img(H,lr,ch,540,180,1000,2,None)
+img(H,ch,cf,540,180,1000,2,None,extra=RO.format(9)); arrow(ch,cf,180,1250,flip=True); glow(ch,cf,380,900,260,420)
+img(H,cf,e,540,180,1000,2,None)
 # 16 meilleur
-s,e=R('best'); bg(s,e,'#fff'); img('14_hang_front',s,e,540,180,950,2,None)
+s,e=R('best'); bg(s,e,'#fff'); img('01_hang_back',s,e,540,180,1000,2,None)
 text('RIEN NE BAT',T(16,'rien'),e,120,150,grey=T(16,'rien')+1.4)
 ob=T(16,'obliques'); de=T(16,'dentel')
 dash(ob,e,600,950,850,1450); circ('04_front_red_obliques',ob,e,850,1500,330,72,72,2.6)
 dash(de,e,480,650,230,350); circ('05_front_red_serratus',de,e,230,300,330,72,42,2.6)
 # 17 bonus / séance / youtube
-s,e=R('bonus'); bg(s,e,'#fff'); circ('bonus_sil',s,e,540,800,460,50,50,1.0); text('BONUS',T(17,'bonus'),e,1080,120)
-s,e=R('seance'); bg(s,e,'#fff'); circ('bonus_sil',s,e,540,1500,400,50,50,1.0,a=None); text('SÉANCE',s,e,180,170)
-for k,(src,x) in enumerate((('08_plank_up',250),('11_pushup_top',540),('14_hang_front',830))):
+s,e=R('bonus'); bg(s,e,'#fff'); circ('bonus_sil',s,e,540,800,460,50,50,1.0,q=True); text('BONUS',T(17,'bonus'),e,1080,120)
+s,e=R('seance'); bg(s,e,'#fff'); circ('bonus_sil',s,e,540,1500,400,50,50,1.0,a=None,q=True); text('SÉANCE',s,e,180,170)
+for k,(src,x) in enumerate((('08_plank_up',250),('11_pushup_top',540),('01_hang_back',830))):
     t0=min(T(17,'complete')+0.2*k,e-0.25); img(src,t0,e,x,60,330,4)
     i=clip(f'<div class="num">{k+1}</div>',t0,e,6,f"left:{x-55}px;top:440px;"); anim(i,t0,'pop')
 def subbtn(start,end,x,y,z=8,size=70):
     i=clip(f'<div class="sub" style="font-size:{size}px">S\'ABONNER</div>',start,end,z,f"left:0;width:1080px;top:{y}px;text-align:center;"); anim(i,start,'pop'); return i
-s,e=R('abo'); bg(s,e,'#fff'); img('13_point',s,e,540,560,1250,3,'up'); subbtn(s+0.15,e,540,260,8,90)
-s,e=R('yt'); bg(s,e,'#fff'); img('19_phone',s,e,540,520,1250,4,'up')
+s,e=R('abo'); bg(s,e,'#fff'); img('perso_ref',s,e,540,520,1100,3,'up'); subbtn(s+0.15,e,540,260,8,90)
+s,e=R('yt'); bg(s,e,'#fff')
+th=''.join(f'<div style="width:150px;height:150px;background:#eee url(assets/cut/{n}.png) 50% {y}%/{z}% auto no-repeat"></div>' for n,y,z in (('08_plank_up',60,170),('11_pushup_top',50,160),('01_hang_back',30,150),('04_front_red_obliques',60,190),('02_potato',40,140),('06_torso_side',50,160)))
+ph=f'''<div class="phone"><div class="scr"><div style="display:flex;align-items:center;gap:28px;padding:40px 30px 20px">
+<div style="width:170px;height:170px;border-radius:50%;border:5px solid #e01b24;background:#ddd url(assets/cut/perso_ref.png) 50% 4%/260% auto no-repeat"></div>
+<div style="font:800 34px Montserrat;color:#111">@alexis_blqcoaching</div></div>
+<div style="display:grid;grid-template-columns:repeat(3,150px);gap:6px;justify-content:center;margin-top:150px">{th}</div></div></div>'''
+i=clip(ph,s,e,4,"left:220px;top:560px;"); anim(i,s,'up',0.4)
 text('PLUS DE CONSEILS',T(17,'plein'),e,150,92,5,'type')
-b=subbtn(T(17,'compte')-0.2,e,540,330,8,90); TW.append(f'tl.to("#{b}i",{{scale:0.88,yoyo:true,repeat:1,duration:0.12}},{T(17,"compte")+0.25});')
+b=subbtn(T(17,'compte')-0.2,e,540,860,8,62); TW.append(f'tl.to("#{b}i",{{scale:0.88,yoyo:true,repeat:1,duration:0.12}},{T(17,"compte")+0.25});')
 
 html=f'''<!doctype html>
 <html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=1080, height=1920">
@@ -213,6 +224,8 @@ html,body{{width:1080px;height:1920px;overflow:hidden;background:#fff}}
 .lab{{background:#fff;border:6px solid #111;box-shadow:9px 9px 0 #111;padding:16px 26px;font:900 52px 'Montserrat',sans-serif;white-space:nowrap}}
 .num{{width:110px;height:110px;border-radius:50%;border:7px solid #111;background:#fff;font:900 64px/96px 'Montserrat',sans-serif;text-align:center}}
 .in{{transform-origin:50% 50%}}
+.phone{{width:640px;height:1280px;border-radius:80px;background:#111;padding:22px;box-shadow:0 30px 60px rgba(0,0,0,.3)}}
+.scr{{width:100%;height:100%;border-radius:60px;background:#fff;overflow:hidden}}
 .sub{{display:inline-block;background:#e01b24;color:#fff;font-family:'Montserrat';font-weight:900;padding:28px 70px;border-radius:999px;box-shadow:0 10px 0 #8f0f15}}
 </style></head><body>
 <div id="root" data-composition-id="main" data-start="0" data-duration="{END}" data-width="1080" data-height="1920" data-fps="30" data-layout-allow-overlap data-layout-allow-overflow>
