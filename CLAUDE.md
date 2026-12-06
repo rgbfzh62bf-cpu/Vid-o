@@ -8,6 +8,7 @@ Goal: professional video editing, minimum tokens.
 
 ## Video work
 - RÈGLE user : toute vidéo livrée = format Reel Instagram. 1080x1920 (9:16), 30 fps, H.264 High yuv420p, AAC 48 kHz, ~-14/-13 LUFS. Render : `render --quality delivery --video-bitrate 12M --max-bitrate 16M --fps 30`, puis `ffmpeg -c copy -movflags +faststart`. Textes dans zones sûres IG.
+- RÈGLE user : légende IG = courte, 3 lignes. 1) question accroche + 👀 ; 2) « Enregistre la vidéo pour ta prochaine séance 💪 » ; 3) 3 hashtags. Sauver dans `<projet>/caption.txt`.
 Any video task (make, edit, cut, animate, caption, render, convert): load skills before acting.
 1. `hyperframes` first — render contract + work loop.
 2. `hyperframes-cli` for scaffold, preview, timeline edits, render.
