@@ -141,9 +141,13 @@ def variante(n,base,name,keys,labs,stay,num_pos,name_mode,big,small_,inset=None,
         for i in ids[1:]: out(i,a(stay),0.3)
         tw(f'tl.to("#{ids[0]}i",{{y:{L(60)},duration:0.4}},{a(stay)});')
     if inset:
-        im=clip(f'<div class="inset" style="background:{inset[1]};width:{L(inset[3][2])}px;height:{L(inset[3][3])}px"><img src="assets/p/{base}_down.png"></div>',a(inset[0]),a(inset[2]),5,f"left:{X(inset[3][0])}px;top:{Y(inset[3][1])}px;width:{L(inset[3][2])}px;height:{L(inset[3][3])}px;")
+        im=clip(f'<div class="inset" style="background:{inset[1]};width:{L(inset[3][2])}px;height:{L(inset[3][3])}px"></div>',a(inset[0]),a(inset[2]),5,f"left:{X(inset[3][0])}px;top:{Y(inset[3][1])}px;width:{L(inset[3][2])}px;height:{L(inset[3][3])}px;")
         tw(f'tl.fromTo("#{im}i",{{opacity:0,y:60}},{{opacity:1,y:0,duration:0.35}},{a(inset[0])});')
         tw(f'tl.to("#{im}i",{{opacity:0,duration:0.3}},{a(inset[2])-0.3});')
+        vs,ve=a(inset[0]),a(inset[2]);vw,vh=L(inset[3][2]),L(inset[3][3])
+        EL.append(f'<video id="vid{n}" class="clip" muted playsinline src="assets/clips/{base}.mp4" data-start="{round(vs,3)}" data-duration="{round(ve-vs,3)}" data-track-index="{20+n}" style="position:absolute;z-index:6;left:{X(inset[3][0])}px;top:{Y(inset[3][1])}px;width:{vw}px;height:{vh}px;object-fit:cover;border-radius:22px"></video>')
+        tw(f'tl.fromTo("#vid{n}",{{opacity:0,y:60}},{{opacity:1,y:0,duration:0.35}},{vs});')
+        tw(f'tl.to("#vid{n}",{{opacity:0,duration:0.3}},{ve-0.3});')
     if arrows:
         r=clip('<svg width="150" height="105" viewBox="0 0 80 56"><path d="M0 18 H44 V0 L80 28 L44 56 V38 H0 Z" fill="#e8141c"/></svg>',a(arrows[0]),e,7,f"left:{X(25)}px;top:{Y(318)}px;")
         tw(f'tl.fromTo("#{r}i",{{opacity:0}},{{opacity:1,duration:0.2}},{a(arrows[0])});')
@@ -164,7 +168,7 @@ bgp=clip('<img src="assets/p/front_up.png" style="width:100%;filter:blur(14px);o
 t=text('PASSE SUR',s,e,Y(205),100); tw(f'tl.fromTo("#{t}i",{{y:-300,opacity:0}},{{y:0,opacity:1,duration:0.35}},{s});')
 t2=clip('<div class="t" style="font-size:%dpx;color:#c8102e;transform:rotate(-6deg)">MON SITE</div>'%100,s+0.4,e,5,f"left:0;width:1080px;top:{Y(400)}px;text-align:center;"); pop(t2,s+0.4)
 t3=text('ET ABONNE-TOI',s+0.6,e,Y(545),100); fade_grey(t3,s+0.6)
-ph=lambda dark:f'<div class="mock {"dk" if dark else ""}"><div class="scr"><div class="mt">ALEXIS<br>BLQ</div><img src="assets/p/chest.png"><div class="mb">COACHING</div></div></div>'
+ph=lambda dark:f'<div class="mock {"dk" if dark else ""}"><div class="scr"><div class="mt">WWW.ALEXIS-<br>COACHING.FR</div><img src="assets/p/chest.png"></div></div>'
 m1=clip(ph(False),s,e,4,"left:130px;top:725px;"); m2=clip(ph(True),s,e,4,"left:528px;top:725px;")
 tw(f'tl.fromTo("#{m1}i",{{x:-500,y:500}},{{x:0,y:0,duration:0.6,ease:"power3.out"}},{s});'); tw(f'tl.fromTo("#{m2}i",{{x:500,y:500}},{{x:0,y:0,duration:0.6,ease:"power3.out"}},{s});')
 sb=text('*POUR NE RIEN RATER DE LA SUITE*',a('cta_sub'),e,Y(1200),46,5,extra="font-style:italic;letter-spacing:0")
@@ -190,12 +194,12 @@ html,body{{width:1080px;height:1920px;overflow:hidden;background:#fff}}
 .qm{{width:100%;height:100%;border-radius:50%;border:{L(9)}px solid #111;background:repeating-conic-gradient(#8c8c8c 0 25%,#a4a4a4 0 50%) 0 0/48px 48px;display:flex;align-items:center;justify-content:center;font:400 {L(150)}px Anton;color:#fff;-webkit-text-stroke:6px #111}}
 .glow{{position:absolute;left:22%;top:31%;width:66%;height:17%;border-radius:50%;background:radial-gradient(closest-side,rgba(235,20,30,.85),rgba(235,20,30,.45) 60%,rgba(235,20,30,0));mix-blend-mode:multiply}}
 .inset{{width:100%;height:100%;border-radius:22px;overflow:hidden;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(0,0,0,.25)}}
-.inset img{{width:80%}}
+.inset video{{width:100%;height:100%;object-fit:cover}}
 .mock{{width:290px;height:440px;border-radius:34px;background:#d9d9d9;padding:18px}}
 .mock.dk{{background:#111}}
 .mock .scr{{width:100%;height:100%;background:#fff;border-radius:14px;overflow:hidden;text-align:center;font:400 48px/1 Anton;color:#111;padding-top:24px}}
 .mock img{{width:70%;margin-top:8px}}
-.mt{{font-size:48px}} .mb{{font-size:34px;margin-top:-6px;background:#111;color:#fff;padding:4px 0}}
+.mt{{font-size:38px;line-height:1.05}} .mb{{font-size:25px;letter-spacing:-0.5px;margin-top:-6px;background:#111;color:#fff;padding:4px 0}}
 .pill{{display:inline-block;background:#0a0a0a;color:#fff;font:italic 400 60px/1 Anton;padding:30px 40px;border-radius:20px}}
 .in{{transform-origin:50% 50%}}
 </style></head><body>
