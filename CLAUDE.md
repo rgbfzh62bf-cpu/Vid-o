@@ -23,6 +23,7 @@ New skill needed? Use `find-skills`.
 
 ## Règle permanente : zéro dépense
 - Jamais rien de payant (RunComfy, crédits HF, API payantes…). Ne jamais demander de recharge : l'user refusera toujours. Se débrouiller avec le gratuit (dessins existants, génération locale CPU, montage/retouche, SVG/emojis).
+- SEULE EXCEPTION (user 07/12) : RunComfy nano-banana edit pour les dessins du perso exact (`perso/rc.py` + perso_ref.png). Le gratuit local (SD + IP-Adapter) a été jugé moche : ne plus le proposer. Si solde insuffisant : dire que la vidéo attend le crédit, sans insister.
 
 ## Formats sauvegardés
 - « Ne jamais faire / Plutôt faire » : lire `formats/ne-jamais-faire/DA.md` et partir de `formats/ne-jamais-faire/template/`. DA identique, seuls texte et temps changent.
