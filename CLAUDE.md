@@ -21,9 +21,13 @@ New skill needed? Use `find-skills`.
 - Monter tout de suite, sans attendre le rush : voix temporaire calée sur le script, puis remplacer par la voix user dès qu'elle arrive.
 - Boucle obligatoire : comparer image par image réf vs montage (planches côte à côte aux mêmes instants), corriger, recomparer, jusqu'à identique ou quasi. Ne jamais livrer avant.
 
+## Règle permanente : zéro dépense
+- Jamais rien de payant (RunComfy, crédits HF, API payantes…). Ne jamais demander de recharge : l'user refusera toujours. Se débrouiller avec le gratuit (dessins existants, génération locale CPU, montage/retouche, SVG/emojis).
+
 ## Formats sauvegardés
 - « Ne jamais faire / Plutôt faire » : lire `formats/ne-jamais-faire/DA.md` et partir de `formats/ne-jamais-faire/template/`. DA identique, seuls texte et temps changent.
 - « Bonhomme dessiné » (perso dessiné = user) : lire `formats/bonhomme-dessine/DA.md` et partir de `formats/bonhomme-dessine/template/`. Si la réf diffère (ex. variantes de pompes), copier la réf à l'identique et garder seulement le perso.
+- RÈGLE : toute vidéo format dessin = TOUJOURS le perso exact de `perso_ref.png` (vidéo abdos/obliques du 06/12) : mêmes boucles/mulet, moustache, bouc, gris dessiné, short noir. Jamais un autre bonhomme.
 
 ## Token rules
 - Reuse registry blocks over custom code.

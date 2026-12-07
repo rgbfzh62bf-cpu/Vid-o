@@ -4,7 +4,7 @@ Déclencheur : user demande une vidéo « bonhomme dessiné » / « format dessi
 
 ## Perso (identité = user)
 - Dessin réaliste crayon/gris, fond blanc, ombres douces. Cheveux bruns bouclés, côtés dégradés, petit mulet bouclé, fine moustache, petit bouc. Physique sec, abdos visibles, short noir.
-- Réf validée : `template/perso/perso_ref.png`. Prompts : `perso/shots*.json`, génération `perso/rc.py` (RunComfy nano-banana edit, PAYANT → demander avant ; user a refusé de recharger le 06/12).
+- Réf validée : `template/perso/perso_ref.png`. Prompts : `perso/shots*.json`, génération `perso/rc.py` (RunComfy nano-banana edit, PAYANT → INTERDIT, ne jamais demander de recharge).
 - Sans génération : réutiliser `hf/assets/cut/` (01 barre dos, 02 patate, 03 face mains tête, 04/05 obliques/dentelés rouges, 06 torse profil, 08/09 planche, 10 regret, 11/12 pompes, bonus_sil) + émojis Noto (npm @svgmoji/noto) + SVG maison. Détourage `tools/cutout.py`.
 - Seule touche de couleur dans les dessins : muscles ciblés en rouge, objets comiques (patate, feu, disco).
 

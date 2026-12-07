@@ -185,7 +185,7 @@ html,body{{width:1080px;height:1920px;overflow:hidden;background:#fff}}
 .box{{height:150px;background:#fff;border:{L(6)}px solid #111;box-shadow:{L(6)}px {L(6)}px 0 #111;overflow:hidden;display:flex;align-items:center;justify-content:center}}
 .blurtxt{{font:400 {L(60)}px Anton;color:#888;filter:blur(9px)}}
 .qm{{width:100%;height:100%;border-radius:50%;border:{L(9)}px solid #111;background:repeating-conic-gradient(#8c8c8c 0 25%,#a4a4a4 0 50%) 0 0/48px 48px;display:flex;align-items:center;justify-content:center;font:400 {L(150)}px Anton;color:#fff;-webkit-text-stroke:6px #111}}
-.glow{{position:absolute;left:16%;top:21%;width:68%;height:17%;border-radius:50%;background:radial-gradient(closest-side,rgba(235,20,30,.85),rgba(235,20,30,.45) 60%,rgba(235,20,30,0));mix-blend-mode:multiply}}
+.glow{{position:absolute;left:22%;top:31%;width:66%;height:17%;border-radius:50%;background:radial-gradient(closest-side,rgba(235,20,30,.85),rgba(235,20,30,.45) 60%,rgba(235,20,30,0));mix-blend-mode:multiply}}
 .inset{{width:100%;height:100%;border-radius:22px;overflow:hidden;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(0,0,0,.25)}}
 .inset img{{width:80%}}
 .mock{{width:290px;height:440px;border-radius:34px;background:#d9d9d9;padding:18px}}
