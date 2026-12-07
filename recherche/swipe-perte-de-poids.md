@@ -34,3 +34,6 @@ Vues non visibles depuis le cloud : capture de l'onglet Reels à faire sur la ta
 - Gros : @fitness.et.calories (Damien Nicq, ~174 k), @mamadur_pfd (~141 k), @alex.topbikinichallenge (~258 k), @lejournaldemapertedepoids (Cyndie Leroux, ~78 k), @jiang_coaching
 - Moyens : @audreymieuxvivre.nutrition (~31 k), @clement.desplats, @constance.healthy.diet, @qu_estcequon_mange_cesoir, @maman.perd.du.poids
 - Petits (même taille que débutant) : @linecath_fit_et_diet (~4 k), @clementeelsa (~2,4 k), @juliencoachingpro (~1,2 k), @iam.fdk, @l_se_reequilibre
+
+## Lot 2 à vérifier par l'utilisateur (oui/non) — 07/12
+@davfit_coach_sportif (~2 M), @alex.topbikinichallenge (~258 k), @jiang_coaching (~209 k), @fitness.et.calories (~174 k), @coach_bras_casses, @coachnutrisport, @hassanfathfr, @mattfit95, @maigrir_sourire. À chercher par nom : Victor Genty, Bigwill, Dr Jean-Michel Cohen, Sissy Mua, Kameto (défi -60 kg).
