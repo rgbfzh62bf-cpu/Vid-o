@@ -26,5 +26,6 @@ New skill needed? Use `find-skills`.
 - When the chat grows long or changes topic: suggest `/compact` again, in one line.
 - Resumed chat: trust the summary. Do not re-read files already seen unless they changed.
 - Load only the skills the current task needs.
+- Instagram (script reel, hook, légende, carrousel, story, profil, plan, DM, viral) : skills `ig-*` (repo Jakeschincariol/instagram-agent-skill, MIT).
 - Search with grep, read file excerpts, never whole files unless required.
 - Keep project state in `NOTES.md` (short). Read it on resume instead of rebuilding context; update it after each finished task.
