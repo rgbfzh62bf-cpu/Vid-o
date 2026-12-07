@@ -1,0 +1,29 @@
+# Crédits images (Openverse, licences CC)
+
+- b1a1: « spencer on the new chin-up bar » — kidicarus222 (BY-NC-ND) https://www.flickr.com/photos/53978655@N00/161906348
+- b1a2: « Push-ups » — akio.takemoto (BY-SA) https://www.flickr.com/photos/30719244@N06/8138638792
+- b1a3: « Stopwatch » — smaedli (BY) https://www.flickr.com/photos/75264768@N00/3271558744
+- b1f1: « New Balance 859 Running Shoes » — Mr.TinDC (BY-ND) https://www.flickr.com/photos/7471115@N08/2983274132
+- b1f2: « Malaysia Airlines' Fried Rice With Sweet & Sour Fish » — thienzieyung (BY) https://www.flickr.com/photos/26978304@N08/5267602689
+- b1f3: « Soda Can » — Scuddr (BY-NC) https://www.flickr.com/photos/11105112@N00/1274258
+- b1t1: « Recycled Overnight Bag--$40 » — Fair Trade Designs (BY) https://www.flickr.com/photos/80459994@N05/8499150198
+- b1t2: « Yuno's alarm clock ? No, it's mine. » — matsuyuki (BY-SA) https://www.flickr.com/photos/12173213@N00/4469802598
+- b1t3: « notebook, pen, ruler » — kreep (BY-NC-SA) https://www.flickr.com/photos/28886223@N00/2607828956
+- b2a1: « Gril doing dumbbell curls outdoors » — PTPioneer (BY) https://www.flickr.com/photos/182613284@N02/48834165491
+- b2a2: « Preacher Curl » — licornenoir (BY-NC-SA) https://www.flickr.com/photos/30261128@N04/20761239810
+- b2a3: « Triceps bench dip » — Strenght and Health Science (BY-NC-ND) https://www.flickr.com/photos/146248579@N06/47770498891
+- b2f1: « 134/365 » — davidmulder61 (BY-SA) https://www.flickr.com/photos/113026679@N03/14207581423
+- b2f2: « Noodle soup » — -JvL- (BY) https://www.flickr.com/photos/32051524@N08/10277424663
+- b2f3: « French Fries » — fritish (BY-NC-SA) https://www.flickr.com/photos/31752098@N03/3376336822
+- b2t1: « iPhone 13 Pro Silver and Sierra Blue » — Joe Wilcox (BY-NC-SA) https://www.flickr.com/photos/58491094@N00/51522404598
+- b2t2: « Gym Buds » — CaptMikey9 (BY) https://www.flickr.com/photos/7566471@N02/20576165842
+- b2t3: « wardrobe malfunction » — snigl3t (BY) https://www.flickr.com/photos/58598613@N00/2239001679
+- b3a1: « Cable Overhead Tricep Extensions » — personaltrainertoronto (BY) https://www.flickr.com/photos/121183998@N08/28957105537
+- b3a2: « Fitness Gym Workout Weight Strength Training - Must link to https://thoroughlryeveiwed.com » — ThoroughlyReviewed (BY) https://www.flickr.com/photos/143842337@N03/32088592594
+- b3a3: « Dumbbells » — WilsonB (BY-SA) https://www.flickr.com/photos/27504933@N00/2849545766
+- b3f1: « yogurt layers with fruit in tall personalized glasses raspberries blueberries strawberries in bowls on table » — PersonalCreations.com (BY) https://www.flickr.com/photos/127294011@N07/16380437271
+- b3f2: « Pasta and tomato sauce » — Andrew Beeston (BY) https://www.flickr.com/photos/94018078@N00/6833838123
+- b3f3: « Green Tea Cup » — laura.bell (BY-NC-ND) https://www.flickr.com/photos/12027145@N00/2615453769
+- b3t1: « Meal prep container » — ella.o (BY) https://www.flickr.com/photos/155807330@N05/44260855980
+- b3t2: « Grocery shopping cart » — octopi (BY-NC-SA) https://www.flickr.com/photos/72858218@N00/204780037
+- b3t3: « 3D Home Inspection Checklist » — ccPixs.com (BY) https://www.flickr.com/photos/86530412@N02/7932506788
