@@ -28,3 +28,9 @@ Annonces de live et sujets datés (fêtes, volailles), histoire/science (« l'in
 - #1 « Si tu manges moins et que tu bouges plus… tu vas tout reprendre. »
 - #2 « Ce qu'il y a vraiment dans ton [céréales / yaourt 0 % / barre protéinée] du matin. »
 - #3 « Épisode 1 : les 3 erreurs qui t'empêchent de perdre du ventre. » (DA ne-jamais-faire)
+
+## Comptes Instagram à analyser (trouvés via moteur de recherche, 07/12)
+Vues non visibles depuis le cloud : capture de l'onglet Reels à faire sur la tablette.
+- Gros : @fitness.et.calories (Damien Nicq, ~174 k), @mamadur_pfd (~141 k), @alex.topbikinichallenge (~258 k), @lejournaldemapertedepoids (Cyndie Leroux, ~78 k), @jiang_coaching
+- Moyens : @audreymieuxvivre.nutrition (~31 k), @clement.desplats, @constance.healthy.diet, @qu_estcequon_mange_cesoir, @maman.perd.du.poids
+- Petits (même taille que débutant) : @linecath_fit_et_diet (~4 k), @clementeelsa (~2,4 k), @juliencoachingpro (~1,2 k), @iam.fdk, @l_se_reequilibre
