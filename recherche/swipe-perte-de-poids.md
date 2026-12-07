@@ -37,3 +37,6 @@ Vues non visibles depuis le cloud : capture de l'onglet Reels à faire sur la ta
 
 ## Lot 2 à vérifier par l'utilisateur (oui/non) — 07/12
 @davfit_coach_sportif (~2 M), @alex.topbikinichallenge (~258 k), @jiang_coaching (~209 k), @fitness.et.calories (~174 k), @coach_bras_casses, @coachnutrisport, @hassanfathfr, @mattfit95, @maigrir_sourire. À chercher par nom : Victor Genty, Bigwill, Dr Jean-Michel Cohen, Sissy Mua, Kameto (défi -60 kg).
+
+## Lot 3 — gros comptes (≥ 500 k) — 07/12
+@tiboinshape (~17 M), @jujufitcats (~3 M), @sissymua (~2 M), @davfit_coach_sportif (~2 M), @jb_jumpingggg (~1,6 M), @thibault_geoffray (~1,3 M), @__bigwill__ (~1,3 M), @teamshape (~890 k), @soufiane.haloui (~690 k), @nutrition.heureuse (~680 k).
