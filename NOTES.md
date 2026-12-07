@@ -7,3 +7,4 @@
 - V4 : cut3 (pauses internes >0.22 s coupées) + marges silencieuses rognées si regard hors caméra. AUCUNE image figée (user : ça fait bug). RÈGLE : jamais de freeze pour masquer un regard ; regards légers en milieu de phrase acceptés. 30.3 s.
 - DA format « Ne jamais faire / Plutôt faire » sauvegardée : formats/ne-jamais-faire/ (DA.md + template/), lien dans CLAUDE.md.
 - 07/12 : skills Instagram ig-* (13) installés dans .claude/skills + .agents/skills (source github Jakeschincariol/instagram-agent-skill).
+- 07/12 : recherche formats perte de poids → recherche/swipe-perte-de-poids.md (YouTube Shorts, IG pas lu). Top : contre-pied (V. Genty 49.7x), décryptage produit marque (Dr Cohen), série erreurs, recette visuelle, chiffre+corps rêvé.
