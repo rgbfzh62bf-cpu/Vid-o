@@ -26,12 +26,12 @@ def sfx(name,t,vol=0.35):
 # perso qui fait des répétitions : 2 dessins (haut/bas) alternés
 def perso(base,s,e,cx,top,w,z=3,period=1.1,group=None):
     st=f"left:{cx-w/2}px;top:{top}px;width:{w}px;"
-    up=f'<img src="assets/p/{base}_up.png" style="width:100%;display:block">'
+    up=f'<img class="up" src="assets/p/{base}_up.png" style="width:100%;display:block">'
     dn=f'<img class="dn" src="assets/p/{base}_down.png" style="position:absolute;left:0;bottom:0;width:100%;opacity:0">'
     i=clip(f'<div style="position:relative">{up}{dn}</div>',s,e,z,st)
     t=s+period/2
     while t<e:
-        tw(f'tl.set("#{i}i .dn",{{opacity:1}},{round(t,3)});tl.set("#{i}i .dn",{{opacity:0}},{round(min(t+period/2,e),3)});')
+        tw(f'tl.set("#{i}i .dn",{{opacity:1}},{round(t,3)});tl.set("#{i}i .up",{{opacity:0}},{round(t,3)});tl.set("#{i}i .dn",{{opacity:0}},{round(min(t+period/2,e),3)});tl.set("#{i}i .up",{{opacity:1}},{round(min(t+period/2,e),3)});')
         t+=period
     return i
 def text(html,s,e,top,size,z=5,color="#0a0a0a",cls="t",extra=""):
@@ -52,18 +52,21 @@ def lab(pct,mus,s,e,y,cx=None,show_pct=None):
     if show_pct: tw(f'tl.fromTo("#{i}i .pc",{{opacity:0}},{{opacity:1,duration:0.2}},{round(show_pct,3)});')
     return i
 def bignum(n,s,e,left,top,size=900):
+    if n in (2,3): size=700; top+=230; left+=40
     i=clip(f'<div class="num">{n}</div>',s,e,2,f"left:{left}px;top:{top}px;font-size:{size}px;")
     tw(f'tl.fromTo("#{i}i",{{y:-1400}},{{y:0,duration:0.32,ease:"power3.out"}},{round(s,3)});')
     sfx('whoosh-short',s,0.45)
     return i
 def arc(txt,s,e,cx,cy,r,size=74):
-    # texte en arc au-dessus d'un centre (comme « POMPES PIQUÉES »)
+    # texte en arc au-dessus d'un centre, espacement selon la largeur réelle des lettres (Anton)
     import math
-    n=len(txt); per=math.degrees(0.62*size/r); span=per*n; h=''
-    for k,ch in enumerate(txt):
-        ang=-span/2+span*(k+0.5)/n
-        h+=f'<span style="position:absolute;left:0;top:0;transform:rotate({ang:.1f}deg) translateY(-{r}px);transform-origin:0 0;display:block;width:0;text-align:center"><span style="display:inline-block;transform:translateX(-50%)">{"&nbsp;" if ch==" " else ch}</span></span>'
-    i=clip(f'<div class="t" style="position:relative;font-size:{size}px">{h}</div>',s,e,7,f"left:{cx}px;top:{cy}px;")
+    from PIL import ImageFont
+    F=ImageFont.truetype('hf/assets/fonts/Anton.ttf',size)
+    ws=[F.getlength(ch)+6 for ch in txt]; tot=sum(ws); span=math.degrees(tot/r); h=''; acc=0
+    for ch,w in zip(txt,ws):
+        ang=-span/2+math.degrees((acc+w/2)/r); acc+=w
+        h+=f'<span style="position:absolute;left:0;top:0;transform:rotate({ang:.2f}deg) translateY(-{r}px);transform-origin:0 0;display:block;width:0;text-align:center"><span style="display:inline-block;transform:translateX(-50%)">{"&nbsp;" if ch==" " else ch}</span></span>'
+    i=clip(f'<div class="t" style="position:relative;font-size:{size}px;letter-spacing:0">{h}</div>',s,e,7,f"left:{cx}px;top:{cy}px;")
     tw(f'tl.fromTo("#{i}i",{{opacity:0}},{{opacity:1,duration:0.3}},{round(s,3)});')
     return i
 
@@ -125,7 +128,7 @@ def variante(n,base,name,keys,labs,stay,num_pos,name_mode,big,small_,inset=None,
         nm=clip(f'<div class="t" style="font-size:76px;letter-spacing:0;transform:rotate(-75deg);transform-origin:0 0;white-space:nowrap">{name}</div>',a(keys[2]),a(keys[3]),3,f"left:{X(170)}px;top:{Y(860)}px;")
         tw(f'tl.fromTo("#{nm}i",{{opacity:0}},{{opacity:1,duration:0.3}},{a(keys[2])});')
     else:
-        arc(name,a(keys[2]),a(keys[3]),X(445),Y(735),300,80)
+        arc(name,a(keys[2]),a(keys[3]),X(445),790,330,96)
     p=perso(base,s,e,big[0],big[1],big[2],4,period)
     tw(f'tl.fromTo("#{p}i",{{x:-800}},{{x:0,duration:0.35,ease:"power3.out"}},{s});')
     tw(f'tl.to("#{p}i",{{x:{small_[0]-big[0]},y:{small_[1]-big[1]},scale:{small_[2]/big[2]},transformOrigin:"50% 0%",duration:0.4,ease:"power2.inOut"}},{a(keys[3])});')
@@ -138,7 +141,7 @@ def variante(n,base,name,keys,labs,stay,num_pos,name_mode,big,small_,inset=None,
         for i in ids[1:]: out(i,a(stay),0.3)
         tw(f'tl.to("#{ids[0]}i",{{y:{L(60)},duration:0.4}},{a(stay)});')
     if inset:
-        im=clip(f'<div class="inset" style="background:{inset[1]};width:{L(inset[3][2])}px;height:{L(inset[3][3])}px"><img src="assets/p/{base}_up.png"></div>',a(inset[0]),a(inset[2]),5,f"left:{X(inset[3][0])}px;top:{Y(inset[3][1])}px;width:{L(inset[3][2])}px;height:{L(inset[3][3])}px;")
+        im=clip(f'<div class="inset" style="background:{inset[1]};width:{L(inset[3][2])}px;height:{L(inset[3][3])}px"><img src="assets/p/{base}_down.png"></div>',a(inset[0]),a(inset[2]),5,f"left:{X(inset[3][0])}px;top:{Y(inset[3][1])}px;width:{L(inset[3][2])}px;height:{L(inset[3][3])}px;")
         tw(f'tl.fromTo("#{im}i",{{opacity:0,y:60}},{{opacity:1,y:0,duration:0.35}},{a(inset[0])});')
         tw(f'tl.to("#{im}i",{{opacity:0,duration:0.3}},{a(inset[2])-0.3});')
     if arrows:
@@ -147,11 +150,11 @@ def variante(n,base,name,keys,labs,stay,num_pos,name_mode,big,small_,inset=None,
         for k in (1,2):
             tw(f'tl.to("#{r}i",{{y:{L(200)*k},duration:0.25}},{a(arrows[0])+0.55*k});')
 # n, base, nom, (début, fin, nom, réduction), étiquettes (pct, muscle, clé %, clé apparition boîte), clé regroupement
-variante(1,'side','POMPES DIAMANT',('n1','n2','n1_nom','n1_red'),[(65,'TRICEPS','v1_65','n1_box'),(25,'PECTORAUX','v1_25',None),(10,'ÉPAULES','v1_10',None)],'v1_stay',
+variante(1,'diamond','POMPES DIAMANT',('n1','n2','n1_nom','n1_red'),[(65,'TRICEPS','v1_65','n1_box'),(25,'PECTORAUX','v1_25',None),(10,'ÉPAULES','v1_10',None)],'v1_stay',
          (X(240),Y(380)),'vert',(X(460),Y(800),L(650)),(X(446),Y(1050),L(500)))
-variante(2,'side','POMPES PIQUÉES',('n2','n3','n2_nom','n2_red'),[(55,'ÉPAULES','v2_55',None),(25,'PECTORAUX','v2_25',None),(15,'TRICEPS','v2_15',None)],'v2_stay',
+variante(2,'pike','POMPES PIQUÉES',('n2','n3','n2_nom','n2_red'),[(55,'ÉPAULES','v2_55',None),(25,'PECTORAUX','v2_25',None),(15,'TRICEPS','v2_15',None)],'v2_stay',
          (X(120),Y(330)),'arc',(X(440),Y(800),L(520)),(X(446),Y(960),L(340)),inset=('v2_ins','#e9e4dc','v2_stay',(261,1286,371,285)))
-variante(3,'side','POMPES SPIDERMAN',('n3','n4','n3_nom','n3_red'),[(45,'PECTORAUX','v3_45',None),(25,'TRICEPS','v3_25',None),(30,'ABDOMINAUX','v3_30',None)],None,
+variante(3,'spider','POMPES SPIDERMAN',('n3','n4','n3_nom','n3_red'),[(45,'PECTORAUX','v3_45',None),(25,'TRICEPS','v3_25',None),(30,'ABDOMINAUX','v3_30',None)],None,
          (X(250),Y(330)),'arc',(X(460),Y(800),L(610)),(X(446),Y(960),L(400)),inset=('v3_ins','#2b2f36','v3_out',(143,1279,589,292)),arrows=('v3_arr',))
 variante(4,'front','POMPES LARGES',('n4','cta','n4_nom','n4_red'),[(65,'PECTORAUX','v4_65',None),(20,'TRICEPS','v4_20',None),(15,'ÉPAULES','v4_15',None)],'v4_stay',
          (X(230),Y(400)),'diag',(X(400),Y(700),L(520)),(X(455),Y(946),L(270)),period=1.0)

@@ -1,0 +1,9 @@
+{
+"side_down":["Bottom of a classic push-up, side view, chest just above the ground, body straight.","perso/poses/side_down.png"],
+"diamond_up":["Diamond push-up, top position, side view, hands together under the chest, arms straight, body straight.","perso/poses/diamond_up.png"],
+"diamond_down":["Diamond push-up, bottom position, side view, hands together under the chest, elbows bent close to the body, body straight.","perso/poses/diamond_down.png"],
+"pike_up":["Pike push-up, top position, side view: hips high, inverted V, legs straight, arms straight.","perso/poses/pike_up.png"],
+"pike_down":["Pike push-up, bottom position, side view: hips high, inverted V, elbows bent, head close to the ground between the hands.","perso/poses/pike_down.png"],
+"spider_up":["The second image is a stick-figure pose skeleton seen from the side, head on the left: high plank push-up position, arms straight, one knee brought forward toward the elbow on the same side, the other leg straight behind. Side view.","perso/poses/spider_up.png"],
+"spider_down":["The second image is a stick-figure pose skeleton seen from the side, head on the left: bottom of a push-up, chest near the ground, elbows bent, one knee brought forward to touch the elbow on the same side, the other leg straight behind. Side view.","perso/poses/spider_down.png"]
+}
