@@ -1,34 +1,34 @@
 # Script — format « 3 lignes × 3 vignettes » : sécher ET prendre du muscle
 Base : formats/3-lignes-3-vignettes (copie de mon-montage, branche relaxed-ptolemy). Même timing, 9 phrases, ≈ 11,4 s.
 
-## Phrases (à dire face caméra, dans cet ordre)
+## Phrases (à dire face caméra, dans cet ordre) — aucune déjà dite dans une autre vidéo
 | Temps | Bloc | Ligne | Phrase |
 |---|---|---|---|
 | 0,0 s | 1 | haut | Ça fait sécher |
 | 1,3 s | 1 | milieu | Ça fait gonfler |
-| 2,7 s | 1 | bas | Ça fait tenir |
+| 2,7 s | 1 | bas | Ça devient automatique |
 | 3,9 s | 2 | haut | Ça fait sécher |
 | 5,0 s | 2 | milieu | Ça fait gonfler |
-| 6,3 s | 2 | bas | Et ça fait tenir |
+| 6,3 s | 2 | bas | Et ça devient automatique |
 | 7,7 s | 3 | haut | Et ça fait sécher |
 | 9,0 s | 3 | milieu | Ça fait gonfler |
-| 10,1 s | 3 | bas | Ça fait tenir |
+| 10,1 s | 3 | bas | Ça devient automatique |
 
-## Vignettes
+## Vignettes (toutes nouvelles)
 ### Bloc 1
-- Sécher : 10 000 pas par jour · Léger déficit calorique · Dormir 7 à 8 h
-- Gonfler : Protéines à chaque repas · Charges lourdes, peu de reps · Ajouter 1 rep chaque semaine
-- Tenir : Repas préparés à l'avance · Un repas plaisir par semaine · Une photo par mois
+- Sécher : Garer sa voiture plus loin · Assiette moitié légumes verts · Pas de boissons sucrées
+- Gonfler : Tractions pronation · Pompes lestées · Descente lente en 3 secondes
+- Automatique : Sac de sport prêt la veille · Même heure chaque séance · Programme écrit à l'avance
 
 ### Bloc 2
-- Sécher : Marcher après le repas · Légumes dans chaque assiette · Eau plutôt que sodas
-- Gonfler : Muscu 3 fois par semaine · Séries jusqu'à 1-2 reps de l'échec · Créatine 5 g par jour
-- Tenir : Séances courtes, 45 min · Noter ses charges · Un partenaire d'entraînement
+- Sécher : Cardio à jeun 20 min · Soupe avant le dîner · Cuisiner à la poêle sans huile
+- Gonfler : Squat lourd · Rowing barre · Dips entre deux bancs
+- Automatique : Alarme « séance » sur le téléphone · Un pote qui t'attend à la salle · Tenue posée au pied du lit
 
 ### Bloc 3
-- Sécher : Moins de grignotage le soir · Alcool limité · Escaliers plutôt qu'ascenseur
-- Gonfler : Exercices de base : squat, développé, tractions · Repos 2 min entre séries · Se peser le matin
-- Tenir : Aucun aliment interdit · Changer une chose à la fois · Viser le long terme
+- Sécher : Fruits rouges au dessert · Sauce tomate plutôt que crème · Thé vert l'après-midi
+- Gonfler : Développé incliné · Soulevé de terre roumain · Curl marteau
+- Automatique : Batch cooking le dimanche · Mêmes courses chaque semaine · Check-list cochée après la séance
 
 ## Tournage
 Vertical 9:16, face caméra, même cadrage que mon-montage. Phrases sèches, regard caméra, petite pause entre chaque. 2 prises complètes.
