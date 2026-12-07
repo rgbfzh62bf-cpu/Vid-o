@@ -15,8 +15,15 @@ Any video task (make, edit, cut, animate, caption, render, convert): load skills
 5. `reverse-any-video` when user gives a video to copy or recreate.
 New skill needed? Use `find-skills`.
 
+## Règle permanente : vidéo envoyée = copie à l'identique
+- User envoie une vidéo (Drive) = refaire CE format à l'identique, sans qu'il le redemande : même mise en page, mêmes animations, mêmes timings, même rythme, mêmes couleurs/polices.
+- Seuls changent : le personnage (= l'user : face cam, ou perso dessiné `formats/bonhomme-dessine/template/perso/perso_ref.png` si la réf est en dessin), le texte réécrit, la fin (CTA = site internet + abonnement, jamais « programme »).
+- Monter tout de suite, sans attendre le rush : voix temporaire calée sur le script, puis remplacer par la voix user dès qu'elle arrive.
+- Boucle obligatoire : comparer image par image réf vs montage (planches côte à côte aux mêmes instants), corriger, recomparer, jusqu'à identique ou quasi. Ne jamais livrer avant.
+
 ## Formats sauvegardés
 - « Ne jamais faire / Plutôt faire » : lire `formats/ne-jamais-faire/DA.md` et partir de `formats/ne-jamais-faire/template/`. DA identique, seuls texte et temps changent.
+- « Bonhomme dessiné » (perso dessiné = user) : lire `formats/bonhomme-dessine/DA.md` et partir de `formats/bonhomme-dessine/template/`. Si la réf diffère (ex. variantes de pompes), copier la réf à l'identique et garder seulement le perso.
 
 ## Token rules
 - Reuse registry blocks over custom code.
