@@ -7,3 +7,4 @@
 - V4 : cut3 (pauses internes >0.22 s coupées) + marges silencieuses rognées si regard hors caméra. AUCUNE image figée (user : ça fait bug). RÈGLE : jamais de freeze pour masquer un regard ; regards légers en milieu de phrase acceptés. 30.3 s.
 - DA format « Ne jamais faire / Plutôt faire » sauvegardée : formats/ne-jamais-faire/ (DA.md + template/), lien dans CLAUDE.md.
 - 07/12 : skills ig-* (instagram-agent-skill) installés dans .claude/skills/. ig-viral = recherche manuelle via navigateur connecté du user (pas de scraping). Réseau conteneur bloque youtube/instagram.
+- 07/12 : recherche/viral-muscu-2026-12.md = swipe Shorts YT muscu FR (629 shorts, 17 chaînes, classé par multiple vs médiane). YT bloque sous-titres (anti-bot) → accroches = titres. Tools scratch : disc.py/rank.py (yt-dlp flat, lang=fr).
