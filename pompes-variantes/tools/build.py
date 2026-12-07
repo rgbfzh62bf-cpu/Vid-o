@@ -151,7 +151,7 @@ def variante(n,base,name,keys,labs,stay,num_pos,name_mode,big,small_,inset=None,
             tw(f'tl.to("#{r}i",{{y:{L(200)*k},duration:0.25}},{a(arrows[0])+0.55*k});')
 # n, base, nom, (début, fin, nom, réduction), étiquettes (pct, muscle, clé %, clé apparition boîte), clé regroupement
 variante(1,'diamond','POMPES DIAMANT',('n1','n2','n1_nom','n1_red'),[(65,'TRICEPS','v1_65','n1_box'),(25,'PECTORAUX','v1_25',None),(10,'ÉPAULES','v1_10',None)],'v1_stay',
-         (X(240),Y(380)),'vert',(X(460),Y(800),L(650)),(X(446),Y(1050),L(500)))
+         (X(240),Y(380)),'vert',(X(460),Y(800),L(650)),(X(446),Y(1030),L(580)))
 variante(2,'pike','POMPES PIQUÉES',('n2','n3','n2_nom','n2_red'),[(55,'ÉPAULES','v2_55',None),(25,'PECTORAUX','v2_25',None),(15,'TRICEPS','v2_15',None)],'v2_stay',
          (X(120),Y(330)),'arc',(X(440),Y(800),L(520)),(X(446),Y(960),L(340)),inset=('v2_ins','#e9e4dc','v2_stay',(261,1286,371,285)))
 variante(3,'spider','POMPES SPIDERMAN',('n3','n4','n3_nom','n3_red'),[(45,'PECTORAUX','v3_45',None),(25,'TRICEPS','v3_25',None),(30,'ABDOMINAUX','v3_30',None)],None,
