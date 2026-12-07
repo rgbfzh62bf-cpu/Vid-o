@@ -8,3 +8,4 @@
 - DA format « Ne jamais faire / Plutôt faire » sauvegardée : formats/ne-jamais-faire/ (DA.md + template/), lien dans CLAUDE.md.
 - 07/12 : skills ig-* (instagram-agent-skill) installés dans .claude/skills/. ig-viral = recherche manuelle via navigateur connecté du user (pas de scraping). Réseau conteneur bloque youtube/instagram.
 - 07/12 : recherche/viral-muscu-2026-12.md = swipe Shorts YT muscu FR (629 shorts, 17 chaînes, classé par multiple vs médiane). YT bloque sous-titres (anti-bot) → accroches = titres. Tools scratch : disc.py/rank.py (yt-dlp flat, lang=fr).
+- 07/12 : seche-gonfle/SCRIPT.md + formats/3-lignes-3-vignettes importés ici (depuis inspiring-hypatia). Attente rush user → montage identique.
