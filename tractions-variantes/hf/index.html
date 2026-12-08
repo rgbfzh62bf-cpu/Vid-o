@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=1080, height=1920">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+@font-face{font-family:Mont;src:url('assets/fonts/Montserrat[wght].ttf');font-weight:100 900}
+@font-face{font-family:Mont;font-style:italic;src:url('assets/fonts/Montserrat-Italic[wght].ttf');font-weight:100 900}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#fff}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;background:#fff;font-family:Mont,sans-serif}
+.in{transform-origin:50% 50%}
+.lab{display:inline-block;background:#fff;border:4px solid #111;box-shadow:8px 8px 0 #111;padding:13px 17px;font-family:Mont;font-weight:800;color:#111;white-space:nowrap;line-height:1;transform:translateX(-50%)}
+.lab b{font-weight:900}
+.it{font:italic 900 122px/1 Mont;color:#0b0b0b;letter-spacing:-2px}
+.ttl{font:800 83px/1 Mont;color:#0b0b0b}
+.big4{font:900 207px/1 Mont;color:#0b0b0b}
+.cnum{width:290px;height:290px;border-radius:50%;border:10px solid #111;background:#fff;display:flex;align-items:center;justify-content:center;font:800 185px/1 Mont;color:#111}
+.panel{position:relative;width:1080px;height:851px;overflow:hidden;background:#fff;-webkit-mask-image:linear-gradient(#000 80%,transparent 100%)}
+.glow{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(235,25,30,.9),rgba(235,25,30,.55) 55%,rgba(235,25,30,0));mix-blend-mode:multiply}
+.tier{position:relative;width:676px;height:1069px}
+.tc{position:relative;width:676px;height:676px;border-radius:50%;border:9px solid #111;background:#fff;overflow:hidden}
+.tb{position:absolute;left:50%;top:524px;width:393px;height:393px;margin-left:-196px;border-radius:50%;border:7px solid #111;display:flex;align-items:center;justify-content:center;font:900 229px/1 Mont;color:#111}
+.zc{position:relative;border-radius:50%;border:8px solid #111;overflow:hidden;background:#fff}
+.rays{width:100%;height:100%;border-radius:50%;background:repeating-conic-gradient(rgba(0,0,0,.09) 0 6deg,rgba(0,0,0,0) 6deg 18deg);-webkit-mask-image:radial-gradient(closest-side,#000 40%,transparent)}
+.reps{font:italic 900 360px/1 Mont;color:#0b0b0b;white-space:nowrap}
+.reps .rr{font-size:65px;margin-left:11px}
+.phone{position:absolute;left:153px;top:0;width:524px;height:982px;border-radius:76px;background:#111;padding:20px}
+.pscr{position:relative;width:100%;height:100%;border-radius:59px;overflow:hidden;background:#151a2b;color:#fff;font-family:Mont;text-align:center}
+.ui1,.ui2{position:absolute;inset:0}
+.uh{font:800 44px/1.1 Mont;margin-top:98px}
+.ub{font:600 26px Mont;margin-top:131px;color:#8ea0d8;letter-spacing:2px}
+.uc{font:800 120px/1 Mont;margin-top:22px}
+.bar{width:70%;height:15px;margin:44px auto 0;background:#2b3352;border-radius:9px;overflow:hidden} .bar i{display:block;height:100%;width:25%;background:#4f7cff}
+.ui2{opacity:0;background:#1d3b38}
+.flash{position:absolute;inset:0;background:#fff}
+.badge{margin-top:153px}
+.bt{font:900 48px/1 Mont;margin-top:22px} .bs{font:600 31px Mont;margin-top:15px}
+.bp{display:inline-block;margin-top:26px;background:#fff;color:#1d3b38;font:900 33px Mont;padding:9px 26px;border-radius:8px}
+.hands{position:absolute;left:0;top:458px}
+.appic{width:164px;height:164px;border-radius:39px;background:#3b8df0;color:#fff;font:900 70px/164px Mont;text-align:center;box-shadow:0 8px 20px rgba(0,0,0,.3)}
+.card{position:relative;width:550px;height:807px;border-radius:50px;border:13px solid #111;background:#fff;overflow:hidden;box-shadow:11px 11px 0 #111}
+.cv{position:absolute;inset:0;opacity:0} .cv img{position:absolute;left:50%;top:22px;height:92%;transform:translateX(-50%)}
+.ml{position:absolute;background:#fff;border:3px solid #111;box-shadow:4px 4px 0 #111;padding:6px 10px;font:800 24px Mont;white-space:nowrap}
+.search{display:flex;align-items:center;gap:26px;width:862px;height:142px;border-radius:71px;background:#e3e3e3;padding:0 39px;font:800 44px Mont;color:#111;white-space:nowrap}
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="69.8" data-width="1080" data-height="1920" data-fps="30" data-layout-allow-overlap data-layout-allow-overflow>
+
+<audio id="musique" class="clip" data-start="0" data-duration="69.8" data-track-index="91" data-volume="0.10" data-fade-out="1" src="assets/music/beat_loop.mp3"></audio>
+<audio id="sfx0" class="clip" data-start="1.7" data-duration="1.2" data-track-index="100" data-volume="0.4" src="assets/sfx/whoosh-short.mp3"></audio>
+<audio id="sfx1" class="clip" data-start="2.3" data-duration="1.2" data-track-index="101" data-volume="0.3" src="assets/sfx/sparkle.mp3"></audio>
+<audio id="sfx2" class="clip" data-start="2.85" data-duration="1.2" data-track-index="102" data-volume="0.4" src="assets/sfx/whoosh-short.mp3"></audio>
+<audio id="sfx3" class="clip" data-start="3.3" data-duration="1.2" data-track-index="103" data-volume="0.35" src="assets/sfx/error.mp3"></audio>
+<audio id="sfx4" class="clip" data-start="5.81" data-duration="1.2" data-track-index="100" data-volume="0.22" src="assets/sfx/pop.mp3"></audio>
+<audio id="sfx5" class="clip" data-start="7.41" data-duration="1.2" data-track-index="101" data-volume="0.22" src="assets/sfx/pop.mp3"></audio>
+<audio id="sfx6" class="clip" data-start="8.91" data-duration="1.2" data-track-index="102" data-volume="0.22" src="assets/sfx/pop.mp3"></audio>
+<audio id="sfx7" class="clip" data-start="10.35" data-duration="1.2" data-track-index="103" data-volume="0.3" src="assets/sfx/whoosh-short.mp3"></audio>
+<audio id="sfx8" class="clip" data-start="11.1" data-duration="1.2" data-track-index="100" data-volume="0.3" src="assets/sfx/whoosh-short.mp3"></audio>
+<audio id="sfx9" class="clip" data-start="12.15" data-duration="1.2" data-track-index="101" data-volume="0.3" src="assets/sfx/whoosh-short.mp3"></audio>
+<audio id="sfx10" class="clip" data-start="13.15" data-duration="1.2" data-track-index="102" data-volume="0.3" src="assets/sfx/whoosh-short.mp3"></audio>
+<audio id="sfx11" class="clip" data-start="14.95" data-duration="1.2" data-track-index="103" data-volume="0.4" src="assets/sfx/whoosh-short.mp3"></audio>
+<audio id="sfx12" class="clip" data-start="18.31" data-duration="1.2" data-track-index="100" data-volume="0.4" src="assets/sfx/whoosh-short.mp3"></audio>
+<audio id="sfx13" class="clip" data-start="21.29" data-duration="1.2" data-track-index="101" data-volume="0.22" src="assets/sfx/pop.mp3"></audio>
+<audio id="sfx14" class="clip" data-start="22.77" data-duration="1.2" data-track-index="102" data-volume="0.22" src="assets/sfx/pop.mp3"></audio>
+<audio id="sfx15" class="clip" data-start="24.23" data-duration="1.2" data-track-index="103" data-volume="0.22" src="assets/sfx/pop.mp3"></audio>
+<audio id="sfx16" class="clip" data-start="26.437" data-duration="1.2" data-track-index="100" data-volume="0.35" src="assets/sfx/click-soft.mp3"></audio>
+<audio id="sfx17" class="clip" data-start="27.343" data-duration="1.2" data-track-index="101" data-volume="0.35" src="assets/sfx/click-soft.mp3"></audio>
+<audio id="sfx18" class="clip" data-start="28.25" data-duration="1.2" data-track-index="102" data-volume="0.35" src="assets/sfx/click-soft.mp3"></audio>
+<audio id="sfx19" class="clip" data-start="29.05" data-duration="1.2" data-track-index="103" data-volume="0.4" src="assets/sfx/sparkle.mp3"></audio>
+<audio id="sfx20" class="clip" data-start="29.75" data-duration="1.2" data-track-index="100" data-volume="0.35" src="assets/sfx/pop.mp3"></audio>
+<audio id="sfx21" class="clip" data-start="32.35" data-duration="1.2" data-track-index="101" data-volume="0.3" src="assets/sfx/sparkle.mp3"></audio>
+<audio id="sfx22" class="clip" data-start="33.71" data-duration="1.2" data-track-index="102" data-volume="0.4" src="assets/sfx/whoosh-short.mp3"></audio>
+<audio id="sfx23" class="clip" data-start="36.29" data-duration="1.2" data-track-index="103" data-volume="0.22" src="assets/sfx/pop.mp3"></audio>
+<audio id="sfx24" class="clip" data-start="37.87" data-duration="1.2" data-track-index="100" data-volume="0.22" src="assets/sfx/pop.mp3"></audio>
+<audio id="sfx25" class="clip" data-start="39.47" data-duration="1.2" data-track-index="101" data-volume="0.22" src="assets/sfx/pop.mp3"></audio>
+<audio id="sfx26" class="clip" data-start="42.75" data-duration="1.2" data-track-index="102" data-volume="0.3" src="assets/sfx/sparkle.mp3"></audio>
+<audio id="sfx27" class="clip" data-start="43.67" data-duration="1.2" data-track-index="103" data-volume="0.4" src="assets/sfx/whoosh-short.mp3"></audio>
+<audio id="sfx28" class="clip" data-start="45.87" data-duration="1.2" data-track-index="100" data-volume="0.22" src="assets/sfx/pop.mp3"></audio>
+<audio id="sfx29" class="clip" data-start="47.35" data-duration="1.2" data-track-index="101" data-volume="0.22" src="assets/sfx/pop.mp3"></audio>
+<audio id="sfx30" class="clip" data-start="48.83" data-duration="1.2" data-track-index="102" data-volume="0.22" src="assets/sfx/pop.mp3"></audio>
+<audio id="sfx31" class="clip" data-start="50.95" data-duration="1.2" data-track-index="103" data-volume="0.3" src="assets/sfx/sparkle.mp3"></audio>
+<audio id="sfx32" class="clip" data-start="52.65" data-duration="1.2" data-track-index="100" data-volume="0.4" src="assets/sfx/whoosh-short.mp3"></audio>
+<audio id="sfx33" class="clip" data-start="55.57" data-duration="1.2" data-track-index="101" data-volume="0.22" src="assets/sfx/pop.mp3"></audio>
+<audio id="sfx34" class="clip" data-start="57.25" data-duration="1.2" data-track-index="102" data-volume="0.22" src="assets/sfx/pop.mp3"></audio>
+<audio id="sfx35" class="clip" data-start="58.65" data-duration="1.2" data-track-index="103" data-volume="0.22" src="assets/sfx/pop.mp3"></audio>
+<audio id="sfx36" class="clip" data-start="61.15" data-duration="1.2" data-track-index="100" data-volume="0.3" src="assets/sfx/sparkle.mp3"></audio>
+<audio id="sfx37" class="clip" data-start="64.2" data-duration="1.2" data-track-index="101" data-volume="0.3" src="assets/sfx/pop.mp3"></audio>
+<audio id="sfx38" class="clip" data-start="67.55" data-duration="1.2" data-track-index="102" data-volume="0.3" src="assets/sfx/click-soft.mp3"></audio>
+<div id="e1" class="clip" data-start="0.02" data-duration="3.23" data-track-index="3" style="position:absolute;z-index:3;left:-86px;top:469px;width:1254px;"><div class="in" id="e1i"><img class="" src="assets/p/back_hang.png" style="width:100%;display:block;-webkit-mask-image:linear-gradient(#000 86%,transparent 99%)"></div></div>
+<div id="e2" class="clip" data-start="1.7" data-duration="2.65" data-track-index="4" style="position:absolute;z-index:4;left:0;top:0;"><div class="in" id="e2i"><div class="panel"><img src="assets/p/back_hang.png" style="position:absolute;left:-687px;top:-2444px;width:2345px"><div class="glow" style="left:185px;top:175px;width:251px;height:567px;transform:rotate(-22deg)"></div><div class="glow" style="left:556px;top:175px;width:251px;height:567px;transform:rotate(22deg)"></div></div></div></div>
+<div id="e3" class="clip" data-start="2.85" data-duration="1.5" data-track-index="5" style="position:absolute;z-index:5;left:-195px;top:785px;width:1200px;"><div class="in" id="e3i"><img class="" src="assets/p/cross.png" style="width:100%;display:block"></div></div>
+<div id="e4" class="clip" data-start="3.3" data-duration="1.05" data-track-index="4" style="position:absolute;z-index:4;left:0;top:0;"><div class="in" id="e4i"><div style="width:1080px;height:1920px;background:rgba(60,60,60,.45)"></div></div></div>
+<div id="e5" class="clip" data-start="3.3" data-duration="1.05" data-track-index="8" style="position:absolute;z-index:8;left:270px;top:198px;"><div class="in" id="e5i"><svg width="520" height="520" viewBox="0 0 100 100"><g stroke="#ec1c24" stroke-width="20"><line x1="10" y1="10" x2="90" y2="90"/><line x1="90" y1="10" x2="10" y2="90"/></g></svg></div></div>
+<div id="e6" class="clip" data-start="4.65" data-duration="6.2" data-track-index="3" style="position:absolute;z-index:3;left:-86px;top:213px;width:1254px;"><div class="in" id="e6i"><img class="" src="assets/p/classic.png" style="width:100%;display:block;-webkit-mask-image:linear-gradient(#000 86%,transparent 99%)"></div></div>
+<div id="e7" class="clip" data-start="4.95" data-duration="5.4" data-track-index="6" style="position:absolute;z-index:6;left:0;width:1080px;top:142px;text-align:center;"><div class="in" id="e7i"><div class="it">CLASSIQUE</div></div></div>
+<div id="e8" class="clip" data-start="5.46" data-duration="4.89" data-track-index="5" style="position:absolute;z-index:5;left:0;top:0;"><div class="in" id="e8i"><svg width="1080" height="1920" viewBox="0 0 1080 1920"><path d="M797 1360 Q797 960 667 960" fill="none" stroke="#111" stroke-width="7" stroke-dasharray="20 13" stroke-linecap="round"/></svg></div></div>
+<div id="e9" class="clip" data-start="5.81" data-duration="4.54" data-track-index="6" style="position:absolute;z-index:6;left:797px;top:1369px;"><div class="in" id="e9i"><div class="lab" style="font-size:50px"><b>40%</b> <span style="color:#c8102e">DORSAUX</span></div></div></div>
+<div id="e10" class="clip" data-start="7.06" data-duration="3.29" data-track-index="5" style="position:absolute;z-index:5;left:0;top:0;"><div class="in" id="e10i"><svg width="1080" height="1920" viewBox="0 0 1080 1920"><path d="M323 1082 Q323 545 361 545" fill="none" stroke="#111" stroke-width="7" stroke-dasharray="20 13" stroke-linecap="round"/></svg></div></div>
+<div id="e11" class="clip" data-start="7.41" data-duration="2.94" data-track-index="6" style="position:absolute;z-index:6;left:323px;top:1091px;"><div class="in" id="e11i"><div class="lab" style="font-size:50px"><b>25%</b> <span style="color:#1d5fb0">BICEPS</span></div></div></div>
+<div id="e12" class="clip" data-start="8.56" data-duration="1.79" data-track-index="5" style="position:absolute;z-index:5;left:0;top:0;"><div class="in" id="e12i"><svg width="1080" height="1920" viewBox="0 0 1080 1920"><path d="M797 902 Q797 393 841 393" fill="none" stroke="#111" stroke-width="7" stroke-dasharray="20 13" stroke-linecap="round"/></svg></div></div>
+<div id="e13" class="clip" data-start="8.91" data-duration="1.44" data-track-index="6" style="position:absolute;z-index:6;left:797px;top:911px;"><div class="in" id="e13i"><div class="lab" style="font-size:50px"><b>15%</b> <span style="color:#1fa33a">AVANT BRAS</span></div></div></div>
+<div id="e14" class="clip" data-start="10.35" data-duration="1.35" data-track-index="5" style="position:absolute;z-index:5;left:198px;top:687px;"><div class="in" id="e14i"><div class="tier"><div class="tc"><img src="assets/sil/classic.png" style="position:absolute;left:50%;top:27px;height:851px;transform:translateX(-50%)"></div><div class="tb" style="background:#4e8a4c">C</div></div></div></div>
+<div id="e15" class="clip" data-start="11.1" data-duration="1.65" data-track-index="5" style="position:absolute;z-index:5;left:198px;top:687px;"><div class="in" id="e15i"><div class="tier"><div class="tc"><img src="assets/sil/comm_full.png" style="position:absolute;left:50%;top:27px;height:851px;transform:translateX(-50%)"></div><div class="tb" style="background:#f4e07a">B</div></div></div></div>
+<div id="e16" class="clip" data-start="12.15" data-duration="1.6" data-track-index="5" style="position:absolute;z-index:5;left:198px;top:687px;"><div class="in" id="e16i"><div class="tier"><div class="tc"><img src="assets/sil/scap_side.png" style="position:absolute;left:50%;top:27px;height:851px;transform:translateX(-50%)"></div><div class="tb" style="background:#f2893f">A</div></div></div></div>
+<div id="e17" class="clip" data-start="13.15" data-duration="1.8" data-track-index="5" style="position:absolute;z-index:5;left:198px;top:687px;"><div class="in" id="e17i"><div class="tier"><div class="tc"><img src="assets/sil/wide_close.png" style="position:absolute;left:50%;top:27px;height:851px;transform:translateX(-50%)"></div><div class="tb" style="background:#d9473a">S</div></div></div></div>
+<div id="e18" class="clip" data-start="13.45" data-duration="1.5" data-track-index="4" style="position:absolute;z-index:4;left:0;top:0;"><div class="in" id="e18i"><div class="panel" style="height:676px"><img src="assets/p/back_hang.png" style="position:absolute;left:-687px;top:-2444px;width:2345px"><div class="glow" style="left:185px;top:175px;width:251px;height:567px;transform:rotate(-22deg)"></div><div class="glow" style="left:556px;top:175px;width:251px;height:567px;transform:rotate(22deg)"></div></div></div></div>
+<div id="e19" class="clip" data-start="14.95" data-duration="3.36" data-track-index="7" style="position:absolute;z-index:7;left:0;width:1080px;top:76px;text-align:center;"><div class="in" id="e19i"><div class="big4">4</div></div></div>
+<div id="e20" class="clip" data-start="15.41" data-duration="2.9" data-track-index="7" style="position:absolute;z-index:7;left:0;width:1080px;top:327px;text-align:center;"><div class="in" id="e20i"><div class="ttl" style="font-size:107px">VARIANTES</div></div></div>
+<div id="e21" class="clip" data-start="15.86" data-duration="2.45" data-track-index="7" style="position:absolute;z-index:7;left:0;width:1080px;top:458px;text-align:center;"><div class="in" id="e21i"><div class="ttl" style="font-size:107px">TRACTIONS</div></div></div>
+<div id="e22" class="clip" data-start="15.25" data-duration="3.06" data-track-index="8" style="position:absolute;z-index:8;left:307px;top:1320px;"><div class="in" id="e22i"><div class="tc" style="width:458px;height:458px"><img src="assets/sil/classic.png" style="position:absolute;left:50%;top:-65px;height:1036px;transform:translateX(-50%)"></div></div></div>
+<div id="e23" class="clip" data-start="15.15" data-duration="3.16" data-track-index="7" style="position:absolute;z-index:7;left:307px;top:1124px;"><div class="in" id="e23i"><div class="tc" style="width:458px;height:458px"><img src="assets/sil/comm_full.png" style="position:absolute;left:50%;top:-65px;height:1036px;transform:translateX(-50%)"></div></div></div>
+<div id="e24" class="clip" data-start="15.05" data-duration="3.26" data-track-index="6" style="position:absolute;z-index:6;left:307px;top:914px;"><div class="in" id="e24i"><div class="tc" style="width:458px;height:458px"><img src="assets/sil/scap_side.png" style="position:absolute;left:50%;top:-65px;height:1036px;transform:translateX(-50%)"></div></div></div>
+<div id="e25" class="clip" data-start="14.95" data-duration="3.36" data-track-index="5" style="position:absolute;z-index:5;left:307px;top:687px;"><div class="in" id="e25i"><div class="tc" style="width:458px;height:458px"><img src="assets/sil/wide_close.png" style="position:absolute;left:50%;top:-65px;height:1036px;transform:translateX(-50%)"></div></div></div>
+<div id="e26" class="clip" data-start="18.31" data-duration="1.52" data-track-index="7" style="position:absolute;z-index:7;left:382px;top:114px;"><div class="in" id="e26i"><div class="cnum">1</div></div></div>
+<div id="e27" class="clip" data-start="18.51" data-duration="1.32" data-track-index="7" style="position:absolute;z-index:7;left:0;width:1080px;top:493px;text-align:center;"><div class="in" id="e27i"><div class="ttl">TRACTIONS</div></div></div>
+<div id="e28" class="clip" data-start="18.86" data-duration="0.97" data-track-index="7" style="position:absolute;z-index:7;left:0;width:1080px;top:611px;text-align:center;"><div class="in" id="e28i"><div class="ttl">SUPINATION</div></div></div>
+<div id="e29" class="clip" data-start="18.31" data-duration="1.62" data-track-index="3" style="position:absolute;z-index:3;left:-293px;top:676px;width:1636px;"><div class="in" id="e29i"><img class="" src="assets/p/sup_close.png" style="width:100%;display:block;-webkit-mask-image:linear-gradient(#000 86%,transparent 99%)"></div></div>
+<div id="e30" class="clip" data-start="19.83" data-duration="10.9" data-track-index="3" style="position:absolute;z-index:3;left:45px;top:393px;width:993px;"><div class="in" id="e30i"><img class="" src="assets/p/sup_full.png" style="width:100%;display:block;-webkit-mask-image:linear-gradient(#000 86%,transparent 99%)"></div></div>
+<div id="e31" class="clip" data-start="20.94" data-duration="4.59" data-track-index="5" style="position:absolute;z-index:5;left:0;top:0;"><div class="in" id="e31i"><svg width="1080" height="1920" viewBox="0 0 1080 1920"><path d="M739 1268 Q739 895 623 895" fill="none" stroke="#111" stroke-width="7" stroke-dasharray="20 13" stroke-linecap="round"/></svg></div></div>
+<div id="e32" class="clip" data-start="21.29" data-duration="4.24" data-track-index="6" style="position:absolute;z-index:6;left:739px;top:1276px;"><div class="in" id="e32i"><div class="lab" style="font-size:50px"><b>35%</b> <span style="color:#c8102e">DORSAUX</span></div></div></div>
+<div id="e33" class="clip" data-start="22.42" data-duration="3.11" data-track-index="5" style="position:absolute;z-index:5;left:0;top:0;"><div class="in" id="e33i"><svg width="1080" height="1920" viewBox="0 0 1080 1920"><path d="M263 1028 Q263 611 383 611" fill="none" stroke="#111" stroke-width="7" stroke-dasharray="20 13" stroke-linecap="round"/></svg></div></div>
+<div id="e34" class="clip" data-start="22.77" data-duration="2.76" data-track-index="6" style="position:absolute;z-index:6;left:263px;top:1036px;"><div class="in" id="e34i"><div class="lab" style="font-size:50px"><b>40%</b> <span style="color:#1d5fb0">BICEPS</span></div></div></div>
+<div id="e35" class="clip" data-start="23.88" data-duration="1.65" data-track-index="5" style="position:absolute;z-index:5;left:0;top:0;"><div class="in" id="e35i"><svg width="1080" height="1920" viewBox="0 0 1080 1920"><path d="M650 355 Q650 611 568 611" fill="none" stroke="#111" stroke-width="7" stroke-dasharray="20 13" stroke-linecap="round"/></svg></div></div>
+<div id="e36" class="clip" data-start="24.23" data-duration="1.3" data-track-index="6" style="position:absolute;z-index:6;left:650px;top:262px;"><div class="in" id="e36i"><div class="lab" style="font-size:50px"><b>15%</b> <span style="color:#6e6e6e">TRAPÈZES</span></div></div></div>
+<div id="e37" class="clip" data-start="25.53" data-duration="5.2" data-track-index="9" style="position:absolute;z-index:9;left:328px;top:76px;"><div class="in" id="e37i"><div class="reps"><span class="rn">12</span><span class="rr">reps</span></div></div></div>
+<div id="e38" class="clip" data-start="25.63" data-duration="5.1" data-track-index="8" style="position:absolute;z-index:8;left:143px;top:698px;"><div class="in" id="e38i"><div class="phone"><div class="pscr">
+<div class="ui1"><div class="uh">TRACTIONS<br>SUPINATION</div><div class="ub">COMPTEUR</div><div class="uc"><span class="pc">12</span> reps</div><div class="bar"><i></i></div></div>
+<div class="ui2"><div class="flash"></div><div class="badge"><svg viewBox="0 0 100 110" width="251"><path d="M50 4 L92 20 L88 66 Q80 92 50 106 Q20 92 12 66 L8 20 Z" fill="#2fb59a" stroke="#d8fff4" stroke-width="5"/><path d="M50 28 L57 46 L76 46 L61 58 L67 77 L50 65 L33 77 L39 58 L24 46 L43 46 Z" fill="#fff"/></svg><div class="bt">NIVEAU AVANCÉ</div><div class="bs">Tractions supination</div><div class="bp">15 REPS</div></div></div>
+</div></div>
+<svg class="hands" width="829" height="698" viewBox="0 0 760 640"><g fill="#8d8d8d" stroke="#3a3a3a" stroke-width="5">
+<path d="M40 640 L60 380 Q70 300 150 250 L210 215 Q240 200 250 230 L250 300 Q190 330 175 400 L190 640 Z"/>
+<path d="M720 640 L700 380 Q690 300 610 250 L560 225 Q530 210 520 240 L530 300 Q580 330 590 400 L570 640 Z"/>
+<path d="M500 330 Q470 300 430 320 Q420 345 450 360 L520 380 Z"/></g></svg></div></div>
+<div id="e39" class="clip" data-start="29.75" data-duration="0.98" data-track-index="9" style="position:absolute;z-index:9;left:470px;top:1571px;"><div class="in" id="e39i"><div class="appic">AC</div></div></div>
+<div id="e40" class="clip" data-start="30.73" data-duration="2.98" data-track-index="3" style="position:absolute;z-index:3;left:-163px;top:567px;width:1418px;"><div class="in" id="e40i"><img class="" src="assets/p/sup_close.png" style="width:100%;display:block;-webkit-mask-image:linear-gradient(#000 86%,transparent 99%)"></div></div>
+<div id="e41" class="clip" data-start="32.05" data-duration="1.66" data-track-index="8" style="position:absolute;z-index:8;left:298px;top:89px;"><div class="in" id="e41i"><div class="zc" style="width:476px;height:476px"><img src="assets/p/sup_close.png" style="position:absolute;left:-240px;top:-480px;width:982px"><div class="glow" style="left:164px;top:185px;width:142px;height:93px;transform:rotate(-15deg)"></div></div></div></div>
+<div id="e42" class="clip" data-start="33.71" data-duration="1.72" data-track-index="7" style="position:absolute;z-index:7;left:382px;top:114px;"><div class="in" id="e42i"><div class="cnum">2</div></div></div>
+<div id="e43" class="clip" data-start="33.91" data-duration="1.52" data-track-index="7" style="position:absolute;z-index:7;left:0;width:1080px;top:493px;text-align:center;"><div class="in" id="e43i"><div class="ttl">TRACTIONS</div></div></div>
+<div id="e44" class="clip" data-start="34.26" data-duration="1.17" data-track-index="7" style="position:absolute;z-index:7;left:0;width:1080px;top:611px;text-align:center;"><div class="in" id="e44i"><div class="ttl">SCAPULAIRES</div></div></div>
+<div id="e45" class="clip" data-start="33.71" data-duration="1.82" data-track-index="3" style="position:absolute;z-index:3;left:307px;top:327px;width:611px;"><div class="in" id="e45i"><img class="" src="assets/p/scap_side.png" style="width:100%;display:block;-webkit-mask-image:linear-gradient(#000 86%,transparent 99%)"></div></div>
+<div id="e46" class="clip" data-start="35.43" data-duration="5.4" data-track-index="3" style="position:absolute;z-index:3;left:290px;top:382px;width:513px;"><div class="in" id="e46i"><img class="" src="assets/p/scap_side.png" style="width:100%;display:block;-webkit-mask-image:linear-gradient(#000 86%,transparent 99%)"></div></div>
+<div id="e47" class="clip" data-start="35.94" data-duration="4.89" data-track-index="5" style="position:absolute;z-index:5;left:0;top:0;"><div class="in" id="e47i"><svg width="1080" height="1920" viewBox="0 0 1080 1920"><path d="M400 311 Q400 611 547 611" fill="none" stroke="#111" stroke-width="7" stroke-dasharray="20 13" stroke-linecap="round"/></svg></div></div>
+<div id="e48" class="clip" data-start="36.29" data-duration="4.54" data-track-index="6" style="position:absolute;z-index:6;left:400px;top:218px;"><div class="in" id="e48i"><div class="lab" style="font-size:50px"><b>55%</b> <span style="color:#6e6e6e">TRAPÈZES</span></div></div></div>
+<div id="e49" class="clip" data-start="37.52" data-duration="3.31" data-track-index="5" style="position:absolute;z-index:5;left:0;top:0;"><div class="in" id="e49i"><svg width="1080" height="1920" viewBox="0 0 1080 1920"><path d="M340 1317 Q340 764 503 764" fill="none" stroke="#111" stroke-width="7" stroke-dasharray="20 13" stroke-linecap="round"/></svg></div></div>
+<div id="e50" class="clip" data-start="37.87" data-duration="2.96" data-track-index="6" style="position:absolute;z-index:6;left:340px;top:1325px;"><div class="in" id="e50i"><div class="lab" style="font-size:50px"><b>25%</b> <span style="color:#c8102e">DORSAUX</span></div></div></div>
+<div id="e51" class="clip" data-start="39.12" data-duration="1.71" data-track-index="5" style="position:absolute;z-index:5;left:0;top:0;"><div class="in" id="e51i"><svg width="1080" height="1920" viewBox="0 0 1080 1920"><path d="M758 1039 Q758 480 579 480" fill="none" stroke="#111" stroke-width="7" stroke-dasharray="20 13" stroke-linecap="round"/></svg></div></div>
+<div id="e52" class="clip" data-start="39.47" data-duration="1.36" data-track-index="6" style="position:absolute;z-index:6;left:758px;top:1047px;"><div class="in" id="e52i"><div class="lab" style="font-size:50px"><b>10%</b> <span style="color:#1fa33a">AVANT BRAS</span></div></div></div>
+<div id="e53" class="clip" data-start="40.83" data-duration="2.84" data-track-index="3" style="position:absolute;z-index:3;left:405px;top:502px;width:316px;"><div class="in" id="e53i"><img class="" src="assets/p/scap_side2.png" style="width:100%;display:block;-webkit-mask-image:linear-gradient(#000 86%,transparent 99%)"></div></div>
+<div id="e54" class="clip" data-start="42.45" data-duration="1.22" data-track-index="8" style="position:absolute;z-index:8;left:351px;top:112px;"><div class="in" id="e54i"><div class="zc" style="width:371px;height:371px"><img src="assets/p/back_hang.png" style="position:absolute;left:-338px;top:-1185px;width:1047px"><div class="glow" style="left:104px;top:115px;width:164px;height:98px;transform:rotate(0deg)"></div></div></div></div>
+<div id="e55" class="clip" data-start="43.67" data-duration="1.58" data-track-index="7" style="position:absolute;z-index:7;left:382px;top:114px;"><div class="in" id="e55i"><div class="cnum">3</div></div></div>
+<div id="e56" class="clip" data-start="43.87" data-duration="1.38" data-track-index="7" style="position:absolute;z-index:7;left:0;width:1080px;top:493px;text-align:center;"><div class="in" id="e56i"><div class="ttl">TRACTIONS</div></div></div>
+<div id="e57" class="clip" data-start="44.22" data-duration="1.03" data-track-index="7" style="position:absolute;z-index:7;left:0;width:1080px;top:611px;text-align:center;"><div class="in" id="e57i"><div class="ttl">COMMANDO</div></div></div>
+<div id="e58" class="clip" data-start="43.67" data-duration="1.68" data-track-index="3" style="position:absolute;z-index:3;left:-32px;top:415px;width:1145px;"><div class="in" id="e58i"><img class="" src="assets/p/comm_close.png" style="width:100%;display:block;-webkit-mask-image:linear-gradient(#000 86%,transparent 99%)"></div></div>
+<div id="e59" class="clip" data-start="45.25" data-duration="5.3" data-track-index="3" style="position:absolute;z-index:3;left:-10px;top:327px;width:1036px;"><div class="in" id="e59i"><img class="" src="assets/p/comm_full.png" style="width:100%;display:block;-webkit-mask-image:linear-gradient(#000 86%,transparent 99%)"></div></div>
+<div id="e60" class="clip" data-start="45.52" data-duration="4.73" data-track-index="5" style="position:absolute;z-index:5;left:0;top:0;"><div class="in" id="e60i"><svg width="1080" height="1920" viewBox="0 0 1080 1920"><path d="M323 573 Q323 873 514 873" fill="none" stroke="#111" stroke-width="7" stroke-dasharray="20 13" stroke-linecap="round"/></svg></div></div>
+<div id="e61" class="clip" data-start="45.87" data-duration="4.38" data-track-index="6" style="position:absolute;z-index:6;left:323px;top:480px;"><div class="in" id="e61i"><div class="lab" style="font-size:50px"><b>40%</b> <span style="color:#c8102e">DORSAUX</span></div></div></div>
+<div id="e62" class="clip" data-start="47.0" data-duration="3.25" data-track-index="5" style="position:absolute;z-index:5;left:0;top:0;"><div class="in" id="e62i"><svg width="1080" height="1920" viewBox="0 0 1080 1920"><path d="M733 1398 Q733 611 645 611" fill="none" stroke="#111" stroke-width="7" stroke-dasharray="20 13" stroke-linecap="round"/></svg></div></div>
+<div id="e63" class="clip" data-start="47.35" data-duration="2.9" data-track-index="6" style="position:absolute;z-index:6;left:733px;top:1407px;"><div class="in" id="e63i"><div class="lab" style="font-size:50px"><b>35%</b> <span style="color:#d9a400">BRACHIAUX</span></div></div></div>
+<div id="e64" class="clip" data-start="48.48" data-duration="1.77" data-track-index="5" style="position:absolute;z-index:5;left:0;top:0;"><div class="in" id="e64i"><svg width="1080" height="1920" viewBox="0 0 1080 1920"><path d="M692 289 Q692 676 601 676" fill="none" stroke="#111" stroke-width="7" stroke-dasharray="20 13" stroke-linecap="round"/></svg></div></div>
+<div id="e65" class="clip" data-start="48.83" data-duration="1.42" data-track-index="6" style="position:absolute;z-index:6;left:692px;top:196px;"><div class="in" id="e65i"><div class="lab" style="font-size:50px"><b>15%</b> <span style="color:#6e6e6e">TRAPÈZES</span></div></div></div>
+<div id="e66" class="clip" data-start="50.25" data-duration="2.4" data-track-index="3" style="position:absolute;z-index:3;left:-163px;top:360px;width:1364px;"><div class="in" id="e66i"><img class="" src="assets/p/comm_close.png" style="width:100%;display:block;-webkit-mask-image:linear-gradient(#000 86%,transparent 99%)"></div></div>
+<div id="e67" class="clip" data-start="50.65" data-duration="2.0" data-track-index="8" style="position:absolute;z-index:8;left:296px;top:100px;"><div class="in" id="e67i"><div class="zc" style="width:480px;height:480px"><img src="assets/p/comm_close.png" style="position:absolute;left:-540px;top:-504px;width:1418px"><div class="glow" style="left:164px;top:164px;width:207px;height:87px;transform:rotate(-25deg)"></div></div></div></div>
+<div id="e68" class="clip" data-start="52.65" data-duration="1.52" data-track-index="7" style="position:absolute;z-index:7;left:382px;top:114px;"><div class="in" id="e68i"><div class="cnum">4</div></div></div>
+<div id="e69" class="clip" data-start="52.85" data-duration="1.32" data-track-index="7" style="position:absolute;z-index:7;left:0;width:1080px;top:493px;text-align:center;"><div class="in" id="e69i"><div class="ttl">TRACTIONS</div></div></div>
+<div id="e70" class="clip" data-start="53.2" data-duration="0.97" data-track-index="7" style="position:absolute;z-index:7;left:0;width:1080px;top:611px;text-align:center;"><div class="in" id="e70i"><div class="ttl">LARGES</div></div></div>
+<div id="e71" class="clip" data-start="52.65" data-duration="1.62" data-track-index="3" style="position:absolute;z-index:3;left:-359px;top:327px;width:1800px;"><div class="in" id="e71i"><img class="" src="assets/p/wide_close.png" style="width:100%;display:block;-webkit-mask-image:linear-gradient(#000 86%,transparent 99%)"></div></div>
+<div id="e72" class="clip" data-start="54.17" data-duration="6.14" data-track-index="3" style="position:absolute;z-index:3;left:-119px;top:284px;width:1309px;"><div class="in" id="e72i"><img class="" src="assets/p/wide_full.png" style="width:100%;display:block;-webkit-mask-image:linear-gradient(#000 86%,transparent 99%)"></div></div>
+<div id="e73" class="clip" data-start="55.22" data-duration="4.79" data-track-index="5" style="position:absolute;z-index:5;left:0;top:0;"><div class="in" id="e73i"><svg width="1080" height="1920" viewBox="0 0 1080 1920"><path d="M754 1344 Q754 916 667 916" fill="none" stroke="#111" stroke-width="7" stroke-dasharray="20 13" stroke-linecap="round"/></svg></div></div>
+<div id="e74" class="clip" data-start="55.57" data-duration="4.44" data-track-index="6" style="position:absolute;z-index:6;left:754px;top:1353px;"><div class="in" id="e74i"><div class="lab" style="font-size:50px"><b>60%</b> <span style="color:#c8102e">DORSAUX</span></div></div></div>
+<div id="e75" class="clip" data-start="56.9" data-duration="3.11" data-track-index="5" style="position:absolute;z-index:5;left:0;top:0;"><div class="in" id="e75i"><svg width="1080" height="1920" viewBox="0 0 1080 1920"><path d="M466 289 Q466 611 525 611" fill="none" stroke="#111" stroke-width="7" stroke-dasharray="20 13" stroke-linecap="round"/></svg></div></div>
+<div id="e76" class="clip" data-start="57.25" data-duration="2.76" data-track-index="6" style="position:absolute;z-index:6;left:466px;top:196px;"><div class="in" id="e76i"><div class="lab" style="font-size:50px"><b>20%</b> <span style="color:#6e6e6e">TRAPÈZES</span></div></div></div>
+<div id="e77" class="clip" data-start="58.3" data-duration="1.71" data-track-index="5" style="position:absolute;z-index:5;left:0;top:0;"><div class="in" id="e77i"><svg width="1080" height="1920" viewBox="0 0 1080 1920"><path d="M263 951 Q263 611 328 611" fill="none" stroke="#111" stroke-width="7" stroke-dasharray="20 13" stroke-linecap="round"/></svg></div></div>
+<div id="e78" class="clip" data-start="58.65" data-duration="1.36" data-track-index="6" style="position:absolute;z-index:6;left:263px;top:960px;"><div class="in" id="e78i"><div class="lab" style="font-size:50px"><b>15%</b> <span style="color:#1d5fb0">BICEPS</span></div></div></div>
+<div id="e79" class="clip" data-start="60.01" data-duration="3.74" data-track-index="3" style="position:absolute;z-index:3;left:-86px;top:611px;width:1254px;"><div class="in" id="e79i"><img class="" src="assets/p/wide_close.png" style="width:100%;display:block;-webkit-mask-image:linear-gradient(#000 86%,transparent 99%)"></div></div>
+<div id="e80" class="clip" data-start="60.85" data-duration="2.9" data-track-index="6" style="position:absolute;z-index:6;left:-164px;top:-368px;width:1400px;height:1400px;"><div class="in" id="e80i"><div class="rays"></div></div></div>
+<div id="e81" class="clip" data-start="60.85" data-duration="2.9" data-track-index="8" style="position:absolute;z-index:8;left:307px;top:103px;"><div class="in" id="e81i"><div class="zc" style="width:458px;height:458px"><img src="assets/p/back_hang.png" style="position:absolute;left:-196px;top:-976px;width:851px"><div class="glow" style="left:65px;top:120px;width:131px;height:262px;transform:rotate(-20deg)"></div><div class="glow" style="left:262px;top:120px;width:131px;height:262px;transform:rotate(20deg)"></div></div></div></div>
+<div id="e82" class="clip" data-start="63.75" data-duration="3.6" data-track-index="6" style="position:absolute;z-index:6;left:-86px;top:567px;width:1254px;"><div class="in" id="e82i"><img class="" src="assets/p/bust.png" style="width:100%;display:block;-webkit-mask-image:linear-gradient(#000 86%,transparent 99%)"></div></div>
+<div id="e83" class="clip" data-start="64.2" data-duration="2.85" data-track-index="5" style="position:absolute;z-index:5;left:265px;top:131px;"><div class="in" id="e83i"><div class="card"><div class="cv cv0"><img src="assets/p/sup_full.png"><div class="ml" style="top:65px;left:11px"><b>40%</b> <span style="color:#1d5fb0">BICEPS</span></div><div class="ml" style="top:251px;right:11px"><b>35%</b> <span style="color:#c8102e">DORSAUX</span></div><div class="ml" style="top:436px;left:11px"><b>15%</b> <span style="color:#6e6e6e">TRAPÈZES</span></div></div><div class="cv cv1"><img src="assets/p/scap_side.png"><div class="ml" style="top:65px;left:11px"><b>55%</b> <span style="color:#6e6e6e">TRAPÈZES</span></div><div class="ml" style="top:251px;right:11px"><b>25%</b> <span style="color:#c8102e">DORSAUX</span></div><div class="ml" style="top:436px;left:11px"><b>10%</b> <span style="color:#1fa33a">AVANT BRAS</span></div></div><div class="cv cv2"><img src="assets/p/comm_full.png"><div class="ml" style="top:65px;left:11px"><b>40%</b> <span style="color:#c8102e">DORSAUX</span></div><div class="ml" style="top:251px;right:11px"><b>35%</b> <span style="color:#d9a400">BRACHIAUX</span></div><div class="ml" style="top:436px;left:11px"><b>15%</b> <span style="color:#6e6e6e">TRAPÈZES</span></div></div><div class="cv cv3"><img src="assets/p/wide_full.png"><div class="ml" style="top:65px;left:11px"><b>60%</b> <span style="color:#c8102e">DORSAUX</span></div><div class="ml" style="top:251px;right:11px"><b>20%</b> <span style="color:#6e6e6e">TRAPÈZES</span></div><div class="ml" style="top:436px;left:11px"><b>15%</b> <span style="color:#1d5fb0">BICEPS</span></div></div></div></div></div>
+<div id="e84" class="clip" data-start="67.35" data-duration="2.45" data-track-index="7" style="position:absolute;z-index:7;left:108px;top:376px;"><div class="in" id="e84i"><div class="search"><svg width="76" height="76" viewBox="0 0 40 40"><circle cx="16" cy="16" r="11" fill="none" stroke="#9a9a9a" stroke-width="5"/><line x1="25" y1="25" x2="36" y2="36" stroke="#9a9a9a" stroke-width="6" stroke-linecap="round"/></svg><span class="st">WWW.ALEXIS-COACHING.FR</span></div></div></div>
+<div id="e85" class="clip" data-start="67.35" data-duration="2.45" data-track-index="4" style="position:absolute;z-index:4;left:-283px;top:720px;width:1636px;"><div class="in" id="e85i"><img class="" src="assets/p/bust.png" style="width:100%;display:block;-webkit-mask-image:linear-gradient(#000 86%,transparent 99%)"></div></div>
+<div id="e86" class="clip" data-start="68.35" data-duration="1.45" data-track-index="7" style="position:absolute;z-index:7;left:0;width:1080px;top:545px;text-align:center;"><div class="in" id="e86i"><div class="it" style="font-size:76px">ABONNE-TOI</div></div></div>
+</div>
+<script>
+const tl=gsap.timeline({paused:true});
+tl.fromTo("#e1i",{opacity:0},{opacity:1,duration:0.25},0.02);
+tl.to("#e1i",{y:"+=-131",duration:0.5,ease:"sine.inOut"},0.32);tl.to("#e1i",{y:"-=-131",duration:0.5,ease:"sine.inOut"},0.82);
+tl.to("#e1i",{y:76,duration:0.35,ease:"power2.inOut"},1.7);
+tl.fromTo("#e2i",{y:-900},{y:0,duration:0.35,ease:"power3.out"},1.7);
+tl.fromTo("#e2i .glow",{opacity:0},{opacity:1,duration:0.35},2.3);
+tl.fromTo("#e3i",{y:1400},{y:0,duration:0.4,ease:"power3.out"},2.85);
+tl.fromTo("#e4i",{opacity:0},{opacity:1,duration:0.2},3.3);
+tl.fromTo("#e5i",{scale:1.8,opacity:0},{scale:1,opacity:1,duration:0.22,ease:"power3.out"},3.3);
+tl.to("#e2i",{opacity:0,duration:0.25},4.1);
+tl.to("#e3i",{opacity:0,duration:0.25},4.1);
+tl.to("#e4i",{opacity:0,duration:0.25},4.1);
+tl.to("#e5i",{opacity:0,duration:0.25},4.1);
+tl.fromTo("#e6i",{opacity:0.35,filter:"brightness(1.6)"},{opacity:1,filter:"brightness(1)",duration:0.5},4.65);
+tl.fromTo("#e7i",{clipPath:"inset(0 100% 0 0)"},{clipPath:"inset(0 0% 0 0)",duration:0.45,ease:"none"},4.95);
+tl.fromTo("#e8i",{opacity:0},{opacity:1,duration:0.3},5.46);
+tl.fromTo("#e9i",{scale:0.15,opacity:0},{scale:1,opacity:1,duration:0.28,ease:"back.out(1.7)"},5.81);
+tl.fromTo("#e10i",{opacity:0},{opacity:1,duration:0.3},7.06);
+tl.fromTo("#e11i",{scale:0.15,opacity:0},{scale:1,opacity:1,duration:0.28,ease:"back.out(1.7)"},7.41);
+tl.fromTo("#e12i",{opacity:0},{opacity:1,duration:0.3},8.56);
+tl.fromTo("#e13i",{scale:0.15,opacity:0},{scale:1,opacity:1,duration:0.28,ease:"back.out(1.7)"},8.91);
+tl.to("#e7i",{opacity:0,duration:0.15},10.3);
+tl.to("#e9i",{opacity:0,duration:0.15},10.3);
+tl.to("#e11i",{opacity:0,duration:0.15},10.3);
+tl.to("#e13i",{opacity:0,duration:0.15},10.3);
+tl.to("#e6i",{scale:0.5,y:360,transformOrigin:"50% 30%",duration:0.35,ease:"power2.inOut"},10.35);
+tl.to("#e6i",{opacity:0,duration:0.2},10.6);
+tl.fromTo("#e14i",{y:-1200},{y:0,duration:0.7,ease:"power1.out"},10.35);
+tl.to("#e14i",{y:1309,duration:0.32,ease:"power3.in"},11.1);
+tl.fromTo("#e15i",{y:-1200},{y:0,duration:0.7,ease:"power1.out"},11.1);
+tl.to("#e15i",{y:1309,duration:0.32,ease:"power3.in"},12.15);
+tl.fromTo("#e16i",{y:-1200},{y:0,duration:0.7,ease:"power1.out"},12.15);
+tl.to("#e16i",{y:1309,duration:0.32,ease:"power3.in"},13.15);
+tl.fromTo("#e17i",{y:-1200},{y:0,duration:0.7,ease:"power1.out"},13.15);
+tl.to("#e17i",{opacity:0,duration:0.25},14.65);
+tl.fromTo("#e18i",{y:-900},{y:0,duration:0.35,ease:"power3.out"},13.45);
+tl.fromTo("#e18i .glow",{opacity:0},{opacity:1,duration:0.35},13.899999999999999);
+tl.to("#e18i",{opacity:0,duration:0.3},14.6);
+tl.fromTo("#e19i",{y:-500},{y:0,duration:0.3,ease:"power3.out"},14.95);
+tl.fromTo("#e20i",{clipPath:"inset(0 100% 0 0)"},{clipPath:"inset(0 0% 0 0)",duration:0.35,ease:"none"},15.41);
+tl.fromTo("#e21i",{clipPath:"inset(0 100% 0 0)"},{clipPath:"inset(0 0% 0 0)",duration:0.35,ease:"none"},15.86);
+tl.fromTo("#e22i",{y:1500},{y:0,duration:0.4,ease:"power3.out"},15.25);
+tl.fromTo("#e23i",{y:1500},{y:0,duration:0.4,ease:"power3.out"},15.15);
+tl.fromTo("#e24i",{y:1500},{y:0,duration:0.4,ease:"power3.out"},15.05);
+tl.fromTo("#e25i",{y:1500},{y:0,duration:0.4,ease:"power3.out"},14.95);
+tl.fromTo("#e26i",{scale:0,opacity:0},{scale:1,opacity:1,duration:0.3,ease:"back.out(1.6)"},18.31);
+tl.to("#e26i",{opacity:0.25,duration:0.25},19.53);
+tl.fromTo("#e27i",{clipPath:"inset(0 100% 0 0)"},{clipPath:"inset(0 0% 0 0)",duration:0.3,ease:"none"},18.51);
+tl.fromTo("#e28i",{clipPath:"inset(0 100% 0 0)"},{clipPath:"inset(0 0% 0 0)",duration:0.35,ease:"none"},18.86);
+tl.to("#e27i",{opacity:0.25,duration:0.25},19.53);
+tl.to("#e28i",{opacity:0.25,duration:0.25},19.53);
+tl.fromTo("#e29i",{x:-327,scale:1.15},{x:0,scale:1,duration:1.5199999999999996,ease:"none"},18.31);
+tl.fromTo("#e29i",{opacity:0.35,filter:"brightness(1.6)"},{opacity:1,filter:"brightness(1)",duration:0.3},18.31);
+tl.to("#e29i",{opacity:0,duration:0.2},19.71);
+tl.fromTo("#e30i",{opacity:0.35,filter:"brightness(1.6)"},{opacity:1,filter:"brightness(1)",duration:0.35},19.83);
+tl.fromTo("#e31i",{opacity:0},{opacity:1,duration:0.3},20.94);
+tl.fromTo("#e32i",{scale:0.15,opacity:0},{scale:1,opacity:1,duration:0.28,ease:"back.out(1.7)"},21.29);
+tl.fromTo("#e33i",{opacity:0},{opacity:1,duration:0.3},22.42);
+tl.fromTo("#e34i",{scale:0.15,opacity:0},{scale:1,opacity:1,duration:0.28,ease:"back.out(1.7)"},22.77);
+tl.fromTo("#e35i",{opacity:0},{opacity:1,duration:0.3},23.88);
+tl.fromTo("#e36i",{scale:0.15,opacity:0},{scale:1,opacity:1,duration:0.28,ease:"back.out(1.7)"},24.23);
+tl.to("#e30i",{y:-310,scale:0.9,duration:0.3},25.53);
+tl.to("#e30i",{y:"+=-98",duration:0.275,ease:"sine.inOut"},25.83);tl.to("#e30i",{y:"-=-98",duration:0.275,ease:"sine.inOut"},26.105);
+tl.to("#e30i",{y:"+=-98",duration:0.275,ease:"sine.inOut"},26.38);tl.to("#e30i",{y:"-=-98",duration:0.275,ease:"sine.inOut"},26.655);
+tl.to("#e30i",{y:"+=-98",duration:0.275,ease:"sine.inOut"},26.93);tl.to("#e30i",{y:"-=-98",duration:0.275,ease:"sine.inOut"},27.205);
+tl.to("#e30i",{y:"+=-98",duration:0.275,ease:"sine.inOut"},27.48);tl.to("#e30i",{y:"-=-98",duration:0.275,ease:"sine.inOut"},27.755);
+tl.to("#e30i",{y:"+=-98",duration:0.275,ease:"sine.inOut"},28.03);tl.to("#e30i",{y:"-=-98",duration:0.275,ease:"sine.inOut"},28.305);
+tl.to("#e30i",{y:"+=-98",duration:0.275,ease:"sine.inOut"},28.58);tl.to("#e30i",{y:"-=-98",duration:0.275,ease:"sine.inOut"},28.855);
+tl.to("#e30i",{y:"+=-98",duration:0.275,ease:"sine.inOut"},29.13);tl.to("#e30i",{y:"-=-98",duration:0.275,ease:"sine.inOut"},29.405);
+tl.to("#e30i",{y:"+=-98",duration:0.275,ease:"sine.inOut"},29.68);tl.to("#e30i",{y:"-=-98",duration:0.275,ease:"sine.inOut"},29.955);
+tl.fromTo("#e37i",{y:-400},{y:0,duration:0.3,ease:"power3.out"},25.53);
+tl.set("#e37i .rn",{textContent:"13"},26.437);
+tl.set("#e37i .rn",{textContent:"14"},27.343);
+tl.set("#e37i .rn",{textContent:"15"},28.25);
+tl.fromTo("#e38i",{y:1300,rotation:8},{y:0,rotation:6,duration:0.4,ease:"power3.out"},25.630000000000003);
+tl.set("#e38i .pc",{textContent:"13"},26.437);tl.to("#e38i .bar i",{width:"50%",duration:0.2},26.437);
+tl.set("#e38i .pc",{textContent:"14"},27.343);tl.to("#e38i .bar i",{width:"75%",duration:0.2},27.343);
+tl.set("#e38i .pc",{textContent:"15"},28.25);tl.to("#e38i .bar i",{width:"100%",duration:0.2},28.25);
+tl.set("#e38i .ui1",{opacity:0},28.7);tl.fromTo("#e38i .ui2",{opacity:0},{opacity:1,duration:0.05},28.7);
+tl.fromTo("#e38i .flash",{opacity:1},{opacity:0,duration:0.4},28.75);tl.fromTo("#e38i .badge",{scale:0.4,opacity:0},{scale:1,opacity:1,duration:0.35,ease:"back.out(1.8)"},29.05);
+tl.fromTo("#e39i",{scale:0,rotation:-20},{scale:1,rotation:0,duration:0.3,ease:"back.out(2)"},29.75);
+tl.to("#e30i",{opacity:0,duration:0.2},30.48);
+tl.to("#e38i",{opacity:0,duration:0.2},30.48);
+tl.to("#e37i",{opacity:0,duration:0.2},30.48);
+tl.to("#e39i",{opacity:0,duration:0.2},30.48);
+tl.to("#e40i",{y:"+=-120",duration:0.45,ease:"sine.inOut"},30.73);tl.to("#e40i",{y:"-=-120",duration:0.45,ease:"sine.inOut"},31.18);
+tl.to("#e40i",{y:"+=-120",duration:0.45,ease:"sine.inOut"},31.63);tl.to("#e40i",{y:"-=-120",duration:0.45,ease:"sine.inOut"},32.08);
+tl.fromTo("#e41i",{scale:0,opacity:0},{scale:1,opacity:1,duration:0.3,ease:"back.out(1.5)"},32.05);
+tl.fromTo("#e41i .glow",{opacity:0},{opacity:1,duration:0.35},32.35);
+tl.fromTo("#e42i",{scale:0,opacity:0},{scale:1,opacity:1,duration:0.3,ease:"back.out(1.6)"},33.71);
+tl.to("#e42i",{opacity:0.25,duration:0.25},35.13);
+tl.fromTo("#e43i",{clipPath:"inset(0 100% 0 0)"},{clipPath:"inset(0 0% 0 0)",duration:0.3,ease:"none"},33.91);
+tl.fromTo("#e44i",{clipPath:"inset(0 100% 0 0)"},{clipPath:"inset(0 0% 0 0)",duration:0.35,ease:"none"},34.26);
+tl.to("#e43i",{opacity:0.25,duration:0.25},35.13);
+tl.to("#e44i",{opacity:0.25,duration:0.25},35.13);
+tl.fromTo("#e45i",{x:-327,scale:1.15},{x:0,scale:1,duration:1.7199999999999989,ease:"none"},33.71);
+tl.fromTo("#e45i",{opacity:0.35,filter:"brightness(1.6)"},{opacity:1,filter:"brightness(1)",duration:0.3},33.71);
+tl.to("#e45i",{opacity:0,duration:0.2},35.31);
+tl.fromTo("#e46i",{opacity:0.35,filter:"brightness(1.6)"},{opacity:1,filter:"brightness(1)",duration:0.35},35.43);
+tl.to("#e46i",{y:"+=-38",duration:0.45,ease:"sine.inOut"},35.83);tl.to("#e46i",{y:"-=-38",duration:0.45,ease:"sine.inOut"},36.28);
+tl.to("#e46i",{y:"+=-38",duration:0.45,ease:"sine.inOut"},36.73);tl.to("#e46i",{y:"-=-38",duration:0.45,ease:"sine.inOut"},37.18);
+tl.to("#e46i",{y:"+=-38",duration:0.45,ease:"sine.inOut"},37.63);tl.to("#e46i",{y:"-=-38",duration:0.45,ease:"sine.inOut"},38.08);
+tl.to("#e46i",{y:"+=-38",duration:0.45,ease:"sine.inOut"},38.53);tl.to("#e46i",{y:"-=-38",duration:0.45,ease:"sine.inOut"},38.98);
+tl.to("#e46i",{y:"+=-38",duration:0.45,ease:"sine.inOut"},39.43);tl.to("#e46i",{y:"-=-38",duration:0.45,ease:"sine.inOut"},39.88);
+tl.fromTo("#e47i",{opacity:0},{opacity:1,duration:0.3},35.94);
+tl.fromTo("#e48i",{scale:0.15,opacity:0},{scale:1,opacity:1,duration:0.28,ease:"back.out(1.7)"},36.29);
+tl.fromTo("#e49i",{opacity:0},{opacity:1,duration:0.3},37.52);
+tl.fromTo("#e50i",{scale:0.15,opacity:0},{scale:1,opacity:1,duration:0.28,ease:"back.out(1.7)"},37.87);
+tl.fromTo("#e51i",{opacity:0},{opacity:1,duration:0.3},39.12);
+tl.fromTo("#e52i",{scale:0.15,opacity:0},{scale:1,opacity:1,duration:0.28,ease:"back.out(1.7)"},39.47);
+tl.fromTo("#e53i",{opacity:0.35,filter:"brightness(1.6)"},{opacity:1,filter:"brightness(1)",duration:0.3},40.83);
+tl.fromTo("#e53i",{scaleX:1},{scaleX:-1,duration:0.5,ease:"power1.inOut"},41.85);
+tl.fromTo("#e54i",{scale:0,opacity:0},{scale:1,opacity:1,duration:0.3,ease:"back.out(1.5)"},42.45);
+tl.fromTo("#e54i .glow",{opacity:0},{opacity:1,duration:0.35},42.75);
+tl.fromTo("#e55i",{scale:0,opacity:0},{scale:1,opacity:1,duration:0.3,ease:"back.out(1.6)"},43.67);
+tl.to("#e55i",{opacity:0.25,duration:0.25},44.95);
+tl.fromTo("#e56i",{clipPath:"inset(0 100% 0 0)"},{clipPath:"inset(0 0% 0 0)",duration:0.3,ease:"none"},43.87);
+tl.fromTo("#e57i",{clipPath:"inset(0 100% 0 0)"},{clipPath:"inset(0 0% 0 0)",duration:0.35,ease:"none"},44.22);
+tl.to("#e56i",{opacity:0.25,duration:0.25},44.95);
+tl.to("#e57i",{opacity:0.25,duration:0.25},44.95);
+tl.fromTo("#e58i",{x:-327,scale:1.15},{x:0,scale:1,duration:1.5799999999999983,ease:"none"},43.67);
+tl.fromTo("#e58i",{opacity:0.35,filter:"brightness(1.6)"},{opacity:1,filter:"brightness(1)",duration:0.3},43.67);
+tl.to("#e58i",{opacity:0,duration:0.2},45.13);
+tl.fromTo("#e59i",{opacity:0.35,filter:"brightness(1.6)"},{opacity:1,filter:"brightness(1)",duration:0.35},45.25);
+tl.to("#e59i",{y:"+=-44",duration:0.5,ease:"sine.inOut"},45.65);tl.to("#e59i",{y:"-=-44",duration:0.5,ease:"sine.inOut"},46.15);
+tl.to("#e59i",{y:"+=-44",duration:0.5,ease:"sine.inOut"},46.65);tl.to("#e59i",{y:"-=-44",duration:0.5,ease:"sine.inOut"},47.15);
+tl.to("#e59i",{y:"+=-44",duration:0.5,ease:"sine.inOut"},47.65);tl.to("#e59i",{y:"-=-44",duration:0.5,ease:"sine.inOut"},48.15);
+tl.to("#e59i",{y:"+=-44",duration:0.5,ease:"sine.inOut"},48.65);tl.to("#e59i",{y:"-=-44",duration:0.5,ease:"sine.inOut"},49.15);
+tl.fromTo("#e60i",{opacity:0},{opacity:1,duration:0.3},45.52);
+tl.fromTo("#e61i",{scale:0.15,opacity:0},{scale:1,opacity:1,duration:0.28,ease:"back.out(1.7)"},45.87);
+tl.fromTo("#e62i",{opacity:0},{opacity:1,duration:0.3},47.0);
+tl.fromTo("#e63i",{scale:0.15,opacity:0},{scale:1,opacity:1,duration:0.28,ease:"back.out(1.7)"},47.35);
+tl.fromTo("#e64i",{opacity:0},{opacity:1,duration:0.3},48.48);
+tl.fromTo("#e65i",{scale:0.15,opacity:0},{scale:1,opacity:1,duration:0.28,ease:"back.out(1.7)"},48.83);
+tl.fromTo("#e66i",{opacity:0.35,filter:"brightness(1.6)"},{opacity:1,filter:"brightness(1)",duration:0.3},50.25);
+tl.fromTo("#e67i",{scale:0,opacity:0},{scale:1,opacity:1,duration:0.3,ease:"back.out(1.5)"},50.65);
+tl.fromTo("#e67i .glow",{opacity:0},{opacity:1,duration:0.35},50.95);
+tl.fromTo("#e68i",{scale:0,opacity:0},{scale:1,opacity:1,duration:0.3,ease:"back.out(1.6)"},52.65);
+tl.to("#e68i",{opacity:0.25,duration:0.25},53.87);
+tl.fromTo("#e69i",{clipPath:"inset(0 100% 0 0)"},{clipPath:"inset(0 0% 0 0)",duration:0.3,ease:"none"},52.85);
+tl.fromTo("#e70i",{clipPath:"inset(0 100% 0 0)"},{clipPath:"inset(0 0% 0 0)",duration:0.35,ease:"none"},53.2);
+tl.to("#e69i",{opacity:0.25,duration:0.25},53.87);
+tl.to("#e70i",{opacity:0.25,duration:0.25},53.87);
+tl.fromTo("#e71i",{x:-327,scale:1.15},{x:0,scale:1,duration:1.5200000000000031,ease:"none"},52.65);
+tl.fromTo("#e71i",{opacity:0.35,filter:"brightness(1.6)"},{opacity:1,filter:"brightness(1)",duration:0.3},52.65);
+tl.to("#e71i",{opacity:0,duration:0.2},54.05);
+tl.fromTo("#e72i",{opacity:0.35,filter:"brightness(1.6)"},{opacity:1,filter:"brightness(1)",duration:0.35},54.17);
+tl.to("#e72i",{y:"+=-44",duration:0.5,ease:"sine.inOut"},54.57);tl.to("#e72i",{y:"-=-44",duration:0.5,ease:"sine.inOut"},55.07);
+tl.to("#e72i",{y:"+=-44",duration:0.5,ease:"sine.inOut"},55.57);tl.to("#e72i",{y:"-=-44",duration:0.5,ease:"sine.inOut"},56.07);
+tl.to("#e72i",{y:"+=-44",duration:0.5,ease:"sine.inOut"},56.57);tl.to("#e72i",{y:"-=-44",duration:0.5,ease:"sine.inOut"},57.07);
+tl.to("#e72i",{y:"+=-44",duration:0.5,ease:"sine.inOut"},57.57);tl.to("#e72i",{y:"-=-44",duration:0.5,ease:"sine.inOut"},58.07);
+tl.to("#e72i",{y:"+=-44",duration:0.5,ease:"sine.inOut"},58.57);tl.to("#e72i",{y:"-=-44",duration:0.5,ease:"sine.inOut"},59.07);
+tl.fromTo("#e72i img",{rotation:-14},{rotation:-14,duration:0.01},54.17);
+tl.fromTo("#e73i",{opacity:0},{opacity:1,duration:0.3},55.22);
+tl.fromTo("#e74i",{scale:0.15,opacity:0},{scale:1,opacity:1,duration:0.28,ease:"back.out(1.7)"},55.57);
+tl.fromTo("#e75i",{opacity:0},{opacity:1,duration:0.3},56.9);
+tl.fromTo("#e76i",{scale:0.15,opacity:0},{scale:1,opacity:1,duration:0.28,ease:"back.out(1.7)"},57.25);
+tl.fromTo("#e77i",{opacity:0},{opacity:1,duration:0.3},58.3);
+tl.fromTo("#e78i",{scale:0.15,opacity:0},{scale:1,opacity:1,duration:0.28,ease:"back.out(1.7)"},58.65);
+tl.fromTo("#e79i",{opacity:0.35,filter:"brightness(1.6)"},{opacity:1,filter:"brightness(1)",duration:0.3},60.01);
+tl.to("#e79i",{y:"+=-76",duration:0.5,ease:"sine.inOut"},60.31);tl.to("#e79i",{y:"-=-76",duration:0.5,ease:"sine.inOut"},60.81);
+tl.to("#e79i",{y:"+=-76",duration:0.5,ease:"sine.inOut"},61.31);tl.to("#e79i",{y:"-=-76",duration:0.5,ease:"sine.inOut"},61.81);
+tl.to("#e79i",{y:"+=-76",duration:0.5,ease:"sine.inOut"},62.31);tl.to("#e79i",{y:"-=-76",duration:0.5,ease:"sine.inOut"},62.81);
+tl.fromTo("#e79i img",{rotation:-14},{rotation:-14,duration:0.01},60.01);
+tl.fromTo("#e80i",{opacity:0,rotation:0},{opacity:1,rotation:25,duration:2.8999999999999986,ease:"none"},60.85);
+tl.fromTo("#e81i",{scale:0,opacity:0},{scale:1,opacity:1,duration:0.3,ease:"back.out(1.5)"},60.85);
+tl.fromTo("#e81i .glow",{opacity:0},{opacity:1,duration:0.35},61.15);
+tl.fromTo("#e82i",{opacity:0.35,filter:"brightness(1.6)"},{opacity:1,filter:"brightness(1)",duration:0.4},63.75);
+tl.to("#e82i",{opacity:0,duration:0.35},66.9);
+tl.fromTo("#e83i",{scale:0.2,opacity:0},{scale:1,opacity:1,duration:0.3,ease:"back.out(1.6)"},64.2);
+tl.set("#e83i .cv",{opacity:0},64.2);tl.set("#e83i .cv0",{opacity:1},64.2);
+tl.set("#e83i .cv",{opacity:0},64.862);tl.set("#e83i .cv1",{opacity:1},64.862);
+tl.set("#e83i .cv",{opacity:0},65.525);tl.set("#e83i .cv2",{opacity:1},65.525);
+tl.set("#e83i .cv",{opacity:0},66.188);tl.set("#e83i .cv3",{opacity:1},66.188);
+tl.to("#e83i",{opacity:0,duration:0.2},66.85);
+tl.fromTo("#e84i",{opacity:0,y:-40},{opacity:1,y:0,duration:0.3},67.35);
+tl.fromTo("#e84i .st",{clipPath:"inset(0 100% 0 0)"},{clipPath:"inset(0 0% 0 0)",duration:0.9,ease:"steps(22)"},67.5);
+tl.fromTo("#e85i",{opacity:0.35,filter:"brightness(1.6)"},{opacity:1,filter:"brightness(1)",duration:0.35},67.35);
+tl.fromTo("#e86i",{clipPath:"inset(0 100% 0 0)"},{clipPath:"inset(0 0% 0 0)",duration:0.35,ease:"none"},68.35);
+tl.set({},{},69.8);
+window.__timelines["main"]=tl;
+</script></body></html>

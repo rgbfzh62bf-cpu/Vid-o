@@ -1,0 +1,50 @@
+{
+"back_hang": [
+"Seen from behind, hanging from a horizontal black pull-up bar with a wide overhand grip, arms straight, framed from the hips up like the second image, back muscles visible. Include the pull-up bar drawn in solid black exactly like in the second image. No text, no labels, no numbers, no dashed lines, no headband, no circles.",
+"perso/poses/r_1.0.png"
+],
+"classic": [
+"Seen from the front, full body hanging from a horizontal black pull-up bar with thick black end caps, overhand grip a bit wider than the shoulders, arms straight, legs straight together, exactly like the second image. Include the pull-up bar drawn in solid black exactly like in the second image. No text, no labels, no numbers, no dashed lines, no headband, no circles.",
+"perso/poses/r_6.5.png"
+],
+"sup_close": [
+"Seen from the front, close framing from the waist up, hanging from a horizontal black bar with an underhand grip (palms facing the viewer), arms straight, like the second image. Include the pull-up bar drawn in solid black exactly like in the second image. No text, no labels, no numbers, no dashed lines, no headband, no circles.",
+"perso/poses/r_20.6.png"
+],
+"sup_full": [
+"Seen from the front, full body hanging from a horizontal black pull-up bar with thick black end caps, underhand grip shoulder width (palms facing the viewer), arms straight, legs straight together, like the second image. Include the pull-up bar drawn in solid black exactly like in the second image. No text, no labels, no numbers, no dashed lines, no headband, no circles.",
+"perso/poses/r_22.5.png"
+],
+"scap_side": [
+"Seen exactly from the side (profile facing left), full body hanging from a pull-up bar seen end-on above the head, arms straight overhead, shoulders pulled down, slight arch in the upper back, like the second image. Include the pull-up bar drawn in solid black exactly like in the second image. No text, no labels, no numbers, no dashed lines, no headband, no circles.",
+"perso/poses/r_37.0.png"
+],
+"scap_side2": [
+"Seen from the side, full body hanging straight from a bar above the head, arms straight overhead, body vertical, like the second image. Include the pull-up bar drawn in solid black exactly like in the second image. No text, no labels, no numbers, no dashed lines, no headband, no circles.",
+"perso/poses/r_41.8.png"
+],
+"cross": [
+"Seen from the front, close framing of the torso and head, arms crossed in front of the chest forming a big X with the forearms, like the second image. No text, no labels, no numbers, no dashed lines, no headband, no circles.",
+"perso/poses/r_4.6.png"
+],
+"bust": [
+"Seen from the front, bust framing from the waist up, arms crossed on the chest, confident, like the second image. No text, no labels, no numbers, no dashed lines, no headband, no circles.",
+"perso/poses/r_66.0.png"
+],
+"comm_close": [
+"Commando pull-up: seen from behind and below, close framing, both hands gripping the same bar one in front of the other, bar going away from the viewer, black vertical post at the end, like the second image. Include the pull-up bar drawn in solid black exactly like in the second image. No text, no labels, no numbers, no dashed lines, no headband, no circles.",
+"perso/poses/r_45.6.png"
+],
+"comm_full": [
+"Commando pull-up seen from the side: body hanging, both hands close one behind the other on a black bar that goes away from the viewer, black vertical post on the right, head beside the bar, elbows bent, legs straight, like the second image. Include the pull-up bar drawn in solid black exactly like in the second image. No text, no labels, no numbers, no dashed lines, no headband, no circles.",
+"perso/poses/r_47.5.png"
+],
+"wide_close": [
+"Wide grip pull-up seen from the front, close framing from the waist up, head above a long diagonal black bar, very wide overhand grip, like the second image. Include the pull-up bar drawn in solid black exactly like in the second image. No text, no labels, no numbers, no dashed lines, no headband, no circles.",
+"perso/poses/r_54.3.png"
+],
+"wide_full": [
+"Wide grip pull-up seen from the front, full body down to the knees, chin at the level of a long diagonal black bar, very wide overhand grip, elbows bent, like the second image. Include the pull-up bar drawn in solid black exactly like in the second image. No text, no labels, no numbers, no dashed lines, no headband, no circles.",
+"perso/poses/r_56.0.png"
+]
+}

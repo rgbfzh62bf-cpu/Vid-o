@@ -1,0 +1,278 @@
+# Génère hf/index.html (copie à l'identique de la réf « 4 variantes de tractions », calisthenicsbonhomme).
+# usage: python3 -I tools/build.py ana/anchors.json [voix.wav]
+# Coordonnées écrites en px ÉCRAN de la réf (888 de large) puis converties : reel 1080x1920 affiché « cover » 990x1760 rogné 51 px.
+import json,sys
+from PIL import Image
+A=json.load(open(sys.argv[1])); VOICE=sys.argv[2] if len(sys.argv)>2 else None
+def a(k): return A[k]
+END=round(A['end'],3)
+SC=0.9167
+def X(x): return round((x+51)/SC)
+def Y(y): return round(y/SC)
+def L(v): return round(v/SC)
+EL=[];TW=[];AU=[];N=[0]
+def nid(p): N[0]+=1; return f"{p}{N[0]}"
+def clip(html,s,e,z=2,style=""):
+    i=nid("e")
+    EL.append(f'<div id="{i}" class="clip" data-start="{round(s,3)}" data-duration="{round(max(e-s,0.04),3)}" data-track-index="{z}" style="position:absolute;z-index:{z};{style}"><div class="in" id="{i}i">{html}</div></div>')
+    return i
+def tw(x): TW.append(x)
+LAST=[-9]
+def sfx(name,t,vol=0.35):
+    if t-LAST[0]<0.12: return
+    LAST[0]=t; k=len(AU)
+    AU.append(f'<audio id="sfx{k}" class="clip" data-start="{round(t,3)}" data-duration="1.2" data-track-index="{100+k%4}" data-volume="{vol}" src="assets/sfx/{name}.mp3"></audio>')
+SZ={}
+def size(n):
+    if n not in SZ: SZ[n]=Image.open(f'hf/assets/p/{n}.png').size
+    return SZ[n]
+def pimg(n,s,e,left,top,w,z=3,cls="",fade=True):
+    """dessin n, en px écran : left/top/largeur"""
+    m=' style="width:100%;display:block;-webkit-mask-image:linear-gradient(#000 86%,transparent 99%)"' if fade else ' style="width:100%;display:block"'
+    return clip(f'<img class="{cls}" src="assets/p/{n}.png"{m}>',s,e,z,f"left:{X(left)}px;top:{Y(top)}px;width:{L(w)}px;")
+def fadein(i,s,d=0.3,frm=0): tw(f'tl.fromTo("#{i}i",{{opacity:{frm}}},{{opacity:1,duration:{d}}},{round(s,3)});')
+def fadeout(i,s,d=0.25): tw(f'tl.to("#{i}i",{{opacity:0,duration:{d}}},{round(s,3)});')
+def ghost(i,s,d=0.45):  # apparition « fantôme » gris clair -> plein (comme la réf)
+    tw(f'tl.fromTo("#{i}i",{{opacity:0.35,filter:"brightness(1.6)"}},{{opacity:1,filter:"brightness(1)",duration:{d}}},{round(s,3)});')
+def typed(i,s,d): tw(f'tl.fromTo("#{i}i",{{clipPath:"inset(0 100% 0 0)"}},{{clipPath:"inset(0 0% 0 0)",duration:{d},ease:"none"}},{round(s,3)});')
+def bob(i,s,e,amp=-60,period=1.0):  # répétitions : monte/descend
+    t=s
+    while t+period<=e+0.01:
+        tw(f'tl.to("#{i}i",{{y:"+={amp}",duration:{period/2},ease:"sine.inOut"}},{round(t,3)});tl.to("#{i}i",{{y:"-={amp}",duration:{period/2},ease:"sine.inOut"}},{round(t+period/2,3)});'); t+=period
+COL={'DORSAUX':'#c8102e','BICEPS':'#1d5fb0','AVANT BRAS':'#1fa33a','TRAPÈZES':'#6e6e6e','BRACHIAUX':'#d9a400'}
+def lab(pct,mus,t,e,cx,cy,path=None,size=46):
+    """étiquette encadrée centrée (cx,cy) écran ; path = courbe pointillée (svg d en px écran)"""
+    if path and isinstance(path,tuple):
+        tx,ty=path; up=ty<cy; sy=cy-8 if up else cy+L(size)*0.9+40
+        q=[(X(cx),Y(sy)),(X(cx),Y(ty)),(X(tx),Y(ty))]
+        path=f"M{q[0][0]} {q[0][1]} Q{q[1][0]} {q[1][1]} {q[2][0]} {q[2][1]}"
+    if path:
+        p=clip(f'<svg width="1080" height="1920" viewBox="0 0 1080 1920"><path d="{path}" fill="none" stroke="#111" stroke-width="7" stroke-dasharray="20 13" stroke-linecap="round"/></svg>',t-0.35,e,5,"left:0;top:0;")
+        tw(f'tl.fromTo("#{p}i",{{opacity:0}},{{opacity:1,duration:0.3}},{round(t-0.35,3)});')
+    i=clip(f'<div class="lab" style="font-size:{L(size)}px"><b>{pct}%</b> <span style="color:{COL[mus]}">{mus}</span></div>',t,e,6,f"left:{X(cx)}px;top:{Y(cy)}px;")
+    tw(f'tl.fromTo("#{i}i",{{scale:0.15,opacity:0}},{{scale:1,opacity:1,duration:0.28,ease:"back.out(1.7)"}},{round(t,3)});')
+    sfx('pop',t,0.22); return i
+def P(*pts):  # courbe pointillée : points écran -> path reel (quadratique)
+    q=[(X(x),Y(y)) for x,y in pts]
+    if len(q)==2: return f"M{q[0][0]} {q[0][1]} L{q[1][0]} {q[1][1]}"
+    return f"M{q[0][0]} {q[0][1]} Q{q[1][0]} {q[1][1]} {q[2][0]} {q[2][1]}"
+def circ_num(n,s,e):
+    i=clip(f'<div class="cnum">{n}</div>',s,e,7,f"left:{X(432)-L(133)}px;top:{Y(237)-L(133)}px;")
+    tw(f'tl.fromTo("#{i}i",{{scale:0,opacity:0}},{{scale:1,opacity:1,duration:0.3,ease:"back.out(1.6)"}},{round(s,3)});'); sfx('whoosh-short',s,0.4)
+    tw(f'tl.to("#{i}i",{{opacity:0.25,duration:0.25}},{round(e-0.3,3)});')
+    return i
+def title2(l1,l2,s,t2,e):
+    i=clip(f'<div class="ttl">{l1}</div>',s,e,7,f"left:0;width:1080px;top:{Y(452)}px;text-align:center;"); typed(i,s,0.3)
+    j=clip(f'<div class="ttl">{l2}</div>',t2,e,7,f"left:0;width:1080px;top:{Y(560)}px;text-align:center;"); typed(j,t2,0.35)
+    for k in (i,j): tw(f'tl.to("#{k}i",{{opacity:0.25,duration:0.25}},{round(e-0.3,3)});')
+def zoomcirc(img,s,e,bx,by,bw,glows,cx=440,cy=300,d=420,rays=False):
+    """cercle loupe (muscle en rouge). img vu dans le cercle à (bx,by,bw) px relatifs au cercle (écran)"""
+    g=''.join(f'<div class="glow" style="left:{L(x)}px;top:{L(y)}px;width:{L(w)}px;height:{L(h)}px;transform:rotate({r}deg)"></div>' for x,y,w,h,r in glows)
+    html=f'<div class="zc" style="width:{L(d)}px;height:{L(d)}px"><img src="assets/p/{img}.png" style="position:absolute;left:{L(bx)}px;top:{L(by)}px;width:{L(bw)}px">{g}</div>'
+    if rays:
+        r=clip('<div class="rays"></div>',s,e,6,f"left:{X(cx)-700}px;top:{Y(cy)-700}px;width:1400px;height:1400px;")
+        tw(f'tl.fromTo("#{r}i",{{opacity:0,rotation:0}},{{opacity:1,rotation:25,duration:{e-s},ease:"none"}},{round(s,3)});')
+    i=clip(html,s,e,8,f"left:{X(cx)-L(d/2)}px;top:{Y(cy)-L(d/2)}px;")
+    tw(f'tl.fromTo("#{i}i",{{scale:0,opacity:0}},{{scale:1,opacity:1,duration:0.3,ease:"back.out(1.5)"}},{round(s,3)});')
+    tw(f'tl.fromTo("#{i}i .glow",{{opacity:0}},{{opacity:1,duration:0.35}},{round(s+0.3,3)});')
+    sfx('sparkle',s+0.3,0.3); return i
+
+# ================= 1. ACCROCHE (dos + dorsaux + X) =================
+s=a('hook')
+bh=pimg('back_hang',s,a('cross')+0.4,-130,430,1150,3)
+tw(f'tl.fromTo("#{bh}i",{{opacity:0}},{{opacity:1,duration:0.25}},{s});')
+bob(bh,s+0.3,s+1.3,-L(120),1.0)
+tw(f'tl.to("#{bh}i",{{y:{L(70)},duration:0.35,ease:"power2.inOut"}},{a("zoom")});')
+# panneau haut : gros plan du dos (dorsaux)
+pan=clip(f'<div class="panel"><img src="assets/p/back_hang.png" style="position:absolute;left:{L(-630)}px;top:{L(-2240)}px;width:{L(2150)}px"><div class="glow" style="left:{L(170)}px;top:{L(160)}px;width:{L(230)}px;height:{L(520)}px;transform:rotate(-22deg)"></div><div class="glow" style="left:{L(510)}px;top:{L(160)}px;width:{L(230)}px;height:{L(520)}px;transform:rotate(22deg)"></div></div>',a('zoom'),a('classic')-0.3,4,"left:0;top:0;")
+tw(f'tl.fromTo("#{pan}i",{{y:-900}},{{y:0,duration:0.35,ease:"power3.out"}},{a("zoom")});'); sfx('whoosh-short',a('zoom'),0.4)
+tw(f'tl.fromTo("#{pan}i .glow",{{opacity:0}},{{opacity:1,duration:0.35}},{a("glow")});'); sfx('sparkle',a('glow'),0.3)
+cr=pimg('cross',a('cross'),a('classic')-0.3,-230,720,1100,5,fade=False)
+tw(f'tl.fromTo("#{cr}i",{{y:1400}},{{y:0,duration:0.4,ease:"power3.out"}},{a("cross")});'); sfx('whoosh-short',a('cross'),0.4)
+dim=clip('<div style="width:1080px;height:1920px;background:rgba(60,60,60,.45)"></div>',a('xmark'),a('classic')-0.3,4,"left:0;top:0;")
+fadein(dim,a('xmark'),0.2)
+xm=clip('<svg width="520" height="520" viewBox="0 0 100 100"><g stroke="#ec1c24" stroke-width="20"><line x1="10" y1="10" x2="90" y2="90"/><line x1="90" y1="10" x2="10" y2="90"/></g></svg>',a('xmark'),a('classic')-0.3,8,f"left:{X(435)-260}px;top:{Y(420)-260}px;")
+tw(f'tl.fromTo("#{xm}i",{{scale:1.8,opacity:0}},{{scale:1,opacity:1,duration:0.22,ease:"power3.out"}},{a("xmark")});'); sfx('error',a('xmark'),0.35)
+for k in (pan,cr,dim,xm): fadeout(k,a('classic')-0.55,0.25)
+
+# ================= 2. CLASSIQUE =================
+s=a('classic'); e=a('tier')
+cl=pimg('classic',s,e+0.5,-130,195,1150,3)
+ghost(cl,s,0.5)
+t=clip('<div class="it">CLASSIQUE</div>',a('title'),e,6,f"left:0;width:1080px;top:{Y(130)}px;text-align:center;"); typed(t,a('title'),0.45)
+L1=lab(40,'DORSAUX',a('p1a'),e,680,1255,(560,880))
+L2=lab(25,'BICEPS',a('p1b'),e,245,1000,(280,500))
+L3=lab(15,'AVANT BRAS',a('p1c'),e,680,835,(720,360))
+for k in (t,L1,L2,L3): fadeout(k,e-0.05,0.15)
+# ================= 3. TIER LIST C B A S =================
+tw(f'tl.to("#{cl}i",{{scale:0.5,y:{L(330)},transformOrigin:"50% 30%",duration:0.35,ease:"power2.inOut"}},{e});')
+fadeout(cl,e+0.25,0.2)
+TIER=[('C','#4e8a4c','classic',a('tier'),a('tierB')),('B','#f4e07a','comm_full',a('tierB'),a('tierA')),('A','#f2893f','scap_side',a('tierA'),a('tierS')),('S','#d9473a','wide_close',a('tierS'),a('var'))]
+for k,(letter,col,img,ts,te) in enumerate(TIER):
+    w=size(img)
+    html=f'<div class="tier"><div class="tc"><img src="assets/sil/{img}.png" style="position:absolute;left:50%;top:{L(25)}px;height:{L(780)}px;transform:translateX(-50%)"></div><div class="tb" style="background:{col}">{letter}</div></div>'
+    i=clip(html,ts,te if letter=='S' else te+0.6,5,f"left:{X(440)-L(310)}px;top:{Y(630)}px;")
+    tw(f'tl.fromTo("#{i}i",{{y:{-L(1100)}}},{{y:0,duration:0.7,ease:"power1.out"}},{round(ts,3)});')
+    if letter!='S': tw(f'tl.to("#{i}i",{{y:{L(1200)},duration:0.32,ease:"power3.in"}},{round(te,3)});')
+    else: fadeout(i,te-0.3,0.25)
+    sfx('whoosh-short',ts,0.3)
+pan2=clip(f'<div class="panel" style="height:{L(620)}px"><img src="assets/p/back_hang.png" style="position:absolute;left:{L(-630)}px;top:{L(-2240)}px;width:{L(2150)}px"><div class="glow" style="left:{L(170)}px;top:{L(160)}px;width:{L(230)}px;height:{L(520)}px;transform:rotate(-22deg)"></div><div class="glow" style="left:{L(510)}px;top:{L(160)}px;width:{L(230)}px;height:{L(520)}px;transform:rotate(22deg)"></div></div>',a('tierback'),a('var'),4,"left:0;top:0;")
+tw(f'tl.fromTo("#{pan2}i",{{y:-900}},{{y:0,duration:0.35,ease:"power3.out"}},{a("tierback")});')
+tw(f'tl.fromTo("#{pan2}i .glow",{{opacity:0}},{{opacity:1,duration:0.35}},{a("tierback")+0.45});')
+fadeout(pan2,a('var')-0.35,0.3)
+
+# ================= 4. 4 VARIANTES =================
+s=a('var'); e=a('n1')
+n=clip('<div class="big4">4</div>',s,e,7,f"left:0;width:1080px;top:{Y(70)}px;text-align:center;")
+tw(f'tl.fromTo("#{n}i",{{y:-500}},{{y:0,duration:0.3,ease:"power3.out"}},{s});'); sfx('whoosh-short',s,0.4)
+t1=clip('<div class="ttl" style="font-size:%dpx">VARIANTES</div>'%L(98),a('var_t')-0.3,e,7,f"left:0;width:1080px;top:{Y(300)}px;text-align:center;"); typed(t1,a('var_t')-0.3,0.35)
+t2=clip('<div class="ttl" style="font-size:%dpx">TRACTIONS</div>'%L(98),a('var_t')+0.15,e,7,f"left:0;width:1080px;top:{Y(420)}px;text-align:center;"); typed(t2,a('var_t')+0.15,0.35)
+for k,img in enumerate(['wide_close','scap_side','comm_full','classic'][::-1]):
+    cy=[840,1048,1240,1420][3-k]
+    i=clip(f'<div class="tc" style="width:{L(420)}px;height:{L(420)}px"><img src="assets/sil/{img}.png" style="position:absolute;left:50%;top:{L(-60)}px;height:{L(950)}px;transform:translateX(-50%)"></div>',s+0.1*(3-k),e,5+(3-k),f"left:{X(440)-L(210)}px;top:{Y(cy)-L(210)}px;")
+    tw(f'tl.fromTo("#{i}i",{{y:1500}},{{y:0,duration:0.4,ease:"power3.out"}},{round(s+0.1*(3-k),3)});')
+
+# ================= 5. VARIANTES =================
+def labs_of(e,spec):
+    return [lab(p,m,a(k),e,cx,cy,path) for p,m,k,cx,cy,path in spec]
+def intro(num,l1,l2,key,close,close_pos,full_key):
+    s=a(key); e=a(full_key)
+    circ_num(num,s,e); title2(l1,l2,s+0.2,s+0.55,e)
+    c=pimg(close,s,e+0.1,*close_pos,3)
+    tw(f'tl.fromTo("#{c}i",{{x:{L(-300)},scale:1.15}},{{x:0,scale:1,duration:{e-s},ease:"none"}},{s});')
+    ghost(c,s,0.3); fadeout(c,e-0.12,0.2)
+
+# ---- 1. SUPINATION ----
+intro(1,'TRACTIONS','SUPINATION','n1','sup_close',(-320,620,1500),'n1_full')
+s=a('n1_full'); e=a('reps')
+f=pimg('sup_full',s,a('v1_end'),-10,360,910,3); ghost(f,s,0.35)
+labs_of(e,[(35,'DORSAUX','p2a',626,1170,(520,820)),(40,'BICEPS','p2b',190,950,(300,560)),(15,'TRAPÈZES','p2c',545,240,(470,560))])
+# reps + téléphone
+tw(f'tl.to("#{f}i",{{y:{L(-284)},scale:0.9,duration:0.3}},{e});')
+bob(f,e+0.3,a('v1_end')-0.2,L(-90),0.55)
+rp=clip('<div class="reps"><span class="rn">12</span><span class="rr">reps</span></div>',e,a('v1_end'),9,f"left:{X(250)}px;top:{Y(70)}px;")
+tw(f'tl.fromTo("#{rp}i",{{y:-400}},{{y:0,duration:0.3,ease:"power3.out"}},{e});')
+nums=[12,13,14,15]; tsp=(a('reps15')-e)/3
+for k,v in enumerate(nums[1:]): tw(f'tl.set("#{rp}i .rn",{{textContent:"{v}"}},{round(e+tsp*(k+1),3)});'); sfx('click-soft',e+tsp*(k+1),0.35)
+ph=clip(f'''<div class="phone"><div class="pscr">
+<div class="ui1"><div class="uh">TRACTIONS<br>SUPINATION</div><div class="ub">COMPTEUR</div><div class="uc"><span class="pc">12</span> reps</div><div class="bar"><i></i></div></div>
+<div class="ui2"><div class="flash"></div><div class="badge"><svg viewBox="0 0 100 110" width="{L(230)}"><path d="M50 4 L92 20 L88 66 Q80 92 50 106 Q20 92 12 66 L8 20 Z" fill="#2fb59a" stroke="#d8fff4" stroke-width="5"/><path d="M50 28 L57 46 L76 46 L61 58 L67 77 L50 65 L33 77 L39 58 L24 46 L43 46 Z" fill="#fff"/></svg><div class="bt">NIVEAU AVANCÉ</div><div class="bs">Tractions supination</div><div class="bp">15 REPS</div></div></div>
+</div></div>
+<svg class="hands" width="{L(760)}" height="{L(640)}" viewBox="0 0 760 640"><g fill="#8d8d8d" stroke="#3a3a3a" stroke-width="5">
+<path d="M40 640 L60 380 Q70 300 150 250 L210 215 Q240 200 250 230 L250 300 Q190 330 175 400 L190 640 Z"/>
+<path d="M720 640 L700 380 Q690 300 610 250 L560 225 Q530 210 520 240 L530 300 Q580 330 590 400 L570 640 Z"/>
+<path d="M500 330 Q470 300 430 320 Q420 345 450 360 L520 380 Z"/></g></svg>''',e+0.1,a('v1_end'),8,f"left:{X(80)}px;top:{Y(640)}px;")
+tw(f'tl.fromTo("#{ph}i",{{y:1300,rotation:8}},{{y:0,rotation:6,duration:0.4,ease:"power3.out"}},{e+0.1});'); sfx('whoosh-short',e+0.1,0.4)
+for k,v in enumerate(nums[1:]): tw(f'tl.set("#{ph}i .pc",{{textContent:"{v}"}},{round(e+tsp*(k+1),3)});tl.to("#{ph}i .bar i",{{width:"{25*(k+2)}%",duration:0.2}},{round(e+tsp*(k+1),3)});')
+tw(f'tl.set("#{ph}i .ui1",{{opacity:0}},{a("badge")-0.35});tl.fromTo("#{ph}i .ui2",{{opacity:0}},{{opacity:1,duration:0.05}},{a("badge")-0.35});')
+tw(f'tl.fromTo("#{ph}i .flash",{{opacity:1}},{{opacity:0,duration:0.4}},{a("badge")-0.3});tl.fromTo("#{ph}i .badge",{{scale:0.4,opacity:0}},{{scale:1,opacity:1,duration:0.35,ease:"back.out(1.8)"}},{a("badge")});')
+sfx('sparkle',a('badge'),0.4)
+ic=clip('<div class="appic">AC</div>',a('icon'),a('v1_end'),9,f"left:{X(380)}px;top:{Y(1440)}px;")
+tw(f'tl.fromTo("#{ic}i",{{scale:0,rotation:-20}},{{scale:1,rotation:0,duration:0.3,ease:"back.out(2)"}},{a("icon")});'); sfx('pop',a('icon'),0.35)
+fadeout(f,a('v1_end')-0.25,0.2); fadeout(ph,a('v1_end')-0.25,0.2); fadeout(rp,a('v1_end')-0.25,0.2); fadeout(ic,a('v1_end')-0.25,0.2)
+s=a('v1_end'); e=a('n2')
+c=pimg('sup_close',s,e,-200,520,1300,3); bob(c,s,e-0.3,L(-110),0.9)
+zoomcirc('sup_close',a('v1_zoom'),e,-220,-440,900,[(150,170,130,85,-15)],d=436)
+# ---- 2. SCAPULAIRES ----
+intro(2,'TRACTIONS','SCAPULAIRES','n2','scap_side',(230,300,560),'n2_full')
+s=a('n2_full'); e=a('v2_end')
+f=pimg('scap_side',s,e,215,350,470,3); ghost(f,s,0.35); bob(f,s+0.4,e-0.2,L(-35),0.9)
+labs_of(e,[(55,'TRAPÈZES','p3a',316,200,(450,560)),(25,'DORSAUX','p3b',261,1215,(410,700)),(10,'AVANT BRAS','p3c',644,960,(480,440))])
+s=a('v2_end'); e=a('n3')
+f2=pimg('scap_side2',s,e,320,460,290,3); ghost(f2,s,0.3)
+tw(f'tl.fromTo("#{f2}i",{{scaleX:1}},{{scaleX:-1,duration:0.5,ease:"power1.inOut"}},{a("v2_zoom")-0.6});')
+zoomcirc('back_hang',a('v2_zoom'),e,-310,-1086,960,[(95,105,150,90,0)],d=340,cy=272)
+# ---- 3. COMMANDO ----
+intro(3,'TRACTIONS','COMMANDO','n3','comm_close',(-80,380,1050),'n3_full')
+s=a('n3_full'); e=a('v3_end')
+f=pimg('comm_full',s,e+0.3,-60,300,950,3); ghost(f,s,0.35); bob(f,s+0.4,e-0.2,L(-40),1.0)
+labs_of(e,[(40,'DORSAUX','p4a',245,440,(420,800)),(35,'BRACHIAUX','p4b',621,1290,(540,560)),(15,'TRAPÈZES','p4c',583,180,(500,620))])
+s=a('v3_end'); e=a('n4')
+c=pimg('comm_close',s,e,-200,330,1250,3); ghost(c,s,0.3)
+zoomcirc('comm_close',a('v3_zoom'),e,-495,-462,1300,[(150,150,190,80,-25)],d=440,cy=312)
+# ---- 4. LARGES ----
+intro(4,'TRACTIONS','LARGES','n4','wide_close',(-380,300,1650),'n4_full')
+s=a('n4_full'); e=a('v4_end')
+f=pimg('wide_full',s,e+0.3,-160,260,1200,3); ghost(f,s,0.35); bob(f,s+0.4,e-0.2,L(-40),1.0)
+tw(f'tl.fromTo("#{f}i img",{{rotation:-14}},{{rotation:-14,duration:0.01}},{s});')
+labs_of(e,[(60,'DORSAUX','p5a',640,1240,(560,840)),(20,'TRAPÈZES','p5b',376,180,(430,560)),(15,'BICEPS','p5c',190,880,(250,560))])
+s=a('v4_end'); e=a('recap')
+c=pimg('wide_close',s,e,-130,560,1150,3); ghost(c,s,0.3); bob(c,s+0.3,e-0.3,L(-70),1.0)
+tw(f'tl.fromTo("#{c}i img",{{rotation:-14}},{{rotation:-14,duration:0.01}},{s});')
+zoomcirc('back_hang',a('v4_zoom'),e,-180,-895,780,[(60,110,120,240,-20),(240,110,120,240,20)],d=420,cy=304,rays=True)
+# ================= 6. RÉCAP + CTA =================
+s=a('recap'); e=a('cta')
+b=pimg('bust',s,e,-130,520,1150,6); ghost(b,s,0.4); fadeout(b,e-0.45,0.35)
+cards=[('sup_full',[(40,'BICEPS'),(35,'DORSAUX'),(15,'TRAPÈZES')]),('scap_side',[(55,'TRAPÈZES'),(25,'DORSAUX'),(10,'AVANT BRAS')]),('comm_full',[(40,'DORSAUX'),(35,'BRACHIAUX'),(15,'TRAPÈZES')]),('wide_full',[(60,'DORSAUX'),(20,'TRAPÈZES'),(15,'BICEPS')])]
+cd=(e-0.5-(s+0.45))/4
+card=clip('<div class="card">'+''.join(f'<div class="cv cv{k}"><img src="assets/p/{im}.png">'+''.join(f'<div class="ml" style="top:{L(60+170*j)}px;{"left" if j%2==0 else "right"}:{L(10)}px"><b>{p}%</b> <span style="color:{COL[m]}">{m}</span></div>' for j,(p,m) in enumerate(ls))+'</div>' for k,(im,ls) in enumerate(cards))+'</div>',s+0.45,e-0.3,5,f"left:{X(192)}px;top:{Y(120)}px;")
+tw(f'tl.fromTo("#{card}i",{{scale:0.2,opacity:0}},{{scale:1,opacity:1,duration:0.3,ease:"back.out(1.6)"}},{s+0.45});'); sfx('pop',s+0.45,0.3)
+for k in range(4):
+    t=s+0.45+cd*k
+    tw(f'tl.set("#{card}i .cv",{{opacity:0}},{round(t,3)});tl.set("#{card}i .cv{k}",{{opacity:1}},{round(t,3)});')
+fadeout(card,e-0.5,0.2)
+s=a('cta'); e=END
+sb=clip('<div class="search"><svg width="%d" height="%d" viewBox="0 0 40 40"><circle cx="16" cy="16" r="11" fill="none" stroke="#9a9a9a" stroke-width="5"/><line x1="25" y1="25" x2="36" y2="36" stroke="#9a9a9a" stroke-width="6" stroke-linecap="round"/></svg><span class="st">WWW.ALEXIS-COACHING.FR</span></div>'%(L(70),L(70)),s,e,7,f"left:{X(48)}px;top:{Y(345)}px;")
+tw(f'tl.fromTo("#{sb}i",{{opacity:0,y:-40}},{{opacity:1,y:0,duration:0.3}},{s});')
+tw(f'tl.fromTo("#{sb}i .st",{{clipPath:"inset(0 100% 0 0)"}},{{clipPath:"inset(0 0% 0 0)",duration:0.9,ease:"steps(22)"}},{s+0.15});'); sfx('click-soft',s+0.2,0.3)
+b2=pimg('bust',s,e,-310,660,1500,4); ghost(b2,s,0.35)
+sub=clip('<div class="it" style="font-size:%dpx">ABONNE-TOI</div>'%L(70),s+1.0,e,7,f"left:0;width:1080px;top:{Y(500)}px;text-align:center;"); typed(sub,s+1.0,0.35)
+
+voice=f'<audio id="voix" class="clip" data-start="0" data-duration="{END}" data-track-index="90" src="assets/{VOICE}"></audio>' if VOICE else ''
+html=f'''<!doctype html>
+<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=1080, height=1920">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+@font-face{{font-family:Mont;src:url('assets/fonts/Montserrat[wght].ttf');font-weight:100 900}}
+@font-face{{font-family:Mont;font-style:italic;src:url('assets/fonts/Montserrat-Italic[wght].ttf');font-weight:100 900}}
+*{{margin:0;padding:0;box-sizing:border-box}}
+html,body{{width:1080px;height:1920px;overflow:hidden;background:#fff}}
+#root{{position:relative;width:1080px;height:1920px;overflow:hidden;background:#fff;font-family:Mont,sans-serif}}
+.in{{transform-origin:50% 50%}}
+.lab{{display:inline-block;background:#fff;border:{L(4)}px solid #111;box-shadow:{L(7)}px {L(7)}px 0 #111;padding:{L(12)}px {L(16)}px;font-family:Mont;font-weight:800;color:#111;white-space:nowrap;line-height:1;transform:translateX(-50%)}}
+.lab b{{font-weight:900}}
+.it{{font:italic 900 {L(112)}px/1 Mont;color:#0b0b0b;letter-spacing:-2px}}
+.ttl{{font:800 {L(76)}px/1 Mont;color:#0b0b0b}}
+.big4{{font:900 {L(190)}px/1 Mont;color:#0b0b0b}}
+.cnum{{width:{L(266)}px;height:{L(266)}px;border-radius:50%;border:{L(9)}px solid #111;background:#fff;display:flex;align-items:center;justify-content:center;font:800 {L(170)}px/1 Mont;color:#111}}
+.panel{{position:relative;width:1080px;height:{L(780)}px;overflow:hidden;background:#fff;-webkit-mask-image:linear-gradient(#000 80%,transparent 100%)}}
+.glow{{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(235,25,30,.9),rgba(235,25,30,.55) 55%,rgba(235,25,30,0));mix-blend-mode:multiply}}
+.tier{{position:relative;width:{L(620)}px;height:{L(980)}px}}
+.tc{{position:relative;width:{L(620)}px;height:{L(620)}px;border-radius:50%;border:{L(8)}px solid #111;background:#fff;overflow:hidden}}
+.tb{{position:absolute;left:50%;top:{L(480)}px;width:{L(360)}px;height:{L(360)}px;margin-left:-{L(180)}px;border-radius:50%;border:{L(6)}px solid #111;display:flex;align-items:center;justify-content:center;font:900 {L(210)}px/1 Mont;color:#111}}
+.zc{{position:relative;border-radius:50%;border:{L(7)}px solid #111;overflow:hidden;background:#fff}}
+.rays{{width:100%;height:100%;border-radius:50%;background:repeating-conic-gradient(rgba(0,0,0,.09) 0 6deg,rgba(0,0,0,0) 6deg 18deg);-webkit-mask-image:radial-gradient(closest-side,#000 40%,transparent)}}
+.reps{{font:italic 900 {L(330)}px/1 Mont;color:#0b0b0b;white-space:nowrap}}
+.reps .rr{{font-size:{L(60)}px;margin-left:{L(10)}px}}
+.phone{{position:absolute;left:{L(140)}px;top:0;width:{L(480)}px;height:{L(900)}px;border-radius:{L(70)}px;background:#111;padding:{L(18)}px}}
+.pscr{{position:relative;width:100%;height:100%;border-radius:{L(54)}px;overflow:hidden;background:#151a2b;color:#fff;font-family:Mont;text-align:center}}
+.ui1,.ui2{{position:absolute;inset:0}}
+.uh{{font:800 {L(40)}px/1.1 Mont;margin-top:{L(90)}px}}
+.ub{{font:600 {L(24)}px Mont;margin-top:{L(120)}px;color:#8ea0d8;letter-spacing:2px}}
+.uc{{font:800 {L(110)}px/1 Mont;margin-top:{L(20)}px}}
+.bar{{width:70%;height:{L(14)}px;margin:{L(40)}px auto 0;background:#2b3352;border-radius:9px;overflow:hidden}} .bar i{{display:block;height:100%;width:25%;background:#4f7cff}}
+.ui2{{opacity:0;background:#1d3b38}}
+.flash{{position:absolute;inset:0;background:#fff}}
+.badge{{margin-top:{L(140)}px}}
+.bt{{font:900 {L(44)}px/1 Mont;margin-top:{L(20)}px}} .bs{{font:600 {L(28)}px Mont;margin-top:{L(14)}px}}
+.bp{{display:inline-block;margin-top:{L(24)}px;background:#fff;color:#1d3b38;font:900 {L(30)}px Mont;padding:{L(8)}px {L(24)}px;border-radius:8px}}
+.hands{{position:absolute;left:0;top:{L(420)}px}}
+.appic{{width:{L(150)}px;height:{L(150)}px;border-radius:{L(36)}px;background:#3b8df0;color:#fff;font:900 {L(64)}px/{L(150)}px Mont;text-align:center;box-shadow:0 8px 20px rgba(0,0,0,.3)}}
+.card{{position:relative;width:{L(504)}px;height:{L(740)}px;border-radius:{L(46)}px;border:{L(12)}px solid #111;background:#fff;overflow:hidden;box-shadow:{L(10)}px {L(10)}px 0 #111}}
+.cv{{position:absolute;inset:0;opacity:0}} .cv img{{position:absolute;left:50%;top:{L(20)}px;height:92%;transform:translateX(-50%)}}
+.ml{{position:absolute;background:#fff;border:3px solid #111;box-shadow:4px 4px 0 #111;padding:6px 10px;font:800 {L(22)}px Mont;white-space:nowrap}}
+.search{{display:flex;align-items:center;gap:{L(24)}px;width:{L(790)}px;height:{L(130)}px;border-radius:{L(65)}px;background:#e3e3e3;padding:0 {L(36)}px;font:800 {L(40)}px Mont;color:#111;white-space:nowrap}}
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="{END}" data-width="1080" data-height="1920" data-fps="30" data-layout-allow-overlap data-layout-allow-overflow>
+{voice}
+<audio id="musique" class="clip" data-start="0" data-duration="{END}" data-track-index="91" data-volume="0.10" data-fade-out="1" src="assets/music/beat_loop.mp3"></audio>
+{chr(10).join(AU)}
+{chr(10).join(EL)}
+</div>
+<script>
+const tl=gsap.timeline({{paused:true}});
+{chr(10).join(TW)}
+tl.set({{}},{{}},{END});
+window.__timelines["main"]=tl;
+</script></body></html>'''
+open('hf/index.html','w').write(html); print("ok",len(EL),"éléments, durée",END)

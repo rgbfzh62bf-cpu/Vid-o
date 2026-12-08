@@ -25,6 +25,10 @@ New skill needed? Use `find-skills`.
 - Jamais rien de payant (RunComfy, crédits HF, API payantes…). Ne jamais demander de recharge : l'user refusera toujours. Se débrouiller avec le gratuit (dessins existants, génération locale CPU, montage/retouche, SVG/emojis).
 - SEULE EXCEPTION (user 07/12) : RunComfy nano-banana edit pour les dessins du perso exact (`perso/rc.py` + perso_ref.png). Le gratuit local (SD + IP-Adapter) a été jugé moche : ne plus le proposer. Si solde insuffisant : dire que la vidéo attend le crédit, sans insister.
 
+## Règle permanente : légende de publication
+- À chaque vidéo livrée, envoyer aussi : un call to action, le résumé de la vidéo en une phrase très courte (quelques mots), et les hashtags les plus pertinents + qui marchent le mieux sur Instagram (vérifier par recherche web : tendances, comptes et réels qui performent).
+- Instagram limite à 5 hashtags par réel (depuis 12/2025) : donner les 5 meilleurs (mix 1-2 larges + spécifiques au sujet + 1 FR).
+
 ## Formats sauvegardés
 - « Ne jamais faire / Plutôt faire » : lire `formats/ne-jamais-faire/DA.md` et partir de `formats/ne-jamais-faire/template/`. DA identique, seuls texte et temps changent.
 - « Bonhomme dessiné » (perso dessiné = user) : lire `formats/bonhomme-dessine/DA.md` et partir de `formats/bonhomme-dessine/template/`. Si la réf diffère (ex. variantes de pompes), copier la réf à l'identique et garder seulement le perso.

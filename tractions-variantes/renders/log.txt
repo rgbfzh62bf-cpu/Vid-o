@@ -1,0 +1,150 @@
+
+◆  Rendering hf → /home/user/Vid-o/tractions-variantes/renders/v1.mp4
+   30fps · looks (CRF 16) · auto workers (4 cores usable)
+   GPU: browser GPU (auto-detect)
+
+
+  Lint: 5 error(s), 91 warning(s) — run `hyperframes lint` for full output.
+  Continuing render despite lint issues. Use --strict to block errors.
+
+Checking browser...
+Browser: env
+  █░░░░░░░░░░░░░░░░░░░░░░░░  5%  Compiling composition
+@hf-progress {"code":"compile","pct":5}
+[WARN] [compile] Audio "sfx0" (assets/sfx/whoosh-short.mp3) is 0.57s but its data-duration is 1.20s, so the slot is shortened to the media length. Set data-duration to ~0.57s, trim data-media-start, or use a longer/looping source if that isn't intended. {"renderJobId":"789b5900-fe13-4d5a-bb92-cf98dd2dfa77"}
+[WARN] [compile] Audio "sfx2" (assets/sfx/whoosh-short.mp3) is 0.57s but its data-duration is 1.20s, so the slot is shortened to the media length. Set data-duration to ~0.57s, trim data-media-start, or use a longer/looping source if that isn't intended. {"renderJobId":"789b5900-fe13-4d5a-bb92-cf98dd2dfa77"}
+[WARN] [compile] Audio "sfx4" (assets/sfx/pop.mp3) is 0.72s but its data-duration is 1.20s, so the slot is shortened to the media length. Set data-duration to ~0.72s, trim data-media-start, or use a longer/looping source if that isn't intended. {"renderJobId":"789b5900-fe13-4d5a-bb92-cf98dd2dfa77"}
+[WARN] [compile] Audio "sfx5" (assets/sfx/pop.mp3) is 0.72s but its data-duration is 1.20s, so the slot is shortened to the media length. Set data-duration to ~0.72s, trim data-media-start, or use a longer/looping source if that isn't intended. {"renderJobId":"789b5900-fe13-4d5a-bb92-cf98dd2dfa77"}
+[WARN] [compile] Audio "sfx6" (assets/sfx/pop.mp3) is 0.72s but its data-duration is 1.20s, so the slot is shortened to the media length. Set data-duration to ~0.72s, trim data-media-start, or use a longer/looping source if that isn't intended. {"renderJobId":"789b5900-fe13-4d5a-bb92-cf98dd2dfa77"}
+[WARN] [compile] Audio "sfx7" (assets/sfx/whoosh-short.mp3) is 0.57s but its data-duration is 1.20s, so the slot is shortened to the media length. Set data-duration to ~0.57s, trim data-media-start, or use a longer/looping source if that isn't intended. {"renderJobId":"789b5900-fe13-4d5a-bb92-cf98dd2dfa77"}
+[WARN] [compile] Audio "sfx8" (assets/sfx/whoosh-short.mp3) is 0.57s but its data-duration is 1.20s, so the slot is shortened to the media length. Set data-duration to ~0.57s, trim data-media-start, or use a longer/looping source if that isn't intended. {"renderJobId":"789b5900-fe13-4d5a-bb92-cf98dd2dfa77"}
+[WARN] [compile] Audio "sfx9" (assets/sfx/whoosh-short.mp3) is 0.57s but its data-duration is 1.20s, so the slot is shortened to the media length. Set data-duration to ~0.57s, trim data-media-start, or use a longer/looping source if that isn't intended. {"renderJobId":"789b5900-fe13-4d5a-bb92-cf98dd2dfa77"}
+[WARN] [compile] Audio "sfx10" (assets/sfx/whoosh-short.mp3) is 0.57s but its data-duration is 1.20s, so the slot is shortened to the media length. Set data-duration to ~0.57s, trim data-media-start, or use a longer/looping source if that isn't intended. {"renderJobId":"789b5900-fe13-4d5a-bb92-cf98dd2dfa77"}
+[WARN] [compile] Audio "sfx11" (assets/sfx/whoosh-short.mp3) is 0.57s but its data-duration is 1.20s, so the slot is shortened to the media length. Set data-duration to ~0.57s, trim data-media-start, or use a longer/looping source if that isn't intended. {"renderJobId":"789b5900-fe13-4d5a-bb92-cf98dd2dfa77"}
+[WARN] [compile] Audio "sfx12" (assets/sfx/whoosh-short.mp3) is 0.57s but its data-duration is 1.20s, so the slot is shortened to the media length. Set data-duration to ~0.57s, trim data-media-start, or use a longer/looping source if that isn't intended. {"renderJobId":"789b5900-fe13-4d5a-bb92-cf98dd2dfa77"}
+[WARN] [compile] Audio "sfx13" (assets/sfx/pop.mp3) is 0.72s but its data-duration is 1.20s, so the slot is shortened to the media length. Set data-duration to ~0.72s, trim data-media-start, or use a longer/looping source if that isn't intended. {"renderJobId":"789b5900-fe13-4d5a-bb92-cf98dd2dfa77"}
+[WARN] [compile] Audio "sfx14" (assets/sfx/pop.mp3) is 0.72s but its data-duration is 1.20s, so the slot is shortened to the media length. Set data-duration to ~0.72s, trim data-media-start, or use a longer/looping source if that isn't intended. {"renderJobId":"789b5900-fe13-4d5a-bb92-cf98dd2dfa77"}
+[WARN] [compile] Audio "sfx15" (assets/sfx/pop.mp3) is 0.72s but its data-duration is 1.20s, so the slot is shortened to the media length. Set data-duration to ~0.72s, trim data-media-start, or use a longer/looping source if that isn't intended. {"renderJobId":"789b5900-fe13-4d5a-bb92-cf98dd2dfa77"}
+[WARN] [compile] Audio "sfx16" (assets/sfx/click-soft.mp3) is 0.37s but its data-duration is 1.20s, so the slot is shortened to the media length. Set data-duration to ~0.37s, trim data-media-start, or use a longer/looping source if that isn't intended. {"renderJobId":"789b5900-fe13-4d5a-bb92-cf98dd2dfa77"}
+[WARN] [compile] Audio "sfx17" (assets/sfx/click-soft.mp3) is 0.37s but its data-duration is 1.20s, so the slot is shortened to the media length. Set data-duration to ~0.37s, trim data-media-start, or use a longer/looping source if that isn't intended. {"renderJobId":"789b5900-fe13-4d5a-bb92-cf98dd2dfa77"}
+[WARN] [compile] Audio "sfx18" (assets/sfx/click-soft.mp3) is 0.37s but its data-duration is 1.20s, so the slot is shortened to the media length. Set data-duration to ~0.37s, trim data-media-start, or use a longer/looping source if that isn't intended. {"renderJobId":"789b5900-fe13-4d5a-bb92-cf98dd2dfa77"}
+[WARN] [compile] Audio "sfx20" (assets/sfx/pop.mp3) is 0.72s but its data-duration is 1.20s, so the slot is shortened to the media length. Set data-duration to ~0.72s, trim data-media-start, or use a longer/looping source if that isn't intended. {"renderJobId":"789b5900-fe13-4d5a-bb92-cf98dd2dfa77"}
+[WARN] [compile] Audio "sfx22" (assets/sfx/whoosh-short.mp3) is 0.57s but its data-duration is 1.20s, so the slot is shortened to the media length. Set data-duration to ~0.57s, trim data-media-start, or use a longer/looping source if that isn't intended. {"renderJobId":"789b5900-fe13-4d5a-bb92-cf98dd2dfa77"}
+[WARN] [compile] Audio "sfx23" (assets/sfx/pop.mp3) is 0.72s but its data-duration is 1.20s, so the slot is shortened to the media length. Set data-duration to ~0.72s, trim data-media-start, or use a longer/looping source if that isn't intended. {"renderJobId":"789b5900-fe13-4d5a-bb92-cf98dd2dfa77"}
+[WARN] [compile] Audio "sfx24" (assets/sfx/pop.mp3) is 0.72s but its data-duration is 1.20s, so the slot is shortened to the media length. Set data-duration to ~0.72s, trim data-media-start, or use a longer/looping source if that isn't intended. {"renderJobId":"789b5900-fe13-4d5a-bb92-cf98dd2dfa77"}
+[WARN] [compile] Audio "sfx25" (assets/sfx/pop.mp3) is 0.72s but its data-duration is 1.20s, so the slot is shortened to the media length. Set data-duration to ~0.72s, trim data-media-start, or use a longer/looping source if that isn't intended. {"renderJobId":"789b5900-fe13-4d5a-bb92-cf98dd2dfa77"}
+[WARN] [compile] Audio "sfx27" (assets/sfx/whoosh-short.mp3) is 0.57s but its data-duration is 1.20s, so the slot is shortened to the media length. Set data-duration to ~0.57s, trim data-media-start, or use a longer/looping source if that isn't intended. {"renderJobId":"789b5900-fe13-4d5a-bb92-cf98dd2dfa77"}
+[WARN] [compile] Audio "sfx28" (assets/sfx/pop.mp3) is 0.72s but its data-duration is 1.20s, so the slot is shortened to the media length. Set data-duration to ~0.72s, trim data-media-start, or use a longer/looping source if that isn't intended. {"renderJobId":"789b5900-fe13-4d5a-bb92-cf98dd2dfa77"}
+[WARN] [compile] Audio "sfx29" (assets/sfx/pop.mp3) is 0.72s but its data-duration is 1.20s, so the slot is shortened to the media length. Set data-duration to ~0.72s, trim data-media-start, or use a longer/looping source if that isn't intended. {"renderJobId":"789b5900-fe13-4d5a-bb92-cf98dd2dfa77"}
+[WARN] [compile] Audio "sfx30" (assets/sfx/pop.mp3) is 0.72s but its data-duration is 1.20s, so the slot is shortened to the media length. Set data-duration to ~0.72s, trim data-media-start, or use a longer/looping source if that isn't intended. {"renderJobId":"789b5900-fe13-4d5a-bb92-cf98dd2dfa77"}
+[WARN] [compile] Audio "sfx32" (assets/sfx/whoosh-short.mp3) is 0.57s but its data-duration is 1.20s, so the slot is shortened to the media length. Set data-duration to ~0.57s, trim data-media-start, or use a longer/looping source if that isn't intended. {"renderJobId":"789b5900-fe13-4d5a-bb92-cf98dd2dfa77"}
+[WARN] [compile] Audio "sfx33" (assets/sfx/pop.mp3) is 0.72s but its data-duration is 1.20s, so the slot is shortened to the media length. Set data-duration to ~0.72s, trim data-media-start, or use a longer/looping source if that isn't intended. {"renderJobId":"789b5900-fe13-4d5a-bb92-cf98dd2dfa77"}
+[WARN] [compile] Audio "sfx34" (assets/sfx/pop.mp3) is 0.72s but its data-duration is 1.20s, so the slot is shortened to the media length. Set data-duration to ~0.72s, trim data-media-start, or use a longer/looping source if that isn't intended. {"renderJobId":"789b5900-fe13-4d5a-bb92-cf98dd2dfa77"}
+[WARN] [compile] Audio "sfx35" (assets/sfx/pop.mp3) is 0.72s but its data-duration is 1.20s, so the slot is shortened to the media length. Set data-duration to ~0.72s, trim data-media-start, or use a longer/looping source if that isn't intended. {"renderJobId":"789b5900-fe13-4d5a-bb92-cf98dd2dfa77"}
+[WARN] [compile] Audio "sfx37" (assets/sfx/pop.mp3) is 0.72s but its data-duration is 1.20s, so the slot is shortened to the media length. Set data-duration to ~0.72s, trim data-media-start, or use a longer/looping source if that isn't intended. {"renderJobId":"789b5900-fe13-4d5a-bb92-cf98dd2dfa77"}
+[WARN] [compile] Audio "sfx38" (assets/sfx/click-soft.mp3) is 0.37s but its data-duration is 1.20s, so the slot is shortened to the media length. Set data-duration to ~0.37s, trim data-media-start, or use a longer/looping source if that isn't intended. {"renderJobId":"789b5900-fe13-4d5a-bb92-cf98dd2dfa77"}
+  ██░░░░░░░░░░░░░░░░░░░░░░░  10%  Extracting video frames
+@hf-progress {"code":"extract_video","pct":10}
+  █████░░░░░░░░░░░░░░░░░░░░  20%  Processing audio tracks
+@hf-progress {"code":"process_audio","pct":20}
+  ██████░░░░░░░░░░░░░░░░░░░  25%  Starting frame capture
+@hf-progress {"code":"start_browsers","pct":25}
+  ██████░░░░░░░░░░░░░░░░░░░  25%  Checking browser GPU
+@hf-progress {"code":"start_browsers","pct":25}
+  ██████░░░░░░░░░░░░░░░░░░░  25%  Starting frame capture
+@hf-progress {"code":"start_browsers","pct":25}
+  ██████░░░░░░░░░░░░░░░░░░░  25%  Measuring capture speed
+@hf-progress {"code":"start_browsers","pct":25}
+[BrowserManager] HeadlessExperimental.beginFrame probe failed after 110ms: Protocol error (HeadlessExperimental.enable): 'HeadlessExperimental.enable' wasn't found; falling back to screenshot mode.
+[non-blocking] Failed to load resource: the server responded with a status of 404 (Not Found)
+[INFO] streaming-encode gate {"renderJobId":"789b5900-fe13-4d5a-bb92-cf98dd2dfa77","enabled":true,"reason":"single_worker","configFlag":true,"durationCapEnabled":false,"outputFormat":"mp4","workerCount":1,"durationSeconds":69.8,"maxDurationSeconds":240}
+  ██████░░░░░░░░░░░░░░░░░░░  25%  Starting frame capture
+@hf-progress {"code":"start_browsers","pct":25}
+[BrowserManager] HeadlessExperimental.beginFrame probe failed after 73ms: Protocol error (HeadlessExperimental.enable): 'HeadlessExperimental.enable' wasn't found; falling back to screenshot mode.
+[non-blocking] Failed to load resource: the server responded with a status of 404 (Not Found)
+  ██████░░░░░░░░░░░░░░░░░░░  25%  Streaming frame 1/2094
+@hf-progress {"code":"capture","done":1,"total":2094,"pct":25}
+  ██████░░░░░░░░░░░░░░░░░░░  25%  Streaming frame 5/2094
+@hf-progress {"code":"capture","done":5,"total":2094,"pct":25}
+  ██████░░░░░░░░░░░░░░░░░░░  25%  Streaming frame 9/2094
+@hf-progress {"code":"capture","done":9,"total":2094,"pct":25}
+  ██████░░░░░░░░░░░░░░░░░░░  25%  Streaming frame 14/2094
+@hf-progress {"code":"capture","done":14,"total":2094,"pct":25}
+  ██████░░░░░░░░░░░░░░░░░░░  25%  Streaming frame 18/2094
+@hf-progress {"code":"capture","done":18,"total":2094,"pct":25}
+  ██████░░░░░░░░░░░░░░░░░░░  26%  Streaming frame 22/2094
+@hf-progress {"code":"capture","done":22,"total":2094,"pct":26}
+  ██████░░░░░░░░░░░░░░░░░░░  26%  Streaming frame 25/2094
+@hf-progress {"code":"capture","done":25,"total":2094,"pct":26}
+  ██████░░░░░░░░░░░░░░░░░░░  26%  Streaming frame 29/2094
+@hf-progress {"code":"capture","done":29,"total":2094,"pct":26}
+  ██████░░░░░░░░░░░░░░░░░░░  26%  Streaming frame 33/2094
+@hf-progress {"code":"capture","done":33,"total":2094,"pct":26}
+  ██████░░░░░░░░░░░░░░░░░░░  26%  Streaming frame 37/2094
+@hf-progress {"code":"capture","done":37,"total":2094,"pct":26}
+  ██████░░░░░░░░░░░░░░░░░░░  26%  Streaming frame 42/2094
+@hf-progress {"code":"capture","done":42,"total":2094,"pct":26}
+  ██████░░░░░░░░░░░░░░░░░░░  26%  Streaming frame 51/2094
+@hf-progress {"code":"capture","done":51,"total":2094,"pct":26}
+  ██████░░░░░░░░░░░░░░░░░░░  26%  Streaming frame 55/2094
+@hf-progress {"code":"capture","done":55,"total":2094,"pct":26}
+  ██████░░░░░░░░░░░░░░░░░░░  27%  Streaming frame 59/2094
+@hf-progress {"code":"capture","done":59,"total":2094,"pct":27}
+  ██████░░░░░░░░░░░░░░░░░░░  27%  Streaming frame 63/2094
+@hf-progress {"code":"capture","done":63,"total":2094,"pct":27}
+  ██████░░░░░░░░░░░░░░░░░░░  27%  Streaming frame 70/2094
+@hf-progress {"code":"capture","done":70,"total":2094,"pct":27}
+  ██████░░░░░░░░░░░░░░░░░░░  27%  Streaming frame 73/2094
+@hf-progress {"code":"capture","done":73,"total":2094,"pct":27}
+  ██████░░░░░░░░░░░░░░░░░░░  27%  Streaming frame 76/2094
+@hf-progress {"code":"capture","done":76,"total":2094,"pct":27}
+  ██████░░░░░░░░░░░░░░░░░░░  27%  Streaming frame 80/2094
+@hf-progress {"code":"capture","done":80,"total":2094,"pct":27}
+  ██████░░░░░░░░░░░░░░░░░░░  27%  Streaming frame 87/2094
+@hf-progress {"code":"capture","done":87,"total":2094,"pct":27}
+  ██████░░░░░░░░░░░░░░░░░░░  27%  Streaming frame 91/2094
+@hf-progress {"code":"capture","done":91,"total":2094,"pct":27}
+  ██████░░░░░░░░░░░░░░░░░░░  27%  Streaming frame 94/2094
+@hf-progress {"code":"capture","done":94,"total":2094,"pct":27}
+  ███████░░░░░░░░░░░░░░░░░░  28%  Streaming frame 97/2094
+@hf-progress {"code":"capture","done":97,"total":2094,"pct":28}
+  ███████░░░░░░░░░░░░░░░░░░  28%  Streaming frame 101/2094
+@hf-progress {"code":"capture","done":101,"total":2094,"pct":28}
+  ███████░░░░░░░░░░░░░░░░░░  28%  Streaming frame 105/2094
+@hf-progress {"code":"capture","done":105,"total":2094,"pct":28}
+  ███████░░░░░░░░░░░░░░░░░░  28%  Streaming frame 111/2094
+@hf-progress {"code":"capture","done":111,"total":2094,"pct":28}
+  ███████░░░░░░░░░░░░░░░░░░  28%  Streaming frame 123/2094
+@hf-progress {"code":"capture","done":123,"total":2094,"pct":28}
+  ███████░░░░░░░░░░░░░░░░░░  28%  Streaming frame 127/2094
+@hf-progress {"code":"capture","done":127,"total":2094,"pct":28}
+  ███████░░░░░░░░░░░░░░░░░░  28%  Streaming frame 131/2094
+@hf-progress {"code":"capture","done":131,"total":2094,"pct":28}
+  ███████░░░░░░░░░░░░░░░░░░  29%  Streaming frame 136/2094
+@hf-progress {"code":"capture","done":136,"total":2094,"pct":29}
+  ███████░░░░░░░░░░░░░░░░░░  29%  Streaming frame 141/2094
+@hf-progress {"code":"capture","done":141,"total":2094,"pct":29}
+  ███████░░░░░░░░░░░░░░░░░░  29%  Streaming frame 144/2094
+@hf-progress {"code":"capture","done":144,"total":2094,"pct":29}
+  ███████░░░░░░░░░░░░░░░░░░  29%  Streaming frame 147/2094
+@hf-progress {"code":"capture","done":147,"total":2094,"pct":29}
+  ███████░░░░░░░░░░░░░░░░░░  29%  Streaming frame 150/2094
+@hf-progress {"code":"capture","done":150,"total":2094,"pct":29}
+  ███████░░░░░░░░░░░░░░░░░░  29%  Streaming frame 153/2094
+@hf-progress {"code":"capture","done":153,"total":2094,"pct":29}
+  ███████░░░░░░░░░░░░░░░░░░  29%  Streaming frame 156/2094
+@hf-progress {"code":"capture","done":156,"total":2094,"pct":29}
+  ███████░░░░░░░░░░░░░░░░░░  29%  Streaming frame 159/2094
+@hf-progress {"code":"capture","done":159,"total":2094,"pct":29}
+  ███████░░░░░░░░░░░░░░░░░░  29%  Streaming frame 163/2094
+@hf-progress {"code":"capture","done":163,"total":2094,"pct":29}
+  ███████░░░░░░░░░░░░░░░░░░  29%  Streaming frame 167/2094
+@hf-progress {"code":"capture","done":167,"total":2094,"pct":29}
+  ███████░░░░░░░░░░░░░░░░░░  29%  Streaming frame 170/2094
+@hf-progress {"code":"capture","done":170,"total":2094,"pct":29}
+  ███████░░░░░░░░░░░░░░░░░░  30%  Streaming frame 173/2094
+@hf-progress {"code":"capture","done":173,"total":2094,"pct":30}
+  ███████░░░░░░░░░░░░░░░░░░  30%  Streaming frame 177/2094
+@hf-progress {"code":"capture","done":177,"total":2094,"pct":30}
+  ███████░░░░░░░░░░░░░░░░░░  30%  Streaming frame 181/2094
+@hf-progress {"code":"capture","done":181,"total":2094,"pct":30}
