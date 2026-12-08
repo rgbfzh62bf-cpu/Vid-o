@@ -194,11 +194,11 @@ zoomcirc('comm_close',a('v3_zoom'),e,-495,-462,1300,[(150,150,190,80,-25)],d=440
 intro(4,'TRACTIONS','LARGES','n4','wide_close',(-380,300,1650),'n4_full')
 s=a('n4_full'); e=a('v4_end')
 f=pimg('wide_full',s,e+0.3,-160,260,1200,3); ghost(f,s,0.35); bob(f,s+0.4,e-0.2,L(-40),1.0)
-tw(f'tl.fromTo("#{f}i img",{{rotation:-14}},{{rotation:-14,duration:0.01}},{s});')
+tw(f'tl.fromTo("#{f}i img",{{rotation:-6}},{{rotation:-6,duration:0.01}},{s});')
 labs_of(e,[(60,'DORSAUX','p5a',640,1240,(560,840)),(20,'TRAPÈZES','p5b',376,180,(430,560)),(15,'BICEPS','p5c',190,880,(250,560))])
 s=a('v4_end'); e=a('recap')
 c=pimg('wide_close',s,e,-130,560,1150,3); ghost(c,s,0.3); bob(c,s+0.3,e-0.3,L(-70),1.0)
-tw(f'tl.fromTo("#{c}i img",{{rotation:-14}},{{rotation:-14,duration:0.01}},{s});')
+tw(f'tl.fromTo("#{c}i img",{{rotation:-6}},{{rotation:-6,duration:0.01}},{s});')
 zoomcirc('back_hang',a('v4_zoom'),e,-180,-895,780,[(60,110,120,240,-20),(240,110,120,240,20)],d=420,cy=304,rays=True)
 # ================= 6. RÉCAP + CTA =================
 s=a('recap'); e=a('cta')
