@@ -35,10 +35,10 @@ def fadeout(i,s,d=0.25): tw(f'tl.to("#{i}i",{{opacity:0,duration:{d}}},{round(s,
 def ghost(i,s,d=0.45):  # apparition « fantôme » gris clair -> plein (comme la réf)
     tw(f'tl.fromTo("#{i}i",{{opacity:0.35,filter:"brightness(1.6)"}},{{opacity:1,filter:"brightness(1)",duration:{d}}},{round(s,3)});')
 def typed(i,s,d): tw(f'tl.fromTo("#{i}i",{{clipPath:"inset(0 100% 0 0)"}},{{clipPath:"inset(0 0% 0 0)",duration:{d},ease:"none"}},{round(s,3)});')
-def bob(i,s,e,amp=-60,period=1.0):  # répétitions : monte/descend
+def bob(i,s,e,amp=-60,period=1.0,base=0):  # répétitions : monte/descend (valeurs absolues)
     t=s
     while t+period<=e+0.01:
-        tw(f'tl.to("#{i}i",{{y:"+={amp}",duration:{period/2},ease:"sine.inOut"}},{round(t,3)});tl.to("#{i}i",{{y:"-={amp}",duration:{period/2},ease:"sine.inOut"}},{round(t+period/2,3)});'); t+=period
+        tw(f'tl.to("#{i}i",{{y:{base+amp},duration:{period/2},ease:"sine.inOut"}},{round(t,3)});tl.to("#{i}i",{{y:{base},duration:{period/2},ease:"sine.inOut"}},{round(t+period/2,3)});'); t+=period
 COL={'DORSAUX':'#c8102e','BICEPS':'#1d5fb0','AVANT BRAS':'#1fa33a','TRAPÈZES':'#6e6e6e','BRACHIAUX':'#d9a400'}
 def lab(pct,mus,t,e,cx,cy,path=None,size=46):
     """étiquette encadrée centrée (cx,cy) écran ; path = courbe pointillée (svg d en px écran)"""
@@ -84,7 +84,7 @@ tw(f'tl.fromTo("#{bh}i",{{opacity:0}},{{opacity:1,duration:0.25}},{s});')
 bob(bh,s+0.3,s+1.3,-L(120),1.0)
 tw(f'tl.to("#{bh}i",{{y:{L(70)},duration:0.35,ease:"power2.inOut"}},{a("zoom")});')
 # panneau haut : gros plan du dos (dorsaux)
-pan=clip(f'<div class="panel"><img src="assets/p/back_hang.png" style="position:absolute;left:{L(-630)}px;top:{L(-2240)}px;width:{L(2150)}px"><div class="glow" style="left:{L(170)}px;top:{L(160)}px;width:{L(230)}px;height:{L(520)}px;transform:rotate(-22deg)"></div><div class="glow" style="left:{L(510)}px;top:{L(160)}px;width:{L(230)}px;height:{L(520)}px;transform:rotate(22deg)"></div></div>',a('zoom'),a('classic')-0.3,4,"left:0;top:0;")
+pan=clip(f'<div class="panel"><img src="assets/p/back_hang.png" style="position:absolute;left:{L(-356)}px;top:{L(-1514)}px;width:{L(1600)}px"><div class="glow" style="left:{L(90)}px;top:{L(160)}px;width:{L(230)}px;height:{L(500)}px;transform:rotate(-22deg)"></div><div class="glow" style="left:{L(570)}px;top:{L(160)}px;width:{L(230)}px;height:{L(500)}px;transform:rotate(22deg)"></div></div>',a('zoom'),a('classic')-0.3,4,"left:0;top:0;")
 tw(f'tl.fromTo("#{pan}i",{{y:-900}},{{y:0,duration:0.35,ease:"power3.out"}},{a("zoom")});'); sfx('whoosh-short',a('zoom'),0.4)
 tw(f'tl.fromTo("#{pan}i .glow",{{opacity:0}},{{opacity:1,duration:0.35}},{a("glow")});'); sfx('sparkle',a('glow'),0.3)
 cr=pimg('cross',a('cross'),a('classic')-0.3,-230,720,1100,5,fade=False)
@@ -116,7 +116,7 @@ for k,(letter,col,img,ts,te) in enumerate(TIER):
     if letter!='S': tw(f'tl.to("#{i}i",{{y:{L(1200)},duration:0.32,ease:"power3.in"}},{round(te,3)});')
     else: fadeout(i,te-0.3,0.25)
     sfx('whoosh-short',ts,0.3)
-pan2=clip(f'<div class="panel" style="height:{L(620)}px"><img src="assets/p/back_hang.png" style="position:absolute;left:{L(-630)}px;top:{L(-2240)}px;width:{L(2150)}px"><div class="glow" style="left:{L(170)}px;top:{L(160)}px;width:{L(230)}px;height:{L(520)}px;transform:rotate(-22deg)"></div><div class="glow" style="left:{L(510)}px;top:{L(160)}px;width:{L(230)}px;height:{L(520)}px;transform:rotate(22deg)"></div></div>',a('tierback'),a('var'),4,"left:0;top:0;")
+pan2=clip(f'<div class="panel" style="height:{L(620)}px"><img src="assets/p/back_hang.png" style="position:absolute;left:{L(-356)}px;top:{L(-1514)}px;width:{L(1600)}px"><div class="glow" style="left:{L(90)}px;top:{L(160)}px;width:{L(230)}px;height:{L(500)}px;transform:rotate(-22deg)"></div><div class="glow" style="left:{L(570)}px;top:{L(160)}px;width:{L(230)}px;height:{L(500)}px;transform:rotate(22deg)"></div></div>',a('tierback'),a('var'),4,"left:0;top:0;")
 tw(f'tl.fromTo("#{pan2}i",{{y:-900}},{{y:0,duration:0.35,ease:"power3.out"}},{a("tierback")});')
 tw(f'tl.fromTo("#{pan2}i .glow",{{opacity:0}},{{opacity:1,duration:0.35}},{a("tierback")+0.45});')
 fadeout(pan2,a('var')-0.35,0.3)
@@ -149,7 +149,7 @@ f=pimg('sup_full',s,a('v1_end'),-10,360,910,3); ghost(f,s,0.35)
 labs_of(e,[(35,'DORSAUX','p2a',626,1170,(520,820)),(40,'BICEPS','p2b',190,950,(300,560)),(15,'TRAPÈZES','p2c',545,240,(470,560))])
 # reps + téléphone
 tw(f'tl.to("#{f}i",{{y:{L(-284)},scale:0.9,duration:0.3}},{e});')
-bob(f,e+0.3,a('v1_end')-0.2,L(-90),0.55)
+bob(f,e+0.3,a('v1_end')-0.2,L(-90),0.55,L(-284))
 rp=clip('<div class="reps"><span class="rn">12</span><span class="rr">reps</span></div>',e,a('v1_end'),9,f"left:{X(60)}px;top:{Y(40)}px;")
 tw(f'tl.fromTo("#{rp}i",{{y:-400}},{{y:0,duration:0.3,ease:"power3.out"}},{e});')
 nums=[12,13,14,15]; tsp=(a('reps15')-e)/3
@@ -187,7 +187,7 @@ labs_of(e,[(55,'TRAPÈZES','p3a',316,200,(450,560)),(25,'DORSAUX','p3b',261,1215
 s=a('v2_end'); e=a('n3')
 f2=pimg('scap_side2',s,e,320,460,290,3); ghost(f2,s,0.3)
 tw(f'tl.fromTo("#{f2}i",{{scaleX:1}},{{scaleX:-1,duration:0.5,ease:"power1.inOut"}},{a("v2_zoom")-0.6});')
-zoomcirc('back_hang',a('v2_zoom'),e,-310,-1086,960,[(95,105,150,90,0)],d=340,cy=272)
+zoomcirc('back_hang',a('v2_zoom'),e,-130,-640,600,[(95,95,150,110,0)],d=340,cy=272)
 # ---- 3. COMMANDO ----
 intro(3,'TRACTIONS','COMMANDO','n3','comm_close',(-80,380,1050),'n3_full')
 s=a('n3_full'); e=a('v3_end')
