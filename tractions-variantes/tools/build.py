@@ -61,6 +61,7 @@ def reps(i,s,e,period,first='up',step=0.1,hold_end=0.15):
 COL={'DORSAUX':'#c8102e','BICEPS':'#1d5fb0','AVANT BRAS':'#1fa33a','TRAPÈZES':'#6e6e6e','BRACHIAUX':'#d9a400'}
 def lab(pct,mus,t,e,cx,cy,path=None,size=46):
     """étiquette encadrée centrée (cx,cy) écran ; path = courbe pointillée (svg d en px écran)"""
+    path_t=path
     if path and isinstance(path,tuple):
         tx,ty=path; up=ty<cy; sy=cy-8 if up else cy+L(size)*0.9+40
         q=[(X(cx),Y(sy)),(X(cx),Y(ty)),(X(tx),Y(ty))]
@@ -68,6 +69,9 @@ def lab(pct,mus,t,e,cx,cy,path=None,size=46):
     if path:
         p=clip(f'<svg width="1080" height="1920" viewBox="0 0 1080 1920"><path d="{path}" fill="none" stroke="#111" stroke-width="7" stroke-dasharray="20 13" stroke-linecap="round"/></svg>',t-0.35,e,5,"left:0;top:0;")
         tw(f'tl.fromTo("#{p}i",{{opacity:0}},{{opacity:1,duration:0.3}},{round(t-0.35,3)});')
+        if isinstance(path_t,tuple):
+            g=clip(f'<div style="width:{L(110)}px;height:{L(110)}px;border-radius:50%;background:radial-gradient(circle,#ff2a2acc 0%,#e0101066 40%,transparent 70%)"></div>',t,e,4,f"left:{X(path_t[0])-L(55)}px;top:{Y(path_t[1])-L(55)}px;")
+            tw(f'tl.fromTo("#{g}i",{{opacity:0,scale:0.4}},{{opacity:1,scale:1,duration:0.35}},{round(t,3)});')
     i=clip(f'<div class="lab" style="font-size:{L(size)}px"><b>{pct}%</b> <span style="color:{COL[mus]}">{mus}</span></div>',t,e,6,f"left:{X(cx)}px;top:{Y(cy)}px;")
     tw(f'tl.fromTo("#{i}i",{{scale:0.15,opacity:0}},{{scale:1,opacity:1,duration:0.28,ease:"back.out(1.7)"}},{round(t,3)});')
     sfx('pop',t,0.22); return i
@@ -119,9 +123,9 @@ s=a('classic'); e=a('tier')
 cl=pimg('classic',s,e+0.5,-130,195,1150,3)
 ghost(cl,s,0.5)
 t=clip('<div class="it">CLASSIQUE</div>',a('title'),e,6,f"left:0;width:1080px;top:{Y(130)}px;text-align:center;"); typed(t,a('title'),0.45)
-L1=lab(40,'DORSAUX',a('p1a'),e,680,1255,(560,880))
-L2=lab(25,'BICEPS',a('p1b'),e,245,1000,(280,500))
-L3=lab(15,'AVANT BRAS',a('p1c'),e,680,835,(720,360))
+L1=lab(40,'DORSAUX',a('p1a'),e,680,1255,(600,960))
+L2=lab(25,'BICEPS',a('p1b'),e,245,1000,(212,590))
+L3=lab(15,'AVANT BRAS',a('p1c'),e,680,835,(774,385))
 for k in (t,L1,L2,L3): fadeout(k,e-0.05,0.15)
 # ================= 3. TIER LIST C B A S =================
 tw(f'tl.to("#{cl}i",{{scale:0.5,y:{L(330)},transformOrigin:"50% 30%",duration:0.35,ease:"power2.inOut"}},{e});')
@@ -165,7 +169,7 @@ def intro(num,l1,l2,key,close,close_pos,full_key,period=0.8,first='up',start=0):
 intro(1,'TRACTIONS','SUPINATION','n1',['a_sup0','a_sup1','a_sup2'],(-226,723,1337),'n1_full')
 s=a('n1_full'); e=a('reps')
 f=seq(['sup_full','a_supfull_up'],s,a('v1_end'),-10,360,910,3); ghost(f,s,0.35)
-labs_of(e,[(35,'DORSAUX','p2a',626,1170,(520,820)),(40,'BICEPS','p2b',190,950,(300,560)),(15,'TRAPÈZES','p2c',545,240,(470,560))])
+labs_of(e,[(35,'DORSAUX','p2a',626,1170,(492,1004)),(40,'BICEPS','p2b',190,950,(309,839)),(15,'TRAPÈZES','p2c',545,240,(460,894))])
 # reps + téléphone
 tw(f'tl.to("#{f}i",{{y:{L(-284)},scale:0.9,duration:0.3}},{e});')
 show(f,1,e+0.15)
@@ -197,12 +201,12 @@ tw(f'tl.fromTo("#{ic}i",{{scale:0,rotation:-20}},{{scale:1,rotation:0,duration:0
 fadeout(f,a('v1_end')-0.25,0.2); fadeout(ph,a('v1_end')-0.25,0.2); fadeout(rp,a('v1_end')-0.25,0.2); fadeout(ic,a('v1_end')-0.25,0.2)
 s=a('v1_end'); e=a('n2')
 c=seq(['a_sup0','a_sup1','a_sup2'],s,e,-119,610,1159,3,start=2); reps(c,s+0.84,e,0.83,'down')
-zoomcirc('zoom_biceps',a('v1_zoom'),e,-83,-324,970,[(150,175,140,90,-10)],d=436)
+zoomcirc('zoom_biceps',a('v1_zoom'),e,-158,-370,970,[(143,173,150,90,-12)],d=436)
 # ---- 2. SCAPULAIRES ----
 intro(2,'TRACTIONS','SCAPULAIRES','n2',['a_scap0','a_scap1'],(230,300,902),'n2_full',period=0.53)
 s=a('n2_full'); e=a('v2_end')
 f=seq(['a_scap0','a_scap1'],s,e,215,350,757,3); ghost(f,s,0.35)
-labs_of(e,[(55,'TRAPÈZES','p3a',316,200,(450,560)),(25,'DORSAUX','p3b',261,1215,(410,700)),(10,'AVANT BRAS','p3c',644,960,(480,440))])
+labs_of(e,[(55,'TRAPÈZES','p3a',620,200,(561,749)),(25,'DORSAUX','p3b',650,1215,(595,825)),(10,'AVANT BRAS','p3c',261,960,(554,578))])
 s=a('v2_end'); e=a('n3')
 f2=seq(['a_scap0','a_scap1'],s,e,-28,73,946,3); reps(f2,s,e,0.53)
 zoomcirc('back_hang',a('v2_zoom'),e,-130,-640,600,[(95,95,150,110,0)],d=340,cy=272)
@@ -210,16 +214,16 @@ zoomcirc('back_hang',a('v2_zoom'),e,-130,-640,600,[(95,95,150,110,0)],d=340,cy=2
 intro(3,'TRACTIONS','COMMANDO','n3',['a_comm1','a_comm0'],(-40,610,1000),'n3_full',period=0.5,start=1,first='down')
 s=a('n3_full'); e=a('v3_end')
 f=pimg('comm_full',s,e+0.3,-60,300,950,3); ghost(f,s,0.35)
-labs_of(e,[(40,'DORSAUX','p4a',245,440,(420,800)),(35,'BRACHIAUX','p4b',621,1290,(540,560)),(15,'TRAPÈZES','p4c',583,180,(500,620))])
+labs_of(e,[(40,'DORSAUX','p4a',200,1380,(327,1100)),(35,'BRACHIAUX','p4b',621,1290,(623,1017)),(15,'TRAPÈZES','p4c',583,180,(520,846))])
 s=a('v3_end'); e=a('n4')
 c=seq(['a_comm1','a_comm0'],s,e,-200,330,1250,3,start=1); ghost(c,s,0.3); reps(c,s+0.32,e,0.8,'down')
-zoomcirc('zoom_brach',a('v3_zoom'),e,-508,-454,970,[(160,180,130,70,-30)],d=440,cy=312)
+zoomcirc('zoom_brach',a('v3_zoom'),e,-434,-533,970,[(150,185,140,70,60)],d=440,cy=312)
 # ---- 4. LARGES ----
 intro(4,'TRACTIONS','LARGES','n4',['a_wide0','a_wide1','a_wide2'],(-380,300,1650),'n4_full',period=0.7,start=2,first='down')
 s=a('n4_full'); e=a('v4_end')
 f=pimg('wide_full',s,e+0.3,-160,260,1200,3); ghost(f,s,0.35)
 tw(f'tl.fromTo("#{f}i img",{{rotation:-6}},{{rotation:-6,duration:0.01}},{s});')
-labs_of(e,[(60,'DORSAUX','p5a',640,1240,(560,840)),(20,'TRAPÈZES','p5b',376,180,(430,560)),(15,'BICEPS','p5c',190,880,(250,560))])
+labs_of(e,[(60,'DORSAUX','p5a',640,1240,(561,910)),(20,'TRAPÈZES','p5b',376,180,(513,639)),(15,'BICEPS','p5c',190,880,(142,797))])
 s=a('v4_end'); e=a('recap')
 c=seq(['a_wide0','a_wide1','a_wide2'],s,e,-130,560,1150,3); ghost(c,s,0.3); reps(c,s+0.26,e,0.77)
 tw(f'tl.fromTo("#{c}i img",{{rotation:-6}},{{rotation:-6,duration:0.01}},{s});')

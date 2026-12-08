@@ -44,3 +44,7 @@ New skill needed? Use `find-skills`.
 - Load only the skills the current task needs.
 - Search with grep, read file excerpts, never whole files unless required.
 - Keep project state in `NOTES.md` (short). Read it on resume instead of rebuilding context; update it after each finished task.
+
+## Règle permanente : muscles = anatomie exacte
+- Toute étiquette « X % MUSCLE » : la flèche/pointillé finit PILE sur ce muscle du perso affiché à cet instant (biceps = face avant du bras, avant-bras = entre coude et poignet, trapèzes = haut du dos/base du cou, dorsaux = côtés du dos sous l'aisselle, brachiaux = côté externe du bras au-dessus du coude). Zooms et cercles = même muscle.
+- Si la réf se trompe, on corrige (anatomie juste > copie). Vérifier chaque étiquette sur snapshot avant livraison.
