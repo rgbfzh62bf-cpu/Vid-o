@@ -21,7 +21,7 @@ Même nombre de mots par phrase que la réf. Phrases réécrites. Fin = abonneme
 16. Avec la prise large, tu passes à 60 % sur tes dorsaux, 20 % trapèzes et 15 % biceps.
 17. C'est donc la reine des tractions si tu veux un dos en V large.
 18. Attention, ces chiffres restent des moyennes, ils varient selon ta technique.
-19. Abonne-toi, et file sur mon site.
+19. Abonne-toi pour la suite, et file sur mon site : lien en bio.
 
 Enregistrement : pièce calme, téléphone à 20 cm, ton posé (rythme réf ~68 s). Reprends une phrase si tu bafouilles, je coupe.
 Dépose le fichier dans le dossier VIDÉOS du Drive.
