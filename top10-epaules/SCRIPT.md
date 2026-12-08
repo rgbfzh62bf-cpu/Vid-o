@@ -37,3 +37,4 @@ Tournage : une prise, face cam, ~2 s de blanc entre chaque phrase. Dire les num�
 33. Mais bien fait, tu as de la tension dès le tout premier centimètre du mouvement.
 34. Résultat : des épaules plus larges, et tu parais plus large et plus costaud.
 35. Numéro 1 : les élévations latérales à la poulie.
+36. Si tu veux des épaules larges sans perdre ton temps sur les mauvais exos, abonne-toi et enregistre cette vidéo pour ta prochaine séance.
