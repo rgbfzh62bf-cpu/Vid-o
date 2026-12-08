@@ -150,24 +150,30 @@ labs_of(e,[(35,'DORSAUX','p2a',626,1170,(520,820)),(40,'BICEPS','p2b',190,950,(3
 # reps + téléphone
 tw(f'tl.to("#{f}i",{{y:{L(-284)},scale:0.9,duration:0.3}},{e});')
 bob(f,e+0.3,a('v1_end')-0.2,L(-90),0.55)
-rp=clip('<div class="reps"><span class="rn">12</span><span class="rr">reps</span></div>',e,a('v1_end'),9,f"left:{X(250)}px;top:{Y(70)}px;")
+rp=clip('<div class="reps"><span class="rn">12</span><span class="rr">reps</span></div>',e,a('v1_end'),9,f"left:{X(60)}px;top:{Y(40)}px;")
 tw(f'tl.fromTo("#{rp}i",{{y:-400}},{{y:0,duration:0.3,ease:"power3.out"}},{e});')
 nums=[12,13,14,15]; tsp=(a('reps15')-e)/3
 for k,v in enumerate(nums[1:]): tw(f'tl.set("#{rp}i .rn",{{textContent:"{v}"}},{round(e+tsp*(k+1),3)});'); sfx('click-soft',e+tsp*(k+1),0.35)
-ph=clip(f'''<div class="phone"><div class="pscr">
-<div class="ui1"><div class="uh">TRACTIONS<br>SUPINATION</div><div class="ub">COMPTEUR</div><div class="uc"><span class="pc">12</span> reps</div><div class="bar"><i></i></div></div>
-<div class="ui2"><div class="flash"></div><div class="badge"><svg viewBox="0 0 100 110" width="{L(230)}"><path d="M50 4 L92 20 L88 66 Q80 92 50 106 Q20 92 12 66 L8 20 Z" fill="#2fb59a" stroke="#d8fff4" stroke-width="5"/><path d="M50 28 L57 46 L76 46 L61 58 L67 77 L50 65 L33 77 L39 58 L24 46 L43 46 Z" fill="#fff"/></svg><div class="bt">NIVEAU AVANCÉ</div><div class="bs">Tractions supination</div><div class="bp">15 REPS</div></div></div>
-</div></div>
-<svg class="hands" width="{L(760)}" height="{L(640)}" viewBox="0 0 760 640"><g fill="#8d8d8d" stroke="#3a3a3a" stroke-width="5">
-<path d="M40 640 L60 380 Q70 300 150 250 L210 215 Q240 200 250 230 L250 300 Q190 330 175 400 L190 640 Z"/>
-<path d="M720 640 L700 380 Q690 300 610 250 L560 225 Q530 210 520 240 L530 300 Q580 330 590 400 L570 640 Z"/>
-<path d="M500 330 Q470 300 430 320 Q420 345 450 360 L520 380 Z"/></g></svg>''',e+0.1,a('v1_end'),8,f"left:{X(80)}px;top:{Y(640)}px;")
-tw(f'tl.fromTo("#{ph}i",{{y:1300,rotation:8}},{{y:0,rotation:6,duration:0.4,ease:"power3.out"}},{e+0.1});'); sfx('whoosh-short',e+0.1,0.4)
-for k,v in enumerate(nums[1:]): tw(f'tl.set("#{ph}i .pc",{{textContent:"{v}"}},{round(e+tsp*(k+1),3)});tl.to("#{ph}i .bar i",{{width:"{25*(k+2)}%",duration:0.2}},{round(e+tsp*(k+1),3)});')
-tw(f'tl.set("#{ph}i .ui1",{{opacity:0}},{a("badge")-0.35});tl.fromTo("#{ph}i .ui2",{{opacity:0}},{{opacity:1,duration:0.05}},{a("badge")-0.35});')
-tw(f'tl.fromTo("#{ph}i .flash",{{opacity:1}},{{opacity:0,duration:0.4}},{a("badge")-0.3});tl.fromTo("#{ph}i .badge",{{scale:0.4,opacity:0}},{{scale:1,opacity:1,duration:0.35,ease:"back.out(1.8)"}},{a("badge")});')
-sfx('sparkle',a('badge'),0.4)
-ic=clip('<div class="appic">AC</div>',a('icon'),a('v1_end'),9,f"left:{X(380)}px;top:{Y(1440)}px;")
+HW=1593; SCR=(0.380,0.220,0.270,0.445)  # mains FLUX : écran (x,y,l,h) en fraction de l'image
+fig=lambda c:f'<svg viewBox="0 0 20 30" width="{L(26)}"><circle cx="10" cy="4" r="3" fill="{c}"/><path d="M10 8 V19 M4 1 L10 9 L16 1 M10 19 L6 29 M10 19 L14 29" stroke="{c}" stroke-width="3" fill="none"/></svg>'
+ticks=''.join(f'<i style="left:{k*5}%;height:{"60%" if k%5==0 else "35%"}"></i>' for k in range(21))
+ranks=[('Bois','#a4693c'),('Bronze','#c07a4a'),('Argent','#a9b0b8'),('Or','#e0b23a'),('Platine','#4fd6c0'),('Diamant','#8f7be0'),('Champion','#c070d8'),('Titan','#d0384a')]
+shield=lambda c,w:f'<svg viewBox="0 0 120 100" width="{w}"><path d="M8 30 L30 22 L26 52 Z M112 30 L90 22 L94 52 Z" fill="{c}" opacity=".75"/><path d="M60 6 L94 18 L91 58 Q86 80 60 94 Q34 80 29 58 L26 18 Z" fill="{c}" stroke="#e9fffb" stroke-width="4"/><circle cx="60" cy="48" r="17" fill="#e9fffb" opacity=".9"/><path d="M60 35 L64 45 L75 45 L66 52 L69 62 L60 56 L51 62 L54 52 L45 45 L56 45 Z" fill="{c}"/></svg>'
+rk=lambda rs:''.join(f'<div class="rk">{shield(c,L(34))}<span>{n}</span></div>' for n,c in rs)
+ph=clip(f"""<div class="ph" style="width:{L(HW)}px">
+<div class="pscr" style="left:{SCR[0]*100}%;top:{SCR[1]*100}%;width:{SCR[2]*100}%;height:{SCR[3]*100}%">
+<div class="ui1"><div class="carou"><span class="arl">&lt;</span><div class="ex sm">Pont<br>fessier<br>{fig('#e9a27a')}</div><div class="ex">Tractions en<br>supination<br>{fig('#5aa0ff')}</div><span class="arr">&gt;</span></div>
+<div class="srch">&#9906; Rechercher un autre exercice...</div><div class="poids">+ Ajouter du poids supplémentaire</div>
+<div class="rl">RÉPS</div><div class="cnt"><span class="pc">11</span> <small>réps</small></div><div class="rul">{ticks}<b></b></div><div class="lg">&#10023; Liftoff</div></div>
+<div class="ui2"><div class="flash"></div><div class="pcard"><div class="pt">PLATINE I</div>{shield('#3fb8a5',L(150))}<div class="ps">Tractions en<br>supination</div><div class="pp">15 Réps</div></div>
+<div class="rks">{rk(ranks[:5])}</div><div class="rks">{rk(ranks[5:])}</div><div class="lg">&#10023; Liftoff</div></div>
+</div><img src="assets/p/hands.png" style="position:relative;width:100%;display:block"></div>""",e+0.1,a('v1_end'),8,f"left:{X(-375)}px;top:{Y(133)}px;")
+tw(f'tl.fromTo("#{ph}i",{{y:1500,rotation:8}},{{y:0,rotation:4,duration:0.4,ease:"power3.out"}},{e+0.1});'); sfx('whoosh-short',e+0.1,0.4)
+for k,v in enumerate(nums[1:]): tw(f'tl.set("#{ph}i .pc",{{textContent:"{v}"}},{round(e+tsp*(k+1),3)});')
+tw(f'tl.set("#{ph}i .pc",{{textContent:"11"}},{e+0.1});tl.set("#{ph}i .pc",{{textContent:"12"}},{e+0.3});')
+tw(f'tl.set("#{ph}i .ui1",{{opacity:0}},{a("badge")-0.9});tl.set("#{ph}i .ui2",{{opacity:1}},{a("badge")-0.9});')
+tw(f'tl.fromTo("#{ph}i .flash",{{opacity:1}},{{opacity:0,duration:0.9}},{a("badge")-0.9});tl.fromTo("#{ph}i .pcard",{{scale:0.85}},{{scale:1,duration:0.35,ease:"back.out(1.8)"}},{a("badge")-0.2});')
+ic=clip('<div class="appic"><svg viewBox="0 0 100 100" width="70%"><g fill="#0d2a55"><path d="M22 30 L52 14 L64 34 L34 50 Z"/><path d="M48 52 L78 36 L86 52 L56 68 Z"/><rect x="40" y="62" width="14" height="22" rx="3" transform="rotate(-28 47 73)"/><circle cx="30" cy="70" r="7"/></g></svg></div>',a('icon'),a('v1_end'),9,f"left:{X(350)}px;top:{Y(1360)}px;")
 tw(f'tl.fromTo("#{ic}i",{{scale:0,rotation:-20}},{{scale:1,rotation:0,duration:0.3,ease:"back.out(2)"}},{a("icon")});'); sfx('pop',a('icon'),0.35)
 fadeout(f,a('v1_end')-0.25,0.2); fadeout(ph,a('v1_end')-0.25,0.2); fadeout(rp,a('v1_end')-0.25,0.2); fadeout(ic,a('v1_end')-0.25,0.2)
 s=a('v1_end'); e=a('n2')
@@ -242,22 +248,26 @@ html,body{{width:1080px;height:1920px;overflow:hidden;background:#fff}}
 .tb{{position:absolute;left:50%;top:{L(480)}px;width:{L(360)}px;height:{L(360)}px;margin-left:-{L(180)}px;border-radius:50%;border:{L(6)}px solid #111;display:flex;align-items:center;justify-content:center;font:900 {L(210)}px/1 Mont;color:#111}}
 .zc{{position:relative;border-radius:50%;border:{L(7)}px solid #111;overflow:hidden;background:#fff}}
 .rays{{width:100%;height:100%;border-radius:50%;background:repeating-conic-gradient(rgba(0,0,0,.09) 0 6deg,rgba(0,0,0,0) 6deg 18deg);-webkit-mask-image:radial-gradient(closest-side,#000 40%,transparent)}}
-.reps{{font:italic 900 {L(330)}px/1 Mont;color:#0b0b0b;white-space:nowrap}}
+.reps{{font:italic 900 {L(300)}px/1 Mont;color:#0b0b0b;white-space:nowrap}}
 .reps .rr{{font-size:{L(60)}px;margin-left:{L(10)}px}}
-.phone{{position:absolute;left:{L(140)}px;top:0;width:{L(480)}px;height:{L(900)}px;border-radius:{L(70)}px;background:#111;padding:{L(18)}px}}
-.pscr{{position:relative;width:100%;height:100%;border-radius:{L(54)}px;overflow:hidden;background:#151a2b;color:#fff;font-family:Mont;text-align:center}}
+.ph{{position:relative}}
+.pscr{{position:absolute;overflow:hidden;border-radius:{L(40)}px;background:#17132e;color:#fff;font-family:Mont;text-align:center;font-size:{L(23)}px}}
 .ui1,.ui2{{position:absolute;inset:0}}
-.uh{{font:800 {L(40)}px/1.1 Mont;margin-top:{L(90)}px}}
-.ub{{font:600 {L(24)}px Mont;margin-top:{L(120)}px;color:#8ea0d8;letter-spacing:2px}}
-.uc{{font:800 {L(110)}px/1 Mont;margin-top:{L(20)}px}}
-.bar{{width:70%;height:{L(14)}px;margin:{L(40)}px auto 0;background:#2b3352;border-radius:9px;overflow:hidden}} .bar i{{display:block;height:100%;width:25%;background:#4f7cff}}
-.ui2{{opacity:0;background:#1d3b38}}
-.flash{{position:absolute;inset:0;background:#fff}}
-.badge{{margin-top:{L(140)}px}}
-.bt{{font:900 {L(44)}px/1 Mont;margin-top:{L(20)}px}} .bs{{font:600 {L(28)}px Mont;margin-top:{L(14)}px}}
-.bp{{display:inline-block;margin-top:{L(24)}px;background:#fff;color:#1d3b38;font:900 {L(30)}px Mont;padding:{L(8)}px {L(24)}px;border-radius:8px}}
-.hands{{position:absolute;left:0;top:{L(420)}px}}
-.appic{{width:{L(150)}px;height:{L(150)}px;border-radius:{L(36)}px;background:#3b8df0;color:#fff;font:900 {L(64)}px/{L(150)}px Mont;text-align:center;box-shadow:0 8px 20px rgba(0,0,0,.3)}}
+.carou{{display:flex;align-items:flex-start;justify-content:center;gap:1.2em;margin-top:2.6em}} .arl{{color:#4f9bff;font:700 2em Mont;margin-top:.6em}} .arr{{color:#555;font:700 2em Mont;margin-top:.6em}}
+.ex{{font:700 1.05em/1.15 Mont}} .ex.sm{{font-size:.8em;margin-top:.5em}}
+.srch{{color:#8fb7ff;font:600 .95em Mont;margin-top:1.6em}}
+.poids{{display:inline-block;margin-top:2.6em;border:2px solid #6c6a86;border-radius:.7em;padding:.7em 1em;font:600 .95em Mont;color:#ddd}}
+.rl{{text-align:left;margin:2.6em 0 0 1.2em;font:700 .8em Mont;color:#8d8aa5}}
+.cnt{{font:800 2.6em/1 Mont;margin-top:-.6em}} .cnt small{{font-size:.4em}}
+.rul{{position:relative;height:3.2em;margin:.6em 1em 0}} .rul i{{position:absolute;bottom:0;width:2px;background:#6c6a86}} .rul b{{position:absolute;left:50%;bottom:0;width:3px;height:100%;background:#4f9bff}}
+.lg{{position:absolute;right:1em;bottom:.8em;color:#4f9bff;font:800 .85em Mont}}
+.ui2{{opacity:0;background:#0f1416}}
+.flash{{position:absolute;inset:0;background:#fff;z-index:3}}
+.pcard{{margin:2.6em 1.3em 0;padding:1.2em .8em 1.3em;border-radius:.8em;background:linear-gradient(#3b6f68,#24504a)}}
+.pt{{font:800 1.5em Mont;margin-bottom:.5em}} .ps{{font:700 1.3em/1.2 Mont;margin-top:.5em}}
+.pp{{margin:.8em .6em 0;background:#cbfbf5;color:#123;border-radius:.3em;font:800 1.1em/2 Mont}}
+.rks{{display:flex;justify-content:center;gap:.5em;margin-top:1em}} .rk{{display:flex;flex-direction:column;align-items:center;font:600 .5em Mont;color:#aaa}}
+.appic{{width:{L(190)}px;height:{L(190)}px;border-radius:{L(36)}px;background:#3d9cf5;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(0,0,0,.25)}}
 .card{{position:relative;width:{L(504)}px;height:{L(740)}px;border-radius:{L(46)}px;border:{L(12)}px solid #111;background:#fff;overflow:hidden;box-shadow:{L(10)}px {L(10)}px 0 #111}}
 .cv{{position:absolute;inset:0;opacity:0}} .cv img{{position:absolute;left:50%;top:{L(20)}px;height:92%;transform:translateX(-50%)}}
 .ml{{position:absolute;background:#fff;border:3px solid #111;box-shadow:4px 4px 0 #111;padding:6px 10px;font:800 {L(22)}px Mont;white-space:nowrap}}

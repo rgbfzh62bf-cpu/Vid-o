@@ -9,7 +9,7 @@ Même nombre de mots par phrase que la réf. Phrases réécrites. Fin = abonneme
 4. Voilà les quatre variantes que tu dois absolument connaître et maîtriser.
 5. Numéro un : tractions supination.
 6. Ici, on parle d'environ 35 % pour les dorsaux, 40 % pour les biceps et 15 % trapèzes.
-7. Si tu en enchaînes 15 propres, d'affilée, tu as un niveau supérieur à la plupart des pratiquants.
+7. Si tu arrives à en enchaîner 15 propres, tu seras classé au minimum platine sur l'appli Liftoff.
 8. Bref, l'option idéale pour faire grossir tes biceps.
 9. Numéro deux : tractions scapulaires.
 10. Là, ce sont surtout tes trapèzes à 55 %, 25 % grands dorsaux et 10 % avant-bras.
