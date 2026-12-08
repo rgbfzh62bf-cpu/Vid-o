@@ -1,7 +1,8 @@
 # plan.json + raw/islands.json + texte dit -> index.html + compositions/overlay.html (format Top 10 classement)
 import json, re, difflib, html
 B='/home/user/Vid-o/top10-epaules/'
-P=json.load(open(B+'plan.json')); I=json.load(open(B+'raw/islands.json')); BOX=json.load(open(B+'assets/ex/boxes.json'))
+P=json.load(open(B+'plan_tight.json'))
+for p in P: p['base']=p['parent'].rsplit('_',1)[0]; I=json.load(open(B+'raw/islands.json')); BOX=json.load(open(B+'assets/ex/boxes.json'))
 SP={'intro':"Voici mon classement des 10 meilleurs exercices d'épaules, du pire au meilleur.",
 'n10':"Numéro 10, le tirage menton.",'l3':"Tes trapèzes font presque tout le travail, et il existe bien mieux.",'l4':"Oublie-le.",
 'n9':"Numéro 9, les élévations frontales.",'l6':"Ton avant d'épaule bosse déjà à chaque développé.",'l7':"Encore du temps perdu, zappe-le.",
@@ -25,7 +26,7 @@ norm=lambda w: re.sub(r"[^a-z0-9]","",w.lower().replace('é','e').replace('è','
 src2out=lambda t:next((p['start']+t-p['src_in'] for p in P if p['src_in']-.02<=t<=p['src_out']+.02),None)
 segs={}
 for p in P:
-    b=p['id'].rsplit('_',1)[0]; segs.setdefault(b,[]).append(p)
+    b=p['base']; segs.setdefault(b,[]).append(p)
 WORDS=[]  # (seg, text, t)
 for b,ps in segs.items():
     toks=SP[b].replace(' ?',' ?').replace('« ','« ').replace(' »',' »').split()
@@ -61,7 +62,7 @@ END=round(P[-1]['end'],3)
 caps=[]
 for i,c in enumerate(CH):
     s=c[0][2]; e=CH[i+1][0][2] if i+1<len(CH) else END
-    if i+1<len(CH) and CH[i+1][0][0]!=c[0][0]: e=min(e,max(s+0.25,next(p['end'] for p in P if p['id'].rsplit('_',1)[0]==c[-1][0] and p['end']>=c[-1][2])))
+    pass
     caps.append((round(s,3),round(max(e-s,0.1),3),' '.join(x[1] for x in c).upper()))
 # exos : apparition = 1er mot du nom (après "Numéro N,"), rangement = début de la phrase indiquée
 segstart=lambda b: segs[b][0]['start']

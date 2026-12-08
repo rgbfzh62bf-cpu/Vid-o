@@ -37,3 +37,6 @@ New skill needed? Use `find-skills`.
 ## Copie à l'identique (règle)
 - Format « à l'identique » demandé → avant d'envoyer, comparer le rendu à l'original image par image (planche côte à côte : cadrage/zoom/hauteur buste-tête, typo, couleurs, positions, timing des animations). Corriger les écarts. Rendu = copie conforme.
 - Rush filmé debout/autrement → recadrer pour même zoom et même hauteur tête/buste que l'original.
+
+## Montage face cam (règle)
+- ZÉRO blanc : tout s'enchaîne. Couper chaque pause > 0,12 s (seuil parole = p95 du plan − 30 dB), marges 0,03/0,05 s. Vérifier après coupe : aucun silence ≥ 0,15 s + transcription = tous les mots présents. Outil : top10-epaules/tools/tighten.py.
