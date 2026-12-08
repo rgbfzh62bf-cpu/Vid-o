@@ -33,3 +33,7 @@ New skill needed? Use `find-skills`.
 - User = coach (@alexisblq_coaching), Instagram + site internet, vend programmes + accompagnement transformation physique.
 - CTA final doit pousser à l'action business, pas juste « enregistre » : promesse concrète liée au sujet + offre (programme perso / suivi transfo) + action claire (lien en bio vers le site, ou mot-clé en DM). Abonnement/enregistrement = bonus seulement.
 - Court (~6 s face cam), désirable, crédible. Mot-clé DM = lié au sujet.
+
+## Copie à l'identique (règle)
+- Format « à l'identique » demandé → avant d'envoyer, comparer le rendu à l'original image par image (planche côte à côte : cadrage/zoom/hauteur buste-tête, typo, couleurs, positions, timing des animations). Corriger les écarts. Rendu = copie conforme.
+- Rush filmé debout/autrement → recadrer pour même zoom et même hauteur tête/buste que l'original.
