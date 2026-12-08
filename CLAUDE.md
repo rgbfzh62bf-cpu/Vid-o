@@ -28,3 +28,8 @@ New skill needed? Use `find-skills`.
 - Load only the skills the current task needs.
 - Search with grep, read file excerpts, never whole files unless required.
 - Keep project state in `NOTES.md` (short). Read it on resume instead of rebuilding context; update it after each finished task.
+
+## CTA (toutes vidéos)
+- User = coach (@alexisblq_coaching), Instagram + site internet, vend programmes + accompagnement transformation physique.
+- CTA final doit pousser à l'action business, pas juste « enregistre » : promesse concrète liée au sujet + offre (programme perso / suivi transfo) + action claire (lien en bio vers le site, ou mot-clé en DM). Abonnement/enregistrement = bonus seulement.
+- Court (~6 s face cam), désirable, crédible. Mot-clé DM = lié au sujet.

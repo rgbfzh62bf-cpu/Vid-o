@@ -19,7 +19,7 @@ Déclencheur : user demande une vidéo « ne jamais faire / plutôt faire » →
 - 6 paires. Nb de mots imposé : 1/1 · 2/3 · 1/1 · 1/1 · 1+6/1 · 1+6/1 (paires 5 et 6 : mot + phrase de 6 mots dite, non affichée).
 - Lignes 1-2 « Ne jamais faire », 3-6 « Ne pas faire » à l'oral (à l'écran l'en-tête reste « Ne jamais faire »).
 - Mots pertinents, crédibles, accrocheurs (vrais principes, pas de mots flous). Jamais reprendre une phrase d'une autre vidéo.
-- CTA final face cam ~5 s : « Si tu veux <résultat> sans <douleur>, abonne-toi et enregistre cette vidéo pour <usage>. » Pas de « je t'envoie ».
+- CTA final : voir règle CTA dans CLAUDE.md (coaching + programme + lien bio/DM).
 - Légende : 1 ligne accroche + CTA court + 3 # liés au sujet.
 
 ## Montage (règles)
