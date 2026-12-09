@@ -1,0 +1,191 @@
+<template id="overlay-template">
+  <div id="root" data-composition-id="overlay" data-start="0" data-duration="91.266667" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <style>
+      @font-face { font-family: 'Emoji'; src: url('assets/fonts/NotoColorEmoji.ttf'); }
+      #root { position: absolute; inset: 0; width: 1080px; height: 1920px; overflow: hidden; }
+      #shade { position: absolute; left: 0; right: 0; top: 0; height: 560px; background: linear-gradient(rgba(0,0,0,.55), rgba(0,0,0,.32) 55%, rgba(0,0,0,0)); }
+      #title { position: absolute; left: 0; right: 0; top: 176px; text-align: center; color: #fff; font: 600 62px 'Montserrat', 'Emoji', sans-serif; letter-spacing: -0.5px; text-shadow: 0 2px 10px rgba(0,0,0,.45), 0 1px 2px rgba(0,0,0,.5); }
+      #pill { position: absolute; left: 0; right: 0; top: 308px; text-align: center; }
+      #pill span { display: inline-block; background: #000; color: #fff; font: 500 32px 'Montserrat', 'Emoji', sans-serif; padding: 6px 16px 8px; border-radius: 10px; }
+      .num { position: absolute; left: 39px; width: 221px; height: 90px; border-radius: 9px; box-shadow: inset 0 3px 0 rgba(255,255,255,.28), inset 0 -3px 0 rgba(0,0,0,.12); display: flex; align-items: center; justify-content: center; }
+      .num span { font: italic 800 44px 'Poppins', sans-serif; color: #111; }
+      .slot { position: absolute; left: 268px; width: 219px; height: 90px; border-radius: 8px; background: rgba(70,70,70,.38); border: 1.5px solid rgba(255,255,255,.14); }
+      .thumb { position: absolute; left: 290px; width: 175px; height: 78px; background: #fff; border-radius: 4px; overflow: hidden; }
+      .thumb img { width: 100%; height: 100%; object-fit: contain; }
+      .pop { position: absolute; left: 545px; top: 1070px; width: 500px; height: 286px; object-fit: cover; background: #fff; }
+      #hook { left: 560px; top: 940px; width: 460px; height: 460px; }
+      .cap { position: absolute; left: 60px; right: 60px; top: 1462px; text-align: center; color: #fff; font: italic 800 70px 'Poppins', sans-serif; letter-spacing: -1px; text-shadow: 0 4px 0 rgba(0,0,0,.35), 0 0 18px rgba(0,0,0,.55); white-space: nowrap; }
+      #cta { position: absolute; left: 0; right: 0; top: 1600px; text-align: center; }
+      #cta .l1 { display: inline-block; background: #000; color: #fff; font: 700 44px 'Montserrat', 'Emoji', sans-serif; padding: 10px 26px 14px; border-radius: 14px; }
+      #cta .l2 { margin-top: 12px; color: #fff; font: 600 38px 'Montserrat', 'Emoji', sans-serif; text-shadow: 0 2px 10px rgba(0,0,0,.6); }
+    </style>
+    <div id="shade"></div>
+    <div id="title">Top 10 exercices biceps 💪</div>
+    <div class="num" style="top:422px;background:#27F125"><span>1</span></div><div class="slot" style="top:422px"></div><div class="num" style="top:520px;background:#56F122"><span>2</span></div><div class="slot" style="top:520px"></div><div class="num" style="top:618px;background:#85F124"><span>3</span></div><div class="slot" style="top:618px"></div><div class="num" style="top:716px;background:#B0F024"><span>4</span></div><div class="slot" style="top:716px"></div><div class="num" style="top:814px;background:#DEF022"><span>5</span></div><div class="slot" style="top:814px"></div><div class="num" style="top:912px;background:#F4DA26"><span>6</span></div><div class="slot" style="top:912px"></div><div class="num" style="top:1010px;background:#F3AB23"><span>7</span></div><div class="slot" style="top:1010px"></div><div class="num" style="top:1108px;background:#F47C24"><span>8</span></div><div class="slot" style="top:1108px"></div><div class="num" style="top:1206px;background:#F55024"><span>9</span></div><div class="slot" style="top:1206px"></div><div class="num" style="top:1304px;background:#F52225"><span>10</span></div><div class="slot" style="top:1304px"></div>
+        <img id="hook" class="clip pop" src="assets/img/hook.jpg" data-start="0" data-duration="4.910" data-track-index="2">
+    <div id="pill" class="clip" data-start="0" data-duration="2.6" data-track-index="3"><span>enregistre pour plus tard 📌</span></div>
+    <img id="pop10" class="clip pop" src="assets/img/ex10.jpg" data-start="4.910" data-duration="4.900" data-track-index="2">
+    <div id="th10" class="clip thumb" style="top:1310px" data-start="9.810" data-duration="81.457" data-track-index="4"><img src="assets/img/ex10.jpg"></div>
+    <img id="pop9" class="clip pop" src="assets/img/ex9.jpg" data-start="10.750" data-duration="5.500" data-track-index="2">
+    <div id="th9" class="clip thumb" style="top:1212px" data-start="16.250" data-duration="75.017" data-track-index="4"><img src="assets/img/ex9.jpg"></div>
+    <img id="pop8" class="clip pop" src="assets/img/ex8.jpg" data-start="17.250" data-duration="5.560" data-track-index="2">
+    <div id="th8" class="clip thumb" style="top:1114px" data-start="22.810" data-duration="68.457" data-track-index="4"><img src="assets/img/ex8.jpg"></div>
+    <img id="pop7" class="clip pop" src="assets/img/ex7.jpg" data-start="23.810" data-duration="3.000" data-track-index="2">
+    <div id="th7" class="clip thumb" style="top:1016px" data-start="26.810" data-duration="64.457" data-track-index="4"><img src="assets/img/ex7.jpg"></div>
+    <img id="pop6" class="clip pop" src="assets/img/ex6.jpg" data-start="28.610" data-duration="5.420" data-track-index="2">
+    <div id="th6" class="clip thumb" style="top:918px" data-start="34.030" data-duration="57.237" data-track-index="4"><img src="assets/img/ex6.jpg"></div>
+    <img id="pop5" class="clip pop" src="assets/img/ex5.jpg" data-start="34.930" data-duration="5.000" data-track-index="2">
+    <div id="th5" class="clip thumb" style="top:820px" data-start="39.930" data-duration="51.337" data-track-index="4"><img src="assets/img/ex5.jpg"></div>
+    <img id="pop4" class="clip pop" src="assets/img/ex4.jpg" data-start="40.850" data-duration="6.580" data-track-index="2">
+    <div id="th4" class="clip thumb" style="top:722px" data-start="47.430" data-duration="43.837" data-track-index="4"><img src="assets/img/ex4.jpg"></div>
+    <img id="pop3" class="clip pop" src="assets/img/ex3.jpg" data-start="55.050" data-duration="2.200" data-track-index="2">
+    <div id="th3" class="clip thumb" style="top:624px" data-start="57.250" data-duration="34.017" data-track-index="4"><img src="assets/img/ex3.jpg"></div>
+    <img id="pop2" class="clip pop" src="assets/img/ex2.jpg" data-start="61.410" data-duration="2.200" data-track-index="2">
+    <div id="th2" class="clip thumb" style="top:526px" data-start="63.610" data-duration="27.657" data-track-index="4"><img src="assets/img/ex2.jpg"></div>
+    <img id="pop1" class="clip pop" src="assets/img/ex1.jpg" data-start="80.010" data-duration="2.200" data-track-index="2">
+    <div id="th1" class="clip thumb" style="top:428px" data-start="82.210" data-duration="9.057" data-track-index="4"><img src="assets/img/ex1.jpg"></div>
+    <div id="c0" class="clip cap" data-start="0.000" data-duration="0.970" data-track-index="5">VOICI MON TOP 10</div>
+    <div id="c1" class="clip cap" data-start="0.970" data-duration="0.760" data-track-index="5">DES EXERCICES</div>
+    <div id="c2" class="clip cap" data-start="1.730" data-duration="0.440" data-track-index="5">BICEPS,</div>
+    <div id="c3" class="clip cap" data-start="2.170" data-duration="0.880" data-track-index="5">DU PIRE AU</div>
+    <div id="c4" class="clip cap" data-start="3.050" data-duration="0.440" data-track-index="5">MEILLEUR.</div>
+    <div id="c5" class="clip cap" data-start="3.490" data-duration="0.840" data-track-index="5">NUMÉRO 10 DE LA</div>
+    <div id="c6" class="clip cap" data-start="4.330" data-duration="1.380" data-track-index="5">LISTE LE CURL 21.</div>
+    <div id="c7" class="clip cap" data-start="5.710" data-duration="0.500" data-track-index="5">TU TE FATIGUES</div>
+    <div id="c8" class="clip cap" data-start="6.210" data-duration="0.740" data-track-index="5">VITE AVEC DES</div>
+    <div id="c9" class="clip cap" data-start="6.950" data-duration="0.280" data-track-index="5">CHARGES</div>
+    <div id="c10" class="clip cap" data-start="7.230" data-duration="0.840" data-track-index="5">RIDICULES.</div>
+    <div id="c11" class="clip cap" data-start="8.070" data-duration="0.460" data-track-index="5">TU PROGRESSES</div>
+    <div id="c12" class="clip cap" data-start="8.530" data-duration="0.440" data-track-index="5">PEU,</div>
+    <div id="c13" class="clip cap" data-start="8.970" data-duration="0.840" data-track-index="5">PASSE TON TOUR.</div>
+    <div id="c14" class="clip cap" data-start="9.810" data-duration="1.300" data-track-index="5">NUMÉRO 9 LE CURL</div>
+    <div id="c15" class="clip cap" data-start="11.110" data-duration="0.920" data-track-index="5">CONCENTRATION.</div>
+    <div id="c16" class="clip cap" data-start="12.030" data-duration="0.600" data-track-index="5">BONNE CONTRACTION</div>
+    <div id="c17" class="clip cap" data-start="12.630" data-duration="0.500" data-track-index="5">EN HAUT,</div>
+    <div id="c18" class="clip cap" data-start="13.130" data-duration="0.540" data-track-index="5">MAIS TU BOSSES</div>
+    <div id="c19" class="clip cap" data-start="13.670" data-duration="0.820" data-track-index="5">UNE MAIN À LA</div>
+    <div id="c20" class="clip cap" data-start="14.490" data-duration="0.280" data-track-index="5">FOIS.</div>
+    <div id="c21" class="clip cap" data-start="14.770" data-duration="0.600" data-track-index="5">TU PERDS UN TEMPS</div>
+    <div id="c22" class="clip cap" data-start="15.370" data-duration="0.360" data-track-index="5">FOU,</div>
+    <div id="c23" class="clip cap" data-start="15.730" data-duration="0.520" data-track-index="5">OUBLIE-LE.</div>
+    <div id="c24" class="clip cap" data-start="16.250" data-duration="1.160" data-track-index="5">NUMÉRO 8 LE CURL</div>
+    <div id="c25" class="clip cap" data-start="17.410" data-duration="0.680" data-track-index="5">À LA MACHINE</div>
+    <div id="c26" class="clip cap" data-start="18.090" data-duration="0.600" data-track-index="5">GUIDÉE.</div>
+    <div id="c27" class="clip cap" data-start="18.690" data-duration="0.400" data-track-index="5">PRATIQUE,</div>
+    <div id="c28" class="clip cap" data-start="19.090" data-duration="0.300" data-track-index="5">MAIS LA</div>
+    <div id="c29" class="clip cap" data-start="19.390" data-duration="0.760" data-track-index="5">TRAJECTOIRE EST</div>
+    <div id="c30" class="clip cap" data-start="20.150" data-duration="0.670" data-track-index="5">IMPOSÉE ET ELLE</div>
+    <div id="c31" class="clip cap" data-start="20.820" data-duration="0.830" data-track-index="5">COLLE RAREMENT À</div>
+    <div id="c32" class="clip cap" data-start="21.650" data-duration="0.420" data-track-index="5">TON BRAS.</div>
+    <div id="c33" class="clip cap" data-start="22.070" data-duration="0.340" data-track-index="5">PASSONS À AUTRE</div>
+    <div id="c34" class="clip cap" data-start="22.410" data-duration="0.400" data-track-index="5">CHOSE.</div>
+    <div id="c35" class="clip cap" data-start="22.810" data-duration="1.380" data-track-index="5">NUMÉRO 7 LE CURL</div>
+    <div id="c36" class="clip cap" data-start="24.190" data-duration="0.740" data-track-index="5">INVERSÉ.</div>
+    <div id="c37" class="clip cap" data-start="24.930" data-duration="0.600" data-track-index="5">SUPER POUR LES</div>
+    <div id="c38" class="clip cap" data-start="25.530" data-duration="0.540" data-track-index="5">AVANT-BRAS,</div>
+    <div id="c39" class="clip cap" data-start="26.070" data-duration="0.380" data-track-index="5">BEAUCOUP MOINS.</div>
+    <div id="c40" class="clip cap" data-start="26.450" data-duration="1.280" data-track-index="5">DONC NUMÉRO 7.</div>
+    <div id="c41" class="clip cap" data-start="27.730" data-duration="0.880" data-track-index="5">NUMÉRO 6 LES</div>
+    <div id="c42" class="clip cap" data-start="28.610" data-duration="0.560" data-track-index="5">TRACTIONS EN</div>
+    <div id="c43" class="clip cap" data-start="29.170" data-duration="0.420" data-track-index="5">SUPINATION.</div>
+    <div id="c44" class="clip cap" data-start="29.590" data-duration="0.500" data-track-index="5">EXCELLENT</div>
+    <div id="c45" class="clip cap" data-start="30.090" data-duration="0.660" data-track-index="5">EXERCICE,</div>
+    <div id="c46" class="clip cap" data-start="30.750" data-duration="0.400" data-track-index="5">MAIS C'EST UN</div>
+    <div id="c47" class="clip cap" data-start="31.150" data-duration="0.900" data-track-index="5">POLYARTICULAIRE.</div>
+    <div id="c48" class="clip cap" data-start="32.050" data-duration="0.800" data-track-index="5">TON DOS FAIT UNE</div>
+    <div id="c49" class="clip cap" data-start="32.850" data-duration="0.700" data-track-index="5">GROSSE PARTIE DU</div>
+    <div id="c50" class="clip cap" data-start="33.550" data-duration="0.480" data-track-index="5">TRAVAIL.</div>
+    <div id="c51" class="clip cap" data-start="34.030" data-duration="1.100" data-track-index="5">NUMÉRO 5 LE CURL</div>
+    <div id="c52" class="clip cap" data-start="35.130" data-duration="1.240" data-track-index="5">ALTERNÉ DEBOUT.</div>
+    <div id="c53" class="clip cap" data-start="36.370" data-duration="0.500" data-track-index="5">EFFICACE,</div>
+    <div id="c54" class="clip cap" data-start="36.870" data-duration="0.540" data-track-index="5">MAIS LA PLUPART</div>
+    <div id="c55" class="clip cap" data-start="37.410" data-duration="0.400" data-track-index="5">DES GENS</div>
+    <div id="c56" class="clip cap" data-start="37.810" data-duration="0.680" data-track-index="5">BALANCENT LE</div>
+    <div id="c57" class="clip cap" data-start="38.490" data-duration="0.560" data-track-index="5">BUSTE POUR</div>
+    <div id="c58" class="clip cap" data-start="39.050" data-duration="0.520" data-track-index="5">SOULEVER LA</div>
+    <div id="c59" class="clip cap" data-start="39.570" data-duration="0.360" data-track-index="5">CHARGE.</div>
+    <div id="c60" class="clip cap" data-start="39.930" data-duration="1.180" data-track-index="5">NUMÉRO 4 LE CURL</div>
+    <div id="c61" class="clip cap" data-start="41.110" data-duration="1.060" data-track-index="5">À LA BARRE EZ.</div>
+    <div id="c62" class="clip cap" data-start="42.170" data-duration="0.480" data-track-index="5">TU PEUX CHARGER</div>
+    <div id="c63" class="clip cap" data-start="42.650" data-duration="0.780" data-track-index="5">LOURD ET TU PEUX</div>
+    <div id="c64" class="clip cap" data-start="43.430" data-duration="0.740" data-track-index="5">PROGRESSER</div>
+    <div id="c65" class="clip cap" data-start="44.170" data-duration="0.900" data-track-index="5">SEMAINE APRÈS</div>
+    <div id="c66" class="clip cap" data-start="45.070" data-duration="0.440" data-track-index="5">SEMAINE,</div>
+    <div id="c67" class="clip cap" data-start="45.510" data-duration="0.540" data-track-index="5">SANS CASSER TES</div>
+    <div id="c68" class="clip cap" data-start="46.050" data-duration="0.400" data-track-index="5">POIGNETS.</div>
+    <div id="c69" class="clip cap" data-start="46.450" data-duration="0.620" data-track-index="5">IL Y A JUSTE</div>
+    <div id="c70" class="clip cap" data-start="47.070" data-duration="0.360" data-track-index="5">MIEUX.</div>
+    <div id="c71" class="clip cap" data-start="47.430" data-duration="0.600" data-track-index="5">MAINTENANT,</div>
+    <div id="c72" class="clip cap" data-start="48.030" data-duration="0.820" data-track-index="5">PLACE AU TOP 3.</div>
+    <div id="c73" class="clip cap" data-start="48.850" data-duration="0.420" data-track-index="5">ET AVANT DE</div>
+    <div id="c74" class="clip cap" data-start="49.270" data-duration="0.720" data-track-index="5">COMMENCER,</div>
+    <div id="c75" class="clip cap" data-start="49.990" data-duration="0.700" data-track-index="5">COMME TOUJOURS,</div>
+    <div id="c76" class="clip cap" data-start="50.690" data-duration="0.480" data-track-index="5">ENREGISTRE CETTE</div>
+    <div id="c77" class="clip cap" data-start="51.170" data-duration="0.700" data-track-index="5">VIDÉO ET</div>
+    <div id="c78" class="clip cap" data-start="51.870" data-duration="0.640" data-track-index="5">ABONNE-TOI POUR</div>
+    <div id="c79" class="clip cap" data-start="52.510" data-duration="0.580" data-track-index="5">VOIR PLUS DE</div>
+    <div id="c80" class="clip cap" data-start="53.090" data-duration="0.400" data-track-index="5">CONTENU COMME</div>
+    <div id="c81" class="clip cap" data-start="53.490" data-duration="0.420" data-track-index="5">CELUI-LÀ.</div>
+    <div id="c82" class="clip cap" data-start="53.910" data-duration="1.280" data-track-index="5">NUMÉRO 3 LE CURL</div>
+    <div id="c83" class="clip cap" data-start="55.190" data-duration="0.460" data-track-index="5">MARTEAU.</div>
+    <div id="c84" class="clip cap" data-start="55.650" data-duration="0.580" data-track-index="5">IL TRAVAILLE LE</div>
+    <div id="c85" class="clip cap" data-start="56.230" data-duration="0.460" data-track-index="5">BRACHIAL.</div>
+    <div id="c86" class="clip cap" data-start="56.690" data-duration="0.480" data-track-index="5">IL POUSSE TON</div>
+    <div id="c87" class="clip cap" data-start="57.170" data-duration="0.640" data-track-index="5">BICEPS VERS LE</div>
+    <div id="c88" class="clip cap" data-start="57.810" data-duration="0.680" data-track-index="5">HAUT ET LE REND</div>
+    <div id="c89" class="clip cap" data-start="58.490" data-duration="0.680" data-track-index="5">PLUS ÉPAIS.</div>
+    <div id="c90" class="clip cap" data-start="59.170" data-duration="1.000" data-track-index="5">TRÈS SOUS-COTÉ,</div>
+    <div id="c91" class="clip cap" data-start="60.170" data-duration="0.380" data-track-index="5">FAIS-LE.</div>
+    <div id="c92" class="clip cap" data-start="60.550" data-duration="1.160" data-track-index="5">NUMÉRO 2 LE CURL</div>
+    <div id="c93" class="clip cap" data-start="61.710" data-duration="0.640" data-track-index="5">INCLINÉ AUX</div>
+    <div id="c94" class="clip cap" data-start="62.350" data-duration="0.380" data-track-index="5">HALTÈRES.</div>
+    <div id="c95" class="clip cap" data-start="62.730" data-duration="0.720" data-track-index="5">TON BRAS RESTE</div>
+    <div id="c96" class="clip cap" data-start="63.450" data-duration="0.540" data-track-index="5">DERRIÈRE TON</div>
+    <div id="c97" class="clip cap" data-start="63.990" data-duration="0.460" data-track-index="5">BUSTE,</div>
+    <div id="c98" class="clip cap" data-start="64.450" data-duration="0.780" data-track-index="5">DONC TON BICEPS</div>
+    <div id="c99" class="clip cap" data-start="65.230" data-duration="1.000" data-track-index="5">EST ÉTIRÉ DURANT</div>
+    <div id="c100" class="clip cap" data-start="66.230" data-duration="0.400" data-track-index="5">TOUTE LA</div>
+    <div id="c101" class="clip cap" data-start="66.630" data-duration="0.560" data-track-index="5">RÉPÉTITION.</div>
+    <div id="c102" class="clip cap" data-start="67.190" data-duration="0.860" data-track-index="5">LUI AUSSI EST</div>
+    <div id="c103" class="clip cap" data-start="68.050" data-duration="0.820" data-track-index="5">TRÈS SOUS-COTÉ.</div>
+    <div id="c104" class="clip cap" data-start="68.870" data-duration="0.920" data-track-index="5">ET LE NUMÉRO 1</div>
+    <div id="c105" class="clip cap" data-start="69.790" data-duration="0.500" data-track-index="5">AVEC LUI,</div>
+    <div id="c106" class="clip cap" data-start="70.290" data-duration="1.300" data-track-index="5">TON BRAS EST FIXÉ</div>
+    <div id="c107" class="clip cap" data-start="71.590" data-duration="0.480" data-track-index="5">À LA POULIE</div>
+    <div id="c108" class="clip cap" data-start="72.070" data-duration="0.620" data-track-index="5">DERRIÈRE TOI.</div>
+    <div id="c109" class="clip cap" data-start="72.690" data-duration="0.640" data-track-index="5">ZÉRO TRICHE,</div>
+    <div id="c110" class="clip cap" data-start="73.330" data-duration="0.660" data-track-index="5">TENSION MAXIMALE</div>
+    <div id="c111" class="clip cap" data-start="73.990" data-duration="0.680" data-track-index="5">TOUT LE TEMPS.</div>
+    <div id="c112" class="clip cap" data-start="74.670" data-duration="1.080" data-track-index="5">L'ÉTIREMENT EST</div>
+    <div id="c113" class="clip cap" data-start="75.750" data-duration="0.580" data-track-index="5">ÉNORME.</div>
+    <div id="c114" class="clip cap" data-start="76.330" data-duration="0.680" data-track-index="5">SI TU L'AS DÉJÀ</div>
+    <div id="c115" class="clip cap" data-start="77.010" data-duration="0.540" data-track-index="5">TESTÉ,</div>
+    <div id="c116" class="clip cap" data-start="77.550" data-duration="0.540" data-track-index="5">TU SAIS.</div>
+    <div id="c117" class="clip cap" data-start="78.090" data-duration="0.560" data-track-index="5">SINON,</div>
+    <div id="c118" class="clip cap" data-start="78.650" data-duration="0.440" data-track-index="5">TESTE-LE.</div>
+    <div id="c119" class="clip cap" data-start="79.090" data-duration="1.320" data-track-index="5">NUMÉRO 1 LE CURL</div>
+    <div id="c120" class="clip cap" data-start="80.410" data-duration="0.880" data-track-index="5">BAYÉSIEN À LA</div>
+    <div id="c121" class="clip cap" data-start="81.290" data-duration="0.260" data-track-index="5">POULIE.</div>
+    <div id="c122" class="clip cap" data-start="81.550" data-duration="0.500" data-track-index="5">ET SI TU VEUX</div>
+    <div id="c123" class="clip cap" data-start="82.050" data-duration="0.400" data-track-index="5">VRAIMENT</div>
+    <div id="c124" class="clip cap" data-start="82.450" data-duration="0.500" data-track-index="5">TRANSFORMER TON</div>
+    <div id="c125" class="clip cap" data-start="82.950" data-duration="0.660" data-track-index="5">PHYSIQUE SANS</div>
+    <div id="c126" class="clip cap" data-start="83.610" data-duration="1.100" data-track-index="5">PERDRE DES MOIS À</div>
+    <div id="c127" class="clip cap" data-start="84.710" data-duration="0.580" data-track-index="5">TÂTONNER,</div>
+    <div id="c128" class="clip cap" data-start="85.290" data-duration="0.520" data-track-index="5">JE SUIS LÀ POUR</div>
+    <div id="c129" class="clip cap" data-start="85.810" data-duration="0.720" data-track-index="5">T'ACCOMPAGNER.</div>
+    <div id="c130" class="clip cap" data-start="86.530" data-duration="0.660" data-track-index="5">RÉSERVE TON APPEL</div>
+    <div id="c131" class="clip cap" data-start="87.190" data-duration="0.720" data-track-index="5">GRATUIT SUR MON</div>
+    <div id="c132" class="clip cap" data-start="87.910" data-duration="0.240" data-track-index="5">SITE.</div>
+    <div id="c133" class="clip cap" data-start="88.150" data-duration="0.660" data-track-index="5">LE LIEN DANS MA</div>
+    <div id="c134" class="clip cap" data-start="88.810" data-duration="0.380" data-track-index="5">BIO.</div>
+    <div id="c135" class="clip cap" data-start="89.190" data-duration="0.460" data-track-index="5">ON FAIT LE POINT</div>
+    <div id="c136" class="clip cap" data-start="89.650" data-duration="0.760" data-track-index="5">ENSEMBLE SUR TON</div>
+    <div id="c137" class="clip cap" data-start="90.410" data-duration="0.857" data-track-index="5">OBJECTIF.</div>
+    <div id="cta" class="clip" data-start="86.530" data-duration="4.737" data-track-index="6"><div class="l1">📞 Réserve ton appel gratuit</div><div class="l2">Lien en bio 👆</div></div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["overlay"] = gsap.timeline({ paused: true });
+    </script>
+  </div>
+</template>
