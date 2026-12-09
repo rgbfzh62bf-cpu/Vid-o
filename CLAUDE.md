@@ -8,6 +8,7 @@ Goal: professional video editing, minimum tokens.
 
 ## Règles user (permanentes)
 - Vidéo de réf fournie (« même montage ») : montage IDENTIQUE à la réf (mise en page, animations, rythme, sous-titres, timing). Livrer d'abord le script face cam ; user filme, envoie les rushes ; on finalise.
+- CTA de fin OBLIGATOIRE dans chaque script/vidéo : coaching (site internet, réserver son appel, « je suis là pour t'aider à te transformer »). Formulation identique ou proche selon la vidéo, choisir la plus pertinente.
 - Rendu final : tout vérifier et corriger soi-même AVANT envoi (mots, sous-titres, timing, cadrage, son, coquilles). Ne jamais envoyer un rendu avec une erreur ou un détail qui ne colle pas à la réf.
 
 ## Video work

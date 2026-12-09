@@ -12,7 +12,7 @@ Mapping réf → sortie 1080×1920 : la vidéo occupe y 145→1724 de l'enreg. ;
 - Image d'exo (illustration fond blanc, 2 poses) : apparition SÈCHE (pas d'anim) au nom de l'exo, boîte ~x 550→973, y 974→1417 ; reste jusqu'au « Numéro » suivant, puis disparaît et une vignette apparaît sèche dans sa case. Top 3 : image courte (0,7-2,5 s).
 - Accroche (0,9 → 4,3 s) : photo gros bras fond blanc à la place de l'image d'exo.
 - Sous-titres : 1-3 mots, MAJUSCULES, extra-gras italique, blanc + ombre noire, centrés ~y 1507, ~58 px. Changement sec au mot.
-- N°1 révélé à la dernière phrase → la vidéo boucle sur l'accroche.
+- N°1 révélé en avant-dernier, puis CTA coaching face cam (règle user) ; texte écran « Réserve ton appel » + « lien en bio ».
 
 ## Timing réf (pop image on → off)
 1,2→4,3 (accroche) · 5,6→9,1 (10) · 9,7→14,6 (9) · 15,2→20,3 (8) · 20,7→25,8 (7) · 26,3→30,2 (6) · 30,8→35,3 (5) · 35,9→44,2 (4) · ~51→52 (3) · ~57→60 (2) · 77,2→fin (1).
