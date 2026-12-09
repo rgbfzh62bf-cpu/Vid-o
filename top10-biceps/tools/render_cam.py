@@ -1,15 +1,19 @@
 # plan.json -> assets/facecam.mp4 (1080x1920 30 i/s, recadrage visage par prise, punch-in alterné, -14 LUFS)
 import json, subprocess, os
 B='/home/user/Vid-o/top10-biceps/'; R=B+'raw/'; os.makedirs(B+'assets',exist_ok=True); os.makedirs(R+'seg',exist_ok=True)
-P=json.load(open(B+'plan.json')); W,H=2160,3840; FX,FY=0.64,0.33
+P=json.load(open(B+'plan.json')); W,H=2160,3840; FY=0.33
+HALF=290   # demi-largeur visage (source, px)
+LEFT=0.49  # bord gauche du visage en sortie (colonne des cases finit à 0,451)
 L=[]
 for s in P:
-    Z=1.6 if s['zoom']==1.3 else 1.8
-    cw,ch=W/Z,H/Z; x0=min(max(s['fx']*W-FX*cw,0),W-cw); y0=min(max(s['fy']*H-FY*ch,0),H-ch)
+    Z=1.45 if s['zoom']==1.3 else 1.6
+    cw,ch=W/Z,H/Z; x0=min(s['fx']*W-HALF-LEFT*cw,W-cw); y0=min(max(s['fy']*H-FY*ch,0),H-ch)
     cw,ch,x0,y0=[int(round(v/2)*2) for v in (cw,ch,x0,y0)]
+    pl=max(-x0,0)  # manque à gauche : bord prolongé en miroir
+    geo=f"crop={cw-pl}:{ch}:{max(x0,0)}:{y0},pad={cw}:{ch}:{pl}:0,fillborders=left={pl}:mode=mirror" if pl else f"crop={cw}:{ch}:{x0}:{y0}"
     d=s['src_out']-s['src_in']; o=R+f"seg/{s['id']}.mov"
     subprocess.run(['ffmpeg','-v','error','-y','-ss',f"{s['src_in']:.3f}",'-i',R+'IMG_1621.MOV','-t',f'{d:.3f}',
-      '-filter_complex',f"[0:v]crop={cw}:{ch}:{x0}:{y0},scale=1080:1920:flags=lanczos,fps=30,format=yuv420p[v];[0:a]aresample=48000,apad,atrim=0:{d:.3f}[au]",
+      '-filter_complex',f"[0:v]{geo},scale=1080:1920:flags=lanczos,fps=30,format=yuv420p[v];[0:a]aresample=48000,apad,atrim=0:{d:.3f}[au]",
       '-map','[v]','-map','[au]','-c:v','libx264','-crf','12','-preset','fast','-c:a','pcm_s16le',o],check=True)
     L.append(f"file '{o}'")
 T=0;C=[]
