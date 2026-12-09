@@ -1,4 +1,4 @@
-# édition simple d'un dessin. usage: rc_edit.py "consigne" in.png out.png
+# édition d un dessin. usage: rc_edit.py "consigne" in.png[,in2.png] out.png
 import base64,json,sys,time,urllib.request,io
 from PIL import Image
 B="https://model-api.runcomfy.net/v1"
@@ -7,7 +7,8 @@ def uri(p):
 def req(u,d=None):
     r=urllib.request.Request(u,json.dumps(d).encode() if d else None,{"Content-Type":"application/json"})
     return json.loads(urllib.request.urlopen(r,timeout=120).read())
-j=req(B+"/models/google/nano-banana/edit",{"prompt":sys.argv[1],"image_urls":[uri(sys.argv[2])]})
+ims=sys.argv[2].split(",")
+j=req(B+"/models/google/nano-banana/edit",{"prompt":sys.argv[1],"image_urls":[uri(x) for x in ims]})
 for _ in range(80):
     time.sleep(5); s=req(j["status_url"])["status"]
     if s in("completed","failed","cancelled"): break

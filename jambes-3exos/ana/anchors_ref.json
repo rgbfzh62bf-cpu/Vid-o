@@ -37,8 +37,8 @@
 "sq_static": 42.7,
 "lines": 43.2,
 "inter": 45.15,
-"jump_static": 46.3,
-"moll2": 47.1,
+"jump_static": 46.85,
+"moll2": 47.2,
 "explo": 49.35,
 "puiss": 50.3,
 "n3": 51.1,
@@ -57,6 +57,6 @@
 "perso": 63.85,
 "exact": 64.35,
 "bio": 67.3,
-"endout": 69.9,
+"endout": 69.85,
 "end": 70.55
 }

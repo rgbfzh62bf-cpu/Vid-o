@@ -19,11 +19,11 @@ A={'hook':0.0,'impossible':S(1,'impossible')-0.15,'stand_in':S(1,"d'avoir")-0.15
 'three':first(5)-0.1,'n1':first(6)-0.15,'complet':S(7,'complet')-0.6,'efficace':S(7,'efficace')-0.25,'pistol':last(7)-0.7,
 'quad':S(8,'quadriceps')-0.7,'fess':S(8,'fessiers')-0.7,'isch':S(8,'ischios')-0.65,'moll':S(8,'mollets')-0.8,'chev':S(8,'chevilles')-0.6,
 'total':S(9,'totalite')-0.45,'compl':S(10,'compliques')-0.6,'force':S(10,'force')-0.6,'equi':S(10,"d'equilibre")-0.6,
-'n2':first(11)-0.2,'sq_static':S(12,'bosser')-0.2,'inter':S(13,'interessant')-0.45,'jump_static':S(13,'cibler')-0.7,'moll2':S(13,'mollets')-0.4,
+'n2':first(11)-0.2,'sq_static':S(12,'bosser')-0.2,'inter':S(13,'interessant')-0.45,'jump_static':S(13,'cibler')-0.2,'moll2':S(13,'mollets')-0.3,
 'explo':S(13,'explosivite')-0.1,'puiss':S(13,'puissance')-0.2,
 'n3':first(14)-0.05,'wall_small':first(15)+0.5,'arrow2':S(15,'squats')-1.1,'naurez':S(15,"n'auras")-0.35,'litt':S(15,'litteralement')-0.2,
 'plusde':S(15,'plus')-0.1,'jambes':S(15,'jambes')-0.2,'wall_big':first(16),'iso':S(16,'isometrique')-0.3,'red':S(16,'muscles')-1.0,'hyper':S(16,"l'hypertrophie")-0.75,
-'cta':first(17)-0.1,'pct':S(17,'100')-0.3,'perso':S(17,'personnalises')-0.35,'exact':S(17,'adaptes')-0.5,'bio':S(17,'trouver')-1.1,'endout':last(17)+0.2,'end':last(17)+0.8}
+'cta':first(17)-0.1,'pct':S(17,'100')-0.3,'perso':S(17,'personnalises')-0.35,'exact':S(17,'adaptes')-0.5,'bio':S(17,'trouver')-1.1,'endout':last(17)+0.15,'end':last(17)+0.8}
 A['lines']=A['sq_static']+0.5
 A={k:round(max(0,v),3) for k,v in A.items()}
 # ordre croissant garanti
