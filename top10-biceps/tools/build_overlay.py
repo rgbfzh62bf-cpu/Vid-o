@@ -14,7 +14,7 @@ Bonne contraction en haut, mais tu bosses une main à la fois. Tu perds un temps
 Numéro 8 : le curl à la machine guidée.
 Pratique, mais la trajectoire est imposée et elle colle rarement à ton bras. Passons à autre chose.
 Numéro 7 : le curl inversé.
-Super pour les avant-bras, beaucoup moins. Donc numéro 7.
+Super pour les avant-bras, beaucoup moins pour les triceps. Donc numéro 7.
 Numéro 6 : les tractions en supination.
 Excellent exercice, mais c'est un polyarticulaire. Ton dos fait une grosse partie du travail.
 Numéro 5 : le curl alterné debout.

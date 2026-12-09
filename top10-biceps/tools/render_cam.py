@@ -15,9 +15,9 @@ for s in P:
     cw,ch,x0,y0=[int(round(v/2)*2) for v in (cw,ch,x0,y0)]
     pl=max(-x0,0)  # manque à gauche : bord prolongé en miroir
     geo=f"crop={cw-pl}:{ch}:{max(x0,0)}:{y0},pad={cw}:{ch}:{pl}:0,fillborders=left={pl}:mode=mirror" if pl else f"crop={cw}:{ch}:{x0}:{y0}"
-    d=s['src_out']-s['src_in']; o=R+f"seg/{s['id']}.mov"
-    subprocess.run(['ffmpeg','-v','error','-y','-ss',f"{s['src_in']:.3f}",'-i',R+'IMG_1621.MOV','-t',f'{d:.3f}',
-      '-filter_complex',f"[0:v]{geo},scale=1080:1920:flags=lanczos,fps=30,format=yuv420p[v];[0:a]aresample=48000,apad,atrim=0:{d:.3f}[au]",
+    n=max(1,round((s['src_out']-s['src_in'])*30)); d=n/30; o=R+f"seg/{s['id']}.mov"
+    subprocess.run(['ffmpeg','-v','error','-y','-ss',f"{s['src_in']:.3f}",'-i',R+'IMG_1621.MOV','-t',f'{d+0.5:.3f}',
+      '-filter_complex',f"[0:v]{geo},scale=1080:1920:flags=lanczos,fps=30,trim=end_frame={n},setpts=PTS-STARTPTS,format=yuv420p[v];[0:a]aresample=48000,apad,atrim=end_sample={round(d*48000)},asetpts=PTS-STARTPTS[au]",
       '-map','[v]','-map','[au]','-c:v','libx264','-crf','12','-preset','fast','-c:a','pcm_s16le',o],check=True)
     L.append(f"file '{o}'")
 T=0;C=[]

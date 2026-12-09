@@ -5,6 +5,7 @@ cd /home/user/Vid-o/top10-biceps
 HF="node /home/user/Vid-o/.claude/skills/hyperframes/scripts/plugin-cli.mjs"
 python3 -I tools/plan.py | head -1
 rm -rf raw/seg; python3 -I tools/render_cam.py
+ffprobe -v error -show_entries stream=codec_type,duration -of compact assets/facecam.mp4
 python3 -I tools/face_check.py
 D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 assets/facecam.mp4); echo "{\"duration\": $D}" > meta.json
 python3 -I tools/transcribe.py assets/facecam.mp4 cam_words.json > cam_segs.txt 2>/dev/null
