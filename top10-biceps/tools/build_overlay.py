@@ -38,7 +38,7 @@ def norm(w):
     w = unicodedata.normalize('NFD', w.lower()); w = ''.join(c for c in w if not unicodedata.combining(c))
     return re.sub(r"[^a-z0-9]", '', w)
 
-disp = TXT.replace(' :', '').split()          # mots affichés (ponctuation collée)
+disp = TXT.replace(' :', ':').split()          # mots affichés (ponctuation collée)
 disp = [w for w in disp if norm(w)]
 wn = [norm(w['w']) for w in W]
 dn = [norm(w) for w in disp]
@@ -63,7 +63,7 @@ G = []; cur = []
 for k, w in enumerate(disp):
     if cur and (len(cur) == 4 or len(' '.join(disp[i] for i in cur + [k])) > 17): G.append(cur); cur = []
     cur.append(k)
-    if re.search(r"[.,!?…]$", w): G.append(cur); cur = []
+    if re.search(r"[.,!?…:]$", w): G.append(cur); cur = []
 if cur: G.append(cur)
 i = 1                                           # fusion des groupes trop courts (< 0,25 s)
 while i < len(G):
@@ -75,7 +75,7 @@ caps = []
 for gi, g in enumerate(G):
     s = t[g[0]] - 0.03
     e = (t[G[gi + 1][0]] - 0.03) if gi + 1 < len(G) else DUR
-    txt = ' '.join(disp[i] for i in g).upper().replace('…', '')
+    txt = ' '.join(disp[i] for i in g).upper().replace('…', '').replace(':', ' :')
     caps.append((max(s, 0), e, txt))
 caps[0] = (0, caps[0][1], caps[0][2])
 
