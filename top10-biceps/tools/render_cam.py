@@ -4,10 +4,14 @@ B='/home/user/Vid-o/top10-biceps/'; R=B+'raw/'; os.makedirs(B+'assets',exist_ok=
 P=json.load(open(B+'plan.json')); W,H=2160,3840; FY=0.33
 HALF=290   # demi-largeur visage (source, px)
 LEFT=0.49  # bord gauche du visage en sortie (colonne des cases finit à 0,451)
+FL=json.load(open(B+'face_left_pass1.json')) if os.path.exists(B+'face_left_pass1.json') else {}
+TARGET=0.50  # bord gauche visage (mesuré haar) visé en sortie
+import statistics; MED=statistics.median(FL.values()) if FL else TARGET
 L=[]
 for s in P:
     Z=1.45 if s['zoom']==1.3 else 1.6
     cw,ch=W/Z,H/Z; x0=min(s['fx']*W-HALF-LEFT*cw,W-cw); y0=min(max(s['fy']*H-FY*ch,0),H-ch)
+    x0-=(TARGET-FL.get(s['take'],MED))*cw  # correction mesurée (passe 2)
     cw,ch,x0,y0=[int(round(v/2)*2) for v in (cw,ch,x0,y0)]
     pl=max(-x0,0)  # manque à gauche : bord prolongé en miroir
     geo=f"crop={cw-pl}:{ch}:{max(x0,0)}:{y0},pad={cw}:{ch}:{pl}:0,fillborders=left={pl}:mode=mirror" if pl else f"crop={cw}:{ch}:{x0}:{y0}"
