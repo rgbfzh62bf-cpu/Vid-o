@@ -6,6 +6,10 @@ Goal: professional video editing, minimum tokens.
 - Caveman mode ON from first reply, every session. Follow the `caveman` skill. Off only if user says "stop caveman" / "normal mode".
 - Answer user in French.
 
+## Règles user (permanentes)
+- Vidéo de réf fournie (« même montage ») : montage IDENTIQUE à la réf (mise en page, animations, rythme, sous-titres, timing). Livrer d'abord le script face cam ; user filme, envoie les rushes ; on finalise.
+- Rendu final : tout vérifier et corriger soi-même AVANT envoi (mots, sous-titres, timing, cadrage, son, coquilles). Ne jamais envoyer un rendu avec une erreur ou un détail qui ne colle pas à la réf.
+
 ## Video work
 Any video task (make, edit, cut, animate, caption, render, convert): load skills before acting.
 1. `hyperframes` first — render contract + work loop.
@@ -17,6 +21,7 @@ New skill needed? Use `find-skills`.
 
 ## Formats sauvegardés
 - « Ne jamais faire / Plutôt faire » : lire `formats/ne-jamais-faire/DA.md` et partir de `formats/ne-jamais-faire/template/`. DA identique, seuls texte et temps changent.
+- « Top 10 du pire au meilleur » (échelle 1→10 vert→rouge) : lire `formats/top-10/DA.md`.
 
 ## Token rules
 - Reuse registry blocks over custom code.
