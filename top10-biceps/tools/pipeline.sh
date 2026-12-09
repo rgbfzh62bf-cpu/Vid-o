@@ -12,6 +12,6 @@ python3 -I tools/transcribe.py assets/facecam.mp4 cam_words.json > cam_segs.txt 
 python3 -I tools/build_overlay.py | tail -2
 $HF check 2>&1 | grep -E "✗" || true
 $HF render --quality high -o renders/top10-biceps_raw.mp4 > /dev/null 2>&1
-ffmpeg -v error -y -i renders/top10-biceps_raw.mp4 -c:v copy -af "volume=2.2dB,alimiter=limit=0.84:level=false" -ar 48000 -c:a aac -b:a 256k renders/top10-biceps.mp4
+ffmpeg -v error -y -i renders/top10-biceps_raw.mp4 -c:v copy -af "volume=2.8dB,alimiter=limit=0.84:level=false" -ar 48000 -c:a aac -b:a 256k renders/top10-biceps.mp4
 ffmpeg -i renders/top10-biceps.mp4 -af ebur128=peak=true:framelog=quiet -f null - 2>&1 | grep -E "I:|Peak:" | tail -2
 echo DONE
