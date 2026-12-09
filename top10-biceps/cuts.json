@@ -117,321 +117,321 @@
 {
 "id": "d1_1",
 "take": "d1",
-"start": 23.623
+"start": 23.533
 },
 {
 "id": "d2_0",
 "take": "d2",
-"start": 24.923
+"start": 24.803
 },
 {
 "id": "d3_0",
 "take": "d3",
-"start": 26.093
+"start": 25.973
 },
 {
 "id": "d4_0",
 "take": "d4",
-"start": 26.627
+"start": 26.507
 },
 {
 "id": "d4_1",
 "take": "d4",
-"start": 27.06
+"start": 26.94
 },
 {
 "id": "e1_0",
 "take": "e1",
-"start": 27.7
+"start": 27.58
 },
 {
 "id": "e1_1",
 "take": "e1",
-"start": 27.8
+"start": 27.68
 },
 {
 "id": "e1_2",
 "take": "e1",
-"start": 28.533
+"start": 28.413
 },
 {
 "id": "e2_0",
 "take": "e2",
-"start": 29.9
+"start": 29.78
 },
 {
 "id": "e2_1",
 "take": "e2",
-"start": 30.8
+"start": 30.68
 },
 {
 "id": "e3_0",
 "take": "e3",
-"start": 32.07
+"start": 31.95
 },
 {
 "id": "e3_1",
 "take": "e3",
-"start": 32.57
+"start": 32.45
 },
 {
 "id": "f1_0",
 "take": "f1",
-"start": 34.14
+"start": 34.02
 },
 {
 "id": "f1_1",
 "take": "f1",
-"start": 34.85
+"start": 34.73
 },
 {
 "id": "f2_0",
 "take": "f2",
-"start": 36.317
+"start": 36.197
 },
 {
 "id": "f2_1",
 "take": "f2",
-"start": 36.957
+"start": 36.837
 },
 {
 "id": "f2_2",
 "take": "f2",
-"start": 38.027
+"start": 37.907
 },
 {
 "id": "f2_3",
 "take": "f2",
-"start": 39.007
+"start": 38.887
 },
 {
 "id": "g1_0",
 "take": "g1",
-"start": 39.973
+"start": 39.853
 },
 {
 "id": "g1_1",
 "take": "g1",
-"start": 40.74
+"start": 40.62
 },
 {
 "id": "g2_0",
 "take": "g2",
-"start": 42.273
+"start": 42.153
 },
 {
 "id": "g2_1",
 "take": "g2",
-"start": 43.153
+"start": 43.033
 },
 {
 "id": "g2_2",
 "take": "g2",
-"start": 44.253
+"start": 44.133
 },
 {
 "id": "g3_0",
 "take": "g3",
-"start": 45.653
+"start": 45.533
 },
 {
 "id": "g3_1",
 "take": "g3",
-"start": 46.587
+"start": 46.467
 },
 {
 "id": "t1_0",
 "take": "t1",
-"start": 47.553
+"start": 47.433
 },
 {
 "id": "t1_1",
 "take": "t1",
-"start": 48.093
+"start": 47.973
 },
 {
 "id": "t2_0",
 "take": "t2",
-"start": 48.993
+"start": 48.873
 },
 {
 "id": "t2_1",
 "take": "t2",
-"start": 50.003
+"start": 49.883
 },
 {
 "id": "t2_2",
 "take": "t2",
-"start": 50.67
+"start": 50.55
 },
 {
 "id": "t2_3",
 "take": "t2",
-"start": 51.837
+"start": 51.717
 },
 {
 "id": "i1_0",
 "take": "i1",
-"start": 54.117
+"start": 53.997
 },
 {
 "id": "i1_1",
 "take": "i1",
-"start": 54.917
+"start": 54.797
 },
 {
 "id": "i2_0",
 "take": "i2",
-"start": 55.887
+"start": 55.767
 },
 {
 "id": "i2_1",
 "take": "i2",
-"start": 56.897
+"start": 56.777
 },
 {
 "id": "i2_2",
 "take": "i2",
-"start": 58.267
+"start": 58.147
 },
 {
 "id": "i3_0",
 "take": "i3",
-"start": 59.437
+"start": 59.317
 },
 {
 "id": "i3_1",
 "take": "i3",
-"start": 60.27
+"start": 60.15
 },
 {
 "id": "j1_0",
 "take": "j1",
-"start": 60.77
+"start": 60.65
 },
 {
 "id": "j1_1",
 "take": "j1",
-"start": 61.44
+"start": 61.32
 },
 {
 "id": "j2_0",
 "take": "j2",
-"start": 62.907
+"start": 62.787
 },
 {
 "id": "j2_1",
 "take": "j2",
-"start": 63.417
+"start": 63.297
 },
 {
 "id": "j3_0",
 "take": "j3",
-"start": 64.583
+"start": 64.463
 },
 {
 "id": "j4_0",
 "take": "j4",
-"start": 67.417
+"start": 67.297
 },
 {
 "id": "j4_1",
 "take": "j4",
-"start": 68.05
+"start": 67.93
 },
 {
 "id": "k1_0",
 "take": "k1",
-"start": 69.06
+"start": 68.94
 },
 {
 "id": "k1_1",
 "take": "k1",
-"start": 69.927
+"start": 69.807
 },
 {
 "id": "k1_2",
 "take": "k1",
-"start": 70.527
+"start": 70.407
 },
 {
 "id": "k2_0",
 "take": "k2",
-"start": 72.893
+"start": 72.773
 },
 {
 "id": "k2_1",
 "take": "k2",
-"start": 73.593
+"start": 73.473
 },
 {
 "id": "k3_0",
 "take": "k3",
-"start": 74.893
+"start": 74.773
 },
 {
 "id": "k4_0",
 "take": "k4",
-"start": 76.627
+"start": 76.507
 },
 {
 "id": "k4_1",
 "take": "k4",
-"start": 77.807
+"start": 77.687
 },
 {
 "id": "k5_0",
 "take": "k5",
-"start": 78.307
+"start": 78.187
 },
 {
 "id": "k5_1",
 "take": "k5",
-"start": 78.777
+"start": 78.657
 },
 {
 "id": "k6_0",
 "take": "k6",
-"start": 79.377
+"start": 79.257
 },
 {
 "id": "k6_1",
 "take": "k6",
-"start": 80.077
+"start": 79.957
 },
 {
 "id": "k6_2",
 "take": "k6",
-"start": 80.71
+"start": 80.59
 },
 {
 "id": "z1_0",
 "take": "z1",
-"start": 81.89
+"start": 81.77
 },
 {
 "id": "z1_1",
 "take": "z1",
-"start": 83.66
+"start": 83.54
 },
 {
 "id": "z2_0",
 "take": "z2",
-"start": 85.56
+"start": 85.44
 },
 {
 "id": "z3_0",
 "take": "z3",
-"start": 86.827
+"start": 86.707
 },
 {
 "id": "z4_0",
 "take": "z4",
-"start": 88.597
+"start": 88.477
 },
 {
 "id": "z5_0",
 "take": "z5",
-"start": 89.477
+"start": 89.357
 }
 ]
