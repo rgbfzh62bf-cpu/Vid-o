@@ -27,6 +27,7 @@ New skill needed? Use `find-skills`.
 
 ## Règle permanente : légende de publication
 - À chaque vidéo livrée, envoyer aussi : un call to action, le résumé de la vidéo en une phrase très courte (quelques mots), et les hashtags les plus pertinents + qui marchent le mieux sur Instagram (vérifier par recherche web : tendances, comptes et réels qui performent).
+- Légende COURTE (user 09/12) : 3 lignes max, phrases brèves.
 - Instagram limite à 5 hashtags par réel (depuis 12/2025) : donner les 5 meilleurs (mix 1-2 larges + spécifiques au sujet + 1 FR).
 
 ## Formats sauvegardés
