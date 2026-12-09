@@ -5,16 +5,18 @@ P=json.load(open(B+'plan.json')); W,H=2160,3840; FY=0.33
 HALF=290   # demi-largeur visage (source, px)
 LEFT=0.49  # bord gauche du visage en sortie (colonne des cases finit à 0,451)
 FL=json.load(open(B+'face_left_pass1.json')) if os.path.exists(B+'face_left_pass1.json') else {}
-TARGET=0.50  # bord gauche visage (mesuré haar) visé en sortie
+REF_LEFT=0.42  # bord gauche visage (haar) comme la réf
 import statistics; MED=statistics.median(FL.values()) if FL else TARGET
 L=[]
 for s in P:
-    Z=1.45 if s['zoom']==1.3 else 1.6
-    cw,ch=W/Z,H/Z; x0=min(s['fx']*W-HALF-LEFT*cw,W-cw); y0=min(max(s['fy']*H-FY*ch,0),H-ch)
-    x0-=(TARGET-FL.get(s['take'],MED))*cw  # correction mesurée (passe 2)
+    # bord gauche visage en px source, mesuré en passe 1 (zoom 1,45/1,6, x0 = fx*W-290-0,49*cw)
+    Z1=1.45 if s['zoom']==1.3 else 1.6; cw1=W/Z1; x01=s['fx']*W-HALF-LEFT*cw1
+    Ls=x01+FL.get(s['take'],MED)*cw1
+    Z=1.65 if s['zoom']==1.3 else 1.8   # taille visage ~ réf (largeur ~0,47)
+    cw,ch=W/Z,H/Z
+    x0=min(max(Ls-REF_LEFT*cw,0),W-cw); y0=min(max(s['fy']*H-FY*ch,0),H-ch)   # pas de miroir : x0 >= 0
     cw,ch,x0,y0=[int(round(v/2)*2) for v in (cw,ch,x0,y0)]
-    pl=max(-x0,0)  # manque à gauche : bord prolongé en miroir
-    geo=f"crop={cw-pl}:{ch}:{max(x0,0)}:{y0},pad={cw}:{ch}:{pl}:0,fillborders=left={pl}:mode=mirror" if pl else f"crop={cw}:{ch}:{x0}:{y0}"
+    geo=f"crop={cw}:{ch}:{x0}:{y0}"
     n=max(1,round((s['src_out']-s['src_in'])*30)); d=n/30; o=R+f"seg/{s['id']}.mov"
     subprocess.run(['ffmpeg','-v','error','-y','-ss',f"{s['src_in']:.3f}",'-i',R+'IMG_1621.MOV','-t',f'{d+0.5:.3f}',
       '-filter_complex',f"[0:v]{geo},scale=1080:1920:flags=lanczos,fps=30,trim=end_frame={n},setpts=PTS-STARTPTS,format=yuv420p[v];[0:a]aresample=48000,apad,atrim=end_sample={round(d*48000)},asetpts=PTS-STARTPTS[au]",
