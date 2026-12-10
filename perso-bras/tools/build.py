@@ -159,23 +159,21 @@ for k in (h1,h1b): out(k,e9,0.05)
 # =========================== 10-11. TRACTIONS ===========================
 e11=T(33.45)
 HW=980; HX=-46; HY=700
-hl=img('hang_low',e9,e11,HX,HY,HW,3,"up",0.45); sfx('whoosh-short',e9)
+hl=img('hang_low',e9,T(24.0)+0.04,HX,HY,HW,3,"up",0.45); sfx('whoosh-short',e9)
 da=dashes(T(22.4),T(24.0),150,700,555)
-hh=img('hang_low_h',T(23.3),T(24.3),HX,HY,HW,4,"fade",0.25)
-PTW=780; PTX=54; PTY=380
-pt=img('pull_top',T(24.0),T(27.3),PTX,PTY,PTW,5,"fade",0.35)
+hh=img('hang_low_h',T(23.3),T(24.0)+0.04,HX,HY,HW,4,"fade",0.25)
+AN=json.load(open('ana/anim.json'))
+def vid(name,s,d,z=4,tf=''): EL.append(f'<video id="{nid("v")}" class="clip" muted playsinline src="assets/{name}.mp4" data-start="{r3(s)}" data-duration="{r3(d)}" data-track-index="{20+N[0]%3}" style="position:absolute;z-index:{z};left:0;top:0;width:1080px;height:1920px;mix-blend-mode:multiply;{tf}"></video>')
+vid('pull_anim',*AN['pull'],tf='transform-origin:50% 0;transform:translateY(18px) scale(0.98);')
 t1=tri(T(25.0),T(26.9),200,560,160,-20)
 ct=txt("CONTRÔLEZ",T(26.9),T(28.3),444,522,735,anim="ghost",d=0.35)
-out(pt,T(27.6),0.4)
-# répétitions (montée/descente) sur « correctement »
-for a_,b_ in ((28.4,28.9),(29.4,29.9)):
-    rp=img('pull_top',T(a_),T(b_)+0.25,PTX,PTY,PTW,5,"fade",0.2); out(rp,T(b_)+0.25,0.25)
+hl2=img('hang_low',T(30.4)-0.04,e11,HX,HY,HW,3)
 hb=img('hang_low_bi',T(30.4),e11,HX,HY,HW,4,"fade",0.3)
 hbf=img('hang_low_bifa',T(31.4),e11,HX,HY,HW,5,"fade",0.3)
 fl=clip('<img src="assets/p/fire.png" style="width:100%">',T(31.9),e11,6,f"left:{X(290)}px;top:{Y(880)}px;width:{L(310)}px;"); anim_(fl,T(31.9),"grow",0.3)
 tw(f'tl.to("#{fl}i",{{scaleY:1.08,transformOrigin:"50% 100%",duration:0.18,repeat:6,yoyo:true}},{r3(T(32.2))});')
 br=txt("BRÛLER",T(31.9),e11,444,490,750,anim="ghost",d=0.4); sfx('sparkle',T(31.9),0.2)
-for k in (hl,hb,hbf,fl,br): out(k,e11,0.05)
+for k in (hl2,hb,hbf,fl,br): out(k,e11,0.05)
 # =========================== 12. #2 POMPES DIAMANT ===========================
 e12=T(34.95)
 h2=txt("#2",e11,e12,444,690,300,"t big",anim="ghost",d=0.35)
@@ -183,29 +181,24 @@ h2b=txt("POMPES<br>DIAMANT",T(33.95),e12,444,970,340,"t sm",anim="ghost",d=0.3,r
 for k in (h2,h2b): out(k,e12,0.05)
 # =========================== 13-15. POMPES ===========================
 e15=T(42.0)
-PUW=600; PUX=150; PUY=720
-pu=img('pushup_top',e12,T(38.45),PUX,PUY,PUW,3,"right",0.3); sfx('whoosh-short',e12)
+PUW=600; PUX=150; PUY=720; HEADX=745; HEADY=1110
+pu=img('pushup_top',e12,T(38.45)+0.04,PUX,PUY,PUW,3,"right",0.3); sfx('whoosh-short',e12)
 
 dm=circ('diamond',T(35.45),T(37.6),446,569,328,0.50,0.62,820,6,bg="#fff",bw=9,anim="grow",d=0.3)
 out(dm,T(37.6),0.3)
 dl=svg('<line x1="0" y1="60" x2="330" y2="0" stroke="#0b0b0b" stroke-width="8" stroke-dasharray="24 14"/>',T(37.9),T(38.6),380,750,330,60,7,"type",0.3)
-PDW=640; PDX=150; PDY=950
-pd=img('pushup_down',T(38.45),T(41.45),PDX,PDY,PDW,3,"fade",0.4)
-out(pu,T(38.75),0.3)
+out(pu,AN['push'][0]+0.04,0.04)
+vid('push_anim',*AN['push'],z=3)
 cl=txt("CONTRÔLANT",T(39.45),T(41.45),444,660,720,anim="ghost",d=0.35)
-t2=tri(T(40.3),T(41.45),700,1160,70,180)
-pu2=img('pushup_top',T(41.45),e15,PUX,PUY+60,PUW,3,"fade",0.25)
-out(pd,T(41.6),0.25)
+t2=tri(T(40.3),T(41.45),HEADX,HEADY,70,180)
 # =========================== 16. #1 VARIANTE (profil, triceps) ===========================
 e16=T(45.45)
-pu3=img('pushup_down',e15,e16,150,430,560,4,"fade",0.2)
-move(pu2,e15,0,-520,0.72,0.35,"50% 0%"); out(pu2,e15+0.4,0.15)
-tw(f'tl.fromTo("#{pu3}i",{{y:{L(220)}}},{{y:0,duration:0.35,ease:"power2.out"}},{r3(e15)});')
+vid('push_loop',*AN['loop'],z=4,tf=f'transform-origin:50% 0;transform:translateY(-{L(100)}px) scale(0.72);')
 sv=img('side_flex',e15,e16,140,760,620,3,"up",0.45)
 svt=img('side_flex_t',T(44.95),e16,140,760,620,4,"fade",0.3)
 v1=txt("#1",T(42.95),e16,444,297,296,"t big",anim="ghost",d=0.3)
 v2=txt("VARIANTE",T(43.0),e16,444,458,570,anim="type",d=0.4)
-for k in (pu3,sv,svt,v1,v2): out(k,e16,0.05)
+for k in (sv,svt,v1,v2): out(k,e16,0.05)
 # =========================== 17. #3 TOWEL HANG ===========================
 e17=T(47.45)
 h3=txt("#3",T(45.95),e17,444,705,300,"t big",anim="ghost",d=0.35)
