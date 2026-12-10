@@ -3,7 +3,7 @@ import json, subprocess, os
 from concurrent.futures import ThreadPoolExecutor
 B='/home/user/Vid-o/top10-triceps/'; R=B+'raw/'; os.makedirs(R+'seg',exist_ok=True)
 P=json.load(open(B+'plan.json'))
-geo="crop=1558:2770:58:127,scale=1080:1920:flags=lanczos,unsharp=5:5:0.5:5:5:0,fps=30,format=yuv420p"
+geo="crop=1558:2770:0:127,scale=1080:1920:flags=lanczos,unsharp=5:5:0.5:5:5:0,fps=30,format=yuv420p"
 def one(s):
     n=s['frames']; d=n/30; o=R+f"seg/{s['id']}.mp4"
     subprocess.run(['ffmpeg','-v','error','-y','-ss',str(s['src_in']),'-t',f'{d+0.5:.3f}','-i',R+s['src'],'-frames:v',str(n),

@@ -4,7 +4,7 @@ Déclencheur : user demande un top 10 / classement → copier `template/` dans `
 
 ## Écran (1080×1920, 30 i/s)
 - MARGES : tout entre x 120 et 960 (plein écran IG rogne ~100 px/côté). Jamais coller au bord.
-- Face cam plein cadre, cadrage = réf : yeux à x≈660 y≈1000, largeur visage ≈350 px (mesure mediapipe : tools/face_takes.py puis crop dans render_cam.py ; IMG_1629 → crop=1558:2770:58:127).
+- Face cam plein cadre, cadrage = réf : yeux à x≈660 y≈1000, largeur visage ≈350 px (mesure mediapipe : tools/face_takes.py puis crop dans render_cam.py ; IMG_1629 → crop=1558:2770:0:127 ; yeux à x≈700 car échelle décalée de 120).
 - Titre « Top 10 exercices <muscle> 📈 » Montserrat 700, 64 px, blanc ombré, top 296 (centre ≈338 comme réf).
 - Échelle : 10 cases n° (x 120, 222×90, pas 98, top 468) vert #2FF23A (1) → rouge #E8240F (10), chiffre italique 900 noir 58 px ; case vide grise 62 % à côté (x 348, 200×90).
 - Au nom de l'exo : carte illustration blanche 400×225 (x 560→960, top 1312) pop back.out 0,28 s ; à la fin de l'explication elle vole dans sa case (0,45 s, vignette 130×73).
