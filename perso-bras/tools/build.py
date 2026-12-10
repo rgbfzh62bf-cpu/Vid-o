@@ -4,7 +4,7 @@
 # Coordonnées en px ÉCRAN de la réf (888 de large) -> reel 1080x1920 (affiché « cover » 990x1760, rogné 51 px).
 import json,sys,os,bisect,html as H_,re,unicodedata
 from PIL import Image
-VOICE=sys.argv[1] if len(sys.argv)>1 and sys.argv[1]!='-' else None
+VOICE=(sys.argv[1] if len(sys.argv)>1 else 'hf/assets/voix.wav'); VOICE=None if VOICE=='-' else VOICE
 PW=json.load(open('ana/warp.json')); MY=json.load(open('ana/my_words.json'))
 RX=[a for a,b in PW]; MX=[b for a,b in PW]
 def T(t):
