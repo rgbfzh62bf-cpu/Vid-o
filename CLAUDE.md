@@ -18,6 +18,7 @@ New skill needed? Use `find-skills`.
 ## Règle exercices (user)
 - Un exercice montré doit être exécuté EXACTEMENT comme il est présenté (ex. pompes diamant = mains en triangle pendant tout le mouvement ; supination = paumes vers soi). Vérifier prise, position des mains, technique sur CHAQUE animation/dessin vs l'original avant d'envoyer.
 - Doute → vérifier sur la vidéo originale. Tout doit être identique.
+- JAMAIS retoucher un dessin à la main par code (collage, effacement, polygones) : moche. Toujours régénérer le dessin entier proprement (perso_ref + pose de l'original, perso/rc_edit.py) et vérifier prise/pose avant d'intégrer.
 
 ## Règles crédits & vérif (user)
 - Plus de crédit (RunComfy, HF…) → le DIRE tout de suite au user, ne pas bricoler de contournement. Il paie si possible, sinon on cherche une solution ensemble.
