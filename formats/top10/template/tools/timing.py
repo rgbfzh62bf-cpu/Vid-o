@@ -37,6 +37,8 @@ while i<len(T):
 C=[];g=[];gs=None
 GK=[];GE=[]
 for w,t,k in T:
+    if g and (len(' '.join(g+[w]))>18 or k!=gk):  # 1 ligne comme la réf : max 18 caractères
+        C.append([' '.join(g),gs]); GK.append(gk); GE.append(ge); g=[]
     if not g: gs=round(t-0.03,2); gk=k; ge=t+0.15
     g.append(w)
     if len(g)>=3 or w[-1] in ',.?!:':

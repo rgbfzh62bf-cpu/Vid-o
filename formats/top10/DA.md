@@ -9,7 +9,7 @@ Déclencheur : user demande un top 10 / classement → copier `template/` dans `
 - Échelle : 10 cases n° (x 120, 222×90, pas 98, top 468) vert #2FF23A (1) → rouge #E8240F (10), chiffre italique 900 noir 58 px ; case vide grise 62 % à côté (x 348, 200×90).
 - Au nom de l'exo : carte illustration blanche 400×225 (x 560→960, top 1312) pop back.out 0,28 s ; à la fin de l'explication elle vole dans sa case (0,45 s, vignette 130×73).
 - « appuie ici pour mettre / la vidéo en x2 ⏩ » (réf « hold here for 2x speed ») : 2 lignes, 30 px, 500, aligné droite à x 960, top 478, tout le long.
-- Sous-titres : MAJ, Montserrat 900 italique 70 px, contour noir, 2-3 mots, top 1543 (centre ≈1580 comme réf).
+- Sous-titres : MAJ, Montserrat 900 italique 70 px (réduit si >15 car.), contour noir, UNE ligne ≤18 caractères, top 1543 (centre ≈1580 comme réf).
 - Illustrations : flux-2/pro/edit (RunComfy 0,1 $/img) à partir des photos free-exercise-db (tools/gen_ex3.py + compose_ex.py) ; chaque image = EXACTEMENT l'exo nommé, vérifiée en grand.
 - Fin : carton noir 82 % + @alexisblq_coaching pendant/après le CTA.
 
