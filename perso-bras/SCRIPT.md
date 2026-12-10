@@ -17,6 +17,6 @@ Mot pour mot la réf (même sujet, mêmes phrases, mêmes dessins). Voix seule. 
 13. (0:47) Vous connaissez sûrement le dead hang, eh bien c'est le même exercice, mais sur des serviettes.
 14. (0:51) Accrochez deux serviettes à une barre de traction, saisissez-les fermement et suspendez-vous en laissant vos avant-bras supporter tout votre poids.
 15. (0:58) Après quelques secondes seulement, vous comprendrez pourquoi cet exercice développe des avant-bras beaucoup plus épais.
-16. (1:03) Enregistrez cette vidéo pour votre prochaine séance, et abonnez-vous pour recevoir la séance complète avec l'exercice bonus qui doublera vos gains de bras.
+16. (1:03) Enregistrez cette vidéo pour faire ces trois exercices à votre prochaine séance, et abonnez-vous pour d'autres conseils qui feront grossir vos bras.
 
-CTA adapté (pas de YouTube) : enregistrer + s'abonner. Visuel fin : carte YouTube remplacée par boutons Instagram « Enregistrer » / « S'abonner ».
+CTA adapté (pas de YouTube) : enregistrer + s'abonner. Aucune promesse (pas de séance/bonus à envoyer). Visuel fin : récap « SÉANCE » 1-2-3 gardé, « BONUS »/« X2 »/carte YouTube remplacés par boutons Instagram « Enregistrer » / « S'abonner ».
