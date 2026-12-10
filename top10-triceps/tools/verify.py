@@ -16,6 +16,7 @@ for w0 in np.arange(0,len(a)/16000,10.0):
         for x in g.words:
             st=w0+x.start
             if (w0==0 or st>=w0+1) and st<w0+11: Wd.append((st,w0+x.end,x.word.strip()))
+json.dump(Wd,open(B+'raw/vf_words.json','w'),ensure_ascii=False)
 norm=lambda t: re.sub(r"[^a-z0-9àâçéèêëîïôûùüÿœ]","",t.lower())
 s=open(B+'compositions/overlay.html').read()
 C=json.loads(re.search(r'var C = (\[.*?\]);',s,re.S).group(1)); E=json.loads(re.search(r'var E = (\[.*?\]);',s,re.S).group(1))
@@ -36,7 +37,7 @@ for blk in sm.get_matching_blocks():
 print('sous-titres vérifiés',match,'/',len(C),'| écarts >0.12 s :',len(bad)); [print('  ',b) for b in bad[:30]]
 print('ratio mots sous-titres/transcription',round(sm.ratio(),3))
 for op,a1,a2,b1,b2 in sm.get_opcodes():
-    if op!='equal': print('  diff',op,cw[a1:a2],'->',tw[b1:b2])
+    if op!='equal': print('  diff',op,cw[a1:a2],'->',tw[b1:b2],'| ctx',' '.join(tw[max(0,b1-4):b2+4]),'@',round(Wd[min(b1,len(Wd)-1)][0],2))
 # doublons (même 3-gramme consécutif)
 for k in range(len(tw)-5):
     if tw[k:k+3]==tw[k+3:k+6]: print('  RÉPÉTITION', Wd[k][0], tw[k:k+3])

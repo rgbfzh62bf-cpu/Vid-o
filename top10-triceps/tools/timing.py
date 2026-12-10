@@ -29,7 +29,6 @@ i=0
 while i<len(T):
     if L(i)=='il' and L(i+1)=='y' and L(i+2)=='a': T[i:i+3]=[["y'a"+T[i+2][0][1:],T[i][1],T[i][2]]]
     elif L(i)=='ça' and L(i+1)=='ne' and L(i+2)=='va': T[i+1][0],T[i+2][0]='va','ne'
-    elif L(i)=='beaucoup' and L(i+1)=='ne': del T[i+1]
     elif i>0 and L(i)==L(i-1): del T[i]; continue
     elif L(i)=='ton' and L(i-1)=='seul': T[i-1][0]='seul,'; T[i][0]='donc ton'
     elif L(i)=='quand' and L(i-1)=='seul': T[i-1][0]='seul,'; T[i][0]='donc'
