@@ -19,7 +19,7 @@ def MW(k,after=63.0):
     for w,s,e in MY:
         if s>=after and nrm(w).startswith(nrm(k)): return s
     raise SystemExit('mot ? '+k)
-END=round(MY[-1][2]+0.9,3)
+END=round(round((MY[-1][2]+0.9)*30)/30,3)
 SC=0.9167
 def X(x): return round((x+51)/SC)
 def Y(y): return round(y/SC)
@@ -253,7 +253,7 @@ t_enr=MW('enregistrez'); t_tro=MW('trois'); t_sea=MW('seance'); t_abo=MW('abonne
 # icône « enregistrer » (signet IG)
 bm=svg('<path d="M20 10 H140 V200 L80 150 L20 200 Z" fill="none" stroke="#0b0b0b" stroke-width="16" stroke-linejoin="round"/>',t_enr,t_tro,374,620,160,210,8,"grow",0.3)
 tw(f'tl.to("#{bm}i path",{{fill:"#0b0b0b",duration:0.15}},{r3(t_enr+0.55)});'); sfx('pop',t_enr,0.3)
-en=txt("ENREGISTRE",t_enr+0.15,t_tro,444,960,560,anim="type",d=0.4)
+en=txt("ENREGISTREZ",t_enr+0.15,t_tro,444,960,600,anim="type",d=0.4)
 for k in (bm,en): out(k,t_tro,0.08)
 # séance : 3 vignettes numérotées + SÉANCE
 G=[('dead_hang',20,30,200,'1',90,450),('towel_full',345,150,190,'2',438,120),('pushup_top',590,90,298,'3',750,420)]
