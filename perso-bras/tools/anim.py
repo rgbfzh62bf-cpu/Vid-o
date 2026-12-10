@@ -31,7 +31,7 @@ def build(src,lev,plan,out):
         parts.append(o)
     cat(parts,out)
 # tractions (calé sur la réf) : monte sur « tirez », tient en haut, redescend sur « contrôlez », pend, 2 répétitions sur « si vous le faites correctement »
-P='vid/pull_up.mp4'; L=0.79; TOP=3.5; END=3.9
+P='vid/pull_up_w.mp4'; L=0.79; TOP=3.5; END=3.9
 a0,a1=T(24.0),T(24.2); a2=a1+0.9; a3=T(26.85); a4=a3+0.9; a5=T(28.5); a6=T(29.8); q=(a6-a5)/4
 build(P,L,[('h',0,a1-a0),('f',0,TOP,a2-a1),('f',TOP,END,a3-a2),('r',0,END,a4-a3),('h',0,a5-a4),('f',0,TOP,q),('r',0,TOP,q),('f',0,TOP,q),('r',0,TOP,q),('h',0,0.3)],'hf/assets/pull_anim.mp4')
 R['pull']=[round(a0,3),round(a6-a0,3)]
