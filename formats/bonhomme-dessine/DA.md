@@ -34,3 +34,5 @@ Déclencheur : user demande une vidéo « bonhomme dessiné » / « format dessi
 4. `check --json` (0 erreur, craft sans « line_unread »), snapshots sur chaque scène, `tools/compare.py` vs réf.
 5. QA obligatoire : rien ne cache un visage, texte jamais sur fond même couleur, pas de chevauchement perso/titre, pas de point parasite, fin tenue ≥ 2 s.
 6. Rendu IG (règle CLAUDE.md) puis légende courte 3 lignes.
+
+- RÈGLE (user 10/12) : réf fournie = copie identique au détail près (étoiles, silhouettes, loupes anatomiques avec fibres, inclinaisons, tailles, timings). Écarts permis : perso user, CTA, erreur logique corrigée. Voir CLAUDE.md.
