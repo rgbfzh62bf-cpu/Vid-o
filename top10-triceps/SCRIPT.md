@@ -45,5 +45,6 @@ Cadrage : téléphone vertical, toi un peu à DROITE de l'image (la gauche sert 
 28. Franchement, rien ne développe mieux l'arrière de ton bras.
 29. Le numéro 1, c'est l'extension à la poulie au-dessus de la tête.
 
-## CTA final (face caméra, ~5 s)
-30. Si tu veux des triceps qui remplissent tes manches sans perdre des mois sur les mauvais exos, abonne-toi et enregistre cette vidéo pour ta prochaine séance bras.
+## CTA final (face caméra, ~7 s)
+30. Enregistre cette vidéo pour ta prochaine séance bras, et abonne-toi : je suis coach, et chaque semaine je t'aide à construire ton physique.
+31. Et si tu veux que je m'occupe de ton programme, le lien est dans ma bio.
