@@ -32,14 +32,22 @@ def build(src,lev,plan,out):
     cat(parts,out)
 # tractions (calé sur la réf) : monte sur « tirez », tient en haut, redescend sur « contrôlez », pend, 2 répétitions sur « si vous le faites correctement »
 P='vid/pull_up_white.mp4'; L=0.79; TOP=3.5; END=3.9
-a0,a1=T(24.0),T(24.2); a2=a1+0.9; a3=T(26.85); a4=a3+0.9; a5=T(28.5); a6=T(29.8); q=(a6-a5)/4
-build(P,L,[('h',0,a1-a0),('f',0,TOP,a2-a1),('f',TOP,END,a3-a2),('r',0,END,a4-a3),('h',0,a5-a4),('f',0,TOP,q),('r',0,TOP,q),('f',0,TOP,q),('r',0,TOP,q),('h',0,0.3)],'hf/assets/pull_anim.mp4')
+# phases mesurées sur la réf : monte 24.12-24.42, haut jusqu'à 26.88, descend ->27.12, pend, reps : haut 28.3-28.52..28.84, bas 29.02..29.28, haut 29.47..29.78, bas 29.95
+t=[T(x) for x in (24.0,24.12,24.42,26.88,27.12,28.3,28.52,28.84,29.02,29.28,29.47,29.78,29.95)]; a0=t[0]; a6=t[-1]
+d=[t[i+1]-t[i] for i in range(len(t)-1)]
+build(P,L,[('h',0,d[0]),('f',0,TOP,d[1]),('f',TOP,END,d[2]),('r',0,END,d[3]),('h',0,d[4]),('f',0,TOP,d[5]),('h',TOP,d[6]),('r',0,TOP,d[7]),('h',0,d[8]),('f',0,TOP,d[9]),('h',TOP,d[10]),('r',0,TOP,d[11]),('h',0,0.3)],'hf/assets/pull_anim.mp4')
 R['pull']=[round(a0,3),round(a6-a0,3)]
 # pompes DIAMANT (mains en triangle tout le mouvement) : descend sur « descendez », tient en bas, remonte sur « remontez »
 P='vid/push_d_down.mp4'; L=0.83; D=3.95
-b0,b1=T(38.45),T(38.55); b2=b1+0.8; b3=T(41.3); b4=b3+0.6; b5=T(42.0)
-build(P,L,[('h',0,b1-b0),('f',0,D,b2-b1),('h',D,b3-b2),('r',0,D,b4-b3),('h',0,b5-b4+0.3)],'hf/assets/push_anim.mp4')
-R['push']=[round(b0,3),round(b5-b0,3)]
-v0,v1=T(42.0),T(45.65); c=0.85
-build(P,L,[('f',0,D,c),('r',0,D,c),('f',0,D,c),('r',0,D,c),('h',0,max(0.1,v1-v0-4*c)+0.3)],'hf/assets/push_loop.mp4'); R['loop']=[round(v0,3),round(v1-v0,3)]
+# réf : haut jusqu'à 38.68, en bas 38.7-41.47, remonte, sort 41.95 ; variante (glisse 42.3) : bascules 42.98 bas, 43.52 haut, 44.02 bas, 44.57 haut, 45.12 bas
+t=[T(x) for x in (38.45,38.6,38.78,41.38,41.55,41.95)]; d=[t[i+1]-t[i] for i in range(5)]
+build(P,L,[('h',0,d[0]),('f',0,D,d[1]),('h',D,d[2]),('r',0,D,d[3]),('h',0,d[4]+0.3)],'hf/assets/push_anim.mp4')
+R['push']=[round(t[0],3),round(t[-1]-t[0],3)]
+t=[T(x) for x in (42.0,42.35,42.5,42.88,43.08,43.42,43.62,43.92,44.12,44.47,44.67,45.02,45.22,45.65)]; d=[t[i+1]-t[i] for i in range(len(t)-1)]
+build(P,L,[('h',D,d[0]),('r',0,D,d[1]),('h',0,d[2]),('f',0,D,d[3]),('h',D,d[4]),('r',0,D,d[5]),('h',0,d[6]),('f',0,D,d[7]),('h',D,d[8]),('r',0,D,d[9]),('h',0,d[10]),('f',0,D,d[11]),('h',D,d[12]+0.3)],'hf/assets/push_loop.mp4'); R['loop']=[round(t[0],3),round(t[-1]-t[0],3)]
+# accroche : traction réelle (dead hang -> menton au-dessus) calée sur la réf (haut 4.87-5.3, bas 5.3-5.53, haut 5.53)
+P='vid/dh_pull.mp4'; L=0.95; H,U=0.6,1.6
+c0,c1,c2,c3,c4=T(4.47),T(4.86),T(4.9),T(5.26),T(5.3)
+build(P,L,[('h',H,c1-c0),('f',H,U,c2-c1),('h',U,c3-c2),('r',H,U,c4-c3),('h',H,1.0)],'hf/assets/hook_pull.mp4')
+R['hook']=[round(c0,3),round(c4-c0+1.0,3)]
 json.dump(R,open('ana/anim.json','w')); print(R)

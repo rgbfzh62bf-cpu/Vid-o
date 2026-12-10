@@ -50,7 +50,7 @@ SPEC={
  'hang_low':(None,{'h':('hang_low_hands',{'r':'r'}),'bi':('hang_low_bi_fa',{'r':'r'}),'bifa':('hang_low_bi_fa',{'r':'r','g':'g'})}),
  'pull_top':(None,{}),'pushup_top':(None,{}),'pushup_down':(None,{}),'dead_hang':(None,{}),
  'towel_full':(None,{'fa':('towel_full_fa',{'r':'r'})}),'towels_bar':(None,{}),
- 'pointing':(None,{}),'forearms':((0,300,9999,9999),{'fa':('forearms_fa',{'g':'g'})}),'front_hold':(None,{}),
+ 'pointing':(None,{}),'forearms':((0,330,9999,9999),{'fa':('forearms_fa',{'g':'g'})}),'front_hold':(None,{}),
 }
 NS={}
 for k,(crop,var) in SPEC.items():
