@@ -233,12 +233,12 @@ s=a('v2_end'); e=a('n3')
 f2=seq(['a_scap0','a_scap1'],s,e,-101,337,1116,3); reps(f2,s,e,0.53)
 zoomcirc('backpan_trap',a('v2_zoom')-0.15,e,-30,0,400,[],d=340,cy=272)
 # ---- 3. COMMANDO ----
-intro(3,'TRACTIONS','COMMANDO','n3',['a_cf0','a_cf1','a_cf2'],(-210,565,1230),'n3_full',period=0.65,start=2,first='down',delay=0.9,t2=0.95)
+intro(3,'TRACTIONS','COMMANDO','n3',['a_cf0n','a_cf1n','a_cf2n'],(0,370,820),'n3_full',period=0.65,start=2,first='down',delay=0.9,t2=0.95)
 s=a('n3_full'); e=a('v3_end')
-f=pimg('a_cf2',s,e+0.3,-113,366,1070,3); ghost(f,s,0.35)
-labs_of(e,[(40,'DORSAUX','p4a',240,444,(448,1036)),(35,'BRACHIAUX','p4b',624,1288,(650,944)),(15,'TRAPÈZES','p4c',584,188,(632,735))])
+f=pimg('a_csn',s,e+0.05,0,70,820,3); ghost(f,s,0.35); fadeout(f,e-0.1,0.12)
+labs_of(e,[(40,'DORSAUX','p4a',240,444,(389,887)),(35,'BRACHIAUX','p4b',624,1288,(650,894)),(15,'TRAPÈZES','p4c',584,188,(586,724))])
 s=a('v3_end'); e=a('n4')
-c=seq(['a_cf0','a_cf1','a_cf2'],s,e,-113,366,1070,3,start=2); ghost(c,s,0.3); reps(c,s+0.32,e,0.8,'down')
+c=seq(['a_cf0n','a_cf1n','a_cf2n'],s,e,0,70,820,3,start=2); ghost(c,s,0.3); reps(c,s+0.2,e,0.8,'down',step=0.25,hold_end=0.05)
 ARW=f'<svg class="glow" style="left:{L(-23)}px;top:{L(135)}px;width:{L(130)}px;height:{L(130)}px;filter:drop-shadow(0 0 {L(8)}px #fff);overflow:visible" viewBox="0 0 130 130"><path d="M0,50 L78,50 L78,25 L128,65 L78,105 L78,80 L0,80Z" fill="#fff" stroke="#222" stroke-width="5" stroke-linejoin="round"/></svg>'
 zoomcirc('zoom_brach',a('v3_zoom')+0.6,e,-434,-533,970,[],d=440,cy=312,mus=[('mus_brach',25,157,270,40)],extra=ARW)
 # ---- 4. LARGES ----
