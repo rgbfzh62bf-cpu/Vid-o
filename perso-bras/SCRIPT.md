@@ -1,20 +1,20 @@
 # Script — format « personnages » (réf Drive ScreenRecording_12-10-2026 12-25-53_1.mp4)
 
-Sujet : bras (même sujet, mêmes exercices que la réf). Même nb de mots par phrase que la réf, phrases reformulées. Voix seule (la réf n'a pas de face caméra). Débit rapide, énergique, sans pause. ~70 s.
+Mot pour mot la réf (même sujet, mêmes phrases, mêmes dessins). Voix seule. Débit rapide, sans pause. Temps = position dans la réf (~70 s).
 
-1. Vos bras ne grossissent absolument pas parce que vous ne travaillez que vos petits biceps.
-2. Vous enchaînez curls et tractions, mais le biceps ne représente qu'environ trente pour cent du volume total de votre bras.
-3. Pour avoir des bras épais, il faut cibler chacune des trois zones du bras.
-4. Le biceps, le triceps, et enfin l'avant-bras.
-5. Trois exercices suffisent pour les développer, pas un de plus.
-6. Un. Les tractions supination.
-7. Attrapez la barre paumes vers vous, mains serrées, puis montez jusqu'à ce que votre menton dépasse la barre, et redescendez doucement sans jamais lâcher.
-8. Bien exécuté, ce mouvement fait chauffer vos biceps et vos avant-bras à chaque répétition.
-9. Deux. Les pompes diamant.
-10. Formez un diamant avec vos mains sous la poitrine, gainez tout le corps, descendez lentement jusqu'à toucher presque vos mains, puis poussez fort.
-11. C'est clairement la variante de pompe idéale pour faire exploser vos triceps.
-12. Trois. Le towel hang.
-13. Le principe est celui du dead hang, sauf que vous vous suspendez simplement à deux serviettes.
-14. Passez deux serviettes autour d'une barre, serrez-les très fort et restez suspendu longtemps pour que vos avant-bras portent tout votre poids.
-15. Au bout de quelques secondes, vos avant-bras brûleront, et c'est exactement ce qui les épaissit.
-16. Et pour avoir la séance complète, avec un exercice bonus qui double vos résultats sur les bras, tout est détaillé dans ma vidéo YouTube.
+1. (0:00) Vous n'avez absolument pas de bras parce que vous ne vivez que pour les biceps.
+2. (0:03) Vous faites du curl, des tractions, mais les biceps ne représentent en réalité que 30 % de vos bras.
+3. (0:09) Pour réellement développer des bras massifs, vous devez travailler les trois parties du bras.
+4. (0:13) Le biceps, le triceps et les avant-bras.
+5. (0:16) Voici les trois seuls exercices dont vos bras ont besoin.
+6. (0:19) Un. Les tractions supination.
+7. (0:21) Saisissez la barre avec les mains proches, paumes vers vous, puis tirez jusqu'à passer le menton au-dessus de la barre, et contrôlez la descente.
+8. (0:28) Si vous le faites correctement, vous devez sentir vos biceps et vos avant-bras brûler.
+9. (0:33) Deux. Les pompes diamant.
+10. (0:34) Placez vos mains en forme de diamant sous votre torse, gardez le dos droit, descendez en contrôlant jusqu'à frôler vos mains, puis remontez.
+11. (0:42) Vous avez ici la meilleure variante de pompe pour cibler vos triceps.
+12. (0:45) Trois. Le towel hang.
+13. (0:47) Vous connaissez sûrement le dead hang, eh bien c'est le même exercice, mais sur des serviettes.
+14. (0:51) Accrochez deux serviettes à une barre de traction, saisissez-les fermement et suspendez-vous en laissant vos avant-bras supporter tout votre poids.
+15. (0:58) Après quelques secondes seulement, vous comprendrez pourquoi cet exercice développe des avant-bras beaucoup plus épais.
+16. (1:03) Et si vous voulez une séance complète, plus un exercice bonus qui doublera vos gains de bras, je les explique dans cette vidéo YouTube.
