@@ -15,6 +15,10 @@ Any video task (make, edit, cut, animate, caption, render, convert): load skills
 5. `reverse-any-video` when user gives a video to copy or recreate.
 New skill needed? Use `find-skills`.
 
+## Règle exercices (user)
+- Un exercice montré doit être exécuté EXACTEMENT comme il est présenté (ex. pompes diamant = mains en triangle pendant tout le mouvement ; supination = paumes vers soi). Vérifier prise, position des mains, technique sur CHAQUE animation/dessin vs l'original avant d'envoyer.
+- Doute → vérifier sur la vidéo originale. Tout doit être identique.
+
 ## Formats sauvegardés
 - « Ne jamais faire / Plutôt faire » : lire `formats/ne-jamais-faire/DA.md` et partir de `formats/ne-jamais-faire/template/`. DA identique, seuls texte et temps changent.
 
