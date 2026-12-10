@@ -49,3 +49,4 @@ New skill needed? Use `find-skills`.
 ## Règle permanente : muscles = anatomie exacte
 - Toute étiquette « X % MUSCLE » : la flèche/pointillé finit PILE sur ce muscle du perso affiché à cet instant (biceps = face avant du bras, avant-bras = entre coude et poignet, trapèzes = haut du dos/base du cou, dorsaux = côtés du dos sous l'aisselle, brachiaux = côté externe du bras au-dessus du coude). Zooms et cercles = même muscle.
 - Si la réf se trompe, on corrige (anatomie juste > copie). Vérifier chaque étiquette sur snapshot avant livraison.
+- Tout ce qui est juste/logique dans la réf (dessins, poses, animations, couleurs, tailles de zones, moments) = copié AU DÉTAIL PRÈS (user 10/12). Seuls écarts permis : perso = celui de l'user, erreur de la réf (on montre toujours le muscle dont la voix parle), CTA.

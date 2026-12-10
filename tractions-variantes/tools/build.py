@@ -102,16 +102,22 @@ def zoomcirc(img,s,e,bx,by,bw,glows,cx=440,cy=300,d=420,rays=False):
 
 # ================= 1. ACCROCHE (dos + dorsaux + X) =================
 s=a('hook')
-bh=seq(['a_back0','a_back1','a_back2','a_back3'],s,a('cross')+0.4,-102,526,1113,3)
+bh=seq(['a_back0','a_back1','a_back2','a_back3'],s,a('xmark')+0.3,-102,526,1113,3)
 tw(f'tl.fromTo("#{bh}i",{{opacity:0}},{{opacity:1,duration:0.25}},{s});')
-reps(bh,s+0.41,a('cross'),0.75)
+reps(bh,s+0.41,a('xmark'),0.75)
 tw(f'tl.to("#{bh}i",{{y:{L(70)},duration:0.35,ease:"power2.inOut"}},{a("zoom")});')
 # panneau haut : gros plan du dos (dorsaux)
-pan=clip(f'<div class="panel"><img src="assets/p/backpan.png" style="position:absolute;left:0;top:0;width:{L(990)}px"><img class="glow" src="assets/p/backpan_red.png" style="position:absolute;left:0;top:0;width:{L(990)}px;opacity:0"></div>',a('zoom'),a('classic'),4,"left:0;top:0;")
-tw(f'tl.fromTo("#{pan}i",{{y:-900}},{{y:0,duration:0.35,ease:"power3.out"}},{a("zoom")});'); sfx('whoosh-short',a('zoom'),0.4)
-tw(f'tl.fromTo("#{pan}i .glow",{{opacity:0}},{{opacity:1,duration:0.35}},{a("glow")});'); sfx('sparkle',a('glow'),0.3)
-cr=pimg('cross',a('cross'),a('classic'),-230,720,1100,5,fade=False)
-tw(f'tl.fromTo("#{cr}i",{{y:1400}},{{y:0,duration:0.4,ease:"power3.out"}},{a("cross")});'); sfx('whoosh-short',a('cross'),0.4)
+pan=clip(f'<div class="panel"><img src="assets/p/backpan.png" style="position:absolute;left:0;top:0;width:{L(990)}px"><img class="glow" src="assets/p/backpan_red.png" style="position:absolute;left:0;top:0;width:{L(990)}px;opacity:0;--r:-25%;-webkit-mask-image:radial-gradient(circle at 50% 80%,#000 var(--r),transparent calc(var(--r) + 25%));mask-image:radial-gradient(circle at 50% 80%,#000 var(--r),transparent calc(var(--r) + 25%))"></div>',a('zoom')-0.35,a('classic'),4,"left:0;top:0;")
+# réf : le panneau apparaît en fantôme clair puis fonce
+tw(f'tl.fromTo("#{pan}i",{{opacity:0}},{{opacity:0.35,duration:0.2}},{round(a("zoom")-0.35,3)});')
+tw(f'tl.to("#{pan}i",{{opacity:1,duration:0.3}},{round(a("zoom")-0.05,3)});'); sfx('whoosh-short',a('zoom'),0.4)
+# rouge qui pousse depuis le bas-centre (réf)
+tw(f'tl.set("#{pan}i .glow",{{opacity:1,"--r":"-25%"}},{round(a("glow")-0.55,3)});tl.to("#{pan}i .glow",{{"--r":"90%",duration:0.5,ease:"power1.in"}},{round(a("glow")-0.55,3)});')
+sp=clip('<svg width="120" height="120" viewBox="-50 -50 100 100"><path d="M0,-50 C1.5,-4 4,-1.5 50,0 C4,1.5 1.5,4 0,50 C-1.5,4 -4,1.5 -50,0 C-4,-1.5 -1.5,-4 0,-50Z" fill="#fff"/></svg>',a('glow')+0.05,a('glow')+0.7,5,"left:625px;top:520px;")
+tw(f'tl.fromTo("#{sp}i",{{scale:0,rotation:-20}},{{scale:1,rotation:0,duration:0.25,ease:"back.out(2)"}},{round(a("glow")+0.05,3)});')
+tw(f'tl.to("#{sp}i",{{scale:0,duration:0.3}},{round(a("glow")+0.4,3)});'); sfx('sparkle',a('glow'),0.3)
+cr=pimg('cross',a('xmark')-0.05,a('classic'),-330,470,1300,5,fade=False)
+tw(f'tl.fromTo("#{cr}i",{{y:1400}},{{y:0,duration:0.3,ease:"power3.out"}},{round(a("xmark")-0.05,3)});'); sfx('whoosh-short',a('xmark')-0.05,0.4)
 dim=clip('<div style="width:1080px;height:1920px;background:rgba(60,60,60,.45)"></div>',a('xmark'),a('classic'),4,"left:0;top:0;")
 fadein(dim,a('xmark'),0.2)
 xm=clip('<svg width="520" height="520" viewBox="0 0 100 100"><g stroke="#ec1c24" stroke-width="20"><line x1="10" y1="10" x2="90" y2="90"/><line x1="90" y1="10" x2="10" y2="90"/></g></svg>',a('xmark'),a('classic'),8,f"left:{X(435)-260}px;top:{Y(420)-260}px;")
@@ -128,32 +134,40 @@ L2=lab(25,'BICEPS',a('p1b'),e,245,1000,(233,625))
 L3=lab(15,'AVANT BRAS',a('p1c'),e,680,790,(781,366))
 for k in (t,L1,L2,L3): fadeout(k,e-0.05,0.15)
 # ================= 3. TIER LIST C B A S =================
-tw(f'tl.to("#{cl}i",{{scale:0.5,y:{L(330)},transformOrigin:"50% 30%",duration:0.35,ease:"power2.inOut"}},{e});')
-fadeout(cl,e+0.25,0.2)
-TIER=[('C','#4e8a4c','classic',a('tier'),a('tierB')),('B','#f4e07a','comm_full',a('tierB'),a('tierA')),('A','#f2893f','scap_side',a('tierA'),a('tierS')),('S','#d9473a','wide_close',a('tierS'),a('var'))]
-for k,(letter,col,img,ts,te) in enumerate(TIER):
-    w=size(img)
-    html=f'<div class="tier"><div class="tc"><img src="assets/sil/{img}.png" style="position:absolute;left:50%;top:{L(25)}px;height:{L(780)}px;transform:translateX(-50%)"></div><div class="tb" style="background:{col}">{letter}</div></div>'
-    i=clip(html,ts,te if letter=='S' else te+0.6,5,f"left:{X(440)-L(310)}px;top:{Y(630)}px;")
-    tw(f'tl.fromTo("#{i}i",{{y:{-L(1100)}}},{{y:0,duration:0.7,ease:"power1.out"}},{round(ts,3)});')
-    if letter!='S': tw(f'tl.to("#{i}i",{{y:{L(1200)},duration:0.32,ease:"power3.in"}},{round(te,3)});')
-    else: fadeout(i,te-0.3,0.25)
+# le perso classique rétrécit DANS le cercle C (réf)
+tw(f'tl.to("#{cl}i",{{scale:0.312,x:{L(390)},y:{L(385)},transformOrigin:"0 0",duration:0.25,ease:"power2.inOut"}},{round(e-0.15,3)});')
+fadeout(cl,e+0.1,0.06)
+TIER=[('C','#4e8a4c','p/classic',a('tier'),a('tierB'),620,20),('B','#f4e07a','sil/comm_full',a('tierB'),a('tierA'),780,25),('A','#f2893f','sil/scap_side',a('tierA'),a('tierS'),780,25),('S','#d9473a','sil/back_up',a('tierS'),a('var'),1906,22)]
+for k,(letter,col,img,ts,te,ih,it) in enumerate(TIER):
+    html=f'<div class="tier"><div class="tc"><img src="assets/{img}.png" style="position:absolute;left:50%;top:{L(it)}px;height:{L(ih)}px;transform:translateX(-50%)"></div><div class="tb" style="background:{col}">{letter}</div></div>'
+    if letter=='C':
+        i=clip(html,ts+0.08,te+0.6,5,f"left:{X(440)-L(310)}px;top:{Y(560)}px;")
+        tw(f'tl.fromTo("#{i}i .tb",{{scale:0}},{{scale:1,duration:0.25,ease:"back.out(1.8)"}},{round(ts+0.08,3)});')
+    else:
+        i=clip(html,ts-0.05,te+0.42 if letter=='S' else te+0.6,5,f"left:{X(440)-L(310)}px;top:{Y(560)}px;")
+        tw(f'tl.fromTo("#{i}i",{{y:{-L(1100)}}},{{y:0,duration:0.7,ease:"power1.out"}},{round(ts-0.05,3)});')
+    if letter!='S': tw(f'tl.to("#{i}i",{{y:{L(1200)},duration:0.32,ease:"power3.in"}},{round(te-0.15,3)});')
+    else:
+        tw(f'tl.to("#{i}i .tb",{{opacity:0.45,duration:0.3}},{round(a("tierback")+0.45,3)});')
+        tw(f'tl.to("#{i}i .tb",{{opacity:0,duration:0.12}},{round(te,3)});')
+        # le cercle S devient le 1er cercle de la pile (réf)
+        tw(f'tl.to("#{i}i",{{scale:0.677,y:{-L(30)},transformOrigin:"{L(310)}px {L(310)}px",duration:0.35,ease:"power2.inOut"}},{round(te+0.05,3)});')
     sfx('whoosh-short',ts,0.3)
 pan2=clip(f'<div class="panel" style="height:{L(620)}px"><img src="assets/p/backpan.png" style="position:absolute;left:0;top:0;width:{L(990)}px"><img class="glow" src="assets/p/backpan_red.png" style="position:absolute;left:0;top:0;width:{L(990)}px;opacity:0"></div>',a('tierback'),a('var'),4,"left:0;top:0;")
-tw(f'tl.fromTo("#{pan2}i",{{y:-900}},{{y:0,duration:0.35,ease:"power3.out"}},{a("tierback")});')
+tw(f'tl.fromTo("#{pan2}i",{{opacity:0}},{{opacity:0.4,duration:0.35}},{a("tierback")});')
 tw(f'tl.fromTo("#{pan2}i .glow",{{opacity:0}},{{opacity:1,duration:0.35}},{a("tierback")+0.45});')
 fadeout(pan2,a('var')-0.35,0.3)
 
 # ================= 4. 4 VARIANTES =================
 s=a('var'); e=a('n1')
-n=clip('<div class="big4">4</div>',s,e,7,f"left:0;width:1080px;top:{Y(70)}px;text-align:center;")
-tw(f'tl.fromTo("#{n}i",{{y:-500}},{{y:0,duration:0.3,ease:"power3.out"}},{s});'); sfx('whoosh-short',s,0.4)
+n=clip('<div class="big4">4</div>',s+0.35,e,7,f"left:0;width:1080px;top:{Y(70)}px;text-align:center;")
+tw(f'tl.fromTo("#{n}i",{{y:-500}},{{y:0,duration:0.3,ease:"power3.out"}},{s+0.35});'); sfx('whoosh-short',s,0.4)
 t1=clip('<div class="ttl" style="font-size:%dpx">VARIANTES</div>'%L(98),a('var_t')-0.3,e,7,f"left:0;width:1080px;top:{Y(300)}px;text-align:center;"); typed(t1,a('var_t')-0.3,0.35)
 t2=clip('<div class="ttl" style="font-size:%dpx">TRACTIONS</div>'%L(98),a('var_t')+0.15,e,7,f"left:0;width:1080px;top:{Y(420)}px;text-align:center;"); typed(t2,a('var_t')+0.15,0.35)
-for k,img in enumerate(['wide_close','scap_side','comm_full','classic'][::-1]):
+for k,img in enumerate(['back_up','scap_side','comm_full','classic'][::-1]):
     cy=[840,1048,1240,1420][3-k]
-    i=clip(f'<div class="tc" style="width:{L(420)}px;height:{L(420)}px"><img src="assets/sil/{img}.png" style="position:absolute;left:50%;top:{L(-60)}px;height:{L(950)}px;transform:translateX(-50%)"></div>',s+0.1*(3-k),e,5+(3-k),f"left:{X(440)-L(210)}px;top:{Y(cy)-L(210)}px;")
-    tw(f'tl.fromTo("#{i}i",{{y:1500}},{{y:0,duration:0.4,ease:"power3.out"}},{round(s+0.1*(3-k),3)});')
+    i=clip(f'<div class="tc" style="width:{L(420)}px;height:{L(420)}px"><img src="assets/sil/{img}.png" style="position:absolute;left:50%;top:{L(15 if img=='back_up' else -60)}px;height:{L(1291 if img=='back_up' else 950)}px;transform:translateX(-50%)"></div>',s+0.4 if img=='back_up' else s+0.1+0.1*(3-k),e,5+(3-k),f"left:{X(440)-L(210)}px;top:{Y(cy)-L(210)}px;")
+    if img!='back_up': tw(f'tl.fromTo("#{i}i",{{y:1500}},{{y:0,duration:0.4,ease:"power3.out"}},{round(s+0.1+0.1*(3-k),3)});')
 
 # ================= 5. VARIANTES =================
 def labs_of(e,spec):
@@ -199,9 +213,12 @@ tw(f'tl.fromTo("#{ic}i",{{scale:0,rotation:-20}},{{scale:1,rotation:0,duration:0
 fadeout(f,a('v1_end')-0.25,0.2); fadeout(ph,a('v1_end')-0.25,0.2); fadeout(rp,a('v1_end')-0.25,0.2); fadeout(ic,a('v1_end')-0.25,0.2)
 s=a('v1_end'); e=a('n2')
 c=seq(['a_sup0','a_sup1','a_sup2'],s,e,-119,265,1159,3,start=2); reps(c,s+0.84,e-0.4,0.83,'down'); fadeout(c,e-0.45,0.25)
-zb=zoomcirc('zoom_biceps',a('v1_zoom'),e,-158,-370,970,[(143,173,150,90,-12)],d=436); fadeout(zb,e-0.45,0.25)
+zb=zoomcirc('zoom_biceps',a('v1_zoom'),e,-158,-370,970,[(128,160,185,115,-12)],d=436); fadeout(zb,e-0.45,0.25)
 # ---- 2. SCAPULAIRES ----
-intro(2,'TRACTIONS','SCAPULAIRES','n2',['a_scap0','a_scap1'],(230,300,902),'n2_full',period=0.53)
+intro(2,'TRACTIONS','SCAPULAIRES','n2',['a_scap0','a_scap1'],(-40,500,1030),'n2_full',period=0.53)
+# traînées fantômes (onion skin) derrière le perso, comme la réf
+og=clip('<div style="position:relative">'+''.join(f'<img src="assets/p/{n}.png" style="{"position:relative" if k==0 else "position:absolute;left:0;top:0"};width:100%;display:block;opacity:.28;-webkit-mask-image:linear-gradient(#000 86%,transparent 99%)">' for k,n in enumerate(['a_scap0','a_scap1']))+'</div>',a('n2')+0.05,a('n2_full'),2,f"left:{X(-40)}px;top:{Y(500)}px;width:{L(1030)}px;")
+ghost(og,a('n2')+0.05,0.3); fadeout(og,a('n2_full')-0.12,0.2)
 s=a('n2_full'); e=a('v2_end')
 f=seq(['a_scap0','a_scap1'],s,e,215,350,757,3); ghost(f,s,0.35)
 labs_of(e,[(55,'TRAPÈZES','p3a',300,200,(499,715)),(25,'DORSAUX','p3b',261,1215,(497,858)),(10,'AVANT BRAS','p3c',660,960,(549,596))])
@@ -228,11 +245,11 @@ tw(f'tl.fromTo("#{c}i img",{{rotation:-6}},{{rotation:-6,duration:0.01}},{s});')
 zoomcirc('backpan_red',a('v4_zoom'),e,-67,-34,554,[],d=420,cy=304,rays=True)
 # ================= 6. RÉCAP + CTA =================
 s=a('recap'); e=a('cta')
-b=pimg('bust',s,e,-130,520,1150,6); ghost(b,s,0.4); fadeout(b,e-0.45,0.35)
+b=pimg('bust',s,e,-357,585,1610,6); ghost(b,s,0.4); fadeout(b,e-0.45,0.35)
 cards=[('sup_full',[(40,'BICEPS'),(35,'DORSAUX'),(15,'TRAPÈZES')]),('scap_side',[(55,'TRAPÈZES'),(25,'DORSAUX'),(10,'AVANT BRAS')]),('comm_full',[(40,'DORSAUX'),(35,'BRACHIAUX'),(15,'TRAPÈZES')]),('wide_full',[(60,'DORSAUX'),(20,'TRAPÈZES'),(15,'BICEPS')])]
 cd=(e-0.5-(s+0.45))/4
-card=clip('<div class="card">'+''.join(f'<div class="cv cv{k}"><img src="assets/p/{im}.png">'+''.join(f'<div class="ml" style="top:{L([60,230,400,400][j])}px;{"left" if j in (0,2) else "right"}:{L(10)}px"><b>{p}%</b> <span style="color:{COL[m]}">{m}</span></div>' for j,(p,m) in enumerate(ls))+'</div>' for k,(im,ls) in enumerate(cards))+'</div>',s+0.45,e-0.3,5,f"left:{X(192)}px;top:{Y(120)}px;")
-tw(f'tl.fromTo("#{card}i",{{scale:0.2,opacity:0}},{{scale:1,opacity:1,duration:0.3,ease:"back.out(1.6)"}},{s+0.45});'); sfx('pop',s+0.45,0.3)
+card=clip('<div class="card">'+''.join(f'<div class="cv cv{k}"><img src="assets/p/{im}.png">'+''.join(f'<div class="ml" style="top:{L([60,230,400,400][j])}px;{"left" if j in (0,2) else "right"}:{L(10)}px"><b>{p}%</b> <span style="color:{COL[m]}">{m}</span></div>' for j,(p,m) in enumerate(ls))+'</div>' for k,(im,ls) in enumerate(cards))+'</div>',s+0.45,e-0.3,5,f"left:{X(192)}px;top:{Y(95)}px;")
+tw(f'tl.fromTo("#{card}i",{{scale:0.2,opacity:0}},{{scale:1.07,transformOrigin:"50% 0",opacity:1,duration:0.3,ease:"back.out(1.6)"}},{s+0.45});'); sfx('pop',s+0.45,0.3)
 for k in range(4):
     t=s+0.45+cd*k
     tw(f'tl.set("#{card}i .cv",{{opacity:0}},{round(t,3)});tl.set("#{card}i .cv{k}",{{opacity:1}},{round(t,3)});')
@@ -262,7 +279,7 @@ html,body{{width:1080px;height:1920px;overflow:hidden;background:#fff}}
 .big4{{font:900 {L(190)}px/1 Mont;color:#0b0b0b}}
 .cnum{{width:{L(266)}px;height:{L(266)}px;border-radius:50%;border:{L(9)}px solid #111;background:#fff;display:flex;align-items:center;justify-content:center;font:800 {L(170)}px/1 Mont;color:#111}}
 .panel{{position:relative;width:1080px;height:{L(780)}px;overflow:hidden;background:#fff;-webkit-mask-image:linear-gradient(#000 80%,transparent 100%)}}
-.glow{{position:absolute;}} div.glow{{border-radius:50%;background:radial-gradient(closest-side,rgba(235,25,30,.9),rgba(235,25,30,.55) 55%,rgba(235,25,30,0));mix-blend-mode:hard-light}}
+.glow{{position:absolute;}} div.glow{{border-radius:50%;background:repeating-linear-gradient(100deg,rgba(255,150,150,.35) 0 {L(3)}px,rgba(120,0,5,.45) {L(4)}px {L(6)}px,rgba(235,25,30,0) {L(7)}px {L(9)}px),linear-gradient(rgba(225,30,35,.9),rgba(225,30,35,.9));-webkit-mask-image:radial-gradient(closest-side,#000 45%,transparent);mask-image:radial-gradient(closest-side,#000 45%,transparent);mix-blend-mode:hard-light}}
 .tier{{position:relative;width:{L(620)}px;height:{L(980)}px}}
 .tc{{position:relative;width:{L(620)}px;height:{L(620)}px;border-radius:50%;border:{L(8)}px solid #111;background:#fff;overflow:hidden}}
 .tb{{position:absolute;left:50%;top:{L(480)}px;width:{L(360)}px;height:{L(360)}px;margin-left:-{L(180)}px;border-radius:50%;border:{L(6)}px solid #111;display:flex;align-items:center;justify-content:center;font:900 {L(210)}px/1 Mont;color:#111}}

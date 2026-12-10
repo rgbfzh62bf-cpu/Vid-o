@@ -3,7 +3,7 @@ import sys,math
 import numpy as np
 from PIL import Image,ImageDraw,ImageFilter
 im=Image.open(sys.argv[1]).convert('RGB'); W,H=im.size; s=1.5  # coords relevées sur vue 660x520
-L=[(115,105),(170,130),(240,170),(300,215),(330,260),(332,330),(305,400),(255,445),(200,420),(160,330),(130,230)]
+L=[(122,135),(175,150),(240,170),(300,215),(330,260),(332,330),(305,400),(255,445),(200,420),(160,330),(130,230)]
 m=Image.new('L',(W,H),0); d=ImageDraw.Draw(m)
 for side in (1,-1):
     d.polygon([((x if side==1 else 680-x)*s,y*s) for x,y in L],fill=255)
@@ -19,6 +19,11 @@ for side in (1,-1):
         fd.line([(x0*s,y0*s),(x1*s,y1*s)],fill=random.choice((175,190,80,95)),width=random.choice((2,3)))
 f=f.filter(ImageFilter.GaussianBlur(1.2))
 a=np.asarray(im).astype(float); Lm=a.mean(2,keepdims=True)/255
+# fascia thoraco-lombaire (zone claire rosée entre les dorsaux, comme la réf)
+fm=Image.new('L',(W,H),0); ImageDraw.Draw(fm).polygon([(x*s,y*s) for x,y in [(340,250),(305,330),(262,445),(418,445),(375,330)]],fill=255)
+fm=np.asarray(fm.filter(ImageFilter.GaussianBlur(16))).astype(float)[...,None]/255*(a.mean(2,keepdims=True)<200)
+pink=np.concatenate([150+330*Lm,105+300*Lm,105+300*Lm],2).clip(0,245)
+a=a*(1-fm*0.75)+pink*fm*0.75; Lm=a.mean(2,keepdims=True)/255
 fib=(np.asarray(f).astype(float)[...,None]-128)/128*0.4
 red=np.clip(np.concatenate([40+560*Lm,18+150*Lm,22+150*Lm],2),0,235)*(1+fib)
 body=(a.mean(2,keepdims=True)<200).astype(float)
