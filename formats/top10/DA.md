@@ -4,12 +4,13 @@ Déclencheur : user demande un top 10 / classement → copier `template/` dans `
 
 ## Écran (1080×1920, 30 i/s)
 - MARGES : tout entre x 120 et 960 (plein écran IG rogne ~100 px/côté). Jamais coller au bord.
-- Face cam plein cadre, user décalé à DROITE (gauche = classement).
-- Titre « Top 10 exercices <muscle> 📈 » Montserrat 800, 56 px, blanc, top 262.
-- Échelle : 10 cases n° (x 120, 196×78, pas 88, top 404) vert #2FF23A (1) → rouge #E8240F (10), chiffre italique 900 noir 50 px ; case vide grise 62 % à côté (x 326).
-- Au nom de l'exo : carte illustration blanche 490×276 (x 470, top 1105) pop back.out 0,28 s ; à la fin de l'explication elle vole dans sa case (0,45 s, vignette 130×70).
-- Sous-titres : MAJ, Montserrat 900 italique 66 px, contour noir, 2-3 mots, top 1440.
-- Illustrations : FLUX 2 Pro (RunComfy, 0,05 $/img), style schéma appli fitness, 2 figures profil début/fin, muscle ciblé en rouge, fond blanc, sans texte. Vérifier l'anatomie, refaire les ratées.
+- Face cam plein cadre, cadrage = réf : yeux à x≈660 y≈1000, largeur visage ≈350 px (mesure mediapipe : tools/face_takes.py puis crop dans render_cam.py ; IMG_1629 → crop=1558:2770:58:127).
+- Titre « Top 10 exercices <muscle> 📈 » Montserrat 700, 64 px, blanc ombré, top 296 (centre ≈338 comme réf).
+- Échelle : 10 cases n° (x 120, 222×90, pas 98, top 468) vert #2FF23A (1) → rouge #E8240F (10), chiffre italique 900 noir 58 px ; case vide grise 62 % à côté (x 348, 200×90).
+- Au nom de l'exo : carte illustration blanche 400×225 (x 560→960, top 1312) pop back.out 0,28 s ; à la fin de l'explication elle vole dans sa case (0,45 s, vignette 130×73).
+- « appuie ici pour mettre / la vidéo en x2 ⏩ » (réf « hold here for 2x speed ») : 2 lignes, 30 px, 500, aligné droite à x 960, top 478, tout le long.
+- Sous-titres : MAJ, Montserrat 900 italique 70 px, contour noir, 2-3 mots, top 1543 (centre ≈1580 comme réf).
+- Illustrations : flux-2/pro/edit (RunComfy 0,1 $/img) à partir des photos free-exercise-db (tools/gen_ex3.py + compose_ex.py) ; chaque image = EXACTEMENT l'exo nommé, vérifiée en grand.
 - Fin : carton noir 82 % + @alexisblq_coaching pendant/après le CTA.
 
 ## Script (structure fixe, ~1 min 40)
