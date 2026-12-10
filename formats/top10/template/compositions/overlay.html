@@ -1,0 +1,68 @@
+<template>
+  <style>
+    #overlay { position: absolute; inset: 0; overflow: hidden; font-family: "Montserrat", sans-serif; color: #fff; }
+    #overlay .abs { position: absolute; }
+    .sh { text-shadow: 0 4px 14px rgba(0,0,0,.55), 0 2px 3px rgba(0,0,0,.6); }
+    /* Zone sûre IG plein écran : tout entre x 120 et x 960 (le recadrage plein écran mange ~100 px de chaque côté) */
+    #title { left: 120px; top: 262px; width: 840px; text-align: center; font-weight: 800; font-size: 56px; white-space: nowrap; }
+    .num { left: 120px; width: 196px; height: 78px; border-radius: 12px; display: flex; align-items: center; justify-content: center;
+      font-weight: 900; font-style: italic; font-size: 50px; color: #111; box-shadow: 0 3px 10px rgba(0,0,0,.35); }
+    .slot { left: 326px; width: 196px; height: 78px; border-radius: 12px; background: rgba(38,38,38,.62); box-shadow: inset 0 0 0 2px rgba(255,255,255,.06); }
+    .thumb { width: 130px; height: 70px; object-fit: contain; background: #fff; border-radius: 4px; }
+    .card { left: 470px; top: 1105px; width: 490px; height: 276px; background: #fff; border-radius: 6px; object-fit: contain;
+      box-shadow: 0 10px 30px rgba(0,0,0,.45); opacity: 0; transform-origin: 50% 50%; }
+    #cap { left: 120px; top: 1440px; width: 840px; text-align: center; font-weight: 900; font-style: italic; font-size: 66px;
+      line-height: 1.05; text-transform: uppercase; -webkit-text-stroke: 2px #000; paint-order: stroke fill; }
+    .cg { position: absolute; left: 0; top: 0; width: 840px; opacity: 0; }
+  </style>
+  <div id="overlay" data-composition-id="overlay" data-width="1080" data-height="1920">
+    <div id="title" class="abs sh" data-var-text="Top 10 exercices triceps 📈">Top 10 exercices triceps 📈</div>
+    <div id="ladder"></div>
+    <div id="cards"></div>
+    <div id="cap" class="abs sh"></div>
+  </div>
+  <script>
+    (function () {
+      // E : [rang, t pop (début du nom de l'exo), t rangement (fin de l'explication)] — à caler sur le rush
+      var E = [
+        [10, 2.0, 5.0], [9, 6.0, 9.0], [8, 10.0, 13.0], [7, 14.0, 17.0], [6, 18.0, 21.0],
+        [5, 22.0, 25.0], [4, 26.0, 29.0], [3, 30.0, 33.0], [2, 34.0, 37.0], [1, 38.0, 41.0]
+      ];
+      // C : [texte, début] — sous-titres 2-3 mots, chaque groupe tient jusqu'au suivant
+      var C = [["NUMÉRO 10 :", 1.4], ["LES DIPS", 2.0], ["SUR BANC.", 2.5]];
+      var CAP_END = 43.0;
+      var COL = ["#2FF23A","#62F22E","#93F227","#C2F221","#ECF01D","#F5CE1B","#F5A818","#F27E15","#EC5512","#E8240F"];
+      var Y0 = 404, PITCH = 88;
+      var lad = "", cards = "", cap = "";
+      for (var i = 0; i < 10; i++) {
+        var y = Y0 + i * PITCH;
+        lad += '<div id="n' + (i+1) + '" class="abs num" style="top:' + y + 'px;background:' + COL[i] + '">' + (i+1) + '</div>' +
+               '<div id="s' + (i+1) + '" class="abs slot" style="top:' + y + 'px"></div>';
+      }
+      E.forEach(function (e) {
+        var k = (e[0] < 10 ? "0" : "") + e[0];
+        cards += '<img id="c' + e[0] + '" class="abs card" src="assets/ex/' + k + '.jpg">';
+      });
+      C.forEach(function (c, j) { cap += '<div id="g' + j + '" class="cg">' + c[0] + '</div>'; });
+      document.getElementById("ladder").innerHTML = lad;
+      document.getElementById("cards").innerHTML = cards;
+      document.getElementById("cap").innerHTML = cap;
+
+      var tl = gsap.timeline({ paused: true });
+      E.forEach(function (e) {
+        var el = "#c" + e[0], y = Y0 + (e[0] - 1) * PITCH;
+        // pop au centre-droite
+        tl.fromTo(el, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.28, ease: "back.out(1.8)" }, e[1]);
+        // rangement : vole dans sa case (vignette 130×70 centrée dans la case 196×78)
+        var sx = 130 / 490, tx = (326 + 33) - 470 - (490 * (1 - sx)) / 2, ty = (y + 4) - 1105 - (276 * (1 - sx)) / 2;
+        tl.to(el, { x: tx, y: ty, scale: sx, duration: 0.45, ease: "power3.inOut" }, e[2]);
+      });
+      C.forEach(function (c, j) {
+        var end = j + 1 < C.length ? C[j + 1][1] : CAP_END;
+        tl.set("#g" + j, { opacity: 1 }, c[1]).set("#g" + j, { opacity: 0 }, end);
+        tl.fromTo("#g" + j, { scale: 0.86 }, { scale: 1, duration: 0.12, ease: "power2.out" }, c[1]);
+      });
+      window.__timelines["overlay"] = tl;
+    })();
+  </script>
+</template>

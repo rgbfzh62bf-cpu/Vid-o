@@ -17,6 +17,8 @@ New skill needed? Use `find-skills`.
 
 ## Formats sauvegardés
 - « Ne jamais faire / Plutôt faire » : lire `formats/ne-jamais-faire/DA.md` et partir de `formats/ne-jamais-faire/template/`. DA identique, seuls texte et temps changent.
+- « Top 10 du pire au meilleur » : lire `formats/top10/DA.md` (DA + structure de script + règle CTA) et partir de `formats/top10/template/`.
+- CTA : exos/classements = enregistre + abonne + mention coach + lien bio ; alimentation/transfo/histoire = vente suivi directe.
 
 ## Token rules
 - Reuse registry blocks over custom code.
