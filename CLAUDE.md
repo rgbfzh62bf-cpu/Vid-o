@@ -15,6 +15,12 @@ Any video task (make, edit, cut, animate, caption, render, convert): load skills
 5. `reverse-any-video` when user gives a video to copy or recreate.
 New skill needed? Use `find-skills`.
 
+## Contrôle qualité (RÈGLE ABSOLUE, chaque vidéo)
+- UNE seule version envoyée, prête à poster. Jamais de versions multiples / brouillons.
+- Avant envoi, tout vérifier et re-vérifier : synchro voix/lèvres (segments au frame près, durées vidéo = audio), chaque sous-titre et chaque carte calés sur le mot dit (écart ≤ 0,1 s, mesuré par transcription du rendu final), aucun mot manquant/répété, orthographe, marges, fin, son -14 LUFS.
+- Comparer image par image avec l'original : tout doit être identique (mise en page, timing, style).
+- Doute ou point non vérifiable → corriger ou le signaler, ne pas envoyer.
+
 ## Formats sauvegardés
 - « Ne jamais faire / Plutôt faire » : lire `formats/ne-jamais-faire/DA.md` et partir de `formats/ne-jamais-faire/template/`. DA identique, seuls texte et temps changent.
 - « Top 10 du pire au meilleur » : lire `formats/top10/DA.md` (DA + structure de script + règle CTA) et partir de `formats/top10/template/`.

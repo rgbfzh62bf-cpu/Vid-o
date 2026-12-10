@@ -23,6 +23,7 @@ for sid,ws,we in S:
     parts.append((st,s1))
     for m,(p,q) in enumerate(parts):
         a0=p-(P0 if m==0 else 0); a1=q+(P1 if m==len(parts)-1 else 0)
-        out.append({'id':f'{sid}_{m}','take':sid,'src':SRC,'src_in':round(a0,3),'src_out':round(a1,3),'start':round(T,3)}); T+=a1-a0; out[-1]['end']=round(T,3)
+        a0=round(a0,3); a1=a0+round((a1-a0)*30)/30  # durée = nb entier d'images (synchro exacte)
+        out.append({'id':f'{sid}_{m}','take':sid,'src':SRC,'src_in':round(a0,3),'src_out':round(a1,4),'frames':round((a1-a0)*30),'start':round(T,4)}); T+=a1-a0; out[-1]['end']=round(T,4)
 json.dump(out,open(B+'plan.json','w'),indent=1)
 print('plans',len(out),'total',round(T,2))
