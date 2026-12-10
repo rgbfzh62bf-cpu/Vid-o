@@ -47,7 +47,7 @@ SPEC={
  'curl':((0,0,9999,760),{}),
  'side_flex':(None,{'tf':('side_flex_tri_fa',{'b':'b','g':'g'}),'t':('side_flex_tri_fa',{'b':'b'})}),
  'hand_three':(None,{}),'diamond':(None,{}),
- 'hang_low':(None,{'h':('hang_low_hands',{'r':'r'}),'bi':('hang_low_bi_fa',{'g':'r'}),'bifa':('hang_low_bi_fa',{'g':'r','r':'g'})}),
+ 'hang_low':(None,{'h':('hang_low_hands',{'r':'r'}),'bi':('hang_low_bi_fa',{'r':'r'}),'bifa':('hang_low_bi_fa',{'r':'r','g':'g'})}),
  'pull_top':(None,{}),'pushup_top':(None,{}),'pushup_down':(None,{}),'dead_hang':(None,{}),
  'towel_full':(None,{'fa':('towel_full_fa',{'r':'r'})}),'towels_bar':(None,{}),
  'pointing':(None,{}),'forearms':((0,300,9999,9999),{'fa':('forearms_fa',{'g':'g'})}),'front_hold':(None,{}),

@@ -8,7 +8,7 @@ def req(u,d=None):
     r=urllib.request.Request(u,json.dumps(d).encode() if d else None,{"Content-Type":"application/json"})
     return json.loads(urllib.request.urlopen(r,timeout=120).read())
 ims=sys.argv[2].split(",")
-j=req(B+"/models/google/nano-banana/edit",{"prompt":sys.argv[1],"image_urls":[uri(x) for x in ims]})
+j=req(B+"/models/"+__import__("os").environ.get("M","google/nano-banana/edit"),{"prompt":sys.argv[1],"image_urls":[uri(x) for x in ims]})
 for _ in range(80):
     time.sleep(5); s=req(j["status_url"])["status"]
     if s in("completed","failed","cancelled"): break

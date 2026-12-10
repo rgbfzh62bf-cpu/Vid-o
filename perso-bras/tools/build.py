@@ -167,7 +167,7 @@ def vid(name,s,d,z=4,tf=''): EL.append(f'<video id="{nid("v")}" class="clip" mut
 vid('pull_anim',*AN['pull'],tf='transform-origin:50% 0;transform:translateY(18px) scale(0.98);')
 t1=tri(T(25.0),T(26.9),200,560,160,-20)
 ct=txt("CONTRÔLEZ",T(26.9),T(28.3),444,522,735,anim="ghost",d=0.35)
-hl2=img('hang_low',T(30.4)-0.04,e11,HX,HY,HW,3)
+hl2=img('hang_low',AN['pull'][0]+AN['pull'][1]-0.04,e11,HX,HY,HW,3)
 hb=img('hang_low_bi',T(30.4),e11,HX,HY,HW,4,"fade",0.3)
 hbf=img('hang_low_bifa',T(31.4),e11,HX,HY,HW,5,"fade",0.3)
 fl=clip('<img src="assets/p/fire.png" style="width:100%">',T(31.9),e11,6,f"left:{X(290)}px;top:{Y(880)}px;width:{L(310)}px;"); anim_(fl,T(31.9),"grow",0.3)
