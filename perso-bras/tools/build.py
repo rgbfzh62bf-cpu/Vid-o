@@ -132,7 +132,7 @@ p30=txt("30%",e3,e4,444,505,840,"t wt",9,"grow",0.25); sfx('pop',e3,0.3)
 # =========================== 5. MASSIFS (loupe biceps) ===========================
 e5=T(11.45)
 # réf : loupe = perso de dos (biceps rouge + cercle rouge pointillé), grossit 9.40->10.3, file vers le haut 11.55 avec MASSIFS
-MR=243; DC=f'<svg id="dcm" style="opacity:0;position:absolute;left:{L(MR+61-85)}px;top:{L(MR+61-85)}px" width="{L(170)}" height="{L(170)}" viewBox="0 0 170 170"><circle cx="85" cy="85" r="80" fill="rgba(214,40,40,0.28)" stroke="#d42b2b" stroke-width="5" stroke-dasharray="14 9"/></svg>'
+MR=243; DC=f'<svg id="dcm" style="opacity:0;position:absolute;left:{L(MR+61-85-43)}px;top:{L(MR+61-85+22)}px" width="{L(170)}" height="{L(170)}" viewBox="0 0 170 170"><circle cx="85" cy="85" r="80" fill="rgba(214,40,40,0.28)" stroke="#d42b2b" stroke-width="5" stroke-dasharray="14 9"/></svg>'
 c2=circ('back_flex',T(9.40),T(11.85),444,868,MR,0.73,0.16,514,6,anim=None,extra=DC)
 tw(f'tl.to("#dcm",{{opacity:1,duration:0.08}},{r3(T(9.62))});')
 tw(f'tl.fromTo("#{c2}i",{{scale:0.05}},{{scale:1,duration:{r3(T(10.3)-T(9.40))},ease:"power2.out"}},{r3(T(9.40))});')
