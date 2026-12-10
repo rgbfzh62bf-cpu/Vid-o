@@ -35,11 +35,11 @@ P='vid/pull_up_w.mp4'; L=0.79; TOP=3.5; END=3.9
 a0,a1=T(24.0),T(24.2); a2=a1+0.9; a3=T(26.85); a4=a3+0.9; a5=T(28.5); a6=T(29.8); q=(a6-a5)/4
 build(P,L,[('h',0,a1-a0),('f',0,TOP,a2-a1),('f',TOP,END,a3-a2),('r',0,END,a4-a3),('h',0,a5-a4),('f',0,TOP,q),('r',0,TOP,q),('f',0,TOP,q),('r',0,TOP,q),('h',0,0.3)],'hf/assets/pull_anim.mp4')
 R['pull']=[round(a0,3),round(a6-a0,3)]
-# pompes : descend sur « descendez », tient en bas (« contrôlant… frôler vos mains »), remonte sur « remontez »
-P='vid/push.mp4'; L=0.955
+# pompes DIAMANT (mains en triangle tout le mouvement) : descend sur « descendez », tient en bas, remonte sur « remontez »
+P='vid/push_d_down.mp4'; L=0.83; D=3.95
 b0,b1=T(38.45),T(38.55); b2=b1+0.8; b3=T(41.3); b4=b3+0.6; b5=T(42.0)
-build(P,L,[('h',0.25,b1-b0),('f',0.25,1.33,b2-b1),('h',1.33,b3-b2),('f',1.33,2.33,b4-b3),('h',2.33,b5-b4+0.3)],'hf/assets/push_anim.mp4')
+build(P,L,[('h',0,b1-b0),('f',0,D,b2-b1),('h',D,b3-b2),('r',0,D,b4-b3),('h',0,b5-b4+0.3)],'hf/assets/push_anim.mp4')
 R['push']=[round(b0,3),round(b5-b0,3)]
-v0,v1=T(42.0),T(45.45)
-seg(P,2.33,2.33+(v1-v0),v1-v0,0,L,'hf/assets/push_loop.mp4'); R['loop']=[round(v0,3),round(v1-v0,3)]
+v0,v1=T(42.0),T(45.45); c=0.85
+build(P,L,[('f',0,D,c),('r',0,D,c),('f',0,D,c),('r',0,D,c),('h',0,max(0.1,v1-v0-4*c)+0.3)],'hf/assets/push_loop.mp4'); R['loop']=[round(v0,3),round(v1-v0,3)]
 json.dump(R,open('ana/anim.json','w')); print(R)

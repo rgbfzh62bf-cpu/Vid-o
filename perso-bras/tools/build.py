@@ -183,12 +183,12 @@ for k in (h2,h2b): out(k,e12,0.05)
 # =========================== 13-15. POMPES ===========================
 e15=T(42.0)
 PUW=600; PUX=150; PUY=720; HEADX=745; HEADY=1110
-pu=img('pushup_top',e12,T(38.45),PUX,PUY,PUW,3,"right",0.3); sfx('whoosh-short',e12)
+pu=clip('<img src="assets/push_top_d.png" style="width:1080px;height:1920px;display:block">',e12,T(38.45),3,"left:0;top:0;width:1080px;height:1920px;mix-blend-mode:multiply;"); anim_(pu,e12,"right",0.3); sfx('whoosh-short',e12)
 
 dm=circ('diamond',T(35.45),T(37.6),446,569,328,0.50,0.62,820,6,bg="#fff",bw=9,anim="grow",d=0.3)
 out(dm,T(37.6),0.3)
 dl=svg('<line x1="0" y1="60" x2="330" y2="0" stroke="#0b0b0b" stroke-width="8" stroke-dasharray="24 14"/>',T(37.9),T(38.6),380,750,330,60,7,"type",0.3)
-vid('push_anim',*AN['push'],z=3)
+vid('push_anim',*AN['push'],z=3,tf='transform-origin:50% 0;transform:translateY(12px) scale(0.985);')
 cl=txt("CONTRÔLANT",T(39.45),T(41.45),444,660,720,anim="ghost",d=0.35)
 t2=tri(T(40.3),T(41.45),HEADX,HEADY,70,180)
 # =========================== 16. #1 VARIANTE (profil, triceps) ===========================
@@ -249,7 +249,7 @@ tw(f'tl.to("#{bm}i path",{{fill:"#0b0b0b",duration:0.15}},{r3(t_enr+0.55)});'); 
 en=txt("ENREGISTREZ",t_enr+0.15,t_tro,444,960,600,anim="type",d=0.4)
 for k in (bm,en): out(k,t_tro,0.08)
 # séance : 3 vignettes numérotées + SÉANCE
-G=[('dead_hang',20,30,200,'1',90,450),('towel_full',345,150,190,'2',438,120),('pushup_top',590,90,298,'3',750,420)]
+G=[('dead_hang',20,30,200,'1',90,450),('towel_full',345,150,190,'2',438,120),('pushup_top_d',590,90,298,'3',750,420)]
 SE=[]
 for k,(n,x0,y0,w,num,nx,ny) in enumerate(G):
     t0=t_tro+0.12*k
