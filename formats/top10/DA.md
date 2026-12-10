@@ -31,5 +31,6 @@ Déclencheur : user demande un top 10 / classement → copier `template/` dans `
 - Pas de « commente X et je t'envoie ».
 
 ## Montage
+- Pipeline vérifiée (top10-triceps/tools) : cut4.py (durées en images entières) → render_cam.py (-frames:v exact) → align.py (mots par prise) → timing.py (sous-titres calés sur attaques) → hyperframes render → finish.sh (×1,1, -14 LUFS) → verify.py + planche d'images. Rien n'est envoyé avant que tout soit OK.
 - Accélérer le rendu final ×1,1 (setpts=PTS/1.1 + atempo=1.1), validé user.
 Mêmes règles que `formats/ne-jamais-faire/DA.md` § Montage (blancs coupés, pas de répétition, jamais d'image figée). overlay.html : tableau E [rang, t pop, t rangement] et C [texte, début] calés sur la transcription.

@@ -1930,15 +1930,15 @@
   },
   "renders": {
     "latest": {
-      "id": "0be56b95-2566-4479-a327-dd95a2e5fa46",
-      "completedAt": 1796916736835,
+      "id": "60efa355-b4ed-44b0-88ed-b6101e113a59",
+      "completedAt": 1796917877278,
       "output": "/home/user/Vid-o/top10-triceps/renders/master.mp4",
       "status": "completed",
-      "revision": "9e8d4765-5e48-47ae-afbb-1890e82b3975"
+      "revision": "d89c88df-39b7-4df4-92c3-ea0ab89273ab"
     },
     "retainedRevisions": [
-      "9e8d4765-5e48-47ae-afbb-1890e82b3975",
-      "dc17e846-14a6-4994-96c5-71924a41977f"
+      "d89c88df-39b7-4df4-92c3-ea0ab89273ab",
+      "9e8d4765-5e48-47ae-afbb-1890e82b3975"
     ]
   },
   "pendingArtifactCleanup": []
