@@ -132,7 +132,7 @@ cl=pimg('classic',s,e+0.5,-130,195,1150,3)
 ghost(cl,s,0.5)
 t=clip('<div class="it">CLASSIQUE</div>',a('title'),e,6,f"left:0;width:1080px;top:{Y(130)}px;text-align:center;"); typed(t,a('title'),0.45)
 L1=lab(40,'DORSAUX',a('p1a'),e,680,1255,(640,896))
-L2=lab(25,'BICEPS',a('p1b'),e,245,1000,(233,625))
+L2=lab(25,'BICEPS',a('p1b'),e,245,1000,(183,587))
 L3=lab(15,'AVANT BRAS',a('p1c'),e,680,790,(781,366))
 for k in (t,L1,L2,L3): fadeout(k,e-0.05,0.15)
 # ================= 3. TIER LIST C B A S =================
@@ -189,7 +189,7 @@ def intro(num,l1,l2,key,close,close_pos,full_key,period=0.8,first='up',start=0,d
 intro(1,'TRACTIONS','SUPINATION','n1',['a_sup0','a_sup1','a_sup2'],(-226,383,1337),'n1_full',period=0.65,start=2,first='down',delay=0.25)
 s=a('n1_full'); e=a('reps')
 f=seq(['sup_full','a_supfull_up'],s,a('v1_end'),-10,360,910,3); ghost(f,s,0.35)
-labs_of(e,[(35,'DORSAUX','p2a',626,1170,(517,1008)),(40,'BICEPS','p2b',190,950,(322,722)),(15,'TRAPÈZES','p2c',545,240,(470,818))])
+labs_of(e,[(35,'DORSAUX','p2a',626,1170,(517,1008)),(40,'BICEPS','p2b',190,950,(316,816)),(15,'TRAPÈZES','p2c',545,240,(462,912))])
 # reps + téléphone
 tw(f'tl.to("#{f}i",{{y:{L(-284)},scale:0.9,duration:0.3}},{e});')
 show(f,1,e+0.15)

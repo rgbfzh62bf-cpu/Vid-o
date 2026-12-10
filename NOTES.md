@@ -33,3 +33,4 @@
 - FIX6 (10/12) tractions-variantes : tier C-B-A-S (classique rétrécit dans C, S dos, S→pile 4 variantes), hook (panneau fantôme, rouge qui pousse, étincelle, croix à l'X), loupes fibrées, récap perso/carte plus grands, intro scap centrée + fantômes.
 - FIX7 (10/12) tractions-variantes V4 : loupes = muscles anatomiques fibrés (tools/fusi.py, trap/lat bordeaux), barre larges -17°, cartes récap copiées (disposition, couleurs, pointillés), S de dos incliné, panneau tier animé + étincelle. Règle copie identique ajoutée CLAUDE.md + DA.md.
 - FIX8 (10/12) commando redessiné à l'échelle réf (RunComfy : dessins17/cs,cu + composites cd/cm, corps prolongé), cycle bas-milieu-haut calé (step .25), étiquettes recalées. Outils : tools/compcf.py.
+- FIX9 (10/12) supination : bande claire sous la barre (cou) retirée de a_sup2 ; cibles biceps/trapèzes supination + biceps classique recalées ; audit étiquettes toutes sections OK.
