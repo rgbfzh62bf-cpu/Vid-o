@@ -19,6 +19,11 @@ New skill needed? Use `find-skills`.
 - Un exercice montré doit être exécuté EXACTEMENT comme il est présenté (ex. pompes diamant = mains en triangle pendant tout le mouvement ; supination = paumes vers soi). Vérifier prise, position des mains, technique sur CHAQUE animation/dessin vs l'original avant d'envoyer.
 - Doute → vérifier sur la vidéo originale. Tout doit être identique.
 
+## Règles crédits & vérif (user)
+- Plus de crédit (RunComfy, HF…) → le DIRE tout de suite au user, ne pas bricoler de contournement. Il paie si possible, sinon on cherche une solution ensemble.
+- Ne pas gaspiller de crédit : avant chaque génération, vérifier qu'on a le bon personnage, la bonne position, la bonne prise, le bon cadrage (comparer à l'original). Pas d'essais à l'aveugle.
+- Revérifier TOUTE la vidéo (comparaison réf/moi sur toute la durée) avant chaque envoi.
+
 ## Formats sauvegardés
 - « Ne jamais faire / Plutôt faire » : lire `formats/ne-jamais-faire/DA.md` et partir de `formats/ne-jamais-faire/template/`. DA identique, seuls texte et temps changent.
 
