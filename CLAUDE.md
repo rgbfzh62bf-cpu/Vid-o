@@ -23,6 +23,14 @@ New skill needed? Use `find-skills`.
 - Illustrations : chaque image doit montrer EXACTEMENT l'exercice nommé (matériel, position, prise). Vérifier chaque image en grand vs le nom avant montage.
 - Doute ou point non vérifiable → corriger ou le signaler, ne pas envoyer.
 
+## Légende (RÈGLE ABSOLUE, chaque vidéo)
+- Chaque vidéo livrée = légende livrée avec, sans attendre qu'on la demande. Sauver dans `<projet>/caption.txt`.
+- Structure fixe, 4 blocs :
+  1. 1re phrase avec le mot-clé principal (SEO, ex. « exercices triceps »).
+  2. 1 phrase qui résume la vidéo.
+  3. 1 phrase d'appel : abonne-toi / enregistre / lien en bio (selon règle CTA).
+  4. Hashtags (4-6).
+
 ## Formats sauvegardés
 - « Ne jamais faire / Plutôt faire » : lire `formats/ne-jamais-faire/DA.md` et partir de `formats/ne-jamais-faire/template/`. DA identique, seuls texte et temps changent.
 - « Top 10 du pire au meilleur » : lire `formats/top10/DA.md` (DA + structure de script + règle CTA) et partir de `formats/top10/template/`.
