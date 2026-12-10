@@ -22,24 +22,36 @@ for st,en,w,k in FW:
     w=FIX.get(w,w)
     if not w: continue
     if T and w[0] in "'-": T[-1][0]+=w
-    else: T.append([w,st])
+    else: T.append([w,st,k])
 # corrections pour coller exactement à ce qui est dit (vérifié vs transcription complète)
 L=lambda i: re.sub(r'\W','',T[i][0].lower()) if 0<=i<len(T) else ''
 i=0
 while i<len(T):
-    if L(i)=='il' and L(i+1)=='y' and L(i+2)=='a': T[i:i+3]=[["y'a"+T[i+2][0][1:],T[i][1]]]
+    if L(i)=='il' and L(i+1)=='y' and L(i+2)=='a': T[i:i+3]=[["y'a"+T[i+2][0][1:],T[i][1],T[i][2]]]
     elif L(i)=='ça' and L(i+1)=='ne' and L(i+2)=='va': T[i+1][0],T[i+2][0]='va','ne'
     elif L(i)=='beaucoup' and L(i+1)=='ne': del T[i+1]
     elif i>0 and L(i)==L(i-1): del T[i]; continue
     elif L(i)=='ton' and L(i-1)=='seul': T[i-1][0]='seul,'; T[i][0]='donc ton'
     i+=1
 C=[];g=[];gs=None
-for w,t in T:
-    if not g: gs=round(t-0.03,2)
+GK=[]
+for w,t,k in T:
+    if not g: gs=round(t-0.03,2); gk=k
     g.append(w)
     if len(g)>=3 or w[-1] in ',.?!:':
-        C.append([' '.join(g),gs]); g=[]
-if g: C.append([' '.join(g),gs])
+        C.append([' '.join(g),gs]); GK.append(gk); g=[]
+if g: C.append([' '.join(g),gs]); GK.append(gk)
+# calage fin : début de chaque prise = attaque de la coupe ; autres groupes = attaque après micro-silence la plus proche (-0.25/+0.4 s)
+import wave, numpy as np
+w=wave.open(B+'raw/fc16.wav'); a=np.frombuffer(w.readframes(w.getnframes()),np.int16).astype(np.float32)/32768
+e=np.sqrt(np.convolve(a**2,np.ones(160)/160,'same')[::160]); db=20*np.log10(e+1e-9); th=np.percentile(db,10)+14
+TS=sorted({min(p['start'] for p in P if p['take']==k)+0.04 for k in TE})
+for j,c in enumerate(C):
+    t=c[1]
+    if j==0 or GK[j]!=GK[j-1]:  # premier groupe de la prise
+        c[1]=round(min(p['start'] for p in P if p['take']==GK[j])+0.04-0.03,2); continue
+    i=int(t*100); on=[k/100 for k in range(i-25,i+40) if db[k]>=th and db[k-1]<th and db[k-8:k].max()<th and k/100<TE[GK[j]][1]-0.1]
+    if on: c[1]=round(min(on,key=lambda x:abs(x-t))-0.03,2)
 last=P[-1]['end']; END=round(last+0.05,2)
 Q=[round(take_start('n1a'),2),round(take_start('n1f'),2)]
 f=B+'compositions/overlay.html'; s=open(f).read()
