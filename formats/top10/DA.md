@@ -31,4 +31,5 @@ Déclencheur : user demande un top 10 / classement → copier `template/` dans `
 - Pas de « commente X et je t'envoie ».
 
 ## Montage
+- Accélérer le rendu final ×1,1 (setpts=PTS/1.1 + atempo=1.1), validé user.
 Mêmes règles que `formats/ne-jamais-faire/DA.md` § Montage (blancs coupés, pas de répétition, jamais d'image figée). overlay.html : tableau E [rang, t pop, t rangement] et C [texte, début] calés sur la transcription.
