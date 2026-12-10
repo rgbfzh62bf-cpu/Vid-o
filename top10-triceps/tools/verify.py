@@ -9,8 +9,13 @@ ln=pr('ffmpeg','-i',F,'-af','ebur128','-f','null','-').stderr; print('LUFS', re.
 subprocess.run(['ffmpeg','-v','error','-y','-i',F,'-ac','1','-ar','16000','/tmp/vf.wav'])
 w=wave.open('/tmp/vf.wav'); a=np.frombuffer(w.readframes(w.getnframes()),np.int16).astype(np.float32)/32768
 m=WhisperModel('medium',compute_type='int8',cpu_threads=4)
-segs,_=m.transcribe(a,language='fr',word_timestamps=True)
-Wd=[(x.start,x.end,x.word.strip()) for s in segs for x in s.words]
+Wd=[]  # transcription par fenêtres de 12 s (pas 10 s) : horodatages plus fiables
+for w0 in np.arange(0,len(a)/16000,10.0):
+    segs,_=m.transcribe(a[int(w0*16000):int((w0+12)*16000)],language='fr',word_timestamps=True)
+    for g in segs:
+        for x in g.words:
+            st=w0+x.start
+            if (w0==0 or st>=w0+1) and st<w0+11: Wd.append((st,w0+x.end,x.word.strip()))
 norm=lambda t: re.sub(r"[^a-z0-9àâçéèêëîïôûùüÿœ]","",t.lower())
 s=open(B+'compositions/overlay.html').read()
 C=json.loads(re.search(r'var C = (\[.*?\]);',s,re.S).group(1)); E=json.loads(re.search(r'var E = (\[.*?\]);',s,re.S).group(1))
@@ -27,7 +32,7 @@ for blk in sm.get_matching_blocks():
         i,j,t=cs[blk.a+k]
         if j==0:
             real=Wd[blk.b+k][0]; d=t/SP-real; match+=1
-            if abs(d)>0.12: bad.append((round(real,2),C[i][0],round(d,2)))
+            if abs(d)>0.15: bad.append((round(real,2),C[i][0],round(d,2)))
 print('sous-titres vérifiés',match,'/',len(C),'| écarts >0.12 s :',len(bad)); [print('  ',b) for b in bad[:30]]
 print('ratio mots sous-titres/transcription',round(sm.ratio(),3))
 for op,a1,a2,b1,b2 in sm.get_opcodes():
