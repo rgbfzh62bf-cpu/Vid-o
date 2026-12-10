@@ -19,6 +19,8 @@ New skill needed? Use `find-skills`.
 - UNE seule version envoyée, prête à poster. Jamais de versions multiples / brouillons.
 - Avant envoi, tout vérifier et re-vérifier : synchro voix/lèvres (segments au frame près, durées vidéo = audio), chaque sous-titre et chaque carte calés sur le mot dit (écart ≤ 0,1 s, mesuré par transcription du rendu final), aucun mot manquant/répété, orthographe, marges, fin, son -14 LUFS.
 - Comparer image par image avec l'original : tout doit être identique (mise en page, timing, style).
+- Regard : JAMAIS une image où l'user ne regarde pas la caméra (même 1 frame, même aux raccords). Détection regard (mediapipe) sur tout le rendu + coupe/autre prise. Jamais d'image figée pour cacher.
+- Illustrations : chaque image doit montrer EXACTEMENT l'exercice nommé (matériel, position, prise). Vérifier chaque image en grand vs le nom avant montage.
 - Doute ou point non vérifiable → corriger ou le signaler, ne pas envoyer.
 
 ## Formats sauvegardés
