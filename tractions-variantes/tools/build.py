@@ -107,7 +107,7 @@ tw(f'tl.fromTo("#{bh}i",{{opacity:0}},{{opacity:1,duration:0.25}},{s});')
 reps(bh,s+0.41,a('cross'),0.75)
 tw(f'tl.to("#{bh}i",{{y:{L(70)},duration:0.35,ease:"power2.inOut"}},{a("zoom")});')
 # panneau haut : gros plan du dos (dorsaux)
-pan=clip(f'<div class="panel"><img src="assets/p/back_hang.png" style="position:absolute;left:{L(-356)}px;top:{L(-1514)}px;width:{L(1600)}px"><div class="glow" style="left:{L(90)}px;top:{L(160)}px;width:{L(230)}px;height:{L(500)}px;transform:rotate(-22deg)"></div><div class="glow" style="left:{L(570)}px;top:{L(160)}px;width:{L(230)}px;height:{L(500)}px;transform:rotate(22deg)"></div></div>',a('zoom'),a('classic')-0.3,4,"left:0;top:0;")
+pan=clip(f'<div class="panel"><img src="assets/p/backpan.png" style="position:absolute;left:0;top:0;width:{L(990)}px"><img class="glow" src="assets/p/backpan_red.png" style="position:absolute;left:0;top:0;width:{L(990)}px;opacity:0"></div>',a('zoom'),a('classic')-0.3,4,"left:0;top:0;")
 tw(f'tl.fromTo("#{pan}i",{{y:-900}},{{y:0,duration:0.35,ease:"power3.out"}},{a("zoom")});'); sfx('whoosh-short',a('zoom'),0.4)
 tw(f'tl.fromTo("#{pan}i .glow",{{opacity:0}},{{opacity:1,duration:0.35}},{a("glow")});'); sfx('sparkle',a('glow'),0.3)
 cr=pimg('cross',a('cross'),a('classic')-0.3,-230,720,1100,5,fade=False)
@@ -139,7 +139,7 @@ for k,(letter,col,img,ts,te) in enumerate(TIER):
     if letter!='S': tw(f'tl.to("#{i}i",{{y:{L(1200)},duration:0.32,ease:"power3.in"}},{round(te,3)});')
     else: fadeout(i,te-0.3,0.25)
     sfx('whoosh-short',ts,0.3)
-pan2=clip(f'<div class="panel" style="height:{L(620)}px"><img src="assets/p/back_hang.png" style="position:absolute;left:{L(-356)}px;top:{L(-1514)}px;width:{L(1600)}px"><div class="glow" style="left:{L(90)}px;top:{L(160)}px;width:{L(230)}px;height:{L(500)}px;transform:rotate(-22deg)"></div><div class="glow" style="left:{L(570)}px;top:{L(160)}px;width:{L(230)}px;height:{L(500)}px;transform:rotate(22deg)"></div></div>',a('tierback'),a('var'),4,"left:0;top:0;")
+pan2=clip(f'<div class="panel" style="height:{L(620)}px"><img src="assets/p/backpan.png" style="position:absolute;left:0;top:0;width:{L(990)}px"><img class="glow" src="assets/p/backpan_red.png" style="position:absolute;left:0;top:0;width:{L(990)}px;opacity:0"></div>',a('tierback'),a('var'),4,"left:0;top:0;")
 tw(f'tl.fromTo("#{pan2}i",{{y:-900}},{{y:0,duration:0.35,ease:"power3.out"}},{a("tierback")});')
 tw(f'tl.fromTo("#{pan2}i .glow",{{opacity:0}},{{opacity:1,duration:0.35}},{a("tierback")+0.45});')
 fadeout(pan2,a('var')-0.35,0.3)
@@ -158,10 +158,10 @@ for k,img in enumerate(['wide_close','scap_side','comm_full','classic'][::-1]):
 # ================= 5. VARIANTES =================
 def labs_of(e,spec):
     return [lab(p,m,a(k),e,cx,cy,path) for p,m,k,cx,cy,path in spec]
-def intro(num,l1,l2,key,close,close_pos,full_key,period=0.8,first='up',start=0):
+def intro(num,l1,l2,key,close,close_pos,full_key,period=0.8,first='up',start=0,delay=0.6):
     s=a(key); e=a(full_key)
     circ_num(num,s,e); title2(l1,l2,s+0.2,s+0.55,e)
-    c=seq(close,s,e+0.1,*close_pos,3,start=start); reps(c,s+0.6,e,period,first)
+    c=seq(close,s,e+0.1,*close_pos,3,start=start); reps(c,s+delay,e,period,first)
     tw(f'tl.fromTo("#{c}i",{{x:{L(-300)},scale:1.15}},{{x:0,scale:1,duration:{e-s},ease:"none"}},{s});')
     ghost(c,s,0.3); fadeout(c,e-0.12,0.2)
 
@@ -211,13 +211,13 @@ s=a('v2_end'); e=a('n3')
 f2=seq(['a_scap0','a_scap1'],s,e,-28,73,946,3); reps(f2,s,e,0.53)
 zoomcirc('back_hang',a('v2_zoom'),e,-130,-640,600,[(95,95,150,110,0)],d=340,cy=272)
 # ---- 3. COMMANDO ----
-intro(3,'TRACTIONS','COMMANDO','n3',['a_comm1','a_comm0'],(-40,610,1000),'n3_full',period=0.5,start=1,first='down')
+intro(3,'TRACTIONS','COMMANDO','n3',['a_cf0','a_cf1','a_cf2'],(-210,565,1230),'n3_full',period=0.65,start=2,first='down',delay=0.9)
 s=a('n3_full'); e=a('v3_end')
-f=pimg('comm_full',s,e+0.3,-60,300,950,3); ghost(f,s,0.35)
-labs_of(e,[(40,'DORSAUX','p4a',200,1380,(327,1100)),(35,'BRACHIAUX','p4b',621,1290,(623,1017)),(15,'TRAPÈZES','p4c',583,180,(520,846))])
+f=pimg('a_cf2',s,e+0.3,-160,323,1075,3); ghost(f,s,0.35)
+labs_of(e,[(40,'DORSAUX','p4a',240,444,(400,885)),(35,'BRACHIAUX','p4b',624,1288,(607,904)),(15,'TRAPÈZES','p4c',584,188,(589,694))])
 s=a('v3_end'); e=a('n4')
-c=seq(['a_comm1','a_comm0'],s,e,-200,330,1250,3,start=1); ghost(c,s,0.3); reps(c,s+0.32,e,0.8,'down')
-zoomcirc('zoom_brach',a('v3_zoom'),e,-434,-533,970,[(150,185,140,70,60)],d=440,cy=312)
+c=seq(['a_cf0','a_cf1','a_cf2'],s,e,-113,366,1070,3,start=2); ghost(c,s,0.3); reps(c,s+0.32,e,0.8,'down')
+zoomcirc('zoom_brach',a('v3_zoom'),e,-434,-533,970,[(80,172,160,62,40)],d=440,cy=312)
 # ---- 4. LARGES ----
 intro(4,'TRACTIONS','LARGES','n4',['a_wide0','a_wide1','a_wide2'],(-380,300,1650),'n4_full',period=0.7,start=2,first='down')
 s=a('n4_full'); e=a('v4_end')
@@ -264,7 +264,7 @@ html,body{{width:1080px;height:1920px;overflow:hidden;background:#fff}}
 .big4{{font:900 {L(190)}px/1 Mont;color:#0b0b0b}}
 .cnum{{width:{L(266)}px;height:{L(266)}px;border-radius:50%;border:{L(9)}px solid #111;background:#fff;display:flex;align-items:center;justify-content:center;font:800 {L(170)}px/1 Mont;color:#111}}
 .panel{{position:relative;width:1080px;height:{L(780)}px;overflow:hidden;background:#fff;-webkit-mask-image:linear-gradient(#000 80%,transparent 100%)}}
-.glow{{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(235,25,30,.9),rgba(235,25,30,.55) 55%,rgba(235,25,30,0));mix-blend-mode:multiply}}
+.glow{{position:absolute;}} div.glow{{border-radius:50%;background:radial-gradient(closest-side,rgba(235,25,30,.9),rgba(235,25,30,.55) 55%,rgba(235,25,30,0));mix-blend-mode:multiply}}
 .tier{{position:relative;width:{L(620)}px;height:{L(980)}px}}
 .tc{{position:relative;width:{L(620)}px;height:{L(620)}px;border-radius:50%;border:{L(8)}px solid #111;background:#fff;overflow:hidden}}
 .tb{{position:absolute;left:50%;top:{L(480)}px;width:{L(360)}px;height:{L(360)}px;margin-left:-{L(180)}px;border-radius:50%;border:{L(6)}px solid #111;display:flex;align-items:center;justify-content:center;font:900 {L(210)}px/1 Mont;color:#111}}

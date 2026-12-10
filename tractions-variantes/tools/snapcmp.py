@@ -2,7 +2,7 @@
 import subprocess,sys,os,glob
 from PIL import Image,ImageDraw
 T=[float(x) for x in sys.argv[1].split(',')]; out=sys.argv[2]
-REF='/home/user/Vid-o/ref8/ref.mp4'; tmp='/tmp/claude-0/s/321112687137/scratchpad/snap'
+REF='/home/user/Vid-o/raw/ref8/ref.mp4'; tmp='/tmp/claude-0/s/592339190293/scratchpad/snap'
 subprocess.run(['rm','-rf',tmp]); os.makedirs(tmp)
 subprocess.run(['npx','--yes','hyperframes@0.10.15','snapshot','hf','--at',','.join(map(str,T)),'--no-end','--keep','-o',tmp],capture_output=True)
 W,H=222,440; cols=6; S=Image.new('RGB',(cols*(2*W+8),((len(T)+cols-1)//cols)*H),'white'); d=ImageDraw.Draw(S)
