@@ -8,29 +8,36 @@
     .num { left: 120px; width: 196px; height: 78px; border-radius: 12px; display: flex; align-items: center; justify-content: center;
       font-weight: 900; font-style: italic; font-size: 50px; color: #111; box-shadow: 0 3px 10px rgba(0,0,0,.35); }
     .slot { left: 326px; width: 196px; height: 78px; border-radius: 12px; background: rgba(38,38,38,.62); box-shadow: inset 0 0 0 2px rgba(255,255,255,.06); }
-    .thumb { width: 130px; height: 70px; object-fit: contain; background: #fff; border-radius: 4px; }
     .card { left: 470px; top: 1105px; width: 490px; height: 276px; background: #fff; border-radius: 6px; object-fit: contain;
       box-shadow: 0 10px 30px rgba(0,0,0,.45); opacity: 0; transform-origin: 50% 50%; }
     #cap { left: 120px; top: 1440px; width: 840px; text-align: center; font-weight: 900; font-style: italic; font-size: 66px;
       line-height: 1.05; text-transform: uppercase; -webkit-text-stroke: 2px #000; paint-order: stroke fill; }
     .cg { position: absolute; left: 0; top: 0; width: 840px; opacity: 0; }
+    #shade { left: 0; top: 0; width: 1080px; height: 1400px; background: linear-gradient(to bottom, rgba(0,0,0,.42), rgba(0,0,0,.18) 45%, rgba(0,0,0,0)); }
+    #qcard { left: 470px; top: 1105px; width: 490px; height: 276px; background: #fff; border-radius: 6px; display: flex; align-items: center; justify-content: center;
+      font-weight: 900; font-size: 190px; color: #E8240F; box-shadow: 0 10px 30px rgba(0,0,0,.45); opacity: 0; }
+    #dark { left: 0; top: 0; width: 1080px; height: 1920px; background: #000; opacity: 0; }
+    #end1 { left: 120px; top: 860px; width: 840px; text-align: center; font-weight: 800; font-size: 54px; opacity: 0; }
+    #end2 { left: 120px; top: 940px; width: 840px; text-align: center; font-weight: 500; font-size: 32px; color: #d6d6d6; opacity: 0; }
   </style>
   <div id="overlay" data-composition-id="overlay" data-width="1080" data-height="1920">
+    <div id="shade" class="abs"></div>
     <div id="title" class="abs sh" data-var-text="Top 10 exercices triceps 📈">Top 10 exercices triceps 📈</div>
     <div id="ladder"></div>
     <div id="cards"></div>
+    <div id="qcard" class="abs">?</div>
     <div id="cap" class="abs sh"></div>
+    <div id="dark" class="abs"></div>
+    <div id="end1" class="abs sh">@alexisblq_coaching</div>
+    <div id="end2" class="abs sh">Coach · programme personnalisé, lien en bio</div>
   </div>
   <script>
     (function () {
       // E : [rang, t pop (début du nom de l'exo), t rangement (fin de l'explication)] — à caler sur le rush
-      var E = [
-        [10, 2.0, 5.0], [9, 6.0, 9.0], [8, 10.0, 13.0], [7, 14.0, 17.0], [6, 18.0, 21.0],
-        [5, 22.0, 25.0], [4, 26.0, 29.0], [3, 30.0, 33.0], [2, 34.0, 37.0], [1, 38.0, 41.0]
-      ];
+      var E = [[10, 5.69, 10.86], [9, 12.31, 18.65], [8, 19.87, 26.19], [7, 37.37, 42.82], [6, 44.38, 51.67], [5, 60.22, 67.72], [4, 69.52, 79.36], [3, 84.98, 94.07], [2, 95.53, 104.19], [1, 119.75, 121.82]];
       // C : [texte, début] — sous-titres 2-3 mots, chaque groupe tient jusqu'au suivant
-      var C = [["NUMÉRO 10 :", 1.4], ["LES DIPS", 2.0], ["SUR BANC.", 2.5]];
-      var CAP_END = 43.0;
+      var C = [["voici mon classement", 0.07], ["des 10 meilleurs", 1.03], ["exercices triceps du", 1.93], ["pire au meilleur.", 3.7], ["Numéro 10,", 4.87], ["les dips sur", 5.69], ["banc,", 6.29], ["sympa quand tu", 6.72], ["débutes,", 7.24], ["mais ça tire", 7.75], ["vite sur les", 8.19], ["épaules et c'est", 8.71], ["presque impossible d'ajouter", 9.42], ["du poids.", 10.66], ["numéro 9,", 11.33], ["le kickback à", 12.31], ["l'haltère,", 12.95], ["ça dépanne si", 13.57], ["t'as que ça,", 14.22], ["mais en bas", 15.09], ["du mouvement,", 15.39], ["y'a zéro tension", 16.31], ["et tu restes", 17.21], ["bloqué sur des", 17.83], ["petits poids.", 18.45], ["numéro 8,", 19.13], ["les pompes diamant,", 19.87], ["là c'est simple,", 20.83], ["tes triceps bossent", 21.52], ["à peine,", 22.81], ["c'est surtout tes", 23.41], ["pecs et tes", 24.33], ["épaules qui font", 25.03], ["le travail.", 25.97], ["Si l'un de", 26.75], ["ces trois exercices", 27.42], ["est ton exo", 28.44], ["principal pour les", 29.26], ["triceps,", 30.0], ["c'est peut-être pour", 30.68], ["ça que tes", 31.28], ["bras ne grossissent", 32.04], ["pas,", 33.16], ["mais à partir", 33.52], ["de maintenant,", 33.96], ["ça va ne", 34.68], ["faire que monter.", 35.08], ["Numéro 7,", 36.29], ["le développé couché", 37.37], ["prise serrée,", 38.37], ["parfait pour la", 39.42], ["force,", 39.9], ["mais tes pecs", 40.38], ["récupèrent une grosse", 41.02], ["partie de la", 42.22], ["charge.", 42.82], ["Numéro 6,", 43.3], ["l'extension à la", 44.38], ["poulie avec la", 45.1], ["corde,", 45.7], ["beaucoup vont pas", 46.19], ["aimer celle-là,", 46.77], ["tout le monde", 47.65], ["l'a fait,", 47.95], ["mais la plupart", 48.56], ["prennent trop léger", 49.15], ["et coupent le", 50.17], ["mouvement beaucoup trop", 50.8], ["tôt.", 51.76], ["Petite pause,", 52.06], ["si cette vidéo", 52.86], ["t'aide,", 53.42], ["abonne-toi et enregistre-la.", 54.08], ["Chaque semaine,", 55.86], ["je classe un", 56.65], ["nouveau muscle alors", 57.51], ["ne rate pas", 58.39], ["la suite.", 58.83], ["Numéro 5,", 59.49], ["l'extension à la", 60.22], ["poulie avec la", 60.9], ["barre droite,", 61.7], ["tu peux charger", 62.39], ["beaucoup plus lourd", 63.09], ["qu'avec la corde", 64.01], ["et c'est plus", 64.85], ["facile d'ajouter du", 65.35], ["poids chaque semaine", 66.25], ["pour progresser.", 67.19], ["Numéro 4,", 68.18], ["l'extension à la", 69.52], ["poulie à un", 70.3], ["bras.", 71.18], ["Chaque bras travaille", 71.71], ["seul,", 72.71], ["donc ton bras", 73.35], ["le plus faible", 73.75], ["ne peut plus", 74.49], ["se cacher.", 75.19], ["Et en plus", 75.97], ["de ça,", 76.33], ["tu corriges tes", 76.97], ["déséquilibres au fur", 77.83], ["et à mesure.", 79.08], ["Le top 3,", 79.81], ["c'est là que", 80.86], ["tes triceps prennent", 81.46], ["vraiment du volume.", 82.44], ["Numéro 3,", 83.72], ["la barre au", 84.98], ["front.", 85.62], ["Gros étirement sur", 86.07], ["la longue portion", 87.11], ["et c'est facile", 87.89], ["à charger.", 88.54], ["Petite astuce,", 89.23], ["amène la barre", 90.17], ["légèrement derrière ta", 90.85], ["tête,", 92.03], ["tes coudes te", 92.69], ["remercieront.", 93.77], ["Numéro 2,", 94.57], ["l'extension à la", 95.53], ["poulie avec la", 96.31], ["barre en V.", 97.33], ["C'est la prise", 98.02], ["où tu es", 98.84], ["le plus fort.", 99.34], ["Tu peux charger", 100.16], ["lourd,", 100.78], ["bien verrouiller en", 101.53], ["haut et ajouter", 102.21], ["du poids chaque", 103.23], ["semaine.", 104.01], ["Ici,", 104.83], ["ton bras est", 105.32], ["au-dessus de ta", 105.96], ["tête.", 106.66], ["La plus grosse", 107.33], ["portion de ton", 108.07], ["triceps est étirée", 108.67], ["sous la charge.", 110.25], ["Et surtout,", 110.96], ["tu as de", 112.0], ["la tension du", 112.36], ["début à la", 113.24], ["fin du mouvement.", 114.26], ["Franchement,", 115.27], ["rien ne développe", 115.99], ["mieux l'arrière de", 116.71], ["ton bras.", 117.61], ["Le numéro 1,", 118.1], ["c'est l'extension à", 119.63], ["la poulie au-dessus", 120.51], ["de la tête.", 121.55], ["Enregistre cette vidéo", 122.42], ["pour ta prochaine", 123.34], ["séance bras et", 124.28], ["abonne-toi.", 125.16], ["Je suis coach", 125.81], ["et chaque semaine", 126.41], ["je t'aide à", 127.59], ["construire ton physique.", 128.51], ["Et si tu", 129.34], ["veux que je", 130.0], ["m'occupe de ton", 130.36], ["programme,", 131.04], ["le lien est", 131.78], ["dans ma bio.", 132.4]];
+      var CAP_END = 133.05, Q = [104.54, 119.34], END = 133.05;
       var COL = ["#2FF23A","#62F22E","#93F227","#C2F221","#ECF01D","#F5CE1B","#F5A818","#F27E15","#EC5512","#E8240F"];
       var Y0 = 404, PITCH = 88;
       var lad = "", cards = "", cap = "";
@@ -62,6 +69,13 @@
         tl.set("#g" + j, { opacity: 1 }, c[1]).set("#g" + j, { opacity: 0 }, end);
         tl.fromTo("#g" + j, { scale: 0.86 }, { scale: 1, duration: 0.12, ease: "power2.out" }, c[1]);
       });
+      // n°1 en suspense : carte « ? » + case 1 qui pulse
+      tl.fromTo("#qcard", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.28, ease: "back.out(1.8)" }, Q[0]);
+      tl.to("#qcard", { opacity: 0, scale: 0.9, duration: 0.2 }, Q[1] - 0.2);
+      tl.to("#n1", { scale: 1.08, duration: 0.35, yoyo: true, repeat: 5, ease: "sine.inOut" }, Q[0]);
+      // carton fin
+      tl.to("#dark", { opacity: 0.82, duration: 0.45 }, END);
+      tl.to(["#end1", "#end2"], { opacity: 1, duration: 0.45 }, END + 0.1);
       window.__timelines["overlay"] = tl;
     })();
   </script>
