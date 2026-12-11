@@ -63,32 +63,32 @@ FL = cv2.calcOpticalFlowFarneback(_g(bget(KA)), _g(BF[-1]), None, 0.5, 5, 41, 5,
 _gx, _gy = np.meshgrid(np.arange(1080, dtype=np.float32), np.arange(960, dtype=np.float32))
 def fwarp(im, s): return cv2.remap(im, _gx + FL[..., 0] * (1 - s), _gy + FL[..., 1] * (1 - s), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
 def morph_s(tr): return sstep((tr - 2.70) / 2.6)
-def make_player(get, KA_, KB_, KL_, KD_, REPS_, DIRS_):
-    def span(l, d, dr):
-        sp = (KD_ - KL_) / (d - l)
-        if dr > 0: return l - (KL_ - KA_) / sp, d + (KB_ - KD_) / sp
-        return l - (KB_ - KD_) / sp, d + (KL_ - KA_) / sp
+from scipy.interpolate import PchipInterpolator
+def make_player(get, KA_, KB_, KEYF, DIRS_, R_=0.16):
+    """reps calées sur 7 points de passage du bras (réf ↔ clip, keys json), vitesse du clip conservée entre les points"""
+    K = json.load(open(KEYF)); C = K["clip"]; REF = K["ref"] + [[x + 10.4 for x in K["ref"][0]]]  # rep 4 = rep 1 (boucle)
+    reps = []
+    for R, dr in zip(REF, DIRS_):
+        if dr > 0: ts, te, ks = R[0] - (C[0] - KA_) / 24, R[-1] + (KB_ - C[-1]) / 24, [KA_] + C + [KB_]
+        else: ts, te, ks = R[0] - (KB_ - C[-1]) / 24, R[-1] + (C[0] - KA_) / 24, [KB_] + C[::-1] + [KA_]
+        reps.append((ts - R_ / 2, te + R_ / 2, ts, te, PchipInterpolator([ts] + R + [te], ks)))
     fl = cv2.calcOpticalFlowFarneback(_g(get(KA_)), _g(get(KB_)), None, 0.5, 5, 41, 5, 7, 1.5, 0)
     def warp(im, s): return cv2.remap(im, _gx + fl[..., 0] * (1 - s), _gy + fl[..., 1] * (1 - s), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
     def frame(tr):
-        for (l, d), dr in zip(REPS_, DIRS_):
-            t0, t1 = span(l, d, dr)
-            if t0 <= tr <= t1:  # vitesse nulle aux extrémités (pas d'arrêt sec)
-                ts = np.linspace(t0, t1, 600); r = 0.22
-                w = np.array([sstep((x - t0) / r) * sstep((t1 - x) / r) for x in ts]); c = np.concatenate([[0], np.cumsum((w[1:] + w[:-1]) / 2)]); c /= c[-1]
-                u = float(np.interp(tr, ts, c))
-                return get(KA_ + (KB_ - KA_) * u) if dr > 0 else get(KB_ - (KB_ - KA_) * u)
+        for e0, e1, ts, te, f in reps:
+            if e0 <= tr <= e1:  # départ/arrivée adoucis localement (milieu du mouvement intact)
+                t = ts + (tr - e0) ** 2 / (2 * R_) if tr < e0 + R_ else (te - (e1 - tr) ** 2 / (2 * R_) if tr > e1 - R_ else tr)
+                return get(float(f(t)))
         if 2.30 <= tr <= 5.90:  # sous l'écorché : pose KB → KA par flux optique
             q = sstep((tr - 4.9) / 0.5); f = warp(get(KB_), morph_s(tr)) if morph_s(tr) < 1 else get(KA_)
             return cv2.addWeighted(f, 1 - q, get(KA_), q, 0) if 0 < q < 1 else (get(KA_) if q >= 1 else f)
-        prev = [(span(l, d, dr)[1], dr) for (l, d), dr in zip(REPS_, DIRS_) if span(l, d, dr)[1] <= tr]
+        prev = [(r[1], dr) for r, dr in zip(reps, DIRS_) if r[1] <= tr]
         if not prev: return get(KB_ if DIRS_[-1] > 0 else KA_)
         if prev[-1][0] < 5.90 <= tr: return get(KA_)
         return get(KB_ if prev[-1][1] > 0 else KA_)
     return frame, warp
-bot_play, _ = make_player(bget, KA, KB, KL, KD, PREPS, PDIR)
+bot_play, _ = make_player(bget, KA, KB, "poulie_keys.json", PDIR)
 def bot_frame(tr): return bot_play(tr)
-
 # deltoïde (épaule côté poignée = gauche image) : masque vert lumineux
 def delto_mask(shape):
     return shape_mask(shape, [poly((330, 380), [(240, 125), (180, 135), (130, 165), (100, 215), (98, 275), (120, 325), (165, 355), (225, 370), (255, 345), (285, 260), (310, 190), (320, 150), (285, 130)])], "sw/poulie_mask2.png")
@@ -118,7 +118,7 @@ def hr(t):  # hauteur bras réf, bouclée sur 10.4 s (raccord fin→début ident
     w = sstep((t - 11.0) / 0.55); return f(t) * (1 - w) + f(t - 10.4) * w
 # reps haltères réf (début, fin du mouvement des bras) ; clip = réf 6.35 s + k/24 → rep 2 = frames 7.7-38.6 ; immobiles 2 et 48
 TREPS = [(1.00, 2.13), (6.67, 7.96), (9.12, 10.37), (11.40, 12.53)]
-top_play, top_warp = make_player(tget, 2, 48, (6.67 - 6.35) * 24, (7.96 - 6.35) * 24, TREPS, [1, 1, -1, 1])
+top_play, top_warp = make_player(tget, 2, 48, "top_keys.json", [1, 1, -1, 1])
 def top_frame(tr): return top_play(tr), min(max((hr(tr) + 0.96) / 0.60, 0), 1)
 
 def ana_alpha(tr):  # passage écorché (réf : fondu 2.25-2.65 puis 5.45-5.85)
