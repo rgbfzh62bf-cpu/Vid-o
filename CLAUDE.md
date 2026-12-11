@@ -18,7 +18,10 @@ New skill needed? Use `find-skills`.
 ## Crédits RunComfy (payants, budget limité)
 - Avant toute génération : lister les images/clips strictement nécessaires + coût estimé, en se basant sur l'analyse détaillée de la vidéo réf.
 - Une génération = un besoin précis et vérifié (pose, mouvement, cadrage identiques à la réf). Jamais de lots « pour choisir ».
-- Vérifier chaque résultat avant de lancer le suivant. Préférer le gratuit (montage, boucle, inversion, recadrage) à une nouvelle génération.
+- Vérifier chaque résultat avant de lancer le suivant. Préférer le gratuit (montage, boucle, inversion, recadrage, peinture/overlay) à une nouvelle génération.
+- Mouvements : toujours revoir la vidéo réf avant de choisir un mouvement ; ne lancer que quand on est sûr que c'est le bon (identique à la réf). Jamais 10 essais pour en garder 1.
+- Viser l'identique au moindre détail dès le 1er essai : ça évite les erreurs et les régénérations.
+- User a rechargé 10 € le 11/12 « pour la dernière fois » : budget à tenir.
 
 ## Formats sauvegardés
 - « Ne jamais faire / Plutôt faire » : lire `formats/ne-jamais-faire/DA.md` et partir de `formats/ne-jamais-faire/template/`. DA identique, seuls texte et temps changent.
