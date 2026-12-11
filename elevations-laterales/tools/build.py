@@ -8,16 +8,13 @@ W, H, HH = 1080, 1920, 960
 K = 1080 / 888  # échelle réf (888 px) -> sortie
 
 # ---------- assets ----------
-cap = cv2.VideoCapture("sw/haltere_rep2_96.mp4"); CF = []
+# haut : clip Wan Animate (mouvement réf 6.35-8.35 s) + vrai visage (swap.py) + Real-ESRGAN, 96 i/s
+cap = cv2.VideoCapture("sw/haltere_hd_96.mp4"); CF = []
 while True:
     ok, f = cap.read()
     if not ok: break
     CF.append(f)
-CFPS = 96.0; cw, ch = CF[0].shape[1], CF[0].shape[0]
-def fit_like_clip(img):  # image -> géométrie du clip (cover + crop centre, comme le générateur)
-    sc = max(cw / img.shape[1], ch / img.shape[0]); r = cv2.resize(img, (int(round(img.shape[1] * sc)), int(round(img.shape[0] * sc))), interpolation=cv2.INTER_AREA)
-    y = (r.shape[0] - ch) // 2; x = (r.shape[1] - cw) // 2; return r[y:y + ch, x:x + cw]
-EC_H = cv2.imread("sw/ecorche_haltere.png")
+EC_H = cv2.imread("sw/ecorche_haltere2.png")  # écorché pose repos (= frame 48 du clip)
 def paint(img, mask_path, ells, col):  # deltoïdes peints (texture gardée), limités au corps
     m = np.zeros(img.shape[:2], np.float32)
     for c, ax, an in ells: cv2.ellipse(m, c, ax, an, 0, 360, 1, -1)
@@ -38,9 +35,9 @@ def tint(img, m, col, a=1.0):  # couleur réf, fibres et ombrage gardés (lumina
     out = np.array(col, np.float32) * r[..., None]
     mm = (m * a)[..., None]
     return np.clip(g * (1 - mm) + out * mm, 0, 255).astype(np.uint8)
-DH = shape_mask(EC_H.shape, [poly((300, 330), [(205, 118), (160, 135), (128, 190), (122, 255), (145, 300), (200, 330), (228, 335), (260, 270), (290, 190), (305, 140), (260, 122)]),
-                             poly((300, 330), [(455, 140), (500, 150), (530, 180), (545, 225), (545, 270), (525, 290), (505, 250), (480, 200), (460, 165)])], "sw/ecorche_haltere_mask.png")
-EC_H = fit_like_clip(tint(EC_H, DH, (66, 54, 55)))
+DH = shape_mask(EC_H.shape, [poly((330, 260), [(262, 150), (205, 168), (165, 210), (148, 265), (158, 318), (200, 362), (240, 380), (285, 330), (318, 298), (335, 250), (330, 200), (300, 172)]),
+                             poly((440, 260), [(405, 178), (470, 205), (505, 250), (515, 310), (505, 360), (490, 380), (465, 320), (450, 262), (428, 210)])], "sw/ecorche_haltere2_mask.png")
+EC_H = tint(EC_H, DH, (66, 54, 55))
 # poulie : clip Wan Animate (mouvement réf 6.0-8.2 s) + écorché pose de repos (= frame 52)
 cap = cv2.VideoCapture("clips/poulie_hd_96.mp4"); BF = []  # Real-ESRGAN (tools/upscale.py) + interpolation 96 i/s
 while True:
@@ -66,23 +63,31 @@ FL = cv2.calcOpticalFlowFarneback(_g(bget(KA)), _g(BF[-1]), None, 0.5, 5, 41, 5,
 _gx, _gy = np.meshgrid(np.arange(1080, dtype=np.float32), np.arange(960, dtype=np.float32))
 def fwarp(im, s): return cv2.remap(im, _gx + FL[..., 0] * (1 - s), _gy + FL[..., 1] * (1 - s), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
 def morph_s(tr): return sstep((tr - 2.70) / 2.6)
-def bot_frame(tr):
-    for (l, d), dr in zip(PREPS, PDIR):
-        t0, t1, sp = _span(l, d, dr)
-        if t0 <= tr <= t1:
-            ts = np.linspace(t0, t1, 600); r = 0.22
-            w = np.array([sstep((x - t0) / r) * sstep((t1 - x) / r) for x in ts]); cw = np.concatenate([[0], np.cumsum((w[1:] + w[:-1]) / 2)]); cw /= cw[-1]
-            u = float(np.interp(tr, ts, cw))
-            return bget(KA + (KB - KA) * u) if dr > 0 else bget(KB - (KB - KA) * u)
-    if 2.30 <= tr <= 5.90:
-        q = sstep((tr - 4.9) / 0.5)
-        f = fwarp(BF[-1], morph_s(tr)) if morph_s(tr) < 1 else bget(KA)
-        return cv2.addWeighted(f, 1 - q, bget(KA), q, 0) if 0 < q < 1 else (bget(KA) if q >= 1 else f)
-    # repos : image immobile de fin de la rep précédente
-    prev = [(t1, dr) for (l, d), dr in zip(PREPS, PDIR) for t0, t1, sp in [_span(l, d, dr)] if t1 <= tr]
-    if not prev: return bget(KB if PDIR[-1] > 0 else KA)
-    if prev[-1][0] < 5.90 <= tr: return bget(KA)  # après l'écorché : pose 7
-    return bget(KB if prev[-1][1] > 0 else KA)
+def make_player(get, KA_, KB_, KL_, KD_, REPS_, DIRS_):
+    def span(l, d, dr):
+        sp = (KD_ - KL_) / (d - l)
+        if dr > 0: return l - (KL_ - KA_) / sp, d + (KB_ - KD_) / sp
+        return l - (KB_ - KD_) / sp, d + (KL_ - KA_) / sp
+    fl = cv2.calcOpticalFlowFarneback(_g(get(KA_)), _g(get(KB_)), None, 0.5, 5, 41, 5, 7, 1.5, 0)
+    def warp(im, s): return cv2.remap(im, _gx + fl[..., 0] * (1 - s), _gy + fl[..., 1] * (1 - s), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+    def frame(tr):
+        for (l, d), dr in zip(REPS_, DIRS_):
+            t0, t1 = span(l, d, dr)
+            if t0 <= tr <= t1:  # vitesse nulle aux extrémités (pas d'arrêt sec)
+                ts = np.linspace(t0, t1, 600); r = 0.22
+                w = np.array([sstep((x - t0) / r) * sstep((t1 - x) / r) for x in ts]); c = np.concatenate([[0], np.cumsum((w[1:] + w[:-1]) / 2)]); c /= c[-1]
+                u = float(np.interp(tr, ts, c))
+                return get(KA_ + (KB_ - KA_) * u) if dr > 0 else get(KB_ - (KB_ - KA_) * u)
+        if 2.30 <= tr <= 5.90:  # sous l'écorché : pose KB → KA par flux optique
+            q = sstep((tr - 4.9) / 0.5); f = warp(get(KB_), morph_s(tr)) if morph_s(tr) < 1 else get(KA_)
+            return cv2.addWeighted(f, 1 - q, get(KA_), q, 0) if 0 < q < 1 else (get(KA_) if q >= 1 else f)
+        prev = [(span(l, d, dr)[1], dr) for (l, d), dr in zip(REPS_, DIRS_) if span(l, d, dr)[1] <= tr]
+        if not prev: return get(KB_ if DIRS_[-1] > 0 else KA_)
+        if prev[-1][0] < 5.90 <= tr: return get(KA_)
+        return get(KB_ if prev[-1][1] > 0 else KA_)
+    return frame, warp
+bot_play, _ = make_player(bget, KA, KB, KL, KD, PREPS, PDIR)
+def bot_frame(tr): return bot_play(tr)
 
 # deltoïde (épaule côté poignée = gauche image) : masque vert lumineux
 def delto_mask(shape):
@@ -97,36 +102,24 @@ def green_delto(img, a):
 # ---------- temps / mapping clip haltère ----------
 def sstep(x): x = min(max(x, 0), 1); return x * x * (3 - 2 * x)
 REPS = [(0.55, 1.40, 1.55, 2.40), (6.45, 7.25, 7.40, 8.60), (8.80, 9.75, 9.85, 10.80), (10.95, 11.80, 11.95, 12.80)]  # mesurés sur le mouvement réel du bras (réf)
-CR, CT, CFa, CE = 1.15, 1.75, 2.35, 3.10  # clip : début montée, haut, début descente, fin
-CEND = (len(CF) - 1) / CFPS
+CFPS = 96.0; CEND = (len(CF) - 1) / CFPS
 def cget(t):  # mélange des 2 images voisines : lecture lente sans saccade
     x = min(max(t, 0), CEND) * CFPS; i = int(x); f = x - i
     if f < 0.02 or i + 1 >= len(CF): return CF[i]
     return cv2.addWeighted(CF[i], 1 - f, CF[i + 1], f, 0)
-# hauteur réelle du bras (pose mediapipe, tools/arm_height.py) : réf → frame du clip à la même hauteur
+def tget(k): return cget(k / 24)
 def _load(f):
     d = [r for r in json.load(open(f)) if r[1] is not None]; return np.array([r[0] for r in d]), np.array([r[1] for r in d])
 HRt, HRv = _load("top_height_ref.json")
 HRv = np.convolve(np.pad(HRv, 3, mode="edge"), np.exp(-np.arange(-3, 4) ** 2 / 4.5) / np.exp(-np.arange(-3, 4) ** 2 / 4.5).sum(), "valid")
-HCt, HCv = _load("top_height_clip.json")
-_m = (HCt >= 0.9) & (HCt <= 1.88)  # montée du clip uniquement (rejouée à l'envers pour la descente)
-HCt, HCv = HCt[_m], np.maximum.accumulate(HCv[_m])
 def hr(t):  # hauteur bras réf, bouclée sur 10.4 s (raccord fin→début identique)
     f = lambda x: float(np.interp(x, HRt, HRv))
     if t <= 11.0: return f(t)
     w = sstep((t - 11.0) / 0.55); return f(t) * (1 - w) + f(t - 10.4) * w
-TREPS = [(1.00, 1.45, 2.13), (6.67, 7.27, 7.96), (9.12, 9.76, 10.37), (11.40, 11.85, 12.53)]  # début / sommet / fin (bras réf)
-CREST = 1.08  # clip : dernière image immobile avant montée
-def top_frame(tr):
-    for a, p, b in TREPS:  # trajectoire en cloche : départ doux, ralenti au sommet, retour doux
-        if a <= tr <= b:
-            cp = float(np.interp(hr(p if p < 11 else p - 10.4), HCv, HCt))
-            u = sstep((tr - a) / (p - a)) if tr < p else 1 - sstep((tr - p) / (b - p))
-            return cget(CREST + (cp - CREST) * u), min(max((hr(tr) + 0.96) / 0.60, 0), 1)
-    # repos vivant : léger balancement dans les images de repos, vitesse nulle aux raccords
-    e = max([b for a, p, b in TREPS if b <= tr] + [TREPS[-1][2] - 10.4]); s0 = min([a for a, p, b in TREPS if a >= tr] + [TREPS[0][0] + 10.4])
-    dur = s0 - e; A = min(0.5, 0.3 * dur / np.pi)
-    return cget(CREST - A * np.sin(np.pi * (tr - e) / dur) ** 2), 0.0
+# reps haltères réf (début, fin du mouvement des bras) ; clip = réf 6.35 s + k/24 → rep 2 = frames 7.7-38.6 ; immobiles 2 et 48
+TREPS = [(1.00, 2.13), (6.67, 7.96), (9.12, 10.37), (11.40, 12.53)]
+top_play, top_warp = make_player(tget, 2, 48, (6.67 - 6.35) * 24, (7.96 - 6.35) * 24, TREPS, [1, 1, -1, 1])
+def top_frame(tr): return top_play(tr), min(max((hr(tr) + 0.96) / 0.60, 0), 1)
 
 def ana_alpha(tr):  # passage écorché (réf : fondu 2.25-2.65 puis 5.45-5.85)
     return sstep((tr - 2.25) / 0.4) * (1 - sstep((tr - 5.45) / 0.4))
@@ -207,7 +200,8 @@ p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt
 for i in range(N):
     tr = T0 + i / FPS; a = ana_alpha(tr)
     top, hgt = top_frame(tr)
-    if a > 0: top = cv2.addWeighted(top, 1 - a, EC_H, a, 0)
+    ech = top_warp(EC_H, morph_s(tr)) if 2.30 <= tr <= 5.95 else EC_H
+    if a > 0: top = cv2.addWeighted(top, 1 - a, ech, a, 0)
     br = 1 + 0.006 * np.sin(2 * np.pi * tr / 3.2)  # respiration légère
     bot = bot_frame(tr)
     ecb = fwarp(EC_B, morph_s(tr)) if 2.30 <= tr <= 5.95 else EC_B
