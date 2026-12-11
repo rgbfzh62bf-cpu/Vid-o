@@ -1,0 +1,38 @@
+{
+ "top_down": {
+  "images": [
+   "ref/top_down.png",
+   "me/coach.jpg",
+   "me/hero.jpg",
+   "me/maintenant.jpg"
+  ],
+  "prompt": "Image 1 is the scene to reproduce exactly: same gym, same dark red lighting, same camera angle, framing, pose and arm position, same dumbbells/cable handle, same photorealistic style. Replace the bearded blond man with the man from images 2, 3 and 4: his exact face (dark brown tight curly hair, thin mustache and short goatee, young face), and his body from image 4 (lean, muscular, defined, 73 kg, slimmer than the man in image 1). He wears a plain black fitted t-shirt and black shorts, like image 1. Remove every interface element: no progress bar, no percentage, no icons, no text. Hyper realistic photo, natural skin."
+ },
+ "top_up": {
+  "images": [
+   "ref/top_up.png",
+   "me/coach.jpg",
+   "me/hero.jpg",
+   "me/maintenant.jpg"
+  ],
+  "prompt": "Image 1 is the scene to reproduce exactly: same gym, same dark red lighting, same camera angle, framing, pose and arm position, same dumbbells/cable handle, same photorealistic style. Replace the bearded blond man with the man from images 2, 3 and 4: his exact face (dark brown tight curly hair, thin mustache and short goatee, young face), and his body from image 4 (lean, muscular, defined, 73 kg, slimmer than the man in image 1). He wears a plain black fitted t-shirt and black shorts, like image 1. Remove every interface element: no progress bar, no percentage, no icons, no text. Hyper realistic photo, natural skin."
+ },
+ "bot_down": {
+  "images": [
+   "ref/bot_down.png",
+   "me/coach.jpg",
+   "me/hero.jpg",
+   "me/maintenant.jpg"
+  ],
+  "prompt": "Image 1 is the scene to reproduce exactly: same gym, same dark red lighting, same camera angle, framing, pose and arm position, same dumbbells/cable handle, same photorealistic style. Replace the bearded blond man with the man from images 2, 3 and 4: his exact face (dark brown tight curly hair, thin mustache and short goatee, young face), and his body from image 4 (lean, muscular, defined, 73 kg, slimmer than the man in image 1). He wears a plain black fitted t-shirt and black shorts, like image 1. Remove every interface element: no progress bar, no percentage, no icons, no text. Hyper realistic photo, natural skin."
+ },
+ "bot_up": {
+  "images": [
+   "ref/bot_up.png",
+   "me/coach.jpg",
+   "me/hero.jpg",
+   "me/maintenant.jpg"
+  ],
+  "prompt": "Image 1 is the scene to reproduce exactly: same gym, same dark red lighting, same camera angle, framing, pose and arm position, same dumbbells/cable handle, same photorealistic style. Replace the bearded blond man with the man from images 2, 3 and 4: his exact face (dark brown tight curly hair, thin mustache and short goatee, young face), and his body from image 4 (lean, muscular, defined, 73 kg, slimmer than the man in image 1). He wears a plain black fitted t-shirt and black shorts, like image 1. Remove every interface element: no progress bar, no percentage, no icons, no text. Hyper realistic photo, natural skin."
+ }
+}

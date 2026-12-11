@@ -1,0 +1,30 @@
+{
+ "top_down": {
+  "images": [
+   "me/face.jpg",
+   "me/maintenant.jpg"
+  ],
+  "prompt": "Same man as images 1 and 2: exact same face, dark brown tight curly hair, thin mustache and short goatee, young face, no headphones, no headband; lean athletic muscular body like image 2. He wears a plain fitted black t-shirt and black shorts. Dark moody commercial gym, black walls with red accent lights, dumbbell and EZ-bar racks behind him on the right, a bench on the left. Standing, doing a dumbbell lateral raise, start position: arms hanging down at his sides, a black hex dumbbell in each hand, looking at the camera. Front view, camera at chest height, full body from head to mid-thigh, centered, vertical 9:16 hyper realistic phone photo, natural skin, sharp."
+ },
+ "top_up": {
+  "images": [
+   "me/face.jpg",
+   "me/maintenant.jpg"
+  ],
+  "prompt": "Same man as images 1 and 2: exact same face, dark brown tight curly hair, thin mustache and short goatee, young face, no headphones, no headband; lean athletic muscular body like image 2. He wears a plain fitted black t-shirt and black shorts. Dark moody commercial gym, black walls with red accent lights, dumbbell and EZ-bar racks behind him on the right, a bench on the left. Standing, doing a dumbbell lateral raise, top position: both arms raised straight out to the sides at shoulder height, a black hex dumbbell in each hand, looking at the camera. Front view, camera at chest height, full body from head to mid-thigh, centered, vertical 9:16 hyper realistic phone photo, natural skin, sharp."
+ },
+ "bot_down": {
+  "images": [
+   "me/face.jpg",
+   "me/maintenant.jpg"
+  ],
+  "prompt": "Same man as images 1 and 2: exact same face, dark brown tight curly hair, thin mustache and short goatee, young face, no headphones, no headband; lean athletic muscular body like image 2. He wears a plain fitted black t-shirt and black shorts. Dark modern gym, black ceiling with angled white LED strip lights, cable crossover machine with red panels on the right, dumbbell racks behind. Standing sideways to the cable machine, single-arm cable lateral raise: his left hand holds the machine frame, his right hand holds a cable handle low in front of his left hip, the cable crossing in front of his body, looking at the camera. Front view, camera at chest height, full body from head to mid-thigh, centered, vertical 9:16 hyper realistic phone photo, natural skin, sharp."
+ },
+ "bot_up": {
+  "images": [
+   "me/face.jpg",
+   "me/maintenant.jpg"
+  ],
+  "prompt": "Same man as images 1 and 2: exact same face, dark brown tight curly hair, thin mustache and short goatee, young face, no headphones, no headband; lean athletic muscular body like image 2. He wears a plain fitted black t-shirt and black shorts. Dark modern gym, black ceiling with angled white LED strip lights, cable crossover machine with red panels on the right, dumbbell racks behind. Standing sideways to the cable machine, single-arm cable lateral raise top position: his left hand holds the machine frame, his right arm raised out to the side at shoulder height holding the cable handle, the cable running diagonally down across his body, looking at the camera. Front view, camera at chest height, full body from head to mid-thigh, centered, vertical 9:16 hyper realistic phone photo, natural skin, sharp."
+ }
+}

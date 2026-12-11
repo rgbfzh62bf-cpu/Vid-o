@@ -1,0 +1,34 @@
+{
+ "top_down": {
+  "images": [
+   "me/face.jpg",
+   "me/maintenant.jpg",
+   "ref/top_down.png"
+  ],
+  "prompt": "Image 1 shows the man to keep: his exact face, curly dark brown hair, thin mustache and short goatee (no headphones, no headband). Image 2 shows his body: lean athletic muscular build. Create a new hyper realistic vertical photo of THIS man (images 1 and 2) reproducing image 3: same gym, same lighting, same camera angle and framing, same body pose and arm position, same equipment in his hands. He wears a plain black t-shirt and black shorts. The bald bearded man from image 3 must NOT appear. No text, no icons, no progress bar."
+ },
+ "top_up": {
+  "images": [
+   "me/face.jpg",
+   "me/maintenant.jpg",
+   "ref/top_up.png"
+  ],
+  "prompt": "Image 1 shows the man to keep: his exact face, curly dark brown hair, thin mustache and short goatee (no headphones, no headband). Image 2 shows his body: lean athletic muscular build. Create a new hyper realistic vertical photo of THIS man (images 1 and 2) reproducing image 3: same gym, same lighting, same camera angle and framing, same body pose and arm position, same equipment in his hands. He wears a plain black t-shirt and black shorts. The bald bearded man from image 3 must NOT appear. No text, no icons, no progress bar."
+ },
+ "bot_down": {
+  "images": [
+   "me/face.jpg",
+   "me/maintenant.jpg",
+   "ref/bot_down.png"
+  ],
+  "prompt": "Image 1 shows the man to keep: his exact face, curly dark brown hair, thin mustache and short goatee (no headphones, no headband). Image 2 shows his body: lean athletic muscular build. Create a new hyper realistic vertical photo of THIS man (images 1 and 2) reproducing image 3: same gym, same lighting, same camera angle and framing, same body pose and arm position, same equipment in his hands. He wears a plain black t-shirt and black shorts. The bald bearded man from image 3 must NOT appear. No text, no icons, no progress bar."
+ },
+ "bot_up": {
+  "images": [
+   "me/face.jpg",
+   "me/maintenant.jpg",
+   "ref/bot_up.png"
+  ],
+  "prompt": "Image 1 shows the man to keep: his exact face, curly dark brown hair, thin mustache and short goatee (no headphones, no headband). Image 2 shows his body: lean athletic muscular build. Create a new hyper realistic vertical photo of THIS man (images 1 and 2) reproducing image 3: same gym, same lighting, same camera angle and framing, same body pose and arm position, same equipment in his hands. He wears a plain black t-shirt and black shorts. The bald bearded man from image 3 must NOT appear. No text, no icons, no progress bar."
+ }
+}

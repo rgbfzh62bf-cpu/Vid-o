@@ -1,0 +1,15 @@
+{
+ "bot_down": {
+  "images": [
+   "me/face.jpg",
+   "me/maintenant.jpg"
+  ],
+  "prompt": "Same man as images 1 and 2: exact same face, dark brown tight curly hair, thin mustache and short goatee, young face; lean athletic muscular body like image 2. Plain fitted black t-shirt and black shorts. Dark modern gym, black ceiling with angled white LED strip lights, dumbbell racks behind. A cable machine tower with red panels stands at the right edge of the frame. He faces the camera, body turned slightly, his left hand resting on the machine tower at the right, his right hand holding a single cable handle low in front of his hips; a thin glowing green cable runs from the handle horizontally to the bottom pulley of the machine on the right. Relaxed start position of a cable lateral raise, looking at the camera. Front view, camera at chest height, framed from head to mid-thigh, vertical hyper realistic phone photo."
+ },
+ "top_up": {
+  "images": [
+   "out4/top_down.png"
+  ],
+  "prompt": "Same photo, same man, same face, same clothes, same gym, same lighting, same camera position and framing. Only change his arms: both arms now raised straight out to the sides at shoulder height, elbows slightly bent, still holding the two dumbbells, top position of a dumbbell lateral raise. Photorealistic."
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "top_down": {
+  "images": [
+   "ref/top_down.png",
+   "me/id.jpg"
+  ],
+  "prompt": "Edit image 1 only. Keep image 1 EXACTLY: same gym background, same dark red lighting, same camera angle and framing, same body pose and arm position, same equipment in the hands, same black t-shirt and black shorts, photorealistic. Only change the person's identity: give him the face and hair of the man in image 2 (dark brown curly hair, thin mustache, short goatee, young face, no beard, no headphones, no headband) and a leaner, athletic muscular build like the torso in image 2 (right side). Delete the green progress bar, the percentage numbers and all app icons and text overlays. Output the same composition as image 1."
+ },
+ "top_up": {
+  "images": [
+   "ref/top_up.png",
+   "me/id.jpg"
+  ],
+  "prompt": "Edit image 1 only. Keep image 1 EXACTLY: same gym background, same dark red lighting, same camera angle and framing, same body pose and arm position, same equipment in the hands, same black t-shirt and black shorts, photorealistic. Only change the person's identity: give him the face and hair of the man in image 2 (dark brown curly hair, thin mustache, short goatee, young face, no beard, no headphones, no headband) and a leaner, athletic muscular build like the torso in image 2 (right side). Delete the green progress bar, the percentage numbers and all app icons and text overlays. Output the same composition as image 1."
+ },
+ "bot_down": {
+  "images": [
+   "ref/bot_down.png",
+   "me/id.jpg"
+  ],
+  "prompt": "Edit image 1 only. Keep image 1 EXACTLY: same gym background, same dark red lighting, same camera angle and framing, same body pose and arm position, same equipment in the hands, same black t-shirt and black shorts, photorealistic. Only change the person's identity: give him the face and hair of the man in image 2 (dark brown curly hair, thin mustache, short goatee, young face, no beard, no headphones, no headband) and a leaner, athletic muscular build like the torso in image 2 (right side). Delete the green progress bar, the percentage numbers and all app icons and text overlays. Output the same composition as image 1."
+ },
+ "bot_up": {
+  "images": [
+   "ref/bot_up.png",
+   "me/id.jpg"
+  ],
+  "prompt": "Edit image 1 only. Keep image 1 EXACTLY: same gym background, same dark red lighting, same camera angle and framing, same body pose and arm position, same equipment in the hands, same black t-shirt and black shorts, photorealistic. Only change the person's identity: give him the face and hair of the man in image 2 (dark brown curly hair, thin mustache, short goatee, young face, no beard, no headphones, no headband) and a leaner, athletic muscular build like the torso in image 2 (right side). Delete the green progress bar, the percentage numbers and all app icons and text overlays. Output the same composition as image 1."
+ }
+}
