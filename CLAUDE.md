@@ -15,6 +15,11 @@ Any video task (make, edit, cut, animate, caption, render, convert): load skills
 5. `reverse-any-video` when user gives a video to copy or recreate.
 New skill needed? Use `find-skills`.
 
+## Crédits RunComfy (payants, budget limité)
+- Avant toute génération : lister les images/clips strictement nécessaires + coût estimé, en se basant sur l'analyse détaillée de la vidéo réf.
+- Une génération = un besoin précis et vérifié (pose, mouvement, cadrage identiques à la réf). Jamais de lots « pour choisir ».
+- Vérifier chaque résultat avant de lancer le suivant. Préférer le gratuit (montage, boucle, inversion, recadrage) à une nouvelle génération.
+
 ## Formats sauvegardés
 - « Ne jamais faire / Plutôt faire » : lire `formats/ne-jamais-faire/DA.md` et partir de `formats/ne-jamais-faire/template/`. DA identique, seuls texte et temps changent.
 

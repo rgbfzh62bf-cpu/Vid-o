@@ -10,7 +10,7 @@ def up(p):
     b=io.BytesIO(); Image.open(p).convert('RGB').save(b,'JPEG',quality=95); data=b.getvalue()
     u=req(B+"/uploads",{"file_name":p.split('/')[-1].rsplit('.',1)[0]+'.jpg',"size_bytes":len(data),"content_type":"image/jpeg"})
     urllib.request.urlopen(urllib.request.Request(u["upload_url"],data,{"Content-Type":"image/jpeg","Content-Length":str(len(data))},method="PUT"),timeout=120).read(); return u["file_url"]
-d={"image":up(sys.argv[1]),"last_image":up(sys.argv[2]),"prompt":sys.argv[3],"duration":int(sys.argv[5]) if len(sys.argv)>5 else 4,"resolution":"720p","aspect_ratio":"9:16","generate_audio":False}
+d={"image":up(sys.argv[1]),"last_image":up(sys.argv[2]),"prompt":sys.argv[3],"duration":int(sys.argv[5]) if len(sys.argv)>5 else 4,"resolution":"720p","aspect_ratio":(sys.argv[6] if len(sys.argv)>6 else "9:16"),"generate_audio":False}
 j=req(B+"/models/bytedance/seedance-2.0-mini/image-to-video",d)
 for _ in range(240):
     time.sleep(5); s=req(j["status_url"])["status"]
