@@ -33,16 +33,34 @@ while True:
     if not r: break
     BF.append(cv2.resize(f[62:658, 25:696], (1080, 960), interpolation=cv2.INTER_LANCZOS4))
 P_B = BF[-1]; EC_B = cv2.imread("sw/ecorche_poulie2.png")
-MT = json.load(open("poulie_match.json")); mt = np.array([m[0] for m in MT]); mk = np.array([m[1] for m in MT], float)
-TW = [mt[i] for i in range(1, len(mk)) if mk[i] < mk[i - 1] - 8]  # sauts repos fin→pré-montée : fondu
+# lecture continue du clip (= mouvement réel de la réf) calée sur chaque rep ; repos = fondus lents
+PREPS = [(1.25, 1.85), (6.99, 7.67), (9.52, 10.17), (11.65, 12.25)]  # décollage / retour bras (réf, bras de travail)
+KL, KD, KA, KB = 24, 39, 7, 52  # 7 et 52 = seules images immobiles du clip  # clip : décollage, retour, début/fin de rep jouée
 def bget(u): return BF[int(round(min(max(u, 0), 52) / 52 * (len(BF) - 1)))]
+PDIR = [1, 1, -1, 1]  # sens de lecture par rep (montée/descente symétriques) : enchaînement sans transition
+def _span(l, d, dr=1):
+    sp = (KD - KL) / (d - l)  # frames clip / s
+    if dr > 0: return l - (KL - KA) / sp, d + (KB - KD) / sp, sp
+    return l - (KB - KD) / sp, d + (KL - KA) / sp, sp
+# sous l'écorché : la pose glisse de 52 vers 7 (flux optique), invisible
+_g = lambda im: cv2.cvtColor(im, cv2.COLOR_BGR2GRAY)
+FL = cv2.calcOpticalFlowFarneback(_g(bget(KA)), _g(BF[-1]), None, 0.5, 5, 41, 5, 7, 1.5, 0)
+_gx, _gy = np.meshgrid(np.arange(1080, dtype=np.float32), np.arange(960, dtype=np.float32))
+def fwarp(im, s): return cv2.remap(im, _gx + FL[..., 0] * (1 - s), _gy + FL[..., 1] * (1 - s), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+def morph_s(tr): return sstep((tr - 2.70) / 2.6)
 def bot_frame(tr):
-    if 2.30 <= tr <= 5.90: return BF[-1]
-    f = bget(float(np.interp(tr, mt, mk)))
-    for tw in TW:
-        if tw - 1 / 30 <= tr < tw + 0.3:
-            w = sstep((tr - tw + 1 / 30) / 0.33); return cv2.addWeighted(bget(float(np.interp(tw - 1 / 30, mt, mk))), 1 - w, f, w, 0)
-    return f
+    for (l, d), dr in zip(PREPS, PDIR):
+        t0, t1, sp = _span(l, d, dr)
+        if t0 <= tr <= t1: return bget(KL + (tr - l) * sp) if dr > 0 else bget(KD - (tr - l) * sp)
+    if 2.30 <= tr <= 5.90:
+        q = sstep((tr - 4.9) / 0.5)
+        f = fwarp(BF[-1], morph_s(tr)) if morph_s(tr) < 1 else bget(KA)
+        return cv2.addWeighted(f, 1 - q, bget(KA), q, 0) if 0 < q < 1 else (bget(KA) if q >= 1 else f)
+    # repos : image immobile de fin de la rep précédente
+    prev = [(t1, dr) for (l, d), dr in zip(PREPS, PDIR) for t0, t1, sp in [_span(l, d, dr)] if t1 <= tr]
+    if not prev: return bget(KB if PDIR[-1] > 0 else KA)
+    if prev[-1][0] < 5.90 <= tr: return bget(KA)  # après l'écorché : pose 7
+    return bget(KB if prev[-1][1] > 0 else KA)
 
 # deltoïde (épaule côté poignée = gauche image) : masque vert lumineux
 def delto_mask(shape):
@@ -51,7 +69,7 @@ def delto_mask(shape):
     body = cv2.imread("sw/poulie_mask2.png", 0).astype(np.float32) / 255
     body = cv2.erode(body, np.ones((5, 5)))
     return cv2.GaussianBlur(m, (0, 0), 5) * body
-DM = delto_mask(P_B.shape)
+DM = DM0 = delto_mask(P_B.shape)
 def green_delto(img, a):
     if a <= 0: return img
     g = img.astype(np.float32); lum = g.mean(2, keepdims=True) / 255
@@ -153,7 +171,9 @@ for i in range(N):
     if a > 0: top = cv2.addWeighted(top, 1 - a, EC_H, a, 0)
     br = 1 + 0.006 * np.sin(2 * np.pi * tr / 3.2)  # respiration légère
     bot = bot_frame(tr)
-    bot = cv2.addWeighted(bot, 1 - a, EC_B, a, 0) if a > 0 else bot
+    ecb = fwarp(EC_B, morph_s(tr)) if 2.30 <= tr <= 5.95 else EC_B
+    bot = cv2.addWeighted(bot, 1 - a, ecb, a, 0) if a > 0 else bot
+    DM = fwarp(DM0, morph_s(tr)) if 2.30 <= tr else DM0
     bot = green_delto(bot, delto_alpha(tr))
     frame = np.vstack([crop_half(top, 0), crop_half(bot, 0)])
     img = Image.fromarray(cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)).convert("RGBA")
