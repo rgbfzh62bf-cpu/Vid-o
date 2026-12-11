@@ -36,7 +36,10 @@ P_B = BF[-1]; EC_B = cv2.imread("sw/ecorche_poulie2.png")
 # lecture continue du clip (= mouvement réel de la réf) calée sur chaque rep ; repos = fondus lents
 PREPS = [(1.25, 1.85), (6.99, 7.67), (9.52, 10.17), (11.65, 12.25)]  # décollage / retour bras (réf, bras de travail)
 KL, KD, KA, KB = 24, 39, 7, 52  # 7 et 52 = seules images immobiles du clip  # clip : décollage, retour, début/fin de rep jouée
-def bget(u): return BF[int(round(min(max(u, 0), 52) / 52 * (len(BF) - 1)))]
+def bget(u):
+    x = min(max(u, 0), 52) / 52 * (len(BF) - 1); i = int(x); f = x - i
+    if f < 0.02 or i + 1 >= len(BF): return BF[i]
+    return cv2.addWeighted(BF[i], 1 - f, BF[i + 1], f, 0)
 PDIR = [1, 1, -1, 1]  # sens de lecture par rep (montée/descente symétriques) : enchaînement sans transition
 def _span(l, d, dr=1):
     sp = (KD - KL) / (d - l)  # frames clip / s
@@ -51,7 +54,11 @@ def morph_s(tr): return sstep((tr - 2.70) / 2.6)
 def bot_frame(tr):
     for (l, d), dr in zip(PREPS, PDIR):
         t0, t1, sp = _span(l, d, dr)
-        if t0 <= tr <= t1: return bget(KL + (tr - l) * sp) if dr > 0 else bget(KD - (tr - l) * sp)
+        if t0 <= tr <= t1:
+            ts = np.linspace(t0, t1, 600); r = 0.22
+            w = np.array([sstep((x - t0) / r) * sstep((t1 - x) / r) for x in ts]); cw = np.concatenate([[0], np.cumsum((w[1:] + w[:-1]) / 2)]); cw /= cw[-1]
+            u = float(np.interp(tr, ts, cw))
+            return bget(KA + (KB - KA) * u) if dr > 0 else bget(KB - (KB - KA) * u)
     if 2.30 <= tr <= 5.90:
         q = sstep((tr - 4.9) / 0.5)
         f = fwarp(BF[-1], morph_s(tr)) if morph_s(tr) < 1 else bget(KA)
@@ -85,7 +92,10 @@ def sstep(x): x = min(max(x, 0), 1); return x * x * (3 - 2 * x)
 REPS = [(0.55, 1.40, 1.55, 2.40), (6.45, 7.25, 7.40, 8.60), (8.80, 9.75, 9.85, 10.80), (10.95, 11.80, 11.95, 12.80)]  # mesurés sur le mouvement réel du bras (réf)
 CR, CT, CFa, CE = 1.15, 1.75, 2.35, 3.10  # clip : début montée, haut, début descente, fin
 CEND = (len(CF) - 1) / CFPS
-def cget(t): return CF[int(round(min(max(t, 0), CEND) * CFPS))]
+def cget(t):  # mélange des 2 images voisines : lecture lente sans saccade
+    x = min(max(t, 0), CEND) * CFPS; i = int(x); f = x - i
+    if f < 0.02 or i + 1 >= len(CF): return CF[i]
+    return cv2.addWeighted(CF[i], 1 - f, CF[i + 1], f, 0)
 # hauteur réelle du bras (pose mediapipe, tools/arm_height.py) : réf → frame du clip à la même hauteur
 def _load(f):
     d = [r for r in json.load(open(f)) if r[1] is not None]; return np.array([r[0] for r in d]), np.array([r[1] for r in d])
@@ -94,10 +104,18 @@ HRv = np.convolve(np.pad(HRv, 3, mode="edge"), np.exp(-np.arange(-3, 4) ** 2 / 4
 HCt, HCv = _load("top_height_clip.json")
 _m = (HCt >= 0.9) & (HCt <= 1.88)  # montée du clip uniquement (rejouée à l'envers pour la descente)
 HCt, HCv = HCt[_m], np.maximum.accumulate(HCv[_m])
+TREPS = [(1.00, 1.45, 2.13), (6.67, 7.27, 7.96), (9.12, 9.76, 10.37), (11.40, 11.85, 12.53)]  # début / sommet / fin (bras réf)
+CREST = 1.08  # clip : dernière image immobile avant montée
 def top_frame(tr):
-    h = float(np.interp(tr, HRt, HRv))
-    ct = float(np.interp(h, HCv, HCt))
-    return cget(ct), min(max((h + 0.96) / 0.60, 0), 1)
+    for a, p, b in TREPS:  # trajectoire en cloche : départ doux, ralenti au sommet, retour doux
+        if a <= tr <= b:
+            cp = float(np.interp(float(np.interp(p, HRt, HRv)), HCv, HCt))
+            u = sstep((tr - a) / (p - a)) if tr < p else 1 - sstep((tr - p) / (b - p))
+            return cget(CREST + (cp - CREST) * u), min(max((float(np.interp(tr, HRt, HRv)) + 0.96) / 0.60, 0), 1)
+    # repos vivant : léger balancement dans les images de repos, vitesse nulle aux raccords
+    e = max([b for a, p, b in TREPS if b <= tr] + [TREPS[-1][2] - 10.4]); s0 = min([a for a, p, b in TREPS if a >= tr] + [TREPS[0][0] + 10.4])
+    dur = s0 - e; A = min(0.5, 0.3 * dur / np.pi)
+    return cget(CREST - A * np.sin(np.pi * (tr - e) / dur) ** 2), 0.0
 
 def ana_alpha(tr):  # passage écorché (réf : fondu 2.25-2.65 puis 5.45-5.85)
     return sstep((tr - 2.25) / 0.4) * (1 - sstep((tr - 5.45) / 0.4))
