@@ -8,22 +8,30 @@ W, H, HH = 1080, 1920, 960
 K = 1080 / 888  # échelle réf (888 px) -> sortie
 
 # ---------- assets ----------
-cap = cv2.VideoCapture("sw/haltere_rep.mp4"); CF = []
+cap = cv2.VideoCapture("sw/haltere_rep2.mp4"); CF = []
 while True:
     ok, f = cap.read()
     if not ok: break
     CF.append(f)
 CFPS = 24.0; cw, ch = CF[0].shape[1], CF[0].shape[0]
-def fit_like_clip(img):  # image 864x1184 -> géométrie du clip (resize largeur + crop centre)
-    s = cw / img.shape[1]; r = cv2.resize(img, (cw, int(round(img.shape[0] * s))), interpolation=cv2.INTER_AREA)
-    y = (r.shape[0] - ch) // 2; return r[y:y + ch]
-EC_H = fit_like_clip(cv2.imread("sw/ecorche_haltere.png"))
+def fit_like_clip(img):  # image -> géométrie du clip (cover + crop centre, comme le générateur)
+    sc = max(cw / img.shape[1], ch / img.shape[0]); r = cv2.resize(img, (int(round(img.shape[1] * sc)), int(round(img.shape[0] * sc))), interpolation=cv2.INTER_AREA)
+    y = (r.shape[0] - ch) // 2; x = (r.shape[1] - cw) // 2; return r[y:y + ch, x:x + cw]
+EC_H = cv2.imread("sw/ecorche_haltere.png")
+def paint(img, mask_path, ells, col):  # deltoïdes peints (texture gardée), limités au corps
+    m = np.zeros(img.shape[:2], np.float32)
+    for c, ax, an in ells: cv2.ellipse(m, c, ax, an, 0, 360, 1, -1)
+    body = cv2.erode(cv2.imread(mask_path, 0).astype(np.float32) / 255, np.ones((5, 5)))
+    m = (cv2.GaussianBlur(m, (0, 0), 5) * body)[..., None]
+    l = np.clip(img.astype(np.float32).mean(2, keepdims=True) / 255 * 1.5, 0, 1)
+    return np.clip(img * (1 - m) + (np.array(col, np.float32) * (0.45 + 0.75 * l)) * m, 0, 255).astype(np.uint8)
+EC_H = fit_like_clip(paint(EC_H, "sw/ecorche_haltere_mask.png", [((398, 428), (36, 44), -25), ((556, 436), (20, 36), 10)], (120, 104, 92)))
 P_B = cv2.imread("sw/perso_poulie_bas.png"); EC_B = cv2.imread("sw/ecorche_poulie.png")
 
 # deltoïde (épaule côté poignée = gauche image) : masque vert lumineux
 def delto_mask(shape):
     m = np.zeros(shape[:2], np.float32)
-    cv2.ellipse(m, (186, 578), (48, 68), 28, 0, 360, 1, -1)
+    cv2.ellipse(m, (245, 402), (56, 76), 15, 0, 360, 1, -1)
     body = cv2.imread("sw/poulie_mask.png", 0).astype(np.float32) / 255
     body = cv2.erode(body, np.ones((5, 5)))
     return cv2.GaussianBlur(m, (0, 0), 5) * body
@@ -41,7 +49,7 @@ def green_delto(img, a):
 # ---------- temps / mapping clip haltère ----------
 def sstep(x): x = min(max(x, 0), 1); return x * x * (3 - 2 * x)
 REPS = [(0.85, 1.30, 1.50, 2.05), (6.85, 7.20, 7.35, 7.90), (9.25, 9.65, 9.85, 10.35), (11.25, 11.70, 11.90, 12.45)]
-CR, CT, CFa, CE = 0.80, 1.60, 2.20, 3.30  # clip : début montée, haut, début descente, fin
+CR, CT, CFa, CE = 1.15, 1.75, 2.35, 3.10  # clip : début montée, haut, début descente, fin
 def clip_time(tr):
     for a, b, c, d in REPS:
         if a <= tr < b: return CR + (tr - a) / (b - a) * (CT - CR), sstep((tr - a) / (b - a))
@@ -49,7 +57,7 @@ def clip_time(tr):
         if c <= tr < d: return CFa + (tr - c) / (d - c) * (CE - CFa), 1 - sstep((tr - c) / (d - c))
     # repos : aller-retour lent dans les images immobiles (pas d'image figée)
     ph = (tr * 0.5) % 1.4; ph = ph if ph < 0.7 else 1.4 - ph
-    return CE + 0.05 + ph, 0.0
+    return CE + 0.10 + ph, 0.0
 def ana_alpha(tr):  # passage écorché (réf : fondu 2.25-2.65 puis 5.45-5.85)
     return sstep((tr - 2.25) / 0.4) * (1 - sstep((tr - 5.45) / 0.4))
 def delto_alpha(tr):
@@ -124,7 +132,7 @@ for i in range(N):
     bot = cv2.addWeighted(P_B, 1 - a, EC_B, a, 0) if a > 0 else P_B
     bot = green_delto(bot, delto_alpha(tr))
     M = cv2.getRotationMatrix2D((bot.shape[1] / 2, bot.shape[0] * 0.45), 0, br); bot = cv2.warpAffine(bot, M, (bot.shape[1], bot.shape[0]), borderMode=cv2.BORDER_REFLECT)
-    frame = np.vstack([crop_half(top, 0, 0.80), crop_half(bot, 250, 0.92)])
+    frame = np.vstack([crop_half(top, 0), crop_half(bot, 0)])
     img = Image.fromarray(cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)).convert("RGBA")
     lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     pct = int(round(96 * hgt)); idx = int(round(hgt * 15))
