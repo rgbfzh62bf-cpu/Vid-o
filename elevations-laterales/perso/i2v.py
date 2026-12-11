@@ -12,7 +12,7 @@ def upload(data,name):
     r=urllib.request.Request(u["upload_url"],data,{"Content-Type":"image/jpeg","Content-Length":str(len(data))},method="PUT")
     urllib.request.urlopen(r,timeout=120).read(); return u["file_url"]
 uri=upload(b.getvalue(),sys.argv[1].split('/')[-1].rsplit('.',1)[0]+'.jpg')
-d={"text":sys.argv[2],"image_url":uri,"duration":int(sys.argv[4]) if len(sys.argv)>4 else 10,"resolution":sys.argv[5] if len(sys.argv)>5 else "1080p","ratio":"9:16"}
+d={"text":sys.argv[2],"image_url":uri,"duration":int(sys.argv[4]) if len(sys.argv)>4 else 10,"resolution":sys.argv[5] if len(sys.argv)>5 else "1080p","ratio":(sys.argv[6] if len(sys.argv)>6 else "9:16")}
 j=req(B+"/models/bytedance/seedance-1.0/pro-fast/image-to-video",d)
 for _ in range(240):
     time.sleep(5); s=req(j["status_url"])["status"]
