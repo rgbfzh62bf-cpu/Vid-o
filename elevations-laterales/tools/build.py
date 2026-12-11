@@ -142,7 +142,6 @@ def make_player3(get, KA_, KB_, KEYF, R_=0.16):
         return get(KA_)
     return frame, to_ka
 bot_play, _ = make_player3(bget, KB, KA, "poulie_keys4.json")  # repos = KB = pose de l'écorché : aucune déformation
-def bot_frame(tr): return bot_play(tr)
 # deltoïde (épaule côté poignée = gauche image) : masque vert lumineux
 def delto_mask(shape):
     return shape_mask(shape, [poly((330, 380), [(240, 125), (180, 135), (130, 165), (100, 215), (98, 275), (120, 325), (165, 355), (225, 370), (255, 345), (285, 260), (310, 190), (320, 150), (285, 130)])], "sw/poulie_mask2.png")
@@ -174,6 +173,37 @@ def hr(t):  # hauteur bras réf, bouclée sur 10.4 s (raccord fin→début ident
 TREPS = [(1.00, 2.13), (6.67, 7.96), (9.12, 10.37), (11.40, 12.53)]
 top_play, _ = make_player3(tget, 48, 2, "top_keys4.json")  # repos = 48 = pose de l'écorché
 def top_frame(tr): return top_play(tr), min(max((hr(tr) + 0.96) / 0.60, 0), 1)
+# ---------- V15 : clips Wan sur toute la durée visible (mouvement réel de la réf, aucun remappage) ----------
+# pilote = réf 1.2-2.7 s (37 images) puis 5.4167-11.625 s (150 images), 24 i/s ; 2.7-5.42 caché sous l'écorché
+def full_idx(tr):
+    if tr <= 2.70: return (tr - 1.2) * 24
+    if tr >= 5.4167:
+        i = 37 + (tr - 5.4167) * 24; te = T0 + (N - 1) / FPS
+        if tr > 11.25:  # fin de boucle : rattrape la dernière image (185) pour coller au début
+            w = (tr - 11.25) / (te - 11.25); i += (185 - (37 + (te - 5.4167) * 24)) * w * w
+        return i
+    return 36 if tr < 4.05 else 37
+def _load_needed(p):
+    need = {int(round(full_idx(T0 + i / FPS) * 4)) for i in range(N)}; F = {}; c = cv2.VideoCapture(p); k = 0
+    while True:
+        ok, f = c.read()
+        if not ok: break
+        if k in need: F[k] = f
+        k += 1
+    return F, k - 1
+NBF, NBL = _load_needed("clips/poulie_full_96.mp4"); NTF, NTL = _load_needed("sw/haltere_full_96.mp4")
+def _fm(A, B, s):  # morph flux optique A→B (fraction s)
+    fab = cv2.calcOpticalFlowFarneback(_g(A), _g(B), None, 0.5, 5, 41, 5, 7, 1.5, 0); fba = cv2.calcOpticalFlowFarneback(_g(B), _g(A), None, 0.5, 5, 41, 5, 7, 1.5, 0)
+    IA = cv2.remap(A, _gx - s * fab[..., 0], _gy - s * fab[..., 1], cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+    IB = cv2.remap(B, _gx - (1 - s) * fba[..., 0], _gy - (1 - s) * fba[..., 1], cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+    return IA if s < 0.5 else IB  # une seule image déformée (pas de fantôme)
+SEAMK = 3  # raccord de boucle : 2 images glissées par flux (sans fondu) + fin rattrapée en vitesse
+def _seam(F, L, tr):
+    f = F[min(int(round(full_idx(tr) * 4)), L)]; n = int(round((tr - T0) * FPS))
+    if SEAMK == 0 or n < N - SEAMK: return f
+    return _fm(f, F[min(int(round(full_idx(T0) * 4)), L)], (n - (N - SEAMK) + 1) / (SEAMK + 1))
+def bot_frame(tr): return _seam(NBF, NBL, tr)
+def top_frame(tr): return _seam(NTF, NTL, tr), min(max((hr(tr) + 0.96) / 0.60, 0), 1)
 
 def ana_alpha(tr):  # passage écorché (réf : fondu 2.25-2.65 puis 5.45-5.85)
     return sstep((tr - 2.25) / 0.4) * (1 - sstep((tr - 5.45) / 0.4))
