@@ -39,18 +39,17 @@ DH = shape_mask(EC_H.shape, [poly((330, 260), [(262, 150), (205, 168), (165, 210
                              poly((440, 260), [(405, 178), (470, 205), (505, 250), (515, 310), (505, 360), (490, 380), (465, 320), (450, 262), (428, 210)])], "sw/ecorche_haltere2_mask.png")
 EC_H = tint(EC_H, DH, (66, 54, 55))
 # poulie : clip Wan Animate (mouvement réf 6.0-8.2 s) + écorché pose de repos (= frame 52)
-cap = cv2.VideoCapture("clips/poulie_main_cable_96.mp4"); BF = []  # Real-ESRGAN (tools/upscale.py) + interpolation 96 i/s
+cap = cv2.VideoCapture("clips/poulie_hd_96.mp4"); BF = []  # Real-ESRGAN (tools/upscale.py) + interpolation 96 i/s
 while True:
     r, f = cap.read()
     if not r: break
     BF.append(f)
-FPK = round(22 / 56 * (len(BF) - 1)); BF = BF[:FPK + 1] + BF[FPK - 1::-1]  # montée coupée à la hauteur réf, descente = montée à l'envers
-P_B = BF[-1]; EC_B = cv2.imread("sw/ecorche_poulie_main.png")
+P_B = BF[-1]; EC_B = cv2.imread("sw/ecorche_poulie2.png")
 # lecture continue du clip (= mouvement réel de la réf) calée sur chaque rep ; repos = fondus lents
 PREPS = [(1.25, 1.85), (6.99, 7.67), (9.52, 10.17), (11.65, 12.25)]  # décollage / retour bras (réf, bras de travail)
-KL, KD, KA, KB = 24, 39, 2, 42  # 7 et 52 = seules images immobiles du clip  # clip : décollage, retour, début/fin de rep jouée
+KL, KD, KA, KB = 24, 39, 7, 52  # 7 et 52 = seules images immobiles du clip  # clip : décollage, retour, début/fin de rep jouée
 def bget(u):
-    x = min(max(u, 0), 44) / 44 * (len(BF) - 1); i = int(x); f = x - i
+    x = min(max(u, 0), 52) / 52 * (len(BF) - 1); i = int(x); f = x - i
     if f < 0.02 or i + 1 >= len(BF): return BF[i]
     return cv2.addWeighted(BF[i], 1 - f, BF[i + 1], f, 0)
 PDIR = [1, 1, -1, 1]  # sens de lecture par rep (montée/descente symétriques) : enchaînement sans transition
@@ -88,11 +87,11 @@ def make_player(get, KA_, KB_, KEYF, DIRS_, R_=0.16):
         if prev[-1][0] < 5.90 <= tr: return get(KA_)
         return get(KB_ if prev[-1][1] > 0 else KA_)
     return frame, warp
-bot_play, _ = make_player(bget, KA, KB, "poulie_keys_main.json", PDIR)
+bot_play, _ = make_player(bget, KA, KB, "poulie_keys.json", PDIR)
 def bot_frame(tr): return bot_play(tr)
 # deltoïde (épaule côté poignée = gauche image) : masque vert lumineux
 def delto_mask(shape):
-    return shape_mask(shape, [poly((330, 330), [(240, 125), (180, 135), (130, 165), (100, 215), (98, 275), (120, 325), (165, 355), (225, 370), (255, 345), (285, 260), (310, 190), (320, 150), (285, 130)])], "sw/poulie_main_mask.png")
+    return shape_mask(shape, [poly((330, 380), [(240, 125), (180, 135), (130, 165), (100, 215), (98, 275), (120, 325), (165, 355), (225, 370), (255, 345), (285, 260), (310, 190), (320, 150), (285, 130)])], "sw/poulie_mask2.png")
 DM = DM0 = delto_mask(P_B.shape)
 def green_delto(img, a):
     if a <= 0: return img
