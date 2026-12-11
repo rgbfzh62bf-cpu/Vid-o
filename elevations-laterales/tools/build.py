@@ -8,12 +8,12 @@ W, H, HH = 1080, 1920, 960
 K = 1080 / 888  # échelle réf (888 px) -> sortie
 
 # ---------- assets ----------
-cap = cv2.VideoCapture("sw/haltere_rep2.mp4"); CF = []
+cap = cv2.VideoCapture("sw/haltere_rep2_96.mp4"); CF = []
 while True:
     ok, f = cap.read()
     if not ok: break
     CF.append(f)
-CFPS = 24.0; cw, ch = CF[0].shape[1], CF[0].shape[0]
+CFPS = 96.0; cw, ch = CF[0].shape[1], CF[0].shape[0]
 def fit_like_clip(img):  # image -> géométrie du clip (cover + crop centre, comme le générateur)
     sc = max(cw / img.shape[1], ch / img.shape[0]); r = cv2.resize(img, (int(round(img.shape[1] * sc)), int(round(img.shape[0] * sc))), interpolation=cv2.INTER_AREA)
     y = (r.shape[0] - ch) // 2; x = (r.shape[1] - cw) // 2; return r[y:y + ch, x:x + cw]
@@ -27,17 +27,22 @@ def paint(img, mask_path, ells, col):  # deltoïdes peints (texture gardée), li
     return np.clip(img * (1 - m) + (np.array(col, np.float32) * (0.45 + 0.75 * l)) * m, 0, 255).astype(np.uint8)
 EC_H = fit_like_clip(paint(EC_H, "sw/ecorche_haltere_mask.png", [((398, 428), (36, 44), -25), ((556, 436), (20, 36), 10)], (120, 104, 92)))
 # poulie : clip Wan Animate (mouvement réf 6.0-8.2 s) + écorché pose de repos (= frame 52)
-cap = cv2.VideoCapture("clips/poulie_animate2.mp4"); BF = []
+cap = cv2.VideoCapture("clips/poulie_animate2_96.mp4"); BF = []
 while True:
     r, f = cap.read()
     if not r: break
     BF.append(cv2.resize(f[62:658, 25:696], (1080, 960), interpolation=cv2.INTER_LANCZOS4))
 P_B = BF[-1]; EC_B = cv2.imread("sw/ecorche_poulie2.png")
 MT = json.load(open("poulie_match.json")); mt = np.array([m[0] for m in MT]); mk = np.array([m[1] for m in MT], float)
-mk = np.array([np.median(mk[max(0, i - 2):i + 3]) for i in range(len(mk))])
+TW = [mt[i] for i in range(1, len(mk)) if mk[i] < mk[i - 1] - 8]  # sauts repos fin→pré-montée : fondu
+def bget(u): return BF[int(round(min(max(u, 0), 52) / 52 * (len(BF) - 1)))]
 def bot_frame(tr):
     if 2.30 <= tr <= 5.90: return BF[-1]
-    return BF[int(round(np.interp(tr, mt, mk)))]
+    f = bget(float(np.interp(tr, mt, mk)))
+    for tw in TW:
+        if tw - 1 / 30 <= tr < tw + 0.3:
+            w = sstep((tr - tw + 1 / 30) / 0.33); return cv2.addWeighted(bget(float(np.interp(tw - 1 / 30, mt, mk))), 1 - w, f, w, 0)
+    return f
 
 # deltoïde (épaule côté poignée = gauche image) : masque vert lumineux
 def delto_mask(shape):
@@ -59,16 +64,23 @@ def green_delto(img, a):
 
 # ---------- temps / mapping clip haltère ----------
 def sstep(x): x = min(max(x, 0), 1); return x * x * (3 - 2 * x)
-REPS = [(0.85, 1.30, 1.50, 2.05), (6.85, 7.20, 7.35, 7.90), (9.25, 9.65, 9.85, 10.35), (11.25, 11.70, 11.90, 12.45)]
+REPS = [(0.55, 1.40, 1.55, 2.40), (6.45, 7.25, 7.40, 8.60), (8.80, 9.75, 9.85, 10.80), (10.95, 11.80, 11.95, 12.80)]  # mesurés sur le mouvement réel du bras (réf)
 CR, CT, CFa, CE = 1.15, 1.75, 2.35, 3.10  # clip : début montée, haut, début descente, fin
-def clip_time(tr):
-    for a, b, c, d in REPS:
-        if a <= tr < b: return CR + (tr - a) / (b - a) * (CT - CR), sstep((tr - a) / (b - a))
-        if b <= tr < c: return CT + (tr - b) / (c - b) * (CFa - CT), 1.0
-        if c <= tr < d: return CFa + (tr - c) / (d - c) * (CE - CFa), 1 - sstep((tr - c) / (d - c))
-    # repos : aller-retour lent dans les images immobiles (pas d'image figée)
-    ph = (tr * 0.5) % 1.4; ph = ph if ph < 0.7 else 1.4 - ph
-    return CE + 0.10 + ph, 0.0
+CEND = (len(CF) - 1) / CFPS
+def cget(t): return CF[int(round(min(max(t, 0), CEND) * CFPS))]
+# hauteur réelle du bras (pose mediapipe, tools/arm_height.py) : réf → frame du clip à la même hauteur
+def _load(f):
+    d = [r for r in json.load(open(f)) if r[1] is not None]; return np.array([r[0] for r in d]), np.array([r[1] for r in d])
+HRt, HRv = _load("top_height_ref.json")
+HRv = np.convolve(np.pad(HRv, 3, mode="edge"), np.exp(-np.arange(-3, 4) ** 2 / 4.5) / np.exp(-np.arange(-3, 4) ** 2 / 4.5).sum(), "valid")
+HCt, HCv = _load("top_height_clip.json")
+_m = (HCt >= 0.9) & (HCt <= 1.88)  # montée du clip uniquement (rejouée à l'envers pour la descente)
+HCt, HCv = HCt[_m], np.maximum.accumulate(HCv[_m])
+def top_frame(tr):
+    h = float(np.interp(tr, HRt, HRv))
+    ct = float(np.interp(h, HCv, HCt))
+    return cget(ct), min(max((h + 0.96) / 0.60, 0), 1)
+
 def ana_alpha(tr):  # passage écorché (réf : fondu 2.25-2.65 puis 5.45-5.85)
     return sstep((tr - 2.25) / 0.4) * (1 - sstep((tr - 5.45) / 0.4))
 def delto_alpha(tr):
@@ -137,7 +149,7 @@ p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt
                       "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-shortest", out], stdin=subprocess.PIPE)
 for i in range(N):
     tr = T0 + i / FPS; a = ana_alpha(tr)
-    ct, hgt = clip_time(tr); top = CF[min(len(CF) - 1, int(round(ct * CFPS)))]
+    top, hgt = top_frame(tr)
     if a > 0: top = cv2.addWeighted(top, 1 - a, EC_H, a, 0)
     br = 1 + 0.006 * np.sin(2 * np.pi * tr / 3.2)  # respiration légère
     bot = bot_frame(tr)
