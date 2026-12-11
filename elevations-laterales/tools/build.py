@@ -175,35 +175,38 @@ top_play, _ = make_player3(tget, 48, 2, "top_keys4.json")  # repos = 48 = pose d
 def top_frame(tr): return top_play(tr), min(max((hr(tr) + 0.96) / 0.60, 0), 1)
 # ---------- V15 : clips Wan sur toute la durée visible (mouvement réel de la réf, aucun remappage) ----------
 # pilote = réf 1.2-2.7 s (37 images) puis 5.4167-11.625 s (150 images), 24 i/s ; 2.7-5.42 caché sous l'écorché
-def full_idx(tr):
-    if tr <= 2.70: return (tr - 1.2) * 24
-    if tr >= 5.4167:
-        i = 37 + (tr - 5.4167) * 24; te = T0 + (N - 1) / FPS
-        if tr > 11.25:  # fin de boucle : rattrape la dernière image (185) pour coller au début
-            w = (tr - 11.25) / (te - 11.25); i += (185 - (37 + (te - 5.4167) * 24)) * w * w
-        return i
-    return 36 if tr < 4.05 else 37
-def _load_needed(p):
-    need = {int(round(full_idx(T0 + i / FPS) * 4)) for i in range(N)}; F = {}; c = cv2.VideoCapture(p); k = 0
+CT0 = json.load(open("clips/poulie_ct_t0.json"))  # instant réf de la 1re image unique de chaque segment (A, B)
+def full_pos(tr):  # (segment, index 96 i/s) : lecture au vrai instant de la réf (images doublées de la réf retirées)
+    te = T0 + (N - 1) / FPS
+    if tr <= 2.70: c = tr + (CT0["A"] - T0) * (1 - sstep((tr - T0) / 0.4)); return "A", max(c - CT0["A"], 0) * 96  # départ sans image figée
+    if tr >= 5.30: c = tr - (te - 11.565) * sstep((tr - 11.2) / (te - 11.2)); return "B", max(c - CT0["B"], 0) * 96  # fin = dernière image
+    return ("A", 1e9) if tr < 4.05 else ("B", 0)
+def _load_needed(p, seg):
+    need = {int(round(full_pos(T0 + i / FPS)[1])) + d for i in range(N) if full_pos(T0 + i / FPS)[0] == seg for d in (-1, 0, 1)} | {0, 1}; F = {}; c = cv2.VideoCapture(p); k = 0
     while True:
         ok, f = c.read()
         if not ok: break
-        if k in need: F[k] = f
-        k += 1
-    return F, k - 1
-NBF, NBL = _load_needed("clips/poulie_full_96.mp4"); NTF, NTL = _load_needed("sw/haltere_full_96.mp4")
+        if k in need or k == 0: F[k] = f
+        last = f; k += 1
+    F["last"] = last; return F, k - 1
+CLIPS = {"bot": {s_: _load_needed(f"clips/poulie_ct_{s_}96.mp4", s_) for s_ in "AB"}, "top": {s_: _load_needed(f"sw/haltere_ct_{s_}96.mp4", s_) for s_ in "AB"}}
+def _get(which, tr):
+    seg, x = full_pos(tr); F, L = CLIPS[which][seg]; k = int(round(x))
+    if k >= L: return F["last"]
+    fs = [F.get(j, F[k]) for j in (max(k - 1, 0), k, min(k + 1, L - 1))]  # flou de bougé léger (obturateur ~20 ms, comme une vraie caméra)
+    return cv2.addWeighted(cv2.addWeighted(fs[0], 0.5, fs[2], 0.5, 0), 0.5, fs[1], 0.5, 0)
 def _fm(A, B, s):  # morph flux optique A→B (fraction s)
     fab = cv2.calcOpticalFlowFarneback(_g(A), _g(B), None, 0.5, 5, 41, 5, 7, 1.5, 0); fba = cv2.calcOpticalFlowFarneback(_g(B), _g(A), None, 0.5, 5, 41, 5, 7, 1.5, 0)
     IA = cv2.remap(A, _gx - s * fab[..., 0], _gy - s * fab[..., 1], cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
     IB = cv2.remap(B, _gx - (1 - s) * fba[..., 0], _gy - (1 - s) * fba[..., 1], cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
     return IA if s < 0.5 else IB  # une seule image déformée (pas de fantôme)
 SEAMK = 3  # raccord de boucle : 2 images glissées par flux (sans fondu) + fin rattrapée en vitesse
-def _seam(F, L, tr):
-    f = F[min(int(round(full_idx(tr) * 4)), L)]; n = int(round((tr - T0) * FPS))
+def _seam(which, tr):
+    f = _get(which, tr); n = int(round((tr - T0) * FPS))
     if SEAMK == 0 or n < N - SEAMK: return f
-    return _fm(f, F[min(int(round(full_idx(T0) * 4)), L)], (n - (N - SEAMK) + 1) / (SEAMK + 1))
-def bot_frame(tr): return _seam(NBF, NBL, tr)
-def top_frame(tr): return _seam(NTF, NTL, tr), min(max((hr(tr) + 0.96) / 0.60, 0), 1)
+    return _fm(f, _get(which, T0), (n - (N - SEAMK) + 1) / (SEAMK + 1))
+def bot_frame(tr): return _seam("bot", tr)
+def top_frame(tr): return _seam("top", tr), min(max((hr(tr) + 0.96) / 0.60, 0), 1)
 
 def ana_alpha(tr):  # passage écorché (réf : fondu 2.25-2.65 puis 5.45-5.85)
     return sstep((tr - 2.25) / 0.4) * (1 - sstep((tr - 5.45) / 0.4))
