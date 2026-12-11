@@ -26,22 +26,33 @@ def paint(img, mask_path, ells, col):  # deltoïdes peints (texture gardée), li
     l = np.clip(img.astype(np.float32).mean(2, keepdims=True) / 255 * 1.5, 0, 1)
     return np.clip(img * (1 - m) + (np.array(col, np.float32) * (0.45 + 0.75 * l)) * m, 0, 255).astype(np.uint8)
 EC_H = fit_like_clip(paint(EC_H, "sw/ecorche_haltere_mask.png", [((398, 428), (36, 44), -25), ((556, 436), (20, 36), 10)], (120, 104, 92)))
-P_B = cv2.imread("sw/perso_poulie_bas.png"); EC_B = cv2.imread("sw/ecorche_poulie.png")
+# poulie : clip Wan Animate (mouvement réf 6.0-8.2 s) + écorché pose de repos (= frame 52)
+cap = cv2.VideoCapture("clips/poulie_animate2.mp4"); BF = []
+while True:
+    r, f = cap.read()
+    if not r: break
+    BF.append(cv2.resize(f[62:658, 25:696], (1080, 960), interpolation=cv2.INTER_LANCZOS4))
+P_B = BF[-1]; EC_B = cv2.imread("sw/ecorche_poulie2.png")
+MT = json.load(open("poulie_match.json")); mt = np.array([m[0] for m in MT]); mk = np.array([m[1] for m in MT], float)
+mk = np.array([np.median(mk[max(0, i - 2):i + 3]) for i in range(len(mk))])
+def bot_frame(tr):
+    if 2.30 <= tr <= 5.90: return BF[-1]
+    return BF[int(round(np.interp(tr, mt, mk)))]
 
 # deltoïde (épaule côté poignée = gauche image) : masque vert lumineux
 def delto_mask(shape):
     m = np.zeros(shape[:2], np.float32)
-    cv2.ellipse(m, (245, 402), (56, 76), 15, 0, 360, 1, -1)
-    body = cv2.imread("sw/poulie_mask.png", 0).astype(np.float32) / 255
+    cv2.ellipse(m, (452, 498), (58, 80), 15, 0, 360, 1, -1)
+    body = cv2.imread("sw/poulie_mask2.png", 0).astype(np.float32) / 255
     body = cv2.erode(body, np.ones((5, 5)))
     return cv2.GaussianBlur(m, (0, 0), 5) * body
 DM = delto_mask(P_B.shape)
 def green_delto(img, a):
     if a <= 0: return img
     g = img.astype(np.float32); lum = g.mean(2, keepdims=True) / 255
-    l = np.clip(lum[..., 0] * 1.6, 0, 1)
-    tint = np.dstack([30 + 90 * l, 160 + 95 * l, 40 + 90 * l])  # BGR vert fluo, texture gardée
-    glow = cv2.GaussianBlur(DM, (0, 0), 14)[..., None] * np.array([40, 255, 60], np.float32) * 0.35
+    l = np.clip((lum[..., 0] - 0.25) * 1.9, 0, 1)
+    tint = np.dstack([10 + 110 * l, 70 + 185 * l, 15 + 100 * l])  # BGR vert fluo, texture gardée
+    glow = cv2.GaussianBlur(DM, (0, 0), 14)[..., None] * np.array([40, 255, 60], np.float32) * 0.2
     m = (DM * a)[..., None]
     out = g * (1 - m) + tint * m + glow * a
     return np.clip(out, 0, 255).astype(np.uint8)
@@ -129,9 +140,9 @@ for i in range(N):
     ct, hgt = clip_time(tr); top = CF[min(len(CF) - 1, int(round(ct * CFPS)))]
     if a > 0: top = cv2.addWeighted(top, 1 - a, EC_H, a, 0)
     br = 1 + 0.006 * np.sin(2 * np.pi * tr / 3.2)  # respiration légère
-    bot = cv2.addWeighted(P_B, 1 - a, EC_B, a, 0) if a > 0 else P_B
+    bot = bot_frame(tr)
+    bot = cv2.addWeighted(bot, 1 - a, EC_B, a, 0) if a > 0 else bot
     bot = green_delto(bot, delto_alpha(tr))
-    M = cv2.getRotationMatrix2D((bot.shape[1] / 2, bot.shape[0] * 0.45), 0, br); bot = cv2.warpAffine(bot, M, (bot.shape[1], bot.shape[0]), borderMode=cv2.BORDER_REFLECT)
     frame = np.vstack([crop_half(top, 0), crop_half(bot, 0)])
     img = Image.fromarray(cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)).convert("RGBA")
     lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
