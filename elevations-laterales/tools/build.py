@@ -25,13 +25,28 @@ def paint(img, mask_path, ells, col):  # deltoïdes peints (texture gardée), li
     m = (cv2.GaussianBlur(m, (0, 0), 5) * body)[..., None]
     l = np.clip(img.astype(np.float32).mean(2, keepdims=True) / 255 * 1.5, 0, 1)
     return np.clip(img * (1 - m) + (np.array(col, np.float32) * (0.45 + 0.75 * l)) * m, 0, 255).astype(np.uint8)
-EC_H = fit_like_clip(paint(EC_H, "sw/ecorche_haltere_mask.png", [((398, 428), (36, 44), -25), ((556, 436), (20, 36), 10)], (120, 104, 92)))
+def poly(o, pts): return np.array([(o[0] + x / 2, o[1] + y / 2) for x, y in pts], np.int32)
+def shape_mask(shape, polys, body_path):  # deltoïde : forme réelle du muscle, bord net (comme réf)
+    m = np.zeros(shape[:2], np.float32)
+    for p in polys: cv2.fillPoly(m, [p], 1)
+    m = cv2.GaussianBlur(m, (0, 0), 1.6)
+    body = cv2.erode(cv2.imread(body_path, 0).astype(np.float32) / 255, np.ones((3, 3)))
+    return m * body
+def tint(img, m, col, a=1.0):  # couleur réf, fibres et ombrage gardés (luminance relative)
+    g = img.astype(np.float32); lum = g.mean(2)
+    mu = (lum * m).sum() / max(m.sum(), 1); r = np.clip(lum / mu, 0.3, 1.8) ** 1.4
+    out = np.array(col, np.float32) * r[..., None]
+    mm = (m * a)[..., None]
+    return np.clip(g * (1 - mm) + out * mm, 0, 255).astype(np.uint8)
+DH = shape_mask(EC_H.shape, [poly((300, 330), [(205, 118), (160, 135), (128, 190), (122, 255), (145, 300), (200, 330), (228, 335), (260, 270), (290, 190), (305, 140), (260, 122)]),
+                             poly((300, 330), [(455, 140), (500, 150), (530, 180), (545, 225), (545, 270), (525, 290), (505, 250), (480, 200), (460, 165)])], "sw/ecorche_haltere_mask.png")
+EC_H = fit_like_clip(tint(EC_H, DH, (66, 54, 55)))
 # poulie : clip Wan Animate (mouvement réf 6.0-8.2 s) + écorché pose de repos (= frame 52)
-cap = cv2.VideoCapture("clips/poulie_animate2_96.mp4"); BF = []
+cap = cv2.VideoCapture("clips/poulie_hd_96.mp4"); BF = []  # Real-ESRGAN (tools/upscale.py) + interpolation 96 i/s
 while True:
     r, f = cap.read()
     if not r: break
-    BF.append(cv2.resize(f[62:658, 25:696], (1080, 960), interpolation=cv2.INTER_LANCZOS4))
+    BF.append(f)
 P_B = BF[-1]; EC_B = cv2.imread("sw/ecorche_poulie2.png")
 # lecture continue du clip (= mouvement réel de la réf) calée sur chaque rep ; repos = fondus lents
 PREPS = [(1.25, 1.85), (6.99, 7.67), (9.52, 10.17), (11.65, 12.25)]  # décollage / retour bras (réf, bras de travail)
@@ -71,21 +86,13 @@ def bot_frame(tr):
 
 # deltoïde (épaule côté poignée = gauche image) : masque vert lumineux
 def delto_mask(shape):
-    m = np.zeros(shape[:2], np.float32)
-    cv2.ellipse(m, (452, 498), (58, 80), 15, 0, 360, 1, -1)
-    body = cv2.imread("sw/poulie_mask2.png", 0).astype(np.float32) / 255
-    body = cv2.erode(body, np.ones((5, 5)))
-    return cv2.GaussianBlur(m, (0, 0), 5) * body
+    return shape_mask(shape, [poly((330, 380), [(240, 125), (180, 135), (130, 165), (100, 215), (98, 275), (120, 325), (165, 355), (225, 370), (255, 345), (285, 260), (310, 190), (320, 150), (285, 130)])], "sw/poulie_mask2.png")
 DM = DM0 = delto_mask(P_B.shape)
 def green_delto(img, a):
     if a <= 0: return img
-    g = img.astype(np.float32); lum = g.mean(2, keepdims=True) / 255
-    l = np.clip((lum[..., 0] - 0.25) * 1.9, 0, 1)
-    tint = np.dstack([10 + 110 * l, 70 + 185 * l, 15 + 100 * l])  # BGR vert fluo, texture gardée
-    glow = cv2.GaussianBlur(DM, (0, 0), 14)[..., None] * np.array([40, 255, 60], np.float32) * 0.2
-    m = (DM * a)[..., None]
-    out = g * (1 - m) + tint * m + glow * a
-    return np.clip(out, 0, 255).astype(np.uint8)
+    out = tint(img, DM, (54, 220, 34), a)
+    glow = cv2.GaussianBlur(DM, (0, 0), 10)[..., None] * np.array([40, 255, 60], np.float32) * 0.18 * a  # halo léger (réf)
+    return np.clip(out.astype(np.float32) + glow * (1 - DM[..., None]), 0, 255).astype(np.uint8)
 
 # ---------- temps / mapping clip haltère ----------
 def sstep(x): x = min(max(x, 0), 1); return x * x * (3 - 2 * x)
@@ -104,14 +111,18 @@ HRv = np.convolve(np.pad(HRv, 3, mode="edge"), np.exp(-np.arange(-3, 4) ** 2 / 4
 HCt, HCv = _load("top_height_clip.json")
 _m = (HCt >= 0.9) & (HCt <= 1.88)  # montée du clip uniquement (rejouée à l'envers pour la descente)
 HCt, HCv = HCt[_m], np.maximum.accumulate(HCv[_m])
+def hr(t):  # hauteur bras réf, bouclée sur 10.4 s (raccord fin→début identique)
+    f = lambda x: float(np.interp(x, HRt, HRv))
+    if t <= 11.0: return f(t)
+    w = sstep((t - 11.0) / 0.55); return f(t) * (1 - w) + f(t - 10.4) * w
 TREPS = [(1.00, 1.45, 2.13), (6.67, 7.27, 7.96), (9.12, 9.76, 10.37), (11.40, 11.85, 12.53)]  # début / sommet / fin (bras réf)
 CREST = 1.08  # clip : dernière image immobile avant montée
 def top_frame(tr):
     for a, p, b in TREPS:  # trajectoire en cloche : départ doux, ralenti au sommet, retour doux
         if a <= tr <= b:
-            cp = float(np.interp(float(np.interp(p, HRt, HRv)), HCv, HCt))
+            cp = float(np.interp(hr(p if p < 11 else p - 10.4), HCv, HCt))
             u = sstep((tr - a) / (p - a)) if tr < p else 1 - sstep((tr - p) / (b - p))
-            return cget(CREST + (cp - CREST) * u), min(max((float(np.interp(tr, HRt, HRv)) + 0.96) / 0.60, 0), 1)
+            return cget(CREST + (cp - CREST) * u), min(max((hr(tr) + 0.96) / 0.60, 0), 1)
     # repos vivant : léger balancement dans les images de repos, vitesse nulle aux raccords
     e = max([b for a, p, b in TREPS if b <= tr] + [TREPS[-1][2] - 10.4]); s0 = min([a for a, p, b in TREPS if a >= tr] + [TREPS[0][0] + 10.4])
     dur = s0 - e; A = min(0.5, 0.3 * dur / np.pi)
@@ -130,9 +141,11 @@ def pnum(s):
 bt = np.array([r["t"] for r in G]); by = np.array([r["bot"]["y"] for r in G], float)
 bp = np.array([pnum(r["bot"]["txt"]) if pnum(r["bot"]["txt"]) is not None else np.nan for r in G], float)
 bp[bp < 45] = np.nan; ok = ~np.isnan(bp); bp = np.interp(bt, bt[ok], bp[ok])
-def bot_state(tr):
-    i = int(np.argmin(np.abs(bt - tr)))
-    idx = int(round((1327 - by[i]) / (492 / 15))); return max(0, min(15, idx)), int(round(bp[i]))
+def bot_state(tr):  # jauge bas réf, bouclée (raccord fin→début)
+    yv = lambda x: float(np.interp(x, bt, by)); pv = lambda x: float(np.interp(x, bt, bp))
+    w = sstep((tr - 11.0) / 0.55) if tr > 11.0 else 0.0
+    y = yv(tr) * (1 - w) + yv(tr - 10.4) * w; p = pv(tr) * (1 - w) + pv(tr - 10.4) * w
+    idx = int(round((1327 - y) / (492 / 15))); return max(0, min(15, idx)), int(round(p))
 
 # ---------- profils de remplissage des barres (mesurés sur la réf) ----------
 ref = np.array(Image.open("/tmp/claude-0/s/389469474022/scratchpad/ref/f30.png").convert("RGB")).astype(int)
@@ -179,9 +192,17 @@ def crop_half(img, y0, sc=1.0):
     bg[:, x:x + part.shape[1]] = (part * m + bg[:, x:x + part.shape[1]] * (1 - m)).astype(np.uint8); return bg
 
 out = sys.argv[1]
+# son en boucle parfaite : la fin de la musique se fond dans son début (pas de trou au rebouclage Insta)
+D_ = N / FPS; XF = 0.6; SR = 44100
+BAR = 1.3362; TEMPO = 8 * BAR / D_  # 8 mesures exactes dans la boucle → rythme raccordé
+raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", "21.36", "-i", "../ne-pas-faire-muscle/assets/music/beat.mp3", "-t", f"{(D_ + XF) * TEMPO + 0.1:.3f}",
+                      "-af", f"atempo={TEMPO:.5f}", "-f", "f32le", "-ac", "2", "-ar", str(SR), "-"], capture_output=True).stdout  # 21.36 s = début du passage plein
+au = np.frombuffer(raw, np.float32).reshape(-1, 2).copy(); n = int(D_ * SR); k = int(XF * SR)
+ramp = np.linspace(0, 1, k)[:, None]; head = au[:k] * ramp + au[n:n + k] * (1 - ramp)
+au = np.vstack([head, au[k:n]]) * 0.6
+WAV = "/tmp/claude-0/s/389469474022/scratchpad/loop_audio.f32"; au.astype(np.float32).tofile(WAV)
 p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
-                      "-stream_loop", "-1", "-i", "../ne-pas-faire-muscle/assets/music/beat.mp3", "-t", f"{N / FPS:.3f}",
-                      "-filter:a", "volume=0.5,afade=t=out:st=%.2f:d=0.4" % (N / FPS - 0.4), "-c:v", "libx264", "-crf", "16",
+                      "-f", "f32le", "-ac", "2", "-ar", str(SR), "-i", WAV, "-c:v", "libx264", "-crf", "16",
                       "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-shortest", out], stdin=subprocess.PIPE)
 for i in range(N):
     tr = T0 + i / FPS; a = ana_alpha(tr)
