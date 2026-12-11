@@ -3,7 +3,8 @@
 import sys, json, subprocess, re, numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
-FPS = 30; T0, T1 = 1.2, 11.6; N = int(round((T1 - T0) * FPS))
+FPS = 30; LOOP = 10.29  # vraie période de la réf (rep 4 = rep 1 + 10.29 s, mesuré)
+T0 = 1.245; T1 = T0 + LOOP; N = int(round(LOOP * FPS))  # départ = 1re image du clip A
 W, H, HH = 1080, 1920, 960
 K = 1080 / 888  # échelle réf (888 px) -> sortie
 
@@ -167,7 +168,7 @@ HRt, HRv = _load("top_height_ref.json")
 HRv = np.convolve(np.pad(HRv, 3, mode="edge"), np.exp(-np.arange(-3, 4) ** 2 / 4.5) / np.exp(-np.arange(-3, 4) ** 2 / 4.5).sum(), "valid")
 def hr(t):  # hauteur bras réf, bouclée sur 10.4 s (raccord fin→début identique)
     f = lambda x: float(np.interp(x, HRt, HRv))
-    if t <= 11.0: return f(t)
+    if t <= 99: return f(t)  # boucle = vraie période : pas de fondu nécessaire
     w = sstep((t - 11.0) / 0.55); return f(t) * (1 - w) + f(t - 10.4) * w
 # reps haltères réf (début, fin du mouvement des bras) ; clip = réf 6.35 s + k/24 → rep 2 = frames 7.7-38.6 ; immobiles 2 et 48
 TREPS = [(1.00, 2.13), (6.67, 7.96), (9.12, 10.37), (11.40, 12.53)]
@@ -178,8 +179,8 @@ def top_frame(tr): return top_play(tr), min(max((hr(tr) + 0.96) / 0.60, 0), 1)
 CT0 = json.load(open("clips/poulie_ct_t0.json"))  # instant réf de la 1re image unique de chaque segment (A, B)
 def full_pos(tr):  # (segment, index 96 i/s) : lecture au vrai instant de la réf (images doublées de la réf retirées)
     te = T0 + (N - 1) / FPS
-    if tr <= 2.70: c = tr + (CT0["A"] - T0) * (1 - sstep((tr - T0) / 0.4)); return "A", max(c - CT0["A"], 0) * 96  # départ sans image figée
-    if tr >= 5.30: c = tr - (te - 11.565) * sstep((tr - 11.2) / (te - 11.2)); return "B", max(c - CT0["B"], 0) * 96  # fin = dernière image
+    if tr <= 2.70: return "A", max(tr - CT0["A"], 0) * 96
+    if tr >= 5.30: return "B", max(tr - CT0["B"], 0) * 96
     return ("A", 1e9) if tr < 4.05 else ("B", 0)
 def _load_needed(p, seg):
     need = {int(round(full_pos(T0 + i / FPS)[1])) + d for i in range(N) if full_pos(T0 + i / FPS)[0] == seg for d in (-1, 0, 1)} | {0, 1}; F = {}; c = cv2.VideoCapture(p); k = 0
@@ -200,12 +201,19 @@ def _fm(A, B, s):  # morph flux optique A→B (fraction s)
     IA = cv2.remap(A, _gx - s * fab[..., 0], _gy - s * fab[..., 1], cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
     IB = cv2.remap(B, _gx - (1 - s) * fba[..., 0], _gy - (1 - s) * fba[..., 1], cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
     return IA if s < 0.5 else IB  # une seule image déformée (pas de fantôme)
-SEAMK = 3  # raccord de boucle : 2 images glissées par flux (sans fondu) + fin rattrapée en vitesse
+SEAMK = 0  # raccord de boucle : 2 images glissées par flux (sans fondu) + fin rattrapée en vitesse
 def _seam(which, tr):
     f = _get(which, tr); n = int(round((tr - T0) * FPS))
     if SEAMK == 0 or n < N - SEAMK: return f
     return _fm(f, _get(which, T0), (n - (N - SEAMK) + 1) / (SEAMK + 1))
-def bot_frame(tr): return _seam("bot", tr)
+HB = [(int(round(t * 96)), h) for t, h in json.load(open("hB96.json")) if h is not None]
+R3 = [(k, h) for k, h in HB if 380 <= k <= 410]  # montée rep 3 (même génération) pour combler la fin de boucle
+def bot_frame(tr):
+    n = int(round((tr - T0) * FPS))
+    if n < N - 2: return _seam("bot", tr)
+    seg, x = full_pos(T0 + (N - 3) / FPS); h0 = min(HB, key=lambda kh: abs(kh[0] - x))[1]; h1 = -0.46  # 1re image A
+    ht = h0 + (h1 - h0) * (n - (N - 3)) / 3; k = min(R3, key=lambda kh: abs(kh[1] - ht))[0]
+    F, L = CLIPS["bot"]["B"]; return F.get(k) if k in F else _load_one("clips/poulie_ct_B96.mp4", k)
 def top_frame(tr): return _seam("top", tr), min(max((hr(tr) + 0.96) / 0.60, 0), 1)
 
 def ana_alpha(tr):  # passage écorché (réf : fondu 2.25-2.65 puis 5.45-5.85)
@@ -221,9 +229,13 @@ def pnum(s):
 bt = np.array([r["t"] for r in G]); by = np.array([r["bot"]["y"] for r in G], float)
 bp = np.array([pnum(r["bot"]["txt"]) if pnum(r["bot"]["txt"]) is not None else np.nan for r in G], float)
 bp[bp < 45] = np.nan; ok = ~np.isnan(bp); bp = np.interp(bt, bt[ok], bp[ok])
-def bot_state(tr):  # jauge bas réf, bouclée (raccord fin→début)
+def _load_one(p, k):
+    c = cv2.VideoCapture(p); c.set(cv2.CAP_PROP_POS_FRAMES, k); return c.read()[1]
+def bot_state(tr):  # jauge bas réf (période 10.4) recalée sur la boucle 10.29 : légère avance sur la fin
+    tr = tr + (10.4 - LOOP) * sstep((tr - 10.0) / (T1 - 10.0))
+    if tr > 11.6: tr -= 10.4
     yv = lambda x: float(np.interp(x, bt, by)); pv = lambda x: float(np.interp(x, bt, bp))
-    w = sstep((tr - 11.0) / 0.55) if tr > 11.0 else 0.0
+    w = 0.0  # boucle = vraie période de la réf
     y = yv(tr) * (1 - w) + yv(tr - 10.4) * w; p = pv(tr) * (1 - w) + pv(tr - 10.4) * w
     idx = int(round((1327 - y) / (492 / 15))); return max(0, min(15, idx)), int(round(p))
 
