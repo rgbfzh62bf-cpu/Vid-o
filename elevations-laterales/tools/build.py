@@ -124,12 +124,30 @@ def make_player2(get, KA_, KB_, KEYF, DIRS_, R_=0.16):
         if prev[-1][0] < 5.90 <= tr: return get(KA_)
         return get(KB_ if prev[-1][1] > 0 else KA_)
     return frame, warp
-bot_play, _ = make_player2(bget, KA, KB, "poulie_keys2.json", PDIR)
+def make_player3(get, KA_, KB_, KEYF, R_=0.16):
+    """reps calées sur les hauteurs réf (rep_keys3) : montée du clip puis même montée à l'envers → amplitude + vitesse réf, sans fondu ; repos = KA"""
+    K = json.load(open(KEYF)); K = K + [dict(K[0], ref=[x + 10.4 for x in K[0]["ref"]])]
+    reps = []
+    for k in K:
+        R, C = k["ref"], k["clip"]
+        ts, te = R[0] - (C[0] - KA_) / 24, R[-1] + (C[-1] - KA_) / 24
+        reps.append((ts - R_ / 2, te + R_ / 2, ts, te, PchipInterpolator([ts] + R + [te], [KA_] + C + [KA_])))
+    fl = cv2.calcOpticalFlowFarneback(_g(get(KA_)), _g(get(KB_)), None, 0.5, 5, 41, 5, 7, 1.5, 0)
+    def to_ka(im): return cv2.remap(im, _gx + fl[..., 0], _gy + fl[..., 1], cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)  # écorché (pose KB) → pose KA
+    def frame(tr):
+        for e0, e1, ts, te, f in reps:
+            if e0 <= tr <= e1:
+                t = ts + (tr - e0) ** 2 / (2 * R_) if tr < e0 + R_ else (te - (e1 - tr) ** 2 / (2 * R_) if tr > e1 - R_ else tr)
+                return get(float(f(t)))
+        return get(KA_)
+    return frame, to_ka
+bot_play, bot_to_ka = make_player3(bget, KA, KB, "poulie_keys3.json")
+EC_B = bot_to_ka(EC_B)
 def bot_frame(tr): return bot_play(tr)
 # deltoïde (épaule côté poignée = gauche image) : masque vert lumineux
 def delto_mask(shape):
     return shape_mask(shape, [poly((330, 380), [(240, 125), (180, 135), (130, 165), (100, 215), (98, 275), (120, 325), (165, 355), (225, 370), (255, 345), (285, 260), (310, 190), (320, 150), (285, 130)])], "sw/poulie_mask2.png")
-DM = DM0 = delto_mask(P_B.shape)
+DM = DM0 = bot_to_ka(delto_mask(P_B.shape))
 def green_delto(img, a):
     if a <= 0: return img
     out = tint(img, DM, (54, 220, 34), a)
@@ -155,7 +173,8 @@ def hr(t):  # hauteur bras réf, bouclée sur 10.4 s (raccord fin→début ident
     w = sstep((t - 11.0) / 0.55); return f(t) * (1 - w) + f(t - 10.4) * w
 # reps haltères réf (début, fin du mouvement des bras) ; clip = réf 6.35 s + k/24 → rep 2 = frames 7.7-38.6 ; immobiles 2 et 48
 TREPS = [(1.00, 2.13), (6.67, 7.96), (9.12, 10.37), (11.40, 12.53)]
-top_play, top_warp = make_player2(tget, 2, 48, "top_keys2.json", [1, 1, -1, 1])
+top_play, top_to_ka = make_player3(tget, 2, 48, "top_keys3.json")
+EC_H = top_to_ka(EC_H)
 def top_frame(tr): return top_play(tr), min(max((hr(tr) + 0.96) / 0.60, 0), 1)
 
 def ana_alpha(tr):  # passage écorché (réf : fondu 2.25-2.65 puis 5.45-5.85)
@@ -237,13 +256,12 @@ p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt
 for i in range(N):
     tr = T0 + i / FPS; a = ana_alpha(tr)
     top, hgt = top_frame(tr)
-    ech = top_warp(EC_H, morph_s(tr)) if 2.30 <= tr <= 5.95 else EC_H
+    ech = EC_H
     if a > 0: top = cv2.addWeighted(top, 1 - a, ech, a, 0)
     br = 1 + 0.006 * np.sin(2 * np.pi * tr / 3.2)  # respiration légère
     bot = bot_frame(tr)
-    ecb = fwarp(EC_B, morph_s(tr)) if 2.30 <= tr <= 5.95 else EC_B
+    ecb = EC_B
     bot = cv2.addWeighted(bot, 1 - a, ecb, a, 0) if a > 0 else bot
-    DM = fwarp(DM0, morph_s(tr)) if 2.30 <= tr else DM0
     bot = green_delto(bot, delto_alpha(tr))
     frame = np.vstack([crop_half(top, 0), crop_half(bot, 0)])
     img = Image.fromarray(cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)).convert("RGBA")
