@@ -87,7 +87,44 @@ def make_player(get, KA_, KB_, KEYF, DIRS_, R_=0.16):
         if prev[-1][0] < 5.90 <= tr: return get(KA_)
         return get(KB_ if prev[-1][1] > 0 else KA_)
     return frame, warp
-bot_play, _ = make_player(bget, KA, KB, "poulie_keys.json", PDIR)
+def make_player2(get, KA_, KB_, KEYF, DIRS_, R_=0.16):
+    """reps calées sur les hauteurs du bras réf (rep_keys2.json) : même vitesse, même amplitude ; sommet trop haut du clip sauté (morph flux a→b)"""
+    K = json.load(open(KEYF)); K = K + [dict(K[0], ref=[x + 10.4 for x in K[0]["ref"]])]
+    FC = {}
+    def morph(a, b, s):
+        A, B = get(a), get(b)
+        if (a, b) not in FC: FC[(a, b)] = (cv2.calcOpticalFlowFarneback(_g(A), _g(B), None, 0.5, 5, 41, 5, 7, 1.5, 0), cv2.calcOpticalFlowFarneback(_g(B), _g(A), None, 0.5, 5, 41, 5, 7, 1.5, 0))
+        fab, fba = FC[(a, b)]
+        IA = cv2.remap(A, _gx - s * fab[..., 0], _gy - s * fab[..., 1], cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+        IB = cv2.remap(B, _gx - (1 - s) * fba[..., 0], _gy - (1 - s) * fba[..., 1], cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+        return cv2.addWeighted(IA, 1 - s, IB, s, 0)
+    reps = []
+    for k, dr in zip(K, DIRS_):
+        R, C, kb = k["ref"], k["clip"], k["KB"]
+        if dr > 0: ts, te, ks = R[0] - (C[0] - KA_) / 24, R[-1] + (kb - C[-1]) / 24, [KA_] + C + [kb]
+        else: ts, te, ks = R[0] - (kb - C[-1]) / 24, R[-1] + (C[0] - KA_) / 24, [kb] + C[::-1] + [KA_]
+        a, b, sk = k["a"], k["b"], k["skip"]
+        def gv(v, a=a, b=b, sk=sk):
+            if not sk or v <= a: return get(v)
+            if v >= a + 1: return get(v + b - a - 1)
+            return morph(a, b, sstep(v - a))
+        reps.append((ts - R_ / 2, te + R_ / 2, ts, te, PchipInterpolator([ts] + R + [te], ks), gv))
+    fl = cv2.calcOpticalFlowFarneback(_g(get(KA_)), _g(get(KB_)), None, 0.5, 5, 41, 5, 7, 1.5, 0)
+    def warp(im, s): return cv2.remap(im, _gx + fl[..., 0] * (1 - s), _gy + fl[..., 1] * (1 - s), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+    def frame(tr):
+        for e0, e1, ts, te, f, gv in reps:
+            if e0 <= tr <= e1:
+                t = ts + (tr - e0) ** 2 / (2 * R_) if tr < e0 + R_ else (te - (e1 - tr) ** 2 / (2 * R_) if tr > e1 - R_ else tr)
+                return gv(float(f(t)))
+        if 2.30 <= tr <= 5.90:
+            q = sstep((tr - 4.9) / 0.5); f = warp(get(KB_), morph_s(tr)) if morph_s(tr) < 1 else get(KA_)
+            return cv2.addWeighted(f, 1 - q, get(KA_), q, 0) if 0 < q < 1 else (get(KA_) if q >= 1 else f)
+        prev = [(r[1], dr) for r, dr in zip(reps, DIRS_) if r[1] <= tr]
+        if not prev: return get(KB_ if DIRS_[-1] > 0 else KA_)
+        if prev[-1][0] < 5.90 <= tr: return get(KA_)
+        return get(KB_ if prev[-1][1] > 0 else KA_)
+    return frame, warp
+bot_play, _ = make_player2(bget, KA, KB, "poulie_keys2.json", PDIR)
 def bot_frame(tr): return bot_play(tr)
 # deltoïde (épaule côté poignée = gauche image) : masque vert lumineux
 def delto_mask(shape):
@@ -118,7 +155,7 @@ def hr(t):  # hauteur bras réf, bouclée sur 10.4 s (raccord fin→début ident
     w = sstep((t - 11.0) / 0.55); return f(t) * (1 - w) + f(t - 10.4) * w
 # reps haltères réf (début, fin du mouvement des bras) ; clip = réf 6.35 s + k/24 → rep 2 = frames 7.7-38.6 ; immobiles 2 et 48
 TREPS = [(1.00, 2.13), (6.67, 7.96), (9.12, 10.37), (11.40, 12.53)]
-top_play, top_warp = make_player(tget, 2, 48, "top_keys.json", [1, 1, -1, 1])
+top_play, top_warp = make_player2(tget, 2, 48, "top_keys2.json", [1, 1, -1, 1])
 def top_frame(tr): return top_play(tr), min(max((hr(tr) + 0.96) / 0.60, 0), 1)
 
 def ana_alpha(tr):  # passage écorché (réf : fondu 2.25-2.65 puis 5.45-5.85)
