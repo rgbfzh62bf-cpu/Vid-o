@@ -47,7 +47,7 @@ while True:
 P_B = BF[-1]; EC_B = cv2.imread("sw/ecorche_poulie2.png")
 # lecture continue du clip (= mouvement réel de la réf) calée sur chaque rep ; repos = fondus lents
 PREPS = [(1.25, 1.85), (6.99, 7.67), (9.52, 10.17), (11.65, 12.25)]  # décollage / retour bras (réf, bras de travail)
-KL, KD, KA, KB = 24, 39, 7, 52  # 7 et 52 = seules images immobiles du clip  # clip : décollage, retour, début/fin de rep jouée
+KL, KD, KA, KB = 24, 39, 17, 52  # 17 = bras déjà posé (-0.92, 7 = -0.84 remontait en fin de rep 3) ; 52 = fin descente  # clip : décollage, retour, début/fin de rep jouée
 def bget(u):
     x = min(max(u, 0), 52) / 52 * (len(BF) - 1); i = int(x); f = x - i
     if f < 0.02 or i + 1 >= len(BF): return BF[i]
