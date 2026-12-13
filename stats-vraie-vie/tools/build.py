@@ -39,6 +39,7 @@ h=['<template>','<style>',
 '</style>','<div id="broll" data-composition-id="broll" data-width="1080" data-height="1920">']
 for n,x,y,w,hh in TILES:
     h.append(f'<img id="{n}" class="clip abs tile" src="assets/photos/{n}.jpg" style="left:{x}px;top:{y}px;width:{w}px;height:{hh}px" data-start="0" data-duration="{f(HOOK)}" data-track-index="1">')
+h.append(f'<div id="title" class="clip abs" data-start="0" data-duration="{f(HOOK)}" data-track-index="2">les stats de la vraie vie<br>que t\'as oubliées à cause des réseaux</div>')
 for n,s,e,r in PH:
     x,y,w,hh=R(*r)
     h.append(f'<img id="{n}" class="clip abs ph" src="assets/photos/{n}.jpg" style="left:{x}px;top:{y}px;width:{w}px;height:{hh}px" data-start="{f(s)}" data-duration="{f(e-s)}" data-track-index="3">')
