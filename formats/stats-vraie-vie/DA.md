@@ -14,4 +14,4 @@ Accroche 0,8→4,05 · p1 4,05 · p2 6,45 · p3 7,48 · p4 9,38 · p5 10,55 · p
 Rects photos écran (x0,y0,x1,y1) : p1 270,1040,617,1660 · p2 262,1040,625,1665 · p3 255,1140,632,1617 · p4 280,1155,608,1595 · p5 312,1105,577,1575 · p6 265,1145,623,1612 · p7 300,1065,588,1572 · p8 268,1112,620,1582 · p9 293,1047,595,1582.
 
 ## Script (règles)
-12 blocs, nb de mots par bloc imposé : 16 · 8 · 4 · 10 · 7 · 4 · 12 · 9 · 10 · 17 · 9 · 2 ; chaque bloc colle à sa photo. Phrase-titre gardée, reste réécrit, stats vraies et sourcées.
+12 blocs, nb de mots par bloc imposé : 16 · 8 · 4 · 10 · 7 · 4 · 12 · 9 · 10 · 17 · 9 · 2 ; chaque bloc colle à sa photo. Si user demande « à l'identique » : reprendre le script de la réf mot pour mot (fautes corrigées), sinon réécrire.
