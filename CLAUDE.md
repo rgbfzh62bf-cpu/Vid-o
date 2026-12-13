@@ -17,7 +17,7 @@ New skill needed? Use `find-skills`.
 
 ## Formats sauvegardés
 - « Ne jamais faire / Plutôt faire » : lire `formats/ne-jamais-faire/DA.md` et partir de `formats/ne-jamais-faire/template/`. DA identique, seuls texte et temps changent.
-- « Les stats de la vraie vie » : lire `formats/stats-vraie-vie/DA.md`, photos dans `stats-vraie-vie/assets/photos/`.
+- « Les stats de la vraie vie » : lire `formats/stats-vraie-vie/DA.md` et partir de `formats/stats-vraie-vie/template/`. DA identique, seuls rush, texte et temps changent.
 
 ## Légendes Instagram
 - Toujours écrire une légende Insta pour chaque vidéo livrée. Mot clé principal en 1er mot de la légende (SEO Insta), puis accroche, corps court, CTA, hashtags.

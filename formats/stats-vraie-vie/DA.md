@@ -22,3 +22,18 @@ Rects photos écran (x0,y0,x1,y1) : p1 270,1040,617,1660 · p2 262,1040,625,1665
 2b. tools/render_cam.py (crop échelle réf, zoom dernier bloc, segments à l'image près).
 2c. Face cam accroche détourée (personne par-dessus le collage, bord bas droit, zéro liseré) : VEED video-background-removal RunComfy (vp9) → tools/inset_cutout.py. Contrôler toutes les images sur fond sombre.
 3. Transcrire facecam.mp4 → temps CAP + SEG dans tools/build.py → check → snapshot vs réf → render delivery → loudnorm 2 passes.
+
+## Gabarit réutilisable (`formats/stats-vraie-vie/template/`)
+Déclencheur : user demande une vidéo « Les stats de la vraie vie ». Copier `template/` dans `<sujet>/`, ne changer QUE rush, script, temps.
+- `assets/photos/` : p1-p9 (B-roll) + c_gym/c_track/c_sled/c_run (collage accroche), nettoyées (UI IG retirée). Même photo = même bloc. Nouvelles photos ? → `tools/rc_edit.py` (nano-banana) pour nettoyer.
+- `SCRIPT_exemple.md` : script Partie 1 (12 blocs). Si « à l'identique » → script de la réf mot pour mot, fautes corrigées.
+- Titre accroche : 2 lignes « les stats de la vraie vie / que t'as oubliées à cause des réseaux », SANS « (Partie N) » (user).
+- Légende : courte. 1er mot = mot clé (« Sport : … »), 1 ligne accroche, 1 ligne message, CTA « Abonne-toi pour la suite », 5 hashtags.
+
+### Chaîne complète
+1. Rush Drive → `raw/` (curl drive.usercontent…), `ffmpeg -vn -ac 1 -ar 16000 work/a.wav`, `tools/transcribe.py work/a.wav work/words.json` (faster-whisper medium).
+2. Choisir prises : TOUJOURS la dernière prise de chaque phrase. Bornes = `tools/tools_islands.py` (énergie) ; doute → `tools/tools_isl_tr.py a:b` ; regard caméra vérifié (images début/fin). → `plan.json` [[bloc,in,out]…], bloc 11 = zoom.
+3. `tools/render_cam.py` (adapter SRC, MAIN/ZOOM crop à la position du visage : visage échelle réf, yeux ~39 % hauteur) → `assets/facecam.mp4`.
+4. `RUSH=IMG_xxxx.MOV python3 tools/veed_cutout.py <projet>/` puis `tools/inset_cutout.py` → `assets/inset.webm`. Contrôler TOUTES les images sur fond sombre : zéro liseré blanc.
+5. Transcrire `assets/facecam.mp4` → mettre à jour dans `tools/build.py` : DUR, SEG (fins de morceaux), PH (bascules photo), CAP (2-3 mots, temps 1er mot), SENT (fins de phrases). Chemins B= dans chaque outil.
+6. `hyperframes check` → snapshot vs réf → `render --quality delivery --video-frame-format png` → loudnorm 2 passes −14 LUFS.
