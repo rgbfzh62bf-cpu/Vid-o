@@ -1,28 +1,28 @@
 # génère index.html + compositions/broll.html + compositions/captions.html (temps = facecam.mp4)
 import json
 B='/home/user/Vid-o/stats-vraie-vie/'
-DUR=29.2
-SEG=[3.7667,6.0333,7.6333,10.4667,11.5667,13.6667,15.6667,17.9,20.3667,25.6333,28.0333,28.9]  # fins de morceaux
+DUR=28.7
+SEG=[3.7667,6.0333,7.6333,11.5,13.6,15.6,17.8333,19.8333,25.1,27.5,28.3667]  # fins de morceaux
 def R(x0,y0,x1,y1):  # écran IG 888x1730 -> reel 1080x1920
     k=1.1098; return (round((x0+42.6)*k),round(y0*k),round((x1-x0)*k),round((y1-y0)*k))
 # photos B-roll : (fichier, début, fin, rect écran réf)
 PH=[("p1",SEG[0],SEG[1],(270,1040,617,1660)),("p2",SEG[1],SEG[2],(262,1040,625,1665)),
-    ("p3",SEG[2],SEG[3],(255,1140,632,1617)),("p4",SEG[3],12.36,(280,1155,608,1595)),
-    ("p5",12.36,SEG[5],(312,1105,577,1575)),("p6",SEG[5],SEG[6],(265,1145,623,1612)),
-    ("p7",SEG[6],SEG[7],(300,1065,588,1572)),("p8",SEG[7],SEG[8],(268,1112,620,1582)),
-    ("p9",SEG[8],SEG[9],(293,1047,595,1582))]
+    ("p3",SEG[2],10.42,(255,1140,632,1617)),("p4",10.42,12.28,(280,1155,608,1595)),
+    ("p5",12.28,SEG[4],(312,1105,577,1575)),("p6",SEG[4],SEG[5],(265,1145,623,1612)),
+    ("p7",SEG[5],SEG[6],(300,1065,588,1572)),("p8",SEG[6],SEG[7],(268,1112,620,1582)),
+    ("p9",SEG[7],SEG[8],(293,1047,595,1582))]
 HOOK=SEG[0]
 TILES=[("c_gym",0,0,497,1002),("c_track",497,0,583,1002),("c_sled",0,1002,520,918),("c_run",520,1002,560,918)]
-CAP=[("les statistiques de",0.0),("la vraie vie",0.84),("que tu as",1.32),("complètement oubliées",1.92),("à cause des",2.62),("réseaux sociaux",3.04),
-("1 personne sur",3.9),("3 ne fait",4.44),("aucun sport",5.24),("mais genre aucun",6.14),("sport",7.18),
-("et pourtant",7.78),("quand tu vas sur",8.56),("Instagram",9.02),("t'as l'impression que",9.84),("ton footing du",10.5),("dimanche",11.16),
-("c'est devenu quelque",11.52),("chose de complètement",12.38),("banal",13.16),
-("mais le fait",13.76),("que tu sois",14.18),("allé à la",14.68),("salle de sport",15.0),
-("que t'aies run",15.78),("ton 10 K",16.4),("avec ton run",16.96),("club",17.48),
-("que t'aies simplement",18.22),("fait tes 10 000",19.08),("pas par jour",19.68),
-("et ben ça",20.48),("fait que tu",21.36),("fais partie des",22.18),("10 % des gens",23.22),("les plus sportifs",24.32),("en France",25.12),
-("ne laisse pas",25.72),("les réseaux écraser",26.06),("ça c'est important",26.84),("abonne-toi surtout",28.12)]
-SENT=[3.60,5.90,7.50,9.48,13.52,15.54,17.68,20.30,25.46,27.88,28.80]
+CAP=[("les statistiques de",0.0),("la vraie vie",0.84),("que tu as",1.36),("complètement oubliées",1.92),("à cause des",2.62),("réseaux sociaux",3.04),
+("1 personne sur",3.9),("3 ne fait",4.44),("aucun sport",5.24),("mais genre aucun",6.16),("sport",7.18),
+("et pourtant",7.7),("quand tu vas sur",8.54),("Instagram",9.0),("t'as l'impression que",9.8),("ton footing du",10.46),("dimanche",11.1),
+("c'est devenu quelque",11.48),("chose de complètement",12.32),("banal",13.1),
+("mais le fait",13.7),("que tu sois",14.12),("allé à la",14.6),("salle de sport",14.92),
+("que t'aies run",15.7),("ton 10 K",16.34),("avec ton run",16.88),("club",17.42),
+("que t'aies simplement",17.94),("fait tes 10 000",18.58),("pas par jour",19.16),
+("et ben ça",19.98),("fait que tu",20.84),("fais partie des",21.64),("10 % des gens",22.7),("les plus sportifs",23.76),("en France",24.58),
+("ne laisse pas",25.18),("les réseaux écraser",25.52),("ça c'est important",26.3),("abonne-toi surtout",27.58)]
+SENT=[3.62,5.90,7.48,9.42,13.54,15.48,17.62,19.82,24.94,27.34,28.25]
 caps=[]
 for i,(t,s) in enumerate(CAP):
     s=max(s-0.04,0.0); nx=CAP[i+1][1]-0.04 if i+1<len(CAP) else DUR
@@ -55,7 +55,7 @@ for i,(t,s,e) in enumerate(caps):
 c+=['</div>','<script>window.__timelines=window.__timelines||{};window.__timelines["caps"]=gsap.timeline({paused:true});</script>','</template>']
 open(B+'compositions/captions.html','w').write('\n'.join(c))
 # ---- index
-x,y,w,hh=361,793,341,500
+x,y,w,hh=304,697,480,500
 idx=f'''<!doctype html>
 <html lang="fr">
   <head>
@@ -67,14 +67,14 @@ idx=f'''<!doctype html>
       html, body {{ width: 1080px; height: 1920px; overflow: hidden; background: #000; }}
       #root {{ position: relative; width: 100%; height: 100%; }}
       #cam {{ position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; z-index: 0; }}
-      #inset {{ position: absolute; left: {x}px; top: {y}px; width: {w}px; height: {hh}px; object-fit: cover; z-index: 2; }}
+      #inset {{ position: absolute; left: {x}px; top: {y}px; width: {w}px; height: {hh}px; object-fit: fill; z-index: 2; }}
     </style>
   </head>
   <body>
     <div id="root" data-composition-id="main" data-start="0" data-duration="{DUR}" data-width="1080" data-height="1920">
       <video id="cam" class="clip" src="assets/facecam.mp4" data-start="0" data-duration="{DUR}" data-track-index="0" data-has-audio="true" data-volume="1"></video>
       <div id="br" data-composition-id="broll" data-composition-src="compositions/broll.html" data-start="0" data-duration="{DUR}" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:1"></div>
-      <video id="inset" class="clip" src="assets/inset.mp4" muted data-start="0" data-duration="{f(HOOK)}" data-track-index="2"></video>
+      <video id="inset" class="clip" src="assets/inset.webm" muted data-layout-allow-occlusion data-start="0" data-duration="{f(HOOK)}" data-track-index="2"></video>
       <div id="cp" data-composition-id="caps" data-composition-src="compositions/captions.html" data-start="0" data-duration="{DUR}" data-track-index="3" data-track-kind="captions" data-width="1080" data-height="1920" style="z-index:3"></div>
     </div>
     <script>

@@ -16,6 +16,6 @@ open(S+'list.txt','w').write('\n'.join(L))
 subprocess.run(['ffmpeg','-v','error','-y','-f','concat','-safe','0','-i',S+'list.txt','-vf','tpad=stop_mode=clone:stop_duration=0.3',
   '-af','apad=pad_dur=0.3,loudnorm=I=-14:TP=-1.5:LRA=11','-ar','48000','-c:v','libx264','-crf','14','-preset','medium','-pix_fmt','yuv420p','-c:a','aac','-b:a','256k',B+'assets/facecam.mp4'],check=True)
 b0=[p for p in P if p[0]==0][0]
-seg(0,b0[1],b0[2],"crop=1330:1950:319:1221",682,1000,S+'inset.mov')
+seg(0,b0[1],b0[2],"crop=2160:2250:0:1000",960,1000,S+'inset.mov')
 subprocess.run(['ffmpeg','-v','error','-y','-i',S+'inset.mov','-an','-c:v','libx264','-crf','14','-pix_fmt','yuv420p',B+'assets/inset.mp4'],check=True)
 print('ok')
