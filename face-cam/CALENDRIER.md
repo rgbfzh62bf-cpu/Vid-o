@@ -20,8 +20,8 @@
 
 ## Sujets
 ### Semaine 1
-- Lun : Les courbatures, c'est quoi ? ✅ script écrit
-- Mar : Combien de protéines par jour ?
+- Dim 13/12 : Les courbatures, c'est quoi ? ✅ script écrit
+- Lun 14/12 : Combien de protéines par jour ? ✅ face-cam/scripts/2026-12-14-lun-proteines.md
 - Mer : Séries × répétitions : force ou muscle ?
 - Jeu : « Le cardio fait perdre du muscle » : vrai ou faux ?
 - Ven : Manger avant ou après la séance ?
