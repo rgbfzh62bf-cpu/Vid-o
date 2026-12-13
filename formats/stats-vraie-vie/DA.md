@@ -20,5 +20,5 @@ Rects photos écran (x0,y0,x1,y1) : p1 270,1040,617,1660 · p2 262,1040,625,1665
 1. Rush → raw/ ; whisper mots (tools/tr2 : audio numpy) ; îlots énergie (tools/tools_islands.py) ; choisir dernières prises propres → plan.json.
 2. Prises multiples : TOUJOURS la dernière.
 2b. tools/render_cam.py (crop échelle réf, zoom dernier bloc, segments à l'image près).
-2c. tools/inset_cutout.py : face cam accroche détourée (personne par-dessus le collage, bord bas droit).
+2c. Face cam accroche détourée (personne par-dessus le collage, bord bas droit, zéro liseré) : VEED video-background-removal RunComfy (vp9) → tools/inset_cutout.py. Contrôler toutes les images sur fond sombre.
 3. Transcrire facecam.mp4 → temps CAP + SEG dans tools/build.py → check → snapshot vs réf → render delivery → loudnorm 2 passes.
