@@ -3,7 +3,7 @@ import json, wave, numpy as np
 D='/home/user/Vid-o/proteines/'
 w=wave.open(D+'raw/a16.wav'); a=np.frombuffer(w.readframes(w.getnframes()),np.int16).astype(np.float32)/32768
 hop=160; e=np.sqrt(np.convolve(a**2,np.ones(hop)/hop,'same')[::hop]); db=20*np.log10(e+1e-9); th=np.percentile(db,10)+14
-S=[('hook',4.2,8.5),('stat',52.3,58.6),('mini',66.8,71.6),('reseaux',91.1,98.6),('meta',149.2,156.3),('kg',171.4,174.5),
+S=[('hook',4.2,8.5),('stat',52.3,58.6),('mini',66.8,71.6),('reseaux',91.1,98.6),('meta',160.1,167.3),('kg',171.4,174.5),
    ('poulet',181.9,186.1),('cabillaud',204.2,207.7),('fromage',214.4,217.2),('reste',225.7,228.0),('laisse',242.9,245.7),
    ('cta1',260.8,264.2),('cta2',278.0,283.8)]
 P0,P1,GAP,KEEP=0.04,0.07,0.22,0.06
