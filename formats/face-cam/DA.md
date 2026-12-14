@@ -14,4 +14,4 @@ Réf : `proteines/` (14/12/2026). Simple, sans encadrés ni barres, sans sources
 - Fin : fondu au noir 100 % (0,25 s) dès la fin de la voix (cache les rushes hors caméra), puis + @alexisblq_coaching + « Abonne-toi : une vidéo sport chaque jour ».
 - Format IG : textes dans y 290→1248 (aperçu 4:5 + plein écran sans UI) ; `check --safe-zone reels` = 0 avertissement avant rendu final.
 - Écriture écran : question d'abord (« COMBIEN DE PROTÉINES PAR JOUR ? », « ET SANS SPORT ? ») puis réponse révélée au mot dit -> boucle de curiosité.
-- Regard hors caméra pendant la parole (impossible à couper sans perdre un mot) : couvrir par un insert plein écran couleur d'accent (ex. « ABONNE-TOI »), jamais d'image figée.
+- Regard hors caméra en fin de vidéo : finir sur le carton noir (handle + teaser « Demain : … » écrit) qui tombe avant le regard ; PAS d'insert plein écran (user n'aime pas). Jamais d'image figée.
