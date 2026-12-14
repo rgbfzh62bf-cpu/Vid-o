@@ -20,6 +20,10 @@ New skill needed? Use `find-skills`.
 - Si le script du jour n'existe pas dans `face-cam/scripts/` : l'écrire (30-60 s, structure du calendrier + légende Insta), le donner en chat, le sauvegarder, cocher ✅ dans le calendrier.
 - Jamais deux sujets identiques. Ajouter de nouveaux sujets au calendrier quand il reste moins d'une semaine.
 
+## Outils : 100 % GRATUIT (règle user 14/12)
+- Jamais d'outil ou d'API payant. Chercher et installer librement tout outil/skill/modèle gratuit (find-skills, pip, modèles open source) pour le meilleur résultat.
+- Détourage vidéo : `proteines/tools/rvm.py` (RobustVideoMatting ResNet50 onnx, local, ~1 s/image CPU, sans liseré). BiRefNet (`tools/cutout.py`) = secours pour image fixe.
+
 ## Formats sauvegardés
 - Série face caméra quotidienne : DA « Les stats de la vraie vie », lire `formats/stats-vraie-vie/DA.md`.
 - « Ne jamais faire / Plutôt faire » : lire `formats/ne-jamais-faire/DA.md` et partir de `formats/ne-jamais-faire/template/`. DA identique, seuls texte et temps changent.
