@@ -1,0 +1,100 @@
+<template>
+  <style>
+    #overlay { position: absolute; inset: 0; overflow: hidden; font-family: "Montserrat", sans-serif; color: #fff; }
+    #overlay .abs { position: absolute; }
+    .sh { text-shadow: 0 5px 14px rgba(0,0,0,.6), 0 2px 3px rgba(0,0,0,.7); }
+    #shadeTop { left: 0; top: 0; width: 1080px; height: 420px; background: linear-gradient(to bottom, rgba(0,0,0,.5), rgba(0,0,0,0)); }
+    #shadeBot { left: 0; top: 1300px; width: 1080px; height: 620px; background: linear-gradient(to bottom, rgba(0,0,0,0), rgba(0,0,0,.45)); }
+    #title { left: 40px; top: 150px; font-weight: 900; font-size: 66px; letter-spacing: -.01em; }
+    #handle { left: 44px; top: 236px; font-weight: 700; font-size: 28px; opacity: .8; letter-spacing: .02em; }
+    .cell { left: 30px; width: 136px; height: 82px; border-radius: 6px; display: flex; align-items: center; padding-left: 14px;
+            font-weight: 900; font-style: italic; font-size: 42px; box-shadow: 0 3px 10px rgba(0,0,0,.35); }
+    .slot { left: 176px; width: 136px; height: 82px; border-radius: 6px; background: rgba(255,255,255,.12); }
+    .card { left: 176px; width: 136px; height: 82px; border-radius: 6px; background: #fff; overflow: hidden;
+            transform-origin: 0 0; box-shadow: 0 6px 20px rgba(0,0,0,.45); opacity: 0; }
+    .card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .cap { left: 60px; width: 960px; top: 1470px; text-align: center; font-weight: 900; font-style: italic; font-size: 74px;
+           line-height: 1.05; text-transform: uppercase; opacity: 0;
+           -webkit-text-stroke: 3px rgba(0,0,0,.55); paint-order: stroke fill; }
+  </style>
+  <div id="overlay" data-composition-id="overlay" data-width="1080" data-height="1920">
+    <div id="shadeTop" class="abs"></div>
+    <div id="shadeBot" class="abs"></div>
+    <div id="title" class="abs sh" data-var-text="TOP 10 EXOS PECS 📈">TOP 10 EXOS PECS 📈</div>
+    <div id="handle" class="abs sh">@ALEXISBLQ_COACHING · DU PIRE AU MEILLEUR</div>
+    <div id="ladder"></div>
+    <div id="caps"></div>
+  </div>
+  <script>
+    (function () {
+      // ===== SEULES DONNÉES À CHANGER =====
+      // [rang, photo, t "Numéro X" (pop), t rangement dans la case]
+      var E = [
+        [10, "10-decline",          4.70, 13.9],
+        [9,  "09-pullover",        14.40, 18.5],
+        [8,  "08-pompes",          18.90, 24.9],
+        [7,  "07-ecarte",          32.30, 38.7],
+        [6,  "06-dips",            39.10, 46.6],
+        [5,  "05-couche-barre",    52.40, 59.0],
+        [4,  "04-pecdeck",         59.40, 65.3],
+        [3,  "03-poulie",          75.80, 82.3],
+        [2,  "02-couche-halteres", 82.70, 90.2],
+        [1,  "01-incline-halteres",99.20, 101.6]
+      ];
+      // [texte, début, fin] — découpé auto en blocs de 3 mots (remplacé par les mots transcrits du rush)
+      var S = [
+        ["Voici les 10 meilleurs exercices pour les pecs, classés du pire au meilleur.", 0.2, 4.6],
+        ["Numéro 10 : le développé décliné. Tu peux charger lourd, mais l'amplitude est courte et ça vise surtout le bas des pecs, qui est rarement ce qui manque. Il y a bien mieux. Alors reste.", 4.7, 14.3],
+        ["Numéro 9 : le pull-over. Tout le monde le met dans sa séance pecs, mais en vrai, ce sont surtout tes dorsaux qui travaillent.", 14.4, 18.8],
+        ["Numéro 8 : les pompes. Parfait pour démarrer, mais dès que tu en enchaînes trente, tu fais de l'endurance, plus du muscle.", 18.9, 25.1],
+        ["Si l'un de ces trois exos est la base de ta séance pecs, c'est peut-être pour ça que ton torse ne bouge pas. Mais la suite est bien meilleure. Reste.", 25.2, 32.2],
+        ["Numéro 7 : l'écarté aux haltères. Bel étirement en bas, mais plus aucune tension en haut, et tes épaules prennent cher si tu descends trop.", 32.3, 39.0],
+        ["Numéro 6 : les dips. Penché en avant, ça cible bien le bas des pecs, mais beaucoup d'épaules ne supportent pas cette position.", 39.1, 46.9],
+        ["Petite pause : si cette vidéo t'aide, enregistre-la et abonne-toi. Chaque semaine je classe un nouveau muscle, ne rate pas ça.", 47.0, 52.3],
+        ["Numéro 5 : le développé couché à la barre. Le roi de la force, mais la barre bloque ton amplitude et ce sont souvent tes épaules qui lâchent avant tes pecs.", 52.4, 59.3],
+        ["Numéro 4 : le pec deck. Tension du début à la fin, aucun équilibre à gérer : tu peux pousser jusqu'à l'échec en toute sécurité.", 59.4, 65.5],
+        ["Maintenant le top 3 : c'est là que tes pecs grossissent vraiment. Mais avant, si tu veux mon guide pour perdre du gras et prendre du muscle en même temps, commente le mot GUIDE et je te l'envoie gratuitement.", 65.6, 75.7],
+        ["Numéro 3 : l'écarté à la poulie vis-à-vis. Tes pecs sont sous tension sur toute l'amplitude, et tu changes l'angle pour viser le haut ou le bas.", 75.8, 82.6],
+        ["Numéro 2 : le développé couché aux haltères. Chaque bras bosse seul, tu descends plus bas qu'avec la barre, et tu corriges tes déséquilibres.", 82.7, 90.3],
+        ["Et le numéro 1, c'est celui que presque tout le monde zappe. Le haut des pecs, c'est ce qui donne un torse plein, et c'est presque toujours ce qui manque. Rien ne le construit mieux.", 90.4, 99.1],
+        ["Numéro 1 : le développé incliné aux haltères, banc à 30 degrés.", 99.2, 102.3]
+      ];
+      // =====================================
+      var COL = { 1:"#2BD62B", 2:"#55DE2A", 3:"#8FE22A", 4:"#C4E42A", 5:"#F2E12A", 6:"#F7C02A", 7:"#F79A2A", 8:"#F2702A", 9:"#EC4A2A", 10:"#E02626" };
+      var TOP = 440, PITCH = 90, BIG = { x: 470, y: 1060, w: 560 };
+      var h = "";
+      for (var r = 1; r <= 10; r++) {
+        var y = TOP + (r - 1) * PITCH;
+        h += '<div class="abs cell sh" style="top:' + y + 'px;background:' + COL[r] + '">' + r + '</div>' +
+             '<div class="abs slot" style="top:' + y + 'px"></div>';
+      }
+      E.forEach(function (e) {
+        h += '<div id="c' + e[0] + '" class="abs card" style="top:' + (TOP + (e[0] - 1) * PITCH) + 'px"><img src="assets/exos/' + e[1] + '.jpg"></div>';
+      });
+      document.getElementById("ladder").innerHTML = h;
+      var caps = [], ch = "";
+      S.forEach(function (s) {
+        var w = s[0].replace(/ :/g, "").split(/\s+/), n = Math.ceil(w.length / 3), d = (s[2] - s[1]) / n;
+        for (var i = 0; i < n; i++) { caps.push([w.slice(i * 3, i * 3 + 3).join(" "), s[1] + i * d, s[1] + (i + 1) * d]); }
+      });
+      caps.forEach(function (c, i) { ch += '<div id="k' + i + '" class="abs cap sh">' + c[0] + '</div>'; });
+      document.getElementById("caps").innerHTML = ch;
+
+      var tl = gsap.timeline({ paused: true });
+      var sc = BIG.w / 136;
+      E.forEach(function (e) {
+        var id = "#c" + e[0], y = TOP + (e[0] - 1) * PITCH;
+        var bx = BIG.x - 176, by = BIG.y - y;
+        tl.set(id, { x: bx, y: by, scale: sc * 0.6, opacity: 0 }, 0);
+        tl.to(id, { scale: sc, opacity: 1, duration: 0.28, ease: "back.out(2)" }, e[2]);
+        tl.to(id, { x: 0, y: 0, scale: 1, duration: 0.42, ease: "power3.inOut" }, e[3]);
+      });
+      caps.forEach(function (c, i) {
+        tl.set("#k" + i, { opacity: 1 }, c[1]);
+        tl.fromTo("#k" + i, { scale: 0.88 }, { scale: 1, duration: 0.12, ease: "power2.out" }, c[1]);
+        tl.set("#k" + i, { opacity: 0 }, c[2]);
+      });
+      window.__timelines["overlay"] = tl;
+    })();
+  </script>
+</template>
