@@ -1,7 +1,7 @@
 {
   "version": 1,
   "historyId": "06e2c25f-ab92-4e78-9689-4a7fb3080853",
-  "currentRevision": "924e6daa-e8a7-4f8b-8fd7-15a858fc4cc7",
+  "currentRevision": "5352080a-154d-4772-a123-0295495170f5",
   "pendingChanges": false,
   "files": {
     "assets/facecam.mp4": {
@@ -33,8 +33,8 @@
       "content": "/root/.cache/hyperframes/history/06e2c25f-ab92-4e78-9689-4a7fb3080853/blobs/71/711fed9cd9ad5bb4b118d3bb449129fb28c330f07e7ec98731b78de812231429"
     },
     "compositions/hook.html": {
-      "hash": "05ffdc1389e927e6b206ca857cb1356ab627b4114f97d3b4b768b58e210e769a",
-      "content": "/root/.cache/hyperframes/history/06e2c25f-ab92-4e78-9689-4a7fb3080853/blobs/05/05ffdc1389e927e6b206ca857cb1356ab627b4114f97d3b4b768b58e210e769a"
+      "hash": "65af60994f9bcd93fb676bc7f3b4095764244e6140065f448e911c1e078845e9",
+      "content": "/root/.cache/hyperframes/history/06e2c25f-ab92-4e78-9689-4a7fb3080853/blobs/65/65af60994f9bcd93fb676bc7f3b4095764244e6140065f448e911c1e078845e9"
     },
     "compositions/whey.html": {
       "hash": "bd0230ea704d910a9913e44f4103247dabb48d63211197abb846bf5f387ef18c",
@@ -625,8 +625,8 @@
       "content": "/root/.cache/hyperframes/history/06e2c25f-ab92-4e78-9689-4a7fb3080853/blobs/6d/6de00ed2beb05c940ae91ac1efab10555d9e61ba2deaa9625f5a542f8b698a8e"
     },
     "caption.txt": {
-      "hash": "4594b2938c8f68c0bcd632aa44c371f3d87607fe1bd134968eb34e2239885c8f",
-      "content": "/root/.cache/hyperframes/history/06e2c25f-ab92-4e78-9689-4a7fb3080853/blobs/45/4594b2938c8f68c0bcd632aa44c371f3d87607fe1bd134968eb34e2239885c8f"
+      "hash": "84eed95f3a932795f4e02bb823fda08ca5d571b899dc2b64eae320160e8fe01e",
+      "content": "/root/.cache/hyperframes/history/06e2c25f-ab92-4e78-9689-4a7fb3080853/blobs/84/84eed95f3a932795f4e02bb823fda08ca5d571b899dc2b64eae320160e8fe01e"
     },
     "assets/facecam_fast.mp4": {
       "hash": "c29db9f894475b0c1e8d761a4073587e7273204f8b0ee9a6bbb8524b37b5d26b",
@@ -2050,6 +2050,36 @@
           "after": "/root/.cache/hyperframes/history/06e2c25f-ab92-4e78-9689-4a7fb3080853/blobs/cf/cfd34275bdbb9eafab6ae97f7bb4e523ef91a5c9a383a3dfeabbcc643534fe69"
         }
       }
+    },
+    "6f27fa40-dcfd-48f1-9c8a-797dce1d9348": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1797245378257,
+      "endedAt": 1797245378259,
+      "files": {
+        "compositions/hook.html": {
+          "before": "/root/.cache/hyperframes/history/06e2c25f-ab92-4e78-9689-4a7fb3080853/blobs/05/05ffdc1389e927e6b206ca857cb1356ab627b4114f97d3b4b768b58e210e769a",
+          "after": "/root/.cache/hyperframes/history/06e2c25f-ab92-4e78-9689-4a7fb3080853/blobs/65/65af60994f9bcd93fb676bc7f3b4095764244e6140065f448e911c1e078845e9"
+        }
+      }
+    },
+    "5352080a-154d-4772-a123-0295495170f5": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1797245400463,
+      "endedAt": 1797245400465,
+      "files": {
+        "caption.txt": {
+          "before": "/root/.cache/hyperframes/history/06e2c25f-ab92-4e78-9689-4a7fb3080853/blobs/45/4594b2938c8f68c0bcd632aa44c371f3d87607fe1bd134968eb34e2239885c8f",
+          "after": "/root/.cache/hyperframes/history/06e2c25f-ab92-4e78-9689-4a7fb3080853/blobs/84/84eed95f3a932795f4e02bb823fda08ca5d571b899dc2b64eae320160e8fe01e"
+        }
+      }
     }
   },
   "checks": {
@@ -2585,8 +2615,8 @@
   },
   "snapshots": {
     "latest": {
-      "revision": null,
-      "id": "380cce39-a2d8-4772-b0f9-66e6ee263faa-10"
+      "revision": "6f27fa40-dcfd-48f1-9c8a-797dce1d9348",
+      "id": "fd311830-5b32-4f99-96e5-2302ab5f5ab5-2"
     },
     "revisions": {
       "b858258e-28f7-40c7-86a3-c5719f7a836f": [
@@ -2787,6 +2817,68 @@
           "contentHash": "d60d12d6ca01279b43eef68aa4a99ecc4c0f7ead0c5fa302200ff14caee48776",
           "revision": "b858258e-28f7-40c7-86a3-c5719f7a836f",
           "inputFingerprint": "a481fbac0a0465a0216b4afc51bd59048eb932b145eea80ba84008ccebe1f65e",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ],
+      "6f27fa40-dcfd-48f1-9c8a-797dce1d9348": [
+        {
+          "scope": "full",
+          "id": "fd311830-5b32-4f99-96e5-2302ab5f5ab5-0",
+          "image": "/home/user/Vid-o/proteines/.hyperframes/artifacts/snapshots/c638e51c-cc8e-453b-9c10-90684d2246eb/frame-00-at-0.1s.png",
+          "time": 0.1,
+          "metadata": {
+            "width": 1080,
+            "height": 1920,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1797245389708,
+          "contentHash": "4fc407d807510066bf2e13ab4476eb6876b429c11d95b02019e49e5228859c32",
+          "revision": "6f27fa40-dcfd-48f1-9c8a-797dce1d9348",
+          "inputFingerprint": "f82038bcb754eacf98667d9ab3ccf75f5a627cf32ce48e8c99e2db2cab293595",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "fd311830-5b32-4f99-96e5-2302ab5f5ab5-1",
+          "image": "/home/user/Vid-o/proteines/.hyperframes/artifacts/snapshots/c638e51c-cc8e-453b-9c10-90684d2246eb/frame-01-at-2s.png",
+          "time": 2,
+          "metadata": {
+            "width": 1080,
+            "height": 1920,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1797245389708,
+          "contentHash": "658a9ea875494ff5ff7d5a17bab24c39904210b277ca81b4fa42ffeaa45e67fa",
+          "revision": "6f27fa40-dcfd-48f1-9c8a-797dce1d9348",
+          "inputFingerprint": "f82038bcb754eacf98667d9ab3ccf75f5a627cf32ce48e8c99e2db2cab293595",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "fd311830-5b32-4f99-96e5-2302ab5f5ab5-2",
+          "image": "/home/user/Vid-o/proteines/.hyperframes/artifacts/snapshots/c638e51c-cc8e-453b-9c10-90684d2246eb/frame-02-at-52.65s.png",
+          "time": 52.65,
+          "metadata": {
+            "width": 1080,
+            "height": 1920,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1797245389708,
+          "contentHash": "e5e273643ce15fd0c4996318cf0a39df78b3ee999e9fc2c198fee2ea5e6d441e",
+          "revision": "6f27fa40-dcfd-48f1-9c8a-797dce1d9348",
+          "inputFingerprint": "f82038bcb754eacf98667d9ab3ccf75f5a627cf32ce48e8c99e2db2cab293595",
           "inputScope": "local-project-files",
           "attribution": "recorded-revision"
         }
