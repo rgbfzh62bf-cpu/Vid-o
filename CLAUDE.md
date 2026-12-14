@@ -18,6 +18,7 @@ New skill needed? Use `find-skills`.
 ## Série face caméra quotidienne (PRIORITÉ à chaque ouverture)
 - 1re réponse de chaque session : vérifier la date du jour (`date`), lire `face-cam/CALENDRIER.md`, et annoncer « Aujourd'hui on est <jour> : vidéo du jour = <sujet> ».
 - Si le script du jour n'existe pas dans `face-cam/scripts/` : l'écrire (30-60 s, structure du calendrier + légende Insta), le donner en chat, le sauvegarder, cocher ✅ dans le calendrier.
+- SOURCES OBLIGATOIRES : chaque chiffre/fait d'un script vérifié par WebSearch sur sources très connues et fiables uniquement (ANSES, OMS, INSERM, HAS, Santé publique France, PubMed / méta-analyses, ISSN, ACSM, NSCA, revues type BJSM). Jamais blogs, marques, sites peu connus. Lister les sources (URL) en bas du script et les donner en chat.
 - Jamais deux sujets identiques. Ajouter de nouveaux sujets au calendrier quand il reste moins d'une semaine.
 
 ## Formats sauvegardés

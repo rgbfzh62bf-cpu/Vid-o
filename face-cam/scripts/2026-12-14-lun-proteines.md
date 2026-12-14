@@ -7,7 +7,7 @@
 « Si tu fais du sport et que tu veux prendre du muscle, vise environ 1,6 gramme de protéines par kilo de poids de corps, par jour. Tu fais 70 kilos ? Ça fait à peu près 110 grammes. »
 
 **[COMPARAISON 18-25 s]**
-« Une personne qui ne fait pas de sport, c'est plutôt 0,8 gramme par kilo. Donc quand tu t'entraînes, c'est presque le double. »
+« Quelqu'un qui ne fait pas de sport a besoin d'environ 0,8 gramme par kilo, juste pour entretenir son corps. Donc à 70 kilos, c'est à peu près 58 grammes. Toi qui t'entraînes, c'est presque le double. »
 
 **[CONCRÈTEMENT 25-40 s]**
 « Concrètement, 110 grammes, c'est quoi ? Trois œufs le matin, un blanc de poulet le midi, un skyr au goûter et un pavé de poisson le soir. Et le plus simple : mets une source de protéines à chaque repas. »
@@ -17,6 +17,12 @@
 
 **[CTA 47-52 s]**
 « Calcule ton chiffre en commentaire, et abonne-toi : demain, on parle entraînement. »
+
+---
+**Sources vérifiées**
+- ANSES : référence adulte 0,83 g/kg/j ; 0,83 à 2,2 g/kg/j satisfaisant < 60 ans — https://www.anses.fr/fr/content/proteines-role-sources-et-apports-recommandes
+- Morton et al. 2018, British Journal of Sports Medicine (méta-analyse 49 études, 1863 participants) : gains de muscle plafonnent vers ~1,6 g/kg/j — https://pubmed.ncbi.nlm.nih.gov/28698222/
+- ISSN (International Society of Sports Nutrition) 2017 : 1,4-2,0 g/kg/j pour la plupart des sportifs — https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5477153/
 
 ---
 **Légende Insta**
