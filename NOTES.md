@@ -17,3 +17,4 @@
 - V6 : accélération locale 1,6 g / 0,8 g testée puis retirée (refusée) → rythme d'origine ×1,15 partout.
 - Fin : voile noir retiré, fantômes flous des textes cta masqués avant révélation.
 - Gabarit face cam générique : project.json (src, pick, speed), WORKFLOW.md, words_fast.py. Protéines : l'utilisateur retourne le rush (débit trop lent) → remonter avec le gabarit.
+- Textes masqués avant révélation dans toutes les scènes (sauf hook, flou voulu).
