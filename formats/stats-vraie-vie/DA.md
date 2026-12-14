@@ -10,7 +10,8 @@ Déclencheur : chaque vidéo de `face-cam/CALENDRIER.md` se tourne et se monte d
 4b. Concrètement : exemples du quotidien (aliments, gestes) + idée reçue corrigée en 1 phrase.
 5. « Ne laisse pas les réseaux… » (1 phrase).
 6. CTA court : « Abonne-toi surtout. »
-- Stat obligatoirement sourcée (ANSES, Santé publique France, INSEE, méta-analyse). Source notée dans le script, jamais inventée.
+- RÈGLE (user 14/12) : chaque chiffre dit doit être confirmé par une source réelle LUE à la source (organisme officiel, méta-analyse, Ciqual), jamais un site secondaire ni la mémoire. Tableau Sources (chiffre, source, URL) en bas de chaque script. Chiffre introuvable = on ne le dit pas.
+- Hosts ajoutés à l'environnement : anses.fr, ciqual.anses.fr (lire via Playwright), santepubliquefrance.fr, efsa.europa.eu, pubmed, pmc. Pages www.anses.fr = anti-robot, inaccessibles.
 - Ton : rassurant, anti-pression des réseaux, tutoiement, oral.
 
 ## Écran (1080×1920)
