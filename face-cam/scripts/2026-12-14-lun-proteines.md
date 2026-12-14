@@ -19,7 +19,7 @@ B-roll : poulet, cabillaud, fromage blanc.
 **[CLÔTURE]** « Ne laisse pas les réseaux te vendre ce dont t'as pas besoin. »
 Sans vignette.
 
-**[CTA]** « Abonne-toi surtout. » (zoom avant)
+**[CTA]** « Abonne-toi, parce que demain je te montre combien de répétitions il faut vraiment pour prendre du muscle. » (zoom avant)
 
 ## Sources (vérifiées le 14/12/2026, lues à la source)
 | # | Chiffre | Source |
