@@ -30,6 +30,9 @@ New skill needed? Use `find-skills`.
 ## Format Instagram (toutes les vidéos)
 - 1080×1920 (9:16). Tout texte/élément important doit rentrer à la fois : (1) dans l'aperçu du fil 4:5 recadré au centre (y 285→1635) et la grille profil 3:4 (y 240→1680) ; (2) en plein écran, hors interface IG (zone sûre Reels : y 288→1248, x 120→888, `check --safe-zone reels` à 0 avertissement). Rien ne déborde, rien coupé par l'interface.
 
+## Hook (toutes les vidéos)
+- Dès la 1re image : mot-clé fort en grand (sujet, couleur d'accent) + promesse concrète/curiosité (« le chiffre exact », « l'erreur que tout le monde fait »…), lisible sans le son. Le titre écran complète la phrase dite, ne la répète pas. Proposer 2-3 hooks, appliquer le meilleur. Mots-clés parlants mis en accent dans les sous-titres pour garder l'attention.
+
 ## Légendes Instagram
 - Toujours écrire une légende Insta pour chaque vidéo livrée. Mot clé principal en 1er mot de la légende (SEO Insta), puis accroche, corps court, CTA, hashtags.
 
