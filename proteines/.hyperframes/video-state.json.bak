@@ -1,7 +1,7 @@
 {
   "version": 1,
   "historyId": "06e2c25f-ab92-4e78-9689-4a7fb3080853",
-  "currentRevision": "2b6b6834-d057-429a-8943-2f06d6c8afe5",
+  "currentRevision": "f60c0a85-80ec-412f-be21-68b081619b2f",
   "pendingChanges": false,
   "files": {
     "assets/facecam.mp4": {
@@ -623,6 +623,10 @@
     "tools/cut5.py": {
       "hash": "6de00ed2beb05c940ae91ac1efab10555d9e61ba2deaa9625f5a542f8b698a8e",
       "content": "/root/.cache/hyperframes/history/06e2c25f-ab92-4e78-9689-4a7fb3080853/blobs/6d/6de00ed2beb05c940ae91ac1efab10555d9e61ba2deaa9625f5a542f8b698a8e"
+    },
+    "caption.txt": {
+      "hash": "4594b2938c8f68c0bcd632aa44c371f3d87607fe1bd134968eb34e2239885c8f",
+      "content": "/root/.cache/hyperframes/history/06e2c25f-ab92-4e78-9689-4a7fb3080853/blobs/45/4594b2938c8f68c0bcd632aa44c371f3d87607fe1bd134968eb34e2239885c8f"
     }
   },
   "revisions": {
@@ -1780,12 +1784,27 @@
           "after": "/root/.cache/hyperframes/history/06e2c25f-ab92-4e78-9689-4a7fb3080853/blobs/14/14a77525d002ed4a53ff1a496505660e0dc8e354e4cfb1bfbf0a41219a6fa71a"
         }
       }
+    },
+    "f60c0a85-80ec-412f-be21-68b081619b2f": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1797244549116,
+      "endedAt": 1797244549119,
+      "files": {
+        "caption.txt": {
+          "before": null,
+          "after": "/root/.cache/hyperframes/history/06e2c25f-ab92-4e78-9689-4a7fb3080853/blobs/45/4594b2938c8f68c0bcd632aa44c371f3d87607fe1bd134968eb34e2239885c8f"
+        }
+      }
     }
   },
   "checks": {
     "latest": {
-      "revision": "2b6b6834-d057-429a-8943-2f06d6c8afe5",
-      "id": "e979dcf4-2673-4eaf-bead-cdf6e242e061"
+      "revision": "f60c0a85-80ec-412f-be21-68b081619b2f",
+      "id": "8413fc29-5716-43ca-880a-1ea4506f547e"
     },
     "revisions": {
       "821777d8-0c36-43e0-b3ab-35df1eb2c893": [
@@ -1926,6 +1945,41 @@
           "contentHash": "b69f0abd81993b8649763f7f1f384fb7502d5bc6c13eb7d85cfbcfcc3fc0323d",
           "revision": "2b6b6834-d057-429a-8943-2f06d6c8afe5",
           "inputFingerprint": "4a07e79151d547cf307cb593d9c80055cf2ea8f3f6f248278b0b22a4869c6a39",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ],
+      "f60c0a85-80ec-412f-be21-68b081619b2f": [
+        {
+          "id": "8413fc29-5716-43ca-880a-1ea4506f547e",
+          "scope": "project",
+          "report": "/home/user/Vid-o/proteines/.hyperframes/artifacts/checks/8413fc29-5716-43ca-880a-1ea4506f547e.json",
+          "metadata": {
+            "ok": true,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "reels"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1797244578252,
+          "contentHash": "b69f0abd81993b8649763f7f1f384fb7502d5bc6c13eb7d85cfbcfcc3fc0323d",
+          "revision": "f60c0a85-80ec-412f-be21-68b081619b2f",
+          "inputFingerprint": "27a5694ddffd635594c7ae48425ee3b9695cf099a1bffed2c14b2c1742baa20a",
           "inputScope": "local-project-files",
           "attribution": "recorded-revision"
         }
@@ -2501,5 +2555,15 @@
         "attribution": "inputs-changed"
       }
     ]
+  },
+  "renders": {
+    "latest": {
+      "id": "17e8b61f-ac3b-4d06-b479-c880edcefc8d",
+      "completedAt": 1797244617466,
+      "output": "/home/user/Vid-o/proteines/renders/apercu-v1.mp4",
+      "status": "completed",
+      "revision": null
+    },
+    "retainedRevisions": []
   }
 }

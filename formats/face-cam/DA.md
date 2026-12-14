@@ -12,3 +12,4 @@ Réf : `proteines/` (14/12/2026). Simple, sans encadrés ni barres, sans sources
 - Sous-titres mot à mot blancs, mots clés en accent, léger pop du mot dit, bas du bloc à 640 px du bas (sous le menton).
 - Sources : seulement en bas du script + légende/chat, PAS à l'écran.
 - Fin : voile noir 82 % + @alexisblq_coaching + « Abonne-toi : une vidéo sport chaque jour ».
+- Format IG : textes dans y 290→1248 (aperçu 4:5 + plein écran sans UI) ; `check --safe-zone reels` = 0 avertissement avant rendu final.
