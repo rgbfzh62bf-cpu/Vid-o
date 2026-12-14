@@ -1,56 +1,16 @@
 {
   "version": 1,
   "historyId": "6c7be3e5-2eda-4b80-af55-d1c1d87f7de1",
-  "currentRevision": "a14ee79d-81b7-4071-9a68-62c43ec96506",
+  "currentRevision": "99727f1c-1e83-4c98-a2fe-80aa449efb2f",
   "pendingChanges": false,
   "files": {
     "SCRIPT.md": {
-      "hash": "08e8fc657ccc62664db4c5ddc04f54aa61d61aa2dcda29d15f38fb8e42b6740a",
-      "content": "/root/.cache/hyperframes/history/6c7be3e5-2eda-4b80-af55-d1c1d87f7de1/blobs/08/08e8fc657ccc62664db4c5ddc04f54aa61d61aa2dcda29d15f38fb8e42b6740a"
-    },
-    "assets/exos/01-incline-halteres.jpg": {
-      "hash": "6997c7d9184e6aacc41e96abd0e56641a4c929d39b6d69241ab428f8b1a67ad6",
-      "content": "/root/.cache/hyperframes/history/6c7be3e5-2eda-4b80-af55-d1c1d87f7de1/blobs/69/6997c7d9184e6aacc41e96abd0e56641a4c929d39b6d69241ab428f8b1a67ad6"
-    },
-    "assets/exos/02-couche-halteres.jpg": {
-      "hash": "89fd454dee0d147fe93c591abb40d363df2854c3db3b7e64ac8c7a5352268cca",
-      "content": "/root/.cache/hyperframes/history/6c7be3e5-2eda-4b80-af55-d1c1d87f7de1/blobs/89/89fd454dee0d147fe93c591abb40d363df2854c3db3b7e64ac8c7a5352268cca"
-    },
-    "assets/exos/03-poulie.jpg": {
-      "hash": "41d1538bde4e5417e40a65a1a44f00a419457ad14919d1adcc8dafc3ba83066d",
-      "content": "/root/.cache/hyperframes/history/6c7be3e5-2eda-4b80-af55-d1c1d87f7de1/blobs/41/41d1538bde4e5417e40a65a1a44f00a419457ad14919d1adcc8dafc3ba83066d"
-    },
-    "assets/exos/04-pecdeck.jpg": {
-      "hash": "d33675a91f103054554487b67d7f36fd78bbdf65fe3f4d02fd5dc9103b5f91f5",
-      "content": "/root/.cache/hyperframes/history/6c7be3e5-2eda-4b80-af55-d1c1d87f7de1/blobs/d3/d33675a91f103054554487b67d7f36fd78bbdf65fe3f4d02fd5dc9103b5f91f5"
-    },
-    "assets/exos/05-couche-barre.jpg": {
-      "hash": "fdf91b0f0e84373e71373f5dc836bf09d16c216691850696975016c449ae44d3",
-      "content": "/root/.cache/hyperframes/history/6c7be3e5-2eda-4b80-af55-d1c1d87f7de1/blobs/fd/fdf91b0f0e84373e71373f5dc836bf09d16c216691850696975016c449ae44d3"
-    },
-    "assets/exos/06-dips.jpg": {
-      "hash": "bbb5521283de6630b869b0a6f6a8048bcab088e8df0f612605486c1303149935",
-      "content": "/root/.cache/hyperframes/history/6c7be3e5-2eda-4b80-af55-d1c1d87f7de1/blobs/bb/bbb5521283de6630b869b0a6f6a8048bcab088e8df0f612605486c1303149935"
-    },
-    "assets/exos/07-ecarte.jpg": {
-      "hash": "a23ab6fc82cdd53717f3729941daecf688649d577bfe2fb3b754cb5f6462d022",
-      "content": "/root/.cache/hyperframes/history/6c7be3e5-2eda-4b80-af55-d1c1d87f7de1/blobs/a2/a23ab6fc82cdd53717f3729941daecf688649d577bfe2fb3b754cb5f6462d022"
-    },
-    "assets/exos/08-pompes.jpg": {
-      "hash": "c15b6b962848c69416daf3d0468116d2df47c9c21dcb3fe7a1fa80251de152ac",
-      "content": "/root/.cache/hyperframes/history/6c7be3e5-2eda-4b80-af55-d1c1d87f7de1/blobs/c1/c15b6b962848c69416daf3d0468116d2df47c9c21dcb3fe7a1fa80251de152ac"
-    },
-    "assets/exos/09-pullover.jpg": {
-      "hash": "8208531ef4f5536599a6638e709acece658c2a39844f3604fe1743bfc26a9ca4",
-      "content": "/root/.cache/hyperframes/history/6c7be3e5-2eda-4b80-af55-d1c1d87f7de1/blobs/82/8208531ef4f5536599a6638e709acece658c2a39844f3604fe1743bfc26a9ca4"
-    },
-    "assets/exos/10-decline.jpg": {
-      "hash": "f9776aa9e9f4d808fe995ea5ac50a075cd7ce6eee91684a54f1ed19a718be5e7",
-      "content": "/root/.cache/hyperframes/history/6c7be3e5-2eda-4b80-af55-d1c1d87f7de1/blobs/f9/f9776aa9e9f4d808fe995ea5ac50a075cd7ce6eee91684a54f1ed19a718be5e7"
+      "hash": "87f94f6886cb446c40a2ffc497ef22e05f3fb9a5e070aa850b4fc400ea5ec67a",
+      "content": "/root/.cache/hyperframes/history/6c7be3e5-2eda-4b80-af55-d1c1d87f7de1/blobs/87/87f94f6886cb446c40a2ffc497ef22e05f3fb9a5e070aa850b4fc400ea5ec67a"
     },
     "compositions/overlay.html": {
-      "hash": "e32ce410577c2ac9faa15bf481234efce56f60cef19c7db2865cbb4b04d00fe8",
-      "content": "/root/.cache/hyperframes/history/6c7be3e5-2eda-4b80-af55-d1c1d87f7de1/blobs/e3/e32ce410577c2ac9faa15bf481234efce56f60cef19c7db2865cbb4b04d00fe8"
+      "hash": "2c9cdbfb28eeea6ab951d113df6aab46c6290ecda923fbc2e5bb748404f5cb13",
+      "content": "/root/.cache/hyperframes/history/6c7be3e5-2eda-4b80-af55-d1c1d87f7de1/blobs/2c/2c9cdbfb28eeea6ab951d113df6aab46c6290ecda923fbc2e5bb748404f5cb13"
     },
     "hyperframes.json": {
       "hash": "35a6d4ea79ebe911f0d81705f7aace5d8ff0316b745b0311d56af50c9c237cb7",
@@ -91,6 +51,90 @@
     "ref/ref.mp4": {
       "hash": "c13553cf71b69e75294f7f53d47c5ea3167cf52e3dc5f3a9423c2b6bf11026f4",
       "content": "/root/.cache/hyperframes/history/6c7be3e5-2eda-4b80-af55-d1c1d87f7de1/blobs/c1/c13553cf71b69e75294f7f53d47c5ea3167cf52e3dc5f3a9423c2b6bf11026f4"
+    },
+    "assets/exos-pecs/01-incline-halteres.jpg": {
+      "hash": "6997c7d9184e6aacc41e96abd0e56641a4c929d39b6d69241ab428f8b1a67ad6",
+      "content": "/root/.cache/hyperframes/history/6c7be3e5-2eda-4b80-af55-d1c1d87f7de1/blobs/69/6997c7d9184e6aacc41e96abd0e56641a4c929d39b6d69241ab428f8b1a67ad6"
+    },
+    "assets/exos-pecs/02-couche-halteres.jpg": {
+      "hash": "89fd454dee0d147fe93c591abb40d363df2854c3db3b7e64ac8c7a5352268cca",
+      "content": "/root/.cache/hyperframes/history/6c7be3e5-2eda-4b80-af55-d1c1d87f7de1/blobs/89/89fd454dee0d147fe93c591abb40d363df2854c3db3b7e64ac8c7a5352268cca"
+    },
+    "assets/exos-pecs/03-poulie.jpg": {
+      "hash": "41d1538bde4e5417e40a65a1a44f00a419457ad14919d1adcc8dafc3ba83066d",
+      "content": "/root/.cache/hyperframes/history/6c7be3e5-2eda-4b80-af55-d1c1d87f7de1/blobs/41/41d1538bde4e5417e40a65a1a44f00a419457ad14919d1adcc8dafc3ba83066d"
+    },
+    "assets/exos-pecs/04-pecdeck.jpg": {
+      "hash": "d33675a91f103054554487b67d7f36fd78bbdf65fe3f4d02fd5dc9103b5f91f5",
+      "content": "/root/.cache/hyperframes/history/6c7be3e5-2eda-4b80-af55-d1c1d87f7de1/blobs/d3/d33675a91f103054554487b67d7f36fd78bbdf65fe3f4d02fd5dc9103b5f91f5"
+    },
+    "assets/exos-pecs/05-couche-barre.jpg": {
+      "hash": "fdf91b0f0e84373e71373f5dc836bf09d16c216691850696975016c449ae44d3",
+      "content": "/root/.cache/hyperframes/history/6c7be3e5-2eda-4b80-af55-d1c1d87f7de1/blobs/fd/fdf91b0f0e84373e71373f5dc836bf09d16c216691850696975016c449ae44d3"
+    },
+    "assets/exos-pecs/06-dips.jpg": {
+      "hash": "bbb5521283de6630b869b0a6f6a8048bcab088e8df0f612605486c1303149935",
+      "content": "/root/.cache/hyperframes/history/6c7be3e5-2eda-4b80-af55-d1c1d87f7de1/blobs/bb/bbb5521283de6630b869b0a6f6a8048bcab088e8df0f612605486c1303149935"
+    },
+    "assets/exos-pecs/07-ecarte.jpg": {
+      "hash": "a23ab6fc82cdd53717f3729941daecf688649d577bfe2fb3b754cb5f6462d022",
+      "content": "/root/.cache/hyperframes/history/6c7be3e5-2eda-4b80-af55-d1c1d87f7de1/blobs/a2/a23ab6fc82cdd53717f3729941daecf688649d577bfe2fb3b754cb5f6462d022"
+    },
+    "assets/exos-pecs/08-pompes.jpg": {
+      "hash": "c15b6b962848c69416daf3d0468116d2df47c9c21dcb3fe7a1fa80251de152ac",
+      "content": "/root/.cache/hyperframes/history/6c7be3e5-2eda-4b80-af55-d1c1d87f7de1/blobs/c1/c15b6b962848c69416daf3d0468116d2df47c9c21dcb3fe7a1fa80251de152ac"
+    },
+    "assets/exos-pecs/09-pullover.jpg": {
+      "hash": "8208531ef4f5536599a6638e709acece658c2a39844f3604fe1743bfc26a9ca4",
+      "content": "/root/.cache/hyperframes/history/6c7be3e5-2eda-4b80-af55-d1c1d87f7de1/blobs/82/8208531ef4f5536599a6638e709acece658c2a39844f3604fe1743bfc26a9ca4"
+    },
+    "assets/exos-pecs/10-decline.jpg": {
+      "hash": "f9776aa9e9f4d808fe995ea5ac50a075cd7ce6eee91684a54f1ed19a718be5e7",
+      "content": "/root/.cache/hyperframes/history/6c7be3e5-2eda-4b80-af55-d1c1d87f7de1/blobs/f9/f9776aa9e9f4d808fe995ea5ac50a075cd7ce6eee91684a54f1ed19a718be5e7"
+    },
+    "assets/exos/10-souleve-de-terre.jpg": {
+      "hash": "d8a03268f4e91e3dbad58db1f47407c531c63eb4a75eb6c3540c9992195d7d69",
+      "content": "/root/.cache/hyperframes/history/6c7be3e5-2eda-4b80-af55-d1c1d87f7de1/blobs/d8/d8a03268f4e91e3dbad58db1f47407c531c63eb4a75eb6c3540c9992195d7d69"
+    },
+    "assets/exos/01-rowing-buste-appuye.jpg": {
+      "hash": "b8284bcd6fc0acfebb8706faa4095b8f336f78df0a9d4b45951957daac37d0a9",
+      "content": "/root/.cache/hyperframes/history/6c7be3e5-2eda-4b80-af55-d1c1d87f7de1/blobs/b8/b8284bcd6fc0acfebb8706faa4095b8f336f78df0a9d4b45951957daac37d0a9"
+    },
+    "assets/exos/02-tirage-vertical.jpg": {
+      "hash": "56f52ae70c01b2d807d897ca11c5f1fc57ec3acbe2662d6dfeaf678521ed3018",
+      "content": "/root/.cache/hyperframes/history/6c7be3e5-2eda-4b80-af55-d1c1d87f7de1/blobs/56/56f52ae70c01b2d807d897ca11c5f1fc57ec3acbe2662d6dfeaf678521ed3018"
+    },
+    "assets/exos/03-tractions.jpg": {
+      "hash": "bd30ad0cad629ca5ea5842e95192eada6d3776a59b28fbf96fe87a230a15893b",
+      "content": "/root/.cache/hyperframes/history/6c7be3e5-2eda-4b80-af55-d1c1d87f7de1/blobs/bd/bd30ad0cad629ca5ea5842e95192eada6d3776a59b28fbf96fe87a230a15893b"
+    },
+    "assets/exos/04-rowing-haltere.jpg": {
+      "hash": "cb8090b031474cc4d913b423695e50dc63b38447dcec71baf0426b74a20e9706",
+      "content": "/root/.cache/hyperframes/history/6c7be3e5-2eda-4b80-af55-d1c1d87f7de1/blobs/cb/cb8090b031474cc4d913b423695e50dc63b38447dcec71baf0426b74a20e9706"
+    },
+    "assets/exos/05-tirage-horizontal.jpg": {
+      "hash": "9d9893c0ad89ba107b72c03e794909fa633faa9cfcf40a6e2b0a31097d68c7a5",
+      "content": "/root/.cache/hyperframes/history/6c7be3e5-2eda-4b80-af55-d1c1d87f7de1/blobs/9d/9d9893c0ad89ba107b72c03e794909fa633faa9cfcf40a6e2b0a31097d68c7a5"
+    },
+    "assets/exos/06-pullover-poulie.jpg": {
+      "hash": "20e921aa00858f79146b141fcc3682c0f69fb632f9747d2cc56d610059368bc9",
+      "content": "/root/.cache/hyperframes/history/6c7be3e5-2eda-4b80-af55-d1c1d87f7de1/blobs/20/20e921aa00858f79146b141fcc3682c0f69fb632f9747d2cc56d610059368bc9"
+    },
+    "assets/exos/07-rowing-inverse.jpg": {
+      "hash": "4118663b7650330306595a53c27a09907b9c0b37e2168a2527bfe62c9b32dc1c",
+      "content": "/root/.cache/hyperframes/history/6c7be3e5-2eda-4b80-af55-d1c1d87f7de1/blobs/41/4118663b7650330306595a53c27a09907b9c0b37e2168a2527bfe62c9b32dc1c"
+    },
+    "assets/exos/08-rowing-barre.jpg": {
+      "hash": "2f62e0285bae22bc58fa37dfac82717188a3704b8d0b2e45975c81f4db1df225",
+      "content": "/root/.cache/hyperframes/history/6c7be3e5-2eda-4b80-af55-d1c1d87f7de1/blobs/2f/2f62e0285bae22bc58fa37dfac82717188a3704b8d0b2e45975c81f4db1df225"
+    },
+    "assets/exos/09-extension-lombaires.jpg": {
+      "hash": "c30f05f1f829048aef87b454ace9b414137f0be3f44836461df794cfb164589b",
+      "content": "/root/.cache/hyperframes/history/6c7be3e5-2eda-4b80-af55-d1c1d87f7de1/blobs/c3/c30f05f1f829048aef87b454ace9b414137f0be3f44836461df794cfb164589b"
+    },
+    "SCRIPT-pecs.md": {
+      "hash": "928adfc8ad036c09e12956268a033362ea195f5fd89a67bc285c76c869d5575d",
+      "content": "/root/.cache/hyperframes/history/6c7be3e5-2eda-4b80-af55-d1c1d87f7de1/blobs/92/928adfc8ad036c09e12956268a033362ea195f5fd89a67bc285c76c869d5575d"
     }
   },
   "revisions": {
@@ -110,6 +154,149 @@
         "index.html": {
           "before": "/root/.cache/hyperframes/history/6c7be3e5-2eda-4b80-af55-d1c1d87f7de1/blobs/08/0877aadb1e29219d1a17a014c4221e785b739b4e15c1a91e8e36083c9800c1da",
           "after": "/root/.cache/hyperframes/history/6c7be3e5-2eda-4b80-af55-d1c1d87f7de1/blobs/f9/f985dfab8aacda3860cfd0bc32c3fbf4334fde6b665ab6106fe5d336835bfd5c"
+        }
+      }
+    },
+    "99727f1c-1e83-4c98-a2fe-80aa449efb2f": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1797260790646,
+      "endedAt": 1797260790688,
+      "files": {
+        "assets/exos-pecs/01-incline-halteres.jpg": {
+          "before": null,
+          "after": "/root/.cache/hyperframes/history/6c7be3e5-2eda-4b80-af55-d1c1d87f7de1/blobs/69/6997c7d9184e6aacc41e96abd0e56641a4c929d39b6d69241ab428f8b1a67ad6"
+        },
+        "assets/exos-pecs/02-couche-halteres.jpg": {
+          "before": null,
+          "after": "/root/.cache/hyperframes/history/6c7be3e5-2eda-4b80-af55-d1c1d87f7de1/blobs/89/89fd454dee0d147fe93c591abb40d363df2854c3db3b7e64ac8c7a5352268cca"
+        },
+        "assets/exos-pecs/03-poulie.jpg": {
+          "before": null,
+          "after": "/root/.cache/hyperframes/history/6c7be3e5-2eda-4b80-af55-d1c1d87f7de1/blobs/41/41d1538bde4e5417e40a65a1a44f00a419457ad14919d1adcc8dafc3ba83066d"
+        },
+        "assets/exos-pecs/04-pecdeck.jpg": {
+          "before": null,
+          "after": "/root/.cache/hyperframes/history/6c7be3e5-2eda-4b80-af55-d1c1d87f7de1/blobs/d3/d33675a91f103054554487b67d7f36fd78bbdf65fe3f4d02fd5dc9103b5f91f5"
+        },
+        "assets/exos-pecs/05-couche-barre.jpg": {
+          "before": null,
+          "after": "/root/.cache/hyperframes/history/6c7be3e5-2eda-4b80-af55-d1c1d87f7de1/blobs/fd/fdf91b0f0e84373e71373f5dc836bf09d16c216691850696975016c449ae44d3"
+        },
+        "assets/exos-pecs/06-dips.jpg": {
+          "before": null,
+          "after": "/root/.cache/hyperframes/history/6c7be3e5-2eda-4b80-af55-d1c1d87f7de1/blobs/bb/bbb5521283de6630b869b0a6f6a8048bcab088e8df0f612605486c1303149935"
+        },
+        "assets/exos-pecs/07-ecarte.jpg": {
+          "before": null,
+          "after": "/root/.cache/hyperframes/history/6c7be3e5-2eda-4b80-af55-d1c1d87f7de1/blobs/a2/a23ab6fc82cdd53717f3729941daecf688649d577bfe2fb3b754cb5f6462d022"
+        },
+        "assets/exos-pecs/08-pompes.jpg": {
+          "before": null,
+          "after": "/root/.cache/hyperframes/history/6c7be3e5-2eda-4b80-af55-d1c1d87f7de1/blobs/c1/c15b6b962848c69416daf3d0468116d2df47c9c21dcb3fe7a1fa80251de152ac"
+        },
+        "assets/exos-pecs/09-pullover.jpg": {
+          "before": null,
+          "after": "/root/.cache/hyperframes/history/6c7be3e5-2eda-4b80-af55-d1c1d87f7de1/blobs/82/8208531ef4f5536599a6638e709acece658c2a39844f3604fe1743bfc26a9ca4"
+        },
+        "assets/exos-pecs/10-decline.jpg": {
+          "before": null,
+          "after": "/root/.cache/hyperframes/history/6c7be3e5-2eda-4b80-af55-d1c1d87f7de1/blobs/f9/f9776aa9e9f4d808fe995ea5ac50a075cd7ce6eee91684a54f1ed19a718be5e7"
+        },
+        "assets/exos/01-incline-halteres.jpg": {
+          "before": "/root/.cache/hyperframes/history/6c7be3e5-2eda-4b80-af55-d1c1d87f7de1/blobs/69/6997c7d9184e6aacc41e96abd0e56641a4c929d39b6d69241ab428f8b1a67ad6",
+          "after": null
+        },
+        "assets/exos/01-rowing-buste-appuye.jpg": {
+          "before": null,
+          "after": "/root/.cache/hyperframes/history/6c7be3e5-2eda-4b80-af55-d1c1d87f7de1/blobs/b8/b8284bcd6fc0acfebb8706faa4095b8f336f78df0a9d4b45951957daac37d0a9"
+        },
+        "assets/exos/02-couche-halteres.jpg": {
+          "before": "/root/.cache/hyperframes/history/6c7be3e5-2eda-4b80-af55-d1c1d87f7de1/blobs/89/89fd454dee0d147fe93c591abb40d363df2854c3db3b7e64ac8c7a5352268cca",
+          "after": null
+        },
+        "assets/exos/02-tirage-vertical.jpg": {
+          "before": null,
+          "after": "/root/.cache/hyperframes/history/6c7be3e5-2eda-4b80-af55-d1c1d87f7de1/blobs/56/56f52ae70c01b2d807d897ca11c5f1fc57ec3acbe2662d6dfeaf678521ed3018"
+        },
+        "assets/exos/03-poulie.jpg": {
+          "before": "/root/.cache/hyperframes/history/6c7be3e5-2eda-4b80-af55-d1c1d87f7de1/blobs/41/41d1538bde4e5417e40a65a1a44f00a419457ad14919d1adcc8dafc3ba83066d",
+          "after": null
+        },
+        "assets/exos/03-tractions.jpg": {
+          "before": null,
+          "after": "/root/.cache/hyperframes/history/6c7be3e5-2eda-4b80-af55-d1c1d87f7de1/blobs/bd/bd30ad0cad629ca5ea5842e95192eada6d3776a59b28fbf96fe87a230a15893b"
+        },
+        "assets/exos/04-pecdeck.jpg": {
+          "before": "/root/.cache/hyperframes/history/6c7be3e5-2eda-4b80-af55-d1c1d87f7de1/blobs/d3/d33675a91f103054554487b67d7f36fd78bbdf65fe3f4d02fd5dc9103b5f91f5",
+          "after": null
+        },
+        "assets/exos/04-rowing-haltere.jpg": {
+          "before": null,
+          "after": "/root/.cache/hyperframes/history/6c7be3e5-2eda-4b80-af55-d1c1d87f7de1/blobs/cb/cb8090b031474cc4d913b423695e50dc63b38447dcec71baf0426b74a20e9706"
+        },
+        "assets/exos/05-couche-barre.jpg": {
+          "before": "/root/.cache/hyperframes/history/6c7be3e5-2eda-4b80-af55-d1c1d87f7de1/blobs/fd/fdf91b0f0e84373e71373f5dc836bf09d16c216691850696975016c449ae44d3",
+          "after": null
+        },
+        "assets/exos/05-tirage-horizontal.jpg": {
+          "before": null,
+          "after": "/root/.cache/hyperframes/history/6c7be3e5-2eda-4b80-af55-d1c1d87f7de1/blobs/9d/9d9893c0ad89ba107b72c03e794909fa633faa9cfcf40a6e2b0a31097d68c7a5"
+        },
+        "assets/exos/06-dips.jpg": {
+          "before": "/root/.cache/hyperframes/history/6c7be3e5-2eda-4b80-af55-d1c1d87f7de1/blobs/bb/bbb5521283de6630b869b0a6f6a8048bcab088e8df0f612605486c1303149935",
+          "after": null
+        },
+        "assets/exos/06-pullover-poulie.jpg": {
+          "before": null,
+          "after": "/root/.cache/hyperframes/history/6c7be3e5-2eda-4b80-af55-d1c1d87f7de1/blobs/20/20e921aa00858f79146b141fcc3682c0f69fb632f9747d2cc56d610059368bc9"
+        },
+        "assets/exos/07-ecarte.jpg": {
+          "before": "/root/.cache/hyperframes/history/6c7be3e5-2eda-4b80-af55-d1c1d87f7de1/blobs/a2/a23ab6fc82cdd53717f3729941daecf688649d577bfe2fb3b754cb5f6462d022",
+          "after": null
+        },
+        "assets/exos/07-rowing-inverse.jpg": {
+          "before": null,
+          "after": "/root/.cache/hyperframes/history/6c7be3e5-2eda-4b80-af55-d1c1d87f7de1/blobs/41/4118663b7650330306595a53c27a09907b9c0b37e2168a2527bfe62c9b32dc1c"
+        },
+        "assets/exos/08-pompes.jpg": {
+          "before": "/root/.cache/hyperframes/history/6c7be3e5-2eda-4b80-af55-d1c1d87f7de1/blobs/c1/c15b6b962848c69416daf3d0468116d2df47c9c21dcb3fe7a1fa80251de152ac",
+          "after": null
+        },
+        "assets/exos/08-rowing-barre.jpg": {
+          "before": null,
+          "after": "/root/.cache/hyperframes/history/6c7be3e5-2eda-4b80-af55-d1c1d87f7de1/blobs/2f/2f62e0285bae22bc58fa37dfac82717188a3704b8d0b2e45975c81f4db1df225"
+        },
+        "assets/exos/09-extension-lombaires.jpg": {
+          "before": null,
+          "after": "/root/.cache/hyperframes/history/6c7be3e5-2eda-4b80-af55-d1c1d87f7de1/blobs/c3/c30f05f1f829048aef87b454ace9b414137f0be3f44836461df794cfb164589b"
+        },
+        "assets/exos/09-pullover.jpg": {
+          "before": "/root/.cache/hyperframes/history/6c7be3e5-2eda-4b80-af55-d1c1d87f7de1/blobs/82/8208531ef4f5536599a6638e709acece658c2a39844f3604fe1743bfc26a9ca4",
+          "after": null
+        },
+        "assets/exos/10-decline.jpg": {
+          "before": "/root/.cache/hyperframes/history/6c7be3e5-2eda-4b80-af55-d1c1d87f7de1/blobs/f9/f9776aa9e9f4d808fe995ea5ac50a075cd7ce6eee91684a54f1ed19a718be5e7",
+          "after": null
+        },
+        "assets/exos/10-souleve-de-terre.jpg": {
+          "before": null,
+          "after": "/root/.cache/hyperframes/history/6c7be3e5-2eda-4b80-af55-d1c1d87f7de1/blobs/d8/d8a03268f4e91e3dbad58db1f47407c531c63eb4a75eb6c3540c9992195d7d69"
+        },
+        "compositions/overlay.html": {
+          "before": "/root/.cache/hyperframes/history/6c7be3e5-2eda-4b80-af55-d1c1d87f7de1/blobs/e3/e32ce410577c2ac9faa15bf481234efce56f60cef19c7db2865cbb4b04d00fe8",
+          "after": "/root/.cache/hyperframes/history/6c7be3e5-2eda-4b80-af55-d1c1d87f7de1/blobs/2c/2c9cdbfb28eeea6ab951d113df6aab46c6290ecda923fbc2e5bb748404f5cb13"
+        },
+        "SCRIPT-pecs.md": {
+          "before": null,
+          "after": "/root/.cache/hyperframes/history/6c7be3e5-2eda-4b80-af55-d1c1d87f7de1/blobs/92/928adfc8ad036c09e12956268a033362ea195f5fd89a67bc285c76c869d5575d"
+        },
+        "SCRIPT.md": {
+          "before": "/root/.cache/hyperframes/history/6c7be3e5-2eda-4b80-af55-d1c1d87f7de1/blobs/08/08e8fc657ccc62664db4c5ddc04f54aa61d61aa2dcda29d15f38fb8e42b6740a",
+          "after": "/root/.cache/hyperframes/history/6c7be3e5-2eda-4b80-af55-d1c1d87f7de1/blobs/87/87f94f6886cb446c40a2ffc497ef22e05f3fb9a5e070aa850b4fc400ea5ec67a"
         }
       }
     }
@@ -269,13 +456,14 @@
   },
   "renders": {
     "latest": {
-      "id": "8ec6c989-2841-45c6-830f-0b6df627d964",
-      "completedAt": 1797260666049,
-      "output": "/home/user/Vid-o/top10-exos/renders/apercu-court.mp4",
+      "id": "f44f7345-0906-414e-af99-b75416873f4c",
+      "completedAt": 1797260830230,
+      "output": "/home/user/Vid-o/top10-exos/renders/apercu-dos.mp4",
       "status": "completed",
-      "revision": "a14ee79d-81b7-4071-9a68-62c43ec96506"
+      "revision": "99727f1c-1e83-4c98-a2fe-80aa449efb2f"
     },
     "retainedRevisions": [
+      "99727f1c-1e83-4c98-a2fe-80aa449efb2f",
       "a14ee79d-81b7-4071-9a68-62c43ec96506"
     ]
   },
