@@ -12,4 +12,4 @@
 - Règle sources fiables étendue à toutes les vidéos (section Always de CLAUDE.md).
 - 14/12 : PRÉ-MONTAGE proteines/ (attente rush Drive). Scènes hook/chiffre/compare/assiette/whey/cta + captions (tools/make_captions.py words.json → captions.html ; caption-highlight jaune #FFB200). Punch-ins dans index.html. Temps = estimations : après rush → cut3/render_cam → transcribe → make_captions + recaler T_* des scènes et data-start. Musique assets/music/bed.mp3 (beat CC0 54.6 s). facecam.mp4 actuel = placeholder.
 - DA série face cam = formats/face-cam/DA.md (blanc + accent couleur du haut, tools/accent.py ; pas de sources à l'écran ; textes haut ≤ y600). Coupe propre : tools/islands.py (îlots transcrits) + cut5.py (PICK).
-- 14/12 protéines LIVRÉ : renders/proteines-final-v4.mp4 (47,6 s, finition pro, fin carton teaser). Gabarit formats/face-cam/template/ (chemins /proteines/ à remplacer).
+- 14/12 protéines LIVRÉ : renders/proteines-final-v5.mp4 (48,6 s : zooms expressifs, musique lofi CC0 freesound 655516, outro dit en voix off sur carton). Gabarit formats/face-cam/template/ (chemins /proteines/ à remplacer ; recopier index.html/cta.html v5).
