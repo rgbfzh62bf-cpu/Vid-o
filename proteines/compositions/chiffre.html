@@ -5,11 +5,13 @@
     #shade{left:0;top:0;width:1080px;height:700px;background:linear-gradient(to bottom,rgba(0,0,0,.45),rgba(0,0,0,.18) 55%,rgba(0,0,0,0))}
     #n{top:296px;font-weight:900;font-size:190px;line-height:1}
     #u{top:494px;font-weight:800;font-size:44px;line-height:1.15}
+    #q{top:300px;font-weight:900;font-size:64px;line-height:1.08}
     #ex{top:300px;font-weight:900;font-size:104px;line-height:1.05}
     #s{top:690px}
   </style>
   <div id="chiffre" data-composition-id="chiffre" data-width="1080" data-height="1920">
     <div id="shade" class="abs"></div>
+    <div id="q" class="abs c sh">COMBIEN DE PROTÉINES<br><span class="y">PAR JOUR ?</span></div>
     <div id="n" class="abs c sh y">1,6 g</div>
     <div id="u" class="abs c sh">par kilo et par jour</div>
     <div id="ex" class="abs c sh"><span id="ex70">70 kg</span><br><span id="ex110" class="y">≈ 110 g</span></div>
@@ -26,6 +28,7 @@
       function out(tl,sel,t){tl.to(sel,{opacity:0,filter:"blur(14px)",scale:0.96,duration:0.22,ease:"power2.in"},t);}
       function live(tl,sel,a,b){tl.fromTo(sel,{scale:1},{scale:1.04,duration:Math.max(0.1,b-a),ease:"none"},a);}
       var END=10.1;
+      rev(tl,"#q",0.15,"w",0.12); live(tl,"#q",0.5,3.3); out(tl,"#q",3.15);
       rev(tl,"#n",3.4,"c",0.06); live(tl,"#n",3.4,7.2);
       rev(tl,"#u",5.25,"w",0.09);
       out(tl,["#n","#u"],7.2);
