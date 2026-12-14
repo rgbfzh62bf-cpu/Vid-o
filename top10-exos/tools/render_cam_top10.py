@@ -4,12 +4,12 @@ B='/home/user/Vid-o/top10-exos/'; R=B+'raw/'; os.makedirs(R+'seg',exist_ok=True)
 P=json.load(open(B+'plan.json')); L=[]
 # Cadrage façon réf : visage poussé à droite de l'échelle (centre visé x=760, y=964), zoom alterné à chaque phrase.
 # raw/faces.json = centre visage (x,y,largeur) par plan, échelle 1080x1920 (détection OpenCV)
-F=json.load(open(R+'faces.json')); TY=900; TX=900; ZOOMS=[1.95,2.05]; PAD=0  # pas de miroir (user) : image calée au bord gauche (x0=0), zoom 1.95/2.05 pour dégager la tête de l'échelle
+F=json.load(open(R+'faces.json')); TY=1060; TX=730; REFW=560; ALT=[1.0,1.06]; PAD=0  # visage = même taille/position que la réf (largeur visage 525 px, centre 698,999), sans miroir
 sent=[]; [sent.append(q['id'].rsplit('_',1)[0]) for q in P if q['id'].rsplit('_',1)[0] not in sent]
 ZS={}
 for i,sid in enumerate(sent):
     segs=[q for q in P if q['id'].rsplit('_',1)[0]==sid]
-    ZS[sid]=ZOOMS[i%2]
+    ZS[sid]=REFW/(sum(F[q['id']][2] for q in segs)/len(segs))*ALT[i%2]
 print({k:round(v,2) for k,v in ZS.items()})
 def geo(sid,fx,fy):
     z=ZS[sid]; w,h=1080/z,1920/z; x0=max(-PAD,min(1080-w,fx-TX/z))+PAD; y0=max(0,min(1920-h,fy-TY/z))
