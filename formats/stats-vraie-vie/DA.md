@@ -2,11 +2,12 @@
 Réf : Drive `ScreenRecording_12-14-2026 21-36-23_1.mp4` (id 1G_UHDYzNKvwx4EmaW3MpKo5IOJUFhP-4), réel @alexisblq_coaching ~10 k vues, 30 s.
 Déclencheur : chaque vidéo de `face-cam/CALENDRIER.md` se tourne et se monte dans ce format (décision 14/12).
 
-## Script (structure fixe, ~30 s, ~80-95 mots)
+## Script (structure fixe, 30-45 s, ~80-130 mots ; user préfère version détaillée)
 1. Accroche signature (0-5 s), toujours la même : « Les stats de la vraie vie que t'as complètement oubliées à cause des réseaux sociaux. »
 2. LA stat réelle + relance familière (« mais genre… », « oui, même… »).
 3. « Et pourtant, sur Instagram, t'as l'impression que… » = la fausse norme des réseaux.
-4. Le vrai repère / ce que ça veut dire pour toi (valoriser le spectateur, chiffre concret).
+4. Le vrai repère + exemple chiffré.
+4b. Concrètement : exemples du quotidien (aliments, gestes) + idée reçue corrigée en 1 phrase.
 5. « Ne laisse pas les réseaux… » (1 phrase).
 6. CTA court : « Abonne-toi surtout. »
 - Stat obligatoirement sourcée (ANSES, Santé publique France, INSEE, méta-analyse). Source notée dans le script, jamais inventée.
