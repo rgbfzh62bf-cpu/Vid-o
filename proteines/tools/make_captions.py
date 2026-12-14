@@ -33,7 +33,7 @@ for gi,g in enumerate(groups):
     ns = words[groups[gi+1][0]]["start"] if gi+1<len(groups) else 1e9
     G.append({"s":words[g[0]]["start"],"e":round(min(words[g[-1]]["end"]+0.4,ns-0.03),3),
               "w":[[re.sub(r"[.,:;]$","",words[i]["text"]).upper(),words[i]["start"],words[i]["end"],
-                    int(re.sub(r"[^\w,'-]","",words[i]["text"].lower()) in KEY)] for i in g]})
+                    int(any(re.sub(r"[^\w,'-]","",x).strip(",") in KEY for x in words[i]["text"].lower().split()))] for i in g]})
 tpl=(P/"tools/captions.tpl.html").read_text()
 (P/"compositions/captions.html").write_text(tpl.replace("/*GROUPS*/[]",json.dumps(G,ensure_ascii=False)))
 print(len(words),"mots,",len(G),"groupes, fin",words[-1]["end"])
