@@ -39,15 +39,15 @@
       function out(tl,sel,t){tl.to(sel,{opacity:0,filter:"blur(30px)",scale:0.96,duration:0.24,ease:"power2.in"},t);}
       function live(tl,sel,a,b){tl.fromTo(sel,{scale:1},{scale:1.04,duration:Math.max(0.1,b-a),ease:"none"},a);}
       // fin « teaser » : DEMAIN (masque le regard hors caméra) -> face cam « on parle entraînement » -> écran noir accroche + abonnement
-      rev(tl,"#c1",0.05,"w",0.1); rev(tl,"#c2",0.85,"w",0.07); live(tl,"#c1",0.4,2.3);
-      tl.to(["#c1","#c2","#shade"],{opacity:0,duration:0.15},2.3);
-      rev(tl,"#d1",2.4,"c",0.04); live(tl,"#d1",2.7,4.9);
-      rev(tl,"#d2",3.78,"c",0.035);
-      tl.to("#dark",{opacity:1,duration:0.15,ease:"power2.out"},4.9);
-      out(tl,["#d1","#d2"],4.9);
-      rev(tl,"#h1b",5.05,"w",0.14); live(tl,"#h1b",5.4,8.4);
-      rev(tl,"#h2b",5.6,"w",0.06);
-      rev(tl,"#e1",6.3,"c",0.02); rev(tl,"#e2",6.7,"w",0.05);
+      rev(tl,"#c1",0.05,"w",0.1); rev(tl,"#c2",0.64,"w",0.07); live(tl,"#c1",0.4,1.88);
+      tl.to(["#c1","#c2","#shade"],{opacity:0,duration:0.15},1.88);
+      rev(tl,"#d1",1.93,"c",0.04); live(tl,"#d1",2.2,3.42);
+      rev(tl,"#d2",2.57,"c",0.035);
+      tl.to("#dark",{opacity:1,duration:0.15,ease:"power2.out"},3.42);
+      out(tl,["#d1","#d2"],3.42);
+      rev(tl,"#h1b",3.57,"w",0.14); live(tl,"#h1b",3.9,7.52);
+      rev(tl,"#h2b",4.12,"w",0.06);
+      rev(tl,"#e1",4.82,"c",0.02); rev(tl,"#e2",5.22,"w",0.05);
       window.__timelines["cta"]=tl;
     })();
   </script>

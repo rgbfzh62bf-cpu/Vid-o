@@ -1,6 +1,9 @@
 # Rush -> îlots de parole (énergie) -> transcription whisper de chaque îlot -> raw/islands.json
+import os as _o; B=_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__)))+'/'
+import json as _j; CFG=_j.load(open(B+'project.json'))
 import json, wave, numpy as np, subprocess, os, glob
-B='/home/user/Vid-o/proteines/'; R=B+'raw/'; D=R+'isl/'; os.makedirs(D,exist_ok=True)
+R=B+'raw/'; D=R+'isl/'; os.makedirs(D,exist_ok=True)
+if not os.path.exists(R+'a16.wav'): subprocess.run(['ffmpeg','-v','error','-y','-i',R+CFG['src'],'-vn','-ac','1','-ar','16000',R+'a16.wav'],check=True)
 w=wave.open(R+'a16.wav'); a=np.frombuffer(w.readframes(w.getnframes()),np.int16).astype(np.float32)/32768
 hop=160; e=np.sqrt(np.convolve(a**2,np.ones(hop)/hop,'same')[::hop]); db=20*np.log10(e+1e-9); th=np.percentile(db,10)+11
 sp=db>=th; n=len(sp); isl=[]; k=0
