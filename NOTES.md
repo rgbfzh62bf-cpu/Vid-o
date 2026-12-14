@@ -14,3 +14,4 @@
 - DA série face cam = formats/face-cam/DA.md (blanc + accent couleur du haut, tools/accent.py ; pas de sources à l'écran ; textes haut ≤ y600). Coupe propre : tools/islands.py (îlots transcrits) + cut5.py (PICK).
 - 14/12 protéines LIVRÉ : renders/proteines-final-v5.mp4 (48,6 s : zooms expressifs, musique lofi CC0 freesound 655516, outro dit en voix off sur carton). Gabarit formats/face-cam/template/ (chemins /proteines/ à remplacer ; recopier index.html/cta.html v5).
 - 14/12 protéines V6 : zooms continus + gros zooms infos clés, musique calme CC0 freesound 264081 (-34 LUFS), fin teaser (DEMAIN/ENTRAÎNEMENT dit face cam → FORCE OU MUSCLE ? → handle/abonne-toi). Gabarit à jour (index/cta). Demain : séries × répétitions.
+- V6 : passages « 1,6 g … poids de corps » et « 0,8 g par kilo » accélérés ×1,26 (tools/speedwin.py → facecam_fast2.mp4, -1,1 s, tout recalé). Durée 49,9 s.

@@ -16,6 +16,7 @@ Réf : `proteines/` (14/12/2026). Simple, sans encadrés ni barres, sans sources
 - Fin (teaser) : « Demain, on parle X » DIT face cam. Voile noir 0,9 + « DEMAIN » flou→net (masque tout regard hors caméra), voile redescend 0,3 pendant « on parle X » + mot X en accent. Puis noir : accroche question de demain (mots-clés accent), sous-ligne curiosité, @alexisblq_coaching + « Abonne-toi pour ne pas rater la suite ». Pas d'insert plein écran, jamais d'image figée.
 
 ## Finition pro (fixe)
+- Passages dits trop lentement (chiffres clés) : tools/speedwin.py accélère seulement ces fenêtres (~×1,25 en plus, image+voix, ton conservé), puis recaler scènes/zooms/SFX/sous-titres avec remap().
 - Étalonnage caméra : `media-treatment` sur #cam : exposure -0.04, contrast 0.14, temperature 0.05, saturation 0.06, vignette 0.2.
 - Voix (render_cam2.py) : highpass 80 Hz, débruitage afftdn, -2 dB @250 Hz, +2,5 dB @3,2 kHz, compresseur 3:1, loudnorm -14 LUFS.
 - Vitesse ×1,15 ; plans coupés à durée multiple d'image (sync voix/image).
