@@ -20,7 +20,7 @@
   <script>
     (function(){
       var tl=gsap.timeline({paused:true});
-      function split(sel,mode){var root=document.querySelector(sel),out=[];
+      function split(sel,mode){var root=document.querySelector(sel),out=[];root.setAttribute("data-layout-allow-overlap","");
         (function walk(n){Array.prototype.slice.call(n.childNodes).forEach(function(c){
           if(c.nodeType===3){var parts=mode==="w"?c.textContent.split(/(\s+)/):Array.from(c.textContent);var f=document.createDocumentFragment();
             parts.forEach(function(p){if(!p)return;if(/^\s+$/.test(p)){var sp=document.createElement("span");sp.style.display="inline-block";sp.innerHTML="&nbsp;";f.appendChild(sp);return;}var s=document.createElement("span");s.style.display="inline-block";s.style.whiteSpace="pre";s.textContent=p;f.appendChild(s);out.push(s);});

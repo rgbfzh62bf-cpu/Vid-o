@@ -1,0 +1,41 @@
+<template>
+  <style>
+    #assiette{position:absolute;inset:0;font-family:"Montserrat",sans-serif;color:#fff}
+    .abs{position:absolute}.sh{text-shadow:0 4px 22px rgba(0,0,0,.75),0 2px 5px rgba(0,0,0,.8)}.c{left:0;width:1080px;text-align:center}.y{color:#EA2348}.src{font-weight:600;font-size:28px;opacity:.85}
+    #shade{left:0;top:0;width:1080px;height:700px;background:linear-gradient(to bottom,rgba(0,0,0,.45),rgba(0,0,0,.18) 55%,rgba(0,0,0,0))}
+    #t{top:292px;font-weight:900;font-size:50px}
+    .p{left:0;width:1080px;text-align:center;font-size:42px;font-weight:800;text-shadow:0 4px 14px rgba(0,0,0,.55),0 1px 3px rgba(0,0,0,.6)}
+    .p b{color:#EA2348;font-weight:900}
+    #p1{top:362px} #p2{top:420px} #p3{top:478px} #p4{top:536px}
+    #rule{top:310px;font-weight:900;font-size:70px;line-height:1.08}
+  </style>
+  <div id="assiette" data-composition-id="assiette" data-width="1080" data-height="1920">
+    <div id="shade" class="abs"></div>
+    <div id="t" class="abs c sh">110 g, C'EST QUOI ?</div>
+    <div id="p1" class="abs p"><b>MATIN</b> · 3 œufs</div>
+    <div id="p2" class="abs p"><b>MIDI</b> · blanc de poulet</div>
+    <div id="p3" class="abs p"><b>GOÛTER</b> · un skyr</div>
+    <div id="p4" class="abs p"><b>SOIR</b> · pavé de poisson</div>
+    <div id="rule" class="abs c sh">1 SOURCE<br>DE PROTÉINES<br><span class="y">À CHAQUE REPAS</span></div>
+  </div>
+  <script>
+    (function(){
+      var tl=gsap.timeline({paused:true});
+      function split(sel,mode){var root=document.querySelector(sel),out=[];root.setAttribute("data-layout-allow-overlap","");
+        (function walk(n){Array.prototype.slice.call(n.childNodes).forEach(function(c){
+          if(c.nodeType===3){var parts=mode==="w"?c.textContent.split(/(\s+)/):Array.from(c.textContent);var f=document.createDocumentFragment();
+            parts.forEach(function(p){if(!p)return;if(/^\s+$/.test(p)){var sp=document.createElement("span");sp.style.display="inline-block";sp.innerHTML="&nbsp;";f.appendChild(sp);return;}var s=document.createElement("span");s.style.display="inline-block";s.style.whiteSpace="pre";s.textContent=p;f.appendChild(s);out.push(s);});
+            c.parentNode.replaceChild(f,c);}else if(c.nodeType===1&&c.tagName!=="BR"){walk(c);}});})(root);return out;}
+      function rev(tl,sel,t,mode,st){tl.from(split(sel,mode||"c"),{opacity:0.6,filter:"blur(34px)",y:26,scale:1.25,duration:0.4,stagger:st||(mode==="w"?0.07:0.035),ease:"power3.out"},t);}
+      function out(tl,sel,t){tl.to(sel,{opacity:0,filter:"blur(30px)",scale:0.96,duration:0.24,ease:"power2.in"},t);}
+      function live(tl,sel,a,b){tl.fromTo(sel,{scale:1},{scale:1.04,duration:Math.max(0.1,b-a),ease:"none"},a);}
+      var T=[1.5,2.22,3.45,4.65], T_RULE=5.92, END=9.15;
+      rev(tl,"#t",0.12,"w");
+      ["#p1","#p2","#p3","#p4"].forEach(function(id,i){rev(tl,id,T[i],"w",0.06);});
+      out(tl,["#t","#p1","#p2","#p3","#p4"],T_RULE-0.22);
+      rev(tl,"#rule",T_RULE,"w",0.09); live(tl,"#rule",T_RULE,END);
+      out(tl,"#assiette",END-0.22);
+      window.__timelines["assiette"]=tl;
+    })();
+  </script>
+</template>

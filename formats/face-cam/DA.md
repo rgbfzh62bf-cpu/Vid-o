@@ -15,3 +15,17 @@ Réf : `proteines/` (14/12/2026). Simple, sans encadrés ni barres, sans sources
 - Format IG : textes dans y 290→1248 (aperçu 4:5 + plein écran sans UI) ; `check --safe-zone reels` = 0 avertissement avant rendu final.
 - Écriture écran : question d'abord (« COMBIEN DE PROTÉINES PAR JOUR ? », « ET SANS SPORT ? ») puis réponse révélée au mot dit -> boucle de curiosité.
 - Regard hors caméra en fin de vidéo : finir sur le carton noir (handle + teaser « Demain : … » écrit) qui tombe avant le regard ; PAS d'insert plein écran (user n'aime pas). Jamais d'image figée.
+
+## Finition pro (fixe)
+- Étalonnage caméra : `media-treatment` sur #cam : exposure -0.04, contrast 0.14, temperature 0.05, saturation 0.06, vignette 0.2.
+- Voix (render_cam2.py) : highpass 80 Hz, débruitage afftdn, -2 dB @250 Hz, +2,5 dB @3,2 kHz, compresseur 3:1, loudnorm -14 LUFS.
+- Vitesse ×1,15 ; plans coupés à durée multiple d'image (sync voix/image).
+- Caméra : punch-in sec à chaque chapitre (1 → 1,1 → 1 → 1,08…) + poussée lente continue ×1,035 par chapitre.
+- Sons : clic doux (assets/sfx/click.mp3, vol 0,35) sur chaque grande révélation de titre ; musique CC0 vol 0,10, fondu de sortie sur le carton.
+
+## Chaîne de travail (ordre)
+1. Rush Drive -> raw/ ; `tools/islands.py` (îlots transcrits) -> choisir PICK dans `tools/cut5.py` (meilleure prise, jamais de doublon).
+2. `tools/render_cam.py` (segments) -> `tools/render_cam2.py 1.15` -> assets/facecam_fast.mp4 ; `tools/accent.py` (couleur du haut).
+3. Transcrire facecam_fast -> corriger mots -> `tools/make_captions.py words.json`.
+4. Caler data-start des scènes + temps internes sur les mots ; vérifier regards hors caméra (planche de visages) ; `check --safe-zone reels` = 0 ; rendu `-q delivery`.
+- Gabarit : formats/face-cam/template/ (copier dans <sujet>/, remplacer les chemins /proteines/ dans tools/, changer textes/temps).

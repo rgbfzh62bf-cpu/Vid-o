@@ -1,0 +1,39 @@
+<template>
+  <style>
+    #cta{position:absolute;inset:0;font-family:"Montserrat",sans-serif;color:#fff}
+    .abs{position:absolute}.sh{text-shadow:0 4px 22px rgba(0,0,0,.75),0 2px 5px rgba(0,0,0,.8)}.c{left:0;width:1080px;text-align:center}.y{color:#EA2348}.src{font-weight:600;font-size:28px;opacity:.85}
+    #shade{left:0;top:0;width:1080px;height:700px;background:linear-gradient(to bottom,rgba(0,0,0,.45),rgba(0,0,0,.18) 55%,rgba(0,0,0,0))}
+    #c1{top:320px;font-weight:900;font-size:86px;line-height:1}
+    #c2{top:450px;font-weight:800;font-size:50px}
+    #dark{left:0;top:0;width:1080px;height:1920px;background:#000;opacity:0}
+    #e1{top:690px;font-weight:800;font-size:54px}
+    #e2{top:770px;font-weight:700;font-size:40px;color:#fff}
+  </style>
+  <div id="cta" data-composition-id="cta" data-width="1080" data-height="1920">
+    <div id="shade" class="abs"></div>
+    <div id="c1" class="abs c sh">TON POIDS <span class="y">× 1,6</span></div>
+    <div id="c2" class="abs c sh">écris-le en commentaire</div>
+    <div id="dark" class="abs"></div>
+    <div id="e1" class="abs c sh">@alexisblq_coaching</div>
+    <div id="e2" class="abs c sh">Demain : on parle entraînement</div>
+  </div>
+  <script>
+    (function(){
+      var tl=gsap.timeline({paused:true});
+      function split(sel,mode){var root=document.querySelector(sel),out=[];root.setAttribute("data-layout-allow-overlap","");
+        (function walk(n){Array.prototype.slice.call(n.childNodes).forEach(function(c){
+          if(c.nodeType===3){var parts=mode==="w"?c.textContent.split(/(\s+)/):Array.from(c.textContent);var f=document.createDocumentFragment();
+            parts.forEach(function(p){if(!p)return;if(/^\s+$/.test(p)){var sp=document.createElement("span");sp.style.display="inline-block";sp.innerHTML="&nbsp;";f.appendChild(sp);return;}var s=document.createElement("span");s.style.display="inline-block";s.style.whiteSpace="pre";s.textContent=p;f.appendChild(s);out.push(s);});
+            c.parentNode.replaceChild(f,c);}else if(c.nodeType===1&&c.tagName!=="BR"){walk(c);}});})(root);return out;}
+      function rev(tl,sel,t,mode,st){tl.from(split(sel,mode||"c"),{opacity:0.6,filter:"blur(34px)",y:26,scale:1.25,duration:0.4,stagger:st||(mode==="w"?0.07:0.035),ease:"power3.out"},t);}
+      function out(tl,sel,t){tl.to(sel,{opacity:0,filter:"blur(30px)",scale:0.96,duration:0.24,ease:"power2.in"},t);}
+      function live(tl,sel,a,b){tl.fromTo(sel,{scale:1},{scale:1.04,duration:Math.max(0.1,b-a),ease:"none"},a);}
+      var T_END=2.3;
+      rev(tl,"#c1",0.05,"w",0.1); rev(tl,"#c2",0.85,"w",0.07); live(tl,"#c1",0.4,T_END);
+      tl.to("#dark",{opacity:1,duration:0.12,ease:"power2.out"},T_END);
+      tl.to(["#c1","#c2","#shade"],{opacity:0,duration:0.2},T_END);
+      rev(tl,"#e1",T_END+0.2,"c",0.025); rev(tl,"#e2",T_END+0.6,"w",0.05);
+      window.__timelines["cta"]=tl;
+    })();
+  </script>
+</template>
