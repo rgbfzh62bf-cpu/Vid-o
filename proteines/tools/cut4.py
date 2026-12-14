@@ -3,13 +3,13 @@ import json, wave, numpy as np
 B='/home/user/Vid-o/proteines/'; R=B+'raw/'
 W=json.load(open(R+'transcript.json')); W=W if isinstance(W,list) else W['words']
 w=wave.open(R+'a16.wav'); a=np.frombuffer(w.readframes(w.getnframes()),np.int16).astype(np.float32)/32768
-hop=160; e=np.sqrt(np.convolve(a**2,np.ones(hop)/hop,'same')[::hop]); db=20*np.log10(e+1e-9); th=np.percentile(db,10)+14
+hop=160; e=np.sqrt(np.convolve(a**2,np.ones(hop)/hop,'same')[::hop]); db=20*np.log10(e+1e-9); th=np.percentile(db,10)+11
 TAKES=[('accroche',30,44),('chiffre',101,126),('ex70',136,144),('sans',157,188),('toi',198,204),
        ('concret',235,261),('simple',262,273),('whey',274,293),('cta',294,304)]
-P0,P1,GAP,KEEP=0.04,0.07,0.22,0.06
+P0,P1,GAP,KEEP=0.10,0.14,0.25,0.10
 out=[];T=0
 for sid,i,j in TAKES:
-    lo=max(W[i-1]['end'] if i>0 else 0, W[i]['start']-0.4); hi=min(W[j+1]['start'] if j+1<len(W) else len(db)/100, W[j]['end']+0.4)
+    lo=max(W[i-1]['end']-0.1 if i>0 else 0, W[i]['start']-0.6); hi=min(W[j+1]['start'] if j+1<len(W) else len(db)/100, W[j]['end']+0.4)
     i0,i1=int(lo*100),int(hi*100); sp=db[i0:i1]>=th; n=len(sp)
     # îlots de parole (on ignore les bruits < 0.06 s)
     isl=[];k=0
