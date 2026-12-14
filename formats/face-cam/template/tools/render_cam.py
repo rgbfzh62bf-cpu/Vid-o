@@ -1,6 +1,8 @@
 # plan.json -> assets/facecam.mp4 (1080x1920 30fps, haut étiré pour place du titre, netteté, son padé, -14 LUFS)
+import os as _o; B=_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__)))+'/'
+import json as _j; CFG=_j.load(open(B+'project.json'))
 import json, subprocess, os
-B="/home/user/Vid-o/proteines/"; R=B+'raw/'; os.makedirs(B+'assets',exist_ok=True); os.makedirs(R+'seg',exist_ok=True)
+R=B+'raw/'; os.makedirs(B+'assets',exist_ok=True); os.makedirs(R+'seg',exist_ok=True)
 P=json.load(open(B+'plan.json'))
 geo=("scale=1080:1920:flags=lanczos,split[a][b];"
      "[a]crop=1080:288:0:0,scale=1080:360:flags=lanczos[t];"
@@ -8,7 +10,7 @@ geo=("scale=1080:1920:flags=lanczos,split[a][b];"
 L=[]
 for s in P:
     d=s['src_out']-s['src_in']; o=R+f"seg/{s['id']}.mp4"
-    subprocess.run(['ffmpeg','-v','error','-y','-ss',str(s['src_in']),'-t',f'{d:.3f}','-i',R+s.get('src','IMG_1703.MOV'),
+    subprocess.run(['ffmpeg','-v','error','-y','-ss',str(s['src_in']),'-t',f'{d:.3f}','-i',R+s.get('src',CFG['src']),
       '-filter_complex',f"[0:v]{geo};[0:a]aresample=48000,apad,atrim=0:{d:.3f}[au]",'-map','[v]','-map','[au]',
       '-c:v','libx264','-crf','14','-preset','fast','-c:a','pcm_s16le',o],check=True)
     L.append(f"file '{o}'")

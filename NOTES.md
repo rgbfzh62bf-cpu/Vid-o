@@ -12,7 +12,8 @@
 - Règle sources fiables étendue à toutes les vidéos (section Always de CLAUDE.md).
 - 14/12 : PRÉ-MONTAGE proteines/ (attente rush Drive). Scènes hook/chiffre/compare/assiette/whey/cta + captions (tools/make_captions.py words.json → captions.html ; caption-highlight jaune #FFB200). Punch-ins dans index.html. Temps = estimations : après rush → cut3/render_cam → transcribe → make_captions + recaler T_* des scènes et data-start. Musique assets/music/bed.mp3 (beat CC0 54.6 s). facecam.mp4 actuel = placeholder.
 - DA série face cam = formats/face-cam/DA.md (blanc + accent couleur du haut, tools/accent.py ; pas de sources à l'écran ; textes haut ≤ y600). Coupe propre : tools/islands.py (îlots transcrits) + cut5.py (PICK).
-- 14/12 protéines LIVRÉ : renders/proteines-final-v5.mp4 (48,6 s : zooms expressifs, musique lofi CC0 freesound 655516, outro dit en voix off sur carton). Gabarit formats/face-cam/template/ (chemins /proteines/ à remplacer ; recopier index.html/cta.html v5).
+- 14/12 protéines LIVRÉ : renders/proteines-final-v5.mp4 (48,6 s : zooms expressifs, musique lofi CC0 freesound 655516, outro dit en voix off sur carton). Gabarit formats/face-cam/template/ (outils génériques : project.json + WORKFLOW.md).
 - 14/12 protéines V6 : zooms continus + gros zooms infos clés, musique calme CC0 freesound 264081 (-34 LUFS), fin teaser (DEMAIN/ENTRAÎNEMENT dit face cam → FORCE OU MUSCLE ? → handle/abonne-toi). Gabarit à jour (index/cta). Demain : séries × répétitions.
 - V6 : accélération locale 1,6 g / 0,8 g testée puis retirée (refusée) → rythme d'origine ×1,15 partout.
 - Fin : voile noir retiré, fantômes flous des textes cta masqués avant révélation.
+- Gabarit face cam générique : project.json (src, pick, speed), WORKFLOW.md, words_fast.py. Protéines : l'utilisateur retourne le rush (débit trop lent) → remonter avec le gabarit.
