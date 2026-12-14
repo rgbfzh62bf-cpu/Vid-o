@@ -35,15 +35,13 @@
           if(c.nodeType===3){var parts=mode==="w"?c.textContent.split(/(\s+)/):Array.from(c.textContent);var f=document.createDocumentFragment();
             parts.forEach(function(p){if(!p)return;if(/^\s+$/.test(p)){var sp=document.createElement("span");sp.style.display="inline-block";sp.innerHTML="&nbsp;";f.appendChild(sp);return;}var s=document.createElement("span");s.style.display="inline-block";s.style.whiteSpace="pre";s.textContent=p;f.appendChild(s);out.push(s);});
             c.parentNode.replaceChild(f,c);}else if(c.nodeType===1&&c.tagName!=="BR"){walk(c);}});})(root);return out;}
-      function rev(tl,sel,t,mode,st){tl.from(split(sel,mode||"c"),{opacity:0.6,filter:"blur(34px)",y:26,scale:1.25,duration:0.4,stagger:st||(mode==="w"?0.07:0.035),ease:"power3.out"},t);}
+      function rev(tl,sel,t,mode,st){tl.set(sel,{opacity:0},0);tl.set(sel,{opacity:1},t);tl.from(split(sel,mode||"c"),{opacity:0.6,filter:"blur(34px)",y:26,scale:1.25,duration:0.4,stagger:st||(mode==="w"?0.07:0.035),ease:"power3.out"},t);}
       function out(tl,sel,t){tl.to(sel,{opacity:0,filter:"blur(30px)",scale:0.96,duration:0.24,ease:"power2.in"},t);}
       function live(tl,sel,a,b){tl.fromTo(sel,{scale:1},{scale:1.04,duration:Math.max(0.1,b-a),ease:"none"},a);}
       // fin « teaser » : DEMAIN (masque le regard hors caméra) -> face cam « on parle entraînement » -> écran noir accroche + abonnement
       rev(tl,"#c1",0.05,"w",0.1); rev(tl,"#c2",0.85,"w",0.07); live(tl,"#c1",0.4,2.3);
       tl.to(["#c1","#c2","#shade"],{opacity:0,duration:0.15},2.3);
-      tl.to("#scrim",{opacity:0.9,duration:0.1,ease:"power2.out"},2.33);
       rev(tl,"#d1",2.4,"c",0.04); live(tl,"#d1",2.7,4.9);
-      tl.to("#scrim",{opacity:0.3,duration:0.25,ease:"power2.out"},3.25);
       rev(tl,"#d2",3.78,"c",0.035);
       tl.to("#dark",{opacity:1,duration:0.15,ease:"power2.out"},4.9);
       out(tl,["#d1","#d2"],4.9);

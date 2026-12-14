@@ -15,3 +15,4 @@
 - 14/12 protéines LIVRÉ : renders/proteines-final-v5.mp4 (48,6 s : zooms expressifs, musique lofi CC0 freesound 655516, outro dit en voix off sur carton). Gabarit formats/face-cam/template/ (chemins /proteines/ à remplacer ; recopier index.html/cta.html v5).
 - 14/12 protéines V6 : zooms continus + gros zooms infos clés, musique calme CC0 freesound 264081 (-34 LUFS), fin teaser (DEMAIN/ENTRAÎNEMENT dit face cam → FORCE OU MUSCLE ? → handle/abonne-toi). Gabarit à jour (index/cta). Demain : séries × répétitions.
 - V6 : accélération locale 1,6 g / 0,8 g testée puis retirée (refusée) → rythme d'origine ×1,15 partout.
+- Fin : voile noir retiré, fantômes flous des textes cta masqués avant révélation.

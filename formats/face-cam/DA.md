@@ -13,7 +13,7 @@ Réf : `proteines/` (14/12/2026). Simple, sans encadrés ni barres, sans sources
 - Sources : seulement en bas du script + légende/chat, PAS à l'écran.
 - Format IG : textes dans y 290→1248 (aperçu 4:5 + plein écran sans UI) ; `check --safe-zone reels` = 0 avertissement avant rendu final.
 - Écriture écran : question d'abord (« COMBIEN DE PROTÉINES PAR JOUR ? », « ET SANS SPORT ? ») puis réponse révélée au mot dit -> boucle de curiosité.
-- Fin (teaser) : « Demain, on parle X » DIT face cam. Voile noir 0,9 + « DEMAIN » flou→net (masque tout regard hors caméra), voile redescend 0,3 pendant « on parle X » + mot X en accent. Puis noir : accroche question de demain (mots-clés accent), sous-ligne curiosité, @alexisblq_coaching + « Abonne-toi pour ne pas rater la suite ». Pas d'insert plein écran, jamais d'image figée.
+- Fin (teaser) : « Demain, on parle X » DIT face cam. AUCUN voile noir sur la face cam : « DEMAIN » puis X en accent, révélés sur la vidéo ; textes masqués (opacity 0) jusqu à leur révélation, jamais de fantôme flou sur la tête ; noir seulement après la fin de la phrase. Puis noir : accroche question de demain (mots-clés accent), sous-ligne curiosité, @alexisblq_coaching + « Abonne-toi pour ne pas rater la suite ». Pas d'insert plein écran, jamais d'image figée.
 
 ## Finition pro (fixe)
 - Étalonnage caméra : `media-treatment` sur #cam : exposure -0.04, contrast 0.14, temperature 0.05, saturation 0.06, vignette 0.2.
