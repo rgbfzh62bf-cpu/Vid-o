@@ -1,7 +1,13 @@
 # Génère index.html + compositions/{intro,broll,captions}.html depuis raw/words.json (format « Stats de la vraie vie »)
 import json, glob, os, re
 D='/home/user/Vid-o/proteines/'; W=json.load(open(D+'raw/words.json'))
-DUR=50.2; INTRO=4.5; ZOOM=42.1
+import wave as _w
+def at(word,after=0.0):
+    for a,b,t in W:
+        if re.sub(r"[.,?!]",'',t).lower()==word.lower() and a>=after-1e-6: return a
+    raise SystemExit('mot introuvable: '+word)
+_v=_w.open(D+'assets/voice.wav'); DUR=round(_v.getnframes()/_v.getframerate()+0.3,2)
+INTRO=round(at('En')-0.06,2); ZOOM=round(at('Écris')-0.05,2)
 # --- mots : fusion des élisions + corrections de transcription
 M=[]
 for s,e,t in W:
@@ -24,8 +30,15 @@ for i,g in enumerate(G):
     caps.append((round(st,2),round(en-st,2),' '.join(x[2] for x in g)))
 img=lambda k: 'assets/img/'+os.path.basename(glob.glob(D+'assets/img/'+k+'.*')[0])
 # --- vignettes (k, début, fin)
-B=[('plat',INTRO,9.6),('i1',9.6,13.3),('whey',13.3,18.7),('i3',18.7,20.0),('etudes',20.0,25.1),('muscu',25.1,26.4),
-   ('i4',26.4,29.1),('poulet',29.1,33.0),('cabillaud',33.0,35.5),('fromage',35.5,37.9),('repas',37.9,39.75)]
+A=[('plat','En'),('i1','Le'),('whey','pourtant'),('i3','12'),('etudes','vrai'),('muscu','ton'),('i4','Pour'),
+   ('poulet','150'),('cabillaud','Un'),('fromage','pot'),('repas','Ajoute'),(None,'Ne')]
+B=[];t=0
+for k,w in A:
+    x=at(w,t); x=round(x-0.05,2) if B or k is None else INTRO
+    if B: B[-1][2]=x
+    if k: B.append([k,x,None])
+    t=x+0.06
+B=[tuple(b) for b in B]
 cap_html='\n'.join(f'    <div id="c{i}" class="clip cap" data-start="{s}" data-duration="{d}" data-track-index="0">{t}</div>' for i,(s,d,t) in enumerate(caps))
 open(D+'compositions/captions.html','w').write(f'''<template>
   <style>
