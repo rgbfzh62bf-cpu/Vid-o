@@ -9,10 +9,13 @@ ww=wave.open(D+'raw/plan_voice.wav','wb'); ww.setnchannels(1); ww.setsampwidth(2
 o=subprocess.run(['ffmpeg','-v','info','-i',D+'raw/plan_voice.wav','-af','silencedetect=n=-35dB:d=0.12','-f','null','-'],capture_output=True,text=True).stderr
 S=[float(x) for x in re.findall(r'silence_start: ([0-9.]+)',o)]; E=[float(x) for x in re.findall(r'silence_end: ([0-9.]+)',o)]
 total=p[-1]['end']; cut=[]
+KS=0.12  # entre deux phrases : petit blanc ~0.25 s
+BND=[x['start'] for i,x in enumerate(p) if i and x['id'].split('_')[0]!=p[i-1]['id'].split('_')[0]]
 for s,e in zip(S,E):
-    a=0 if s<0.01 else s+KEEP
+    k=KS if any(s-0.02<=t0<=e+0.02 for t0 in BND) else KEEP
+    a=0 if s<0.01 else s+k
     if s<0.01: e=e+KEEP-0.02  # début : on attaque direct sur la voix
-    b=total if e>=total-0.01 else e-KEEP
+    b=total if e>=total-0.01 else e-k
     if b-a>0.02: cut.append((a,b))
 keep=[];t=0
 for a,b in cut:
