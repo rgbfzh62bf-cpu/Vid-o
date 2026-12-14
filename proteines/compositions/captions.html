@@ -28,9 +28,9 @@
         tl.set(el,{opacity:1},g.s);
         g.w.forEach(function(w,i){
           var b="#g"+gi+"b"+i, t="#g"+gi+"w"+i;
-          tl.fromTo(t,{opacity:0,filter:"blur(12px)",y:14,scale:1.15},{opacity:1,filter:"blur(0px)",y:0,scale:1,duration:0.16,ease:"power3.out"},Math.max(g.s,w[1]-0.04));
+          tl.fromTo(t,{opacity:0.5,filter:"blur(24px)",y:14,scale:1.15},{opacity:1,filter:"blur(0px)",y:0,scale:1,duration:0.2,ease:"power3.out"},Math.max(g.s,w[1]-0.04));
         });
-        tl.to(el,{opacity:0,filter:"blur(10px)",duration:0.1,ease:"power2.in"},g.e-0.1);
+        tl.to(el,{opacity:0,filter:"blur(22px)",duration:0.12,ease:"power2.in"},g.e-0.1);
         tl.set(el,{opacity:0,visibility:"hidden"},g.e);
       });
       window.__timelines["captions"]=tl;
