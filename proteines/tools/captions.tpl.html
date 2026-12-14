@@ -3,9 +3,9 @@
     #captions{position:absolute;inset:0;font-family:"Montserrat",sans-serif;pointer-events:none}
     .g{position:absolute;left:0;width:1080px;bottom:672px;display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:6px;padding:0 120px;opacity:0;visibility:hidden;overflow:visible}
     .w{position:relative;isolation:isolate;display:inline-block;font-weight:900;font-size:68px;line-height:1;color:#fff;padding:6px 12px 8px;text-transform:uppercase;
-       text-shadow:0 5px 16px rgba(0,0,0,.6),0 2px 3px rgba(0,0,0,.7);-webkit-text-stroke:2px rgba(0,0,0,.35)}
-    .w.k{color:#FFB200}
-    .bg{position:absolute;inset:0;background:#FFB200;border-radius:10px;opacity:0;transform-origin:0 50%;z-index:-1}
+       text-shadow:0 5px 16px rgba(0,0,0,.6),0 2px 3px rgba(0,0,0,.7);-webkit-text-stroke:2px rgba(0,0,0,.25)}
+    .w.k{color:#E3262E}
+    .bg{display:none}
     .t{position:relative}
   </style>
   <div id="captions" data-composition-id="captions" data-width="1080" data-height="1920">
@@ -28,10 +28,8 @@
         tl.fromTo(el,{opacity:0,y:14},{opacity:1,y:0,duration:0.1,ease:"power2.out"},g.s);
         g.w.forEach(function(w,i){
           var b="#g"+gi+"b"+i, t="#g"+gi+"w"+i;
-          tl.fromTo(b,{opacity:0,scaleX:0},{opacity:1,scaleX:1,duration:Math.min(0.12,w[2]-w[1]),ease:"power2.out"},w[1]);
-          tl.set(t,{color:"#111"},w[1]);
-          tl.to(b,{opacity:0,duration:0.08,ease:"power2.in"},w[2]);
-          tl.set(t,{color:w[3]?"#FFB200":"#fff"},w[2]);
+          tl.fromTo(t,{scale:1},{scale:1.08,duration:0.08,ease:"power2.out"},w[1]);
+          tl.to(t,{scale:1,duration:0.12,ease:"power2.out"},w[1]+0.08);
         });
         tl.to(el,{opacity:0,duration:0.1,ease:"power2.in"},g.e-0.1);
         tl.set(el,{opacity:0,visibility:"hidden"},g.e);
