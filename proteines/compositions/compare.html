@@ -21,13 +21,13 @@
     (function(){
       var T_B2=10.85, T_X2=12.0, END=13.15; // relatifs (à recaler)
       var tl=gsap.timeline({paused:true});
-      tl.from("#l1",{opacity:0,y:20,duration:0.25},0.05);
-      tl.from("#b1",{opacity:0,scale:0.7,duration:0.3,ease:"back.out(2)"},0.15);
-      tl.from("#l2",{opacity:0,y:20,duration:0.25},T_B2);
-      tl.from("#b2",{opacity:0,scale:0.7,duration:0.3,ease:"back.out(2)"},T_B2+0.1);
+      tl.from("#l1",{opacity:0,filter:"blur(12px)",duration:0.2},0.05);
+      tl.from("#b1",{filter:"blur(14px)",opacity:0,duration:0.22,ease:"power2.out"},7.0);
+      tl.from("#l2",{opacity:0,filter:"blur(12px)",duration:0.2},T_B2);
+      tl.from("#b2",{filter:"blur(14px)",opacity:0,duration:0.22,ease:"power2.out"},T_B2+0.1);
       tl.set("#x2",{rotation:-8},0);
-      tl.from("#x2",{scale:2.4,opacity:0,duration:0.3,ease:"power3.out"},T_X2);
-      tl.to("#compare",{opacity:0,duration:0.25,ease:"power2.in"},END-0.25);
+      tl.from("#x2",{scale:1.4,filter:"blur(16px)",opacity:0,duration:0.22,ease:"power2.out"},T_X2);
+      tl.to("#compare",{opacity:0,filter:"blur(12px)",duration:0.25,ease:"power2.in"},END-0.25);
       window.__timelines["compare"]=tl;
     })();
   </script>

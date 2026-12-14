@@ -25,13 +25,13 @@
         });
         cap.appendChild(el);
         tl.set(el,{visibility:"visible"},g.s);
-        tl.fromTo(el,{opacity:0,y:14},{opacity:1,y:0,duration:0.1,ease:"power2.out"},g.s);
+        tl.fromTo(el,{opacity:0,filter:"blur(14px)",scale:1.06},{opacity:1,filter:"blur(0px)",scale:1,duration:0.16,ease:"power2.out"},g.s);
         g.w.forEach(function(w,i){
           var b="#g"+gi+"b"+i, t="#g"+gi+"w"+i;
           tl.fromTo(t,{scale:1},{scale:1.08,duration:0.08,ease:"power2.out"},w[1]);
           tl.to(t,{scale:1,duration:0.12,ease:"power2.out"},w[1]+0.08);
         });
-        tl.to(el,{opacity:0,duration:0.1,ease:"power2.in"},g.e-0.1);
+        tl.to(el,{opacity:0,filter:"blur(10px)",duration:0.1,ease:"power2.in"},g.e-0.1);
         tl.set(el,{opacity:0,visibility:"hidden"},g.e);
       });
       window.__timelines["captions"]=tl;
