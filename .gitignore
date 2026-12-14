@@ -10,3 +10,5 @@ proteines/cutcheck/
 proteines/renders/
 proteines/assets/facecam_fast.mp4
 proteines/.hyperframes/video-state.json.bak
+proteines/.hyperframes/cache/
+proteines/.hyperframes/video-state.json
