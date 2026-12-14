@@ -26,7 +26,7 @@ New skill needed? Use `find-skills`.
 ## Formats sauvegardés
 - « Ne jamais faire / Plutôt faire » : lire `formats/ne-jamais-faire/DA.md` et partir de `formats/ne-jamais-faire/template/`. DA identique, seuls texte et temps changent.
 
-- Série face caméra : lire `formats/face-cam/DA.md`. DA identique à chaque vidéo, seule la couleur d'accent change = couleur du haut porté (tools/accent.py).
+- Série face caméra : DA FIGÉE (validée 14/12, protéines V8). Lire `formats/face-cam/DA.md`, partir de `formats/face-cam/template/` (WORKFLOW.md). Seuls texte, temps et couleur d accent changent (accent = couleur du haut, tools/accent.py).
 
 ## Format Instagram (toutes les vidéos)
 - 1080×1920 (9:16). Tout texte/élément important doit rentrer à la fois : (1) dans l'aperçu du fil 4:5 recadré au centre (y 285→1635) et la grille profil 3:4 (y 240→1680) ; (2) en plein écran, hors interface IG (zone sûre Reels : y 288→1248, x 120→888, `check --safe-zone reels` à 0 avertissement). Rien ne déborde, rien coupé par l'interface.

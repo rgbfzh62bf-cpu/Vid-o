@@ -1,3 +1,6 @@
+# DA série face cam — FIGÉE (validée le 14/12, vidéo protéines V8)
+Référence visuelle : proteines/renders/proteines-final-v8.mp4. Ne rien changer à la DA d'une vidéo à l'autre : seuls le texte, les temps et la couleur d'accent (= couleur du haut porté, tools/accent.py remplace automatiquement dans compositions + captions) changent. Partir de formats/face-cam/template/ (WORKFLOW.md).
+
 # Série face caméra — DA « couleur du haut »
 Réf : `proteines/` (14/12/2026). Simple, sans encadrés ni barres, sans sources à l'écran.
 

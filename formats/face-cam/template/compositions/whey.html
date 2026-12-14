@@ -26,11 +26,11 @@
       function rev(tl,sel,t,mode,st){tl.set(sel,{opacity:0},0);tl.set(sel,{opacity:1},t);tl.from(split(sel,mode||"c"),{opacity:0.6,filter:"blur(34px)",y:26,scale:1.25,duration:0.4,stagger:st||(mode==="w"?0.07:0.035),ease:"power3.out"},t);}
       function out(tl,sel,t){tl.to(sel,{opacity:0,filter:"blur(30px)",scale:0.96,duration:0.24,ease:"power2.in"},t);}
       function live(tl,sel,a,b){tl.fromTo(sel,{scale:1},{scale:1.04,duration:Math.max(0.1,b-a),ease:"none"},a);}
-      var END=6.05;
-      rev(tl,"#w",0.5,"c",0.05);
-      tl.set("#strike",{rotation:-6},0); tl.from("#strike",{scaleX:0,duration:0.3,ease:"power3.out"},0.8);
-      rev(tl,"#po",1.1,"w",0.1); live(tl,["#w","#po"],1.1,END);
-      rev(tl,"#pr",4.2,"w",0.08);
+      var END=5.78;
+      rev(tl,"#w",0.67,"c",0.05);
+      tl.set("#strike",{rotation:-6},0); tl.from("#strike",{scaleX:0,duration:0.3,ease:"power3.out"},0.99);
+      rev(tl,"#po",1.36,"w",0.1); live(tl,["#w","#po"],1.36,END);
+      rev(tl,"#pr",3.13,"w",0.08);
       out(tl,"#whey",END-0.22);
       window.__timelines["whey"]=tl;
     })();
