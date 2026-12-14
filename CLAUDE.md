@@ -35,7 +35,7 @@ New skill needed? Use `find-skills`.
 - Dès la 1re image : mot-clé fort en grand (sujet, couleur d'accent) + promesse concrète/curiosité (« le chiffre exact », « l'erreur que tout le monde fait »…), lisible sans le son. Le titre écran complète la phrase dite, ne la répète pas. Proposer 2-3 hooks, appliquer le meilleur. Mots-clés parlants mis en accent dans les sous-titres pour garder l'attention.
 
 ## Légendes Instagram
-- Toujours écrire une légende Insta pour chaque vidéo livrée. Mot clé principal en 1er mot de la légende (SEO Insta), puis accroche, corps court, CTA, hashtags.
+- Toujours écrire une légende Insta pour chaque vidéo livrée : TRÈS COURTE (2 lignes max + 4 hashtags), simple et efficace. Mot clé principal en 1er mot (SEO Insta), info clé, CTA commentaire + teaser du lendemain. Sources en chat seulement.
 
 ## Token rules
 - Reuse registry blocks over custom code.
