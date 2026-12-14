@@ -1784,8 +1784,8 @@
   },
   "checks": {
     "latest": {
-      "revision": "786bbc3e-375f-4886-95d5-87255a83f55f",
-      "id": "a3189da1-e698-461c-b92d-3650ab2feabc"
+      "revision": "2b6b6834-d057-429a-8943-2f06d6c8afe5",
+      "id": "e979dcf4-2673-4eaf-bead-cdf6e242e061"
     },
     "revisions": {
       "821777d8-0c36-43e0-b3ab-35df1eb2c893": [
@@ -1891,6 +1891,41 @@
           "contentHash": "b9c63482296bd90045ea3d1b366c8974e2b6248da59aa452d240cf96efff0a0e",
           "revision": "786bbc3e-375f-4886-95d5-87255a83f55f",
           "inputFingerprint": "d8e087665f09900642c3382440c2da91722a5849944876ffcaca94aa655e931c",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ],
+      "2b6b6834-d057-429a-8943-2f06d6c8afe5": [
+        {
+          "id": "e979dcf4-2673-4eaf-bead-cdf6e242e061",
+          "scope": "project",
+          "report": "/home/user/Vid-o/proteines/.hyperframes/artifacts/checks/e979dcf4-2673-4eaf-bead-cdf6e242e061.json",
+          "metadata": {
+            "ok": true,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "reels"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1797244374515,
+          "contentHash": "b69f0abd81993b8649763f7f1f384fb7502d5bc6c13eb7d85cfbcfcc3fc0323d",
+          "revision": "2b6b6834-d057-429a-8943-2f06d6c8afe5",
+          "inputFingerprint": "4a07e79151d547cf307cb593d9c80055cf2ea8f3f6f248278b0b22a4869c6a39",
           "inputScope": "local-project-files",
           "attribution": "recorded-revision"
         }
