@@ -1,0 +1,31 @@
+<template>
+  <style>
+    #whey{position:absolute;inset:0;font-family:"Montserrat",sans-serif;color:#fff}
+    .abs{position:absolute}.sh{text-shadow:0 6px 18px rgba(0,0,0,.55),0 2px 4px rgba(0,0,0,.6)}.c{left:0;width:1080px;text-align:center}.y{color:#FFB200}.src{font-weight:600;font-size:28px;opacity:.85}
+    #shade{left:0;top:0;width:1080px;height:860px;background:linear-gradient(to bottom,rgba(0,0,0,.6),rgba(0,0,0,.3) 60%,rgba(0,0,0,0))}
+    #w{top:300px;font-weight:900;font-size:180px;line-height:1}
+    #strike{left:250px;top:385px;width:580px;height:22px;background:#FF2B1C;border-radius:11px;transform-origin:0 50%}
+    #po{top:520px;font-weight:900;font-size:70px}
+    #pr{top:620px;font-weight:700;font-size:40px;opacity:.9}
+  </style>
+  <div id="whey" data-composition-id="whey" data-width="1080" data-height="1920">
+    <div id="shade" class="abs"></div>
+    <div id="w" class="abs c sh">WHEY</div>
+    <div id="strike" class="abs"></div>
+    <div id="po" class="abs c sh y">PAS OBLIGATOIRE</div>
+    <div id="pr" class="abs c sh">= juste pratique</div>
+  </div>
+  <script>
+    (function(){
+      var T_PR=3.5, END=7.0; // relatifs (à recaler)
+      var tl=gsap.timeline({paused:true});
+      tl.from("#w",{scale:0.6,opacity:0,duration:0.3,ease:"back.out(2)"},0.05);
+      tl.set("#strike",{rotation:-6},0);
+      tl.from("#strike",{scaleX:0,duration:0.3,ease:"power3.out"},0.6);
+      tl.from("#po",{opacity:0,y:20,duration:0.3},0.8);
+      tl.from("#pr",{opacity:0,y:20,duration:0.3},T_PR);
+      tl.to("#whey",{opacity:0,duration:0.25,ease:"power2.in"},END-0.25);
+      window.__timelines["whey"]=tl;
+    })();
+  </script>
+</template>

@@ -10,3 +10,4 @@
 - Scripts du jour : face-cam/scripts/AAAA-MM-JJ-jour-sujet.md (script + légende).
 - 14/12 : règle sources fiables ajoutée (CLAUDE.md). Script protéines vérifié (ANSES 0,83 ; Morton BJSM 1,6 ; ISSN 1,4-2,0), comparaison corrigée 58 g.
 - Règle sources fiables étendue à toutes les vidéos (section Always de CLAUDE.md).
+- 14/12 : PRÉ-MONTAGE proteines/ (attente rush Drive). Scènes hook/chiffre/compare/assiette/whey/cta + captions (tools/make_captions.py words.json → captions.html ; caption-highlight jaune #FFB200). Punch-ins dans index.html. Temps = estimations : après rush → cut3/render_cam → transcribe → make_captions + recaler T_* des scènes et data-start. Musique assets/music/bed.mp3 (beat CC0 54.6 s). facecam.mp4 actuel = placeholder.
