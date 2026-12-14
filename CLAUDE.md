@@ -20,6 +20,7 @@ New skill needed? Use `find-skills`.
 ## Série face caméra quotidienne (PRIORITÉ à chaque ouverture)
 - 1re réponse de chaque session : vérifier la date du jour (`date`), lire `face-cam/CALENDRIER.md`, et annoncer « Aujourd'hui on est <jour> : vidéo du jour = <sujet> ».
 - Si le script du jour n'existe pas dans `face-cam/scripts/` : l'écrire (30-60 s, structure du calendrier + légende Insta), le donner en chat, le sauvegarder, cocher ✅ dans le calendrier.
+- Teaser de fin = sujet du lendemain (règle) : le « Demain, on parle X » annoncé en fin de vidéo DEVIENT la vidéo du jour suivant. À l'ouverture : « Aujourd'hui on est <jour> : vidéo du jour = X (annoncée hier) ». Mettre à jour CALENDRIER.md dès qu'un teaser est fixé.
 - Jamais deux sujets identiques. Ajouter de nouveaux sujets au calendrier quand il reste moins d'une semaine.
 
 ## Formats sauvegardés
