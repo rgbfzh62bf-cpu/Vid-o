@@ -1,3 +1,25 @@
+# VERSION COURTE (choisie 14/12) — classement sans justification (~30 s)
+Débit rapide, une phrase par exo, enchaîné.
+
+1. « Les 10 meilleurs exos pecs, du pire au meilleur. »
+2. « Numéro 10 : développé décliné. »
+3. « Numéro 9 : pull-over. »
+4. « Numéro 8 : pompes. »
+5. « Numéro 7 : écarté haltères. »
+6. « Numéro 6 : dips. »
+7. « Numéro 5 : développé couché barre. »
+8. « Numéro 4 : pec deck. »
+9. « Numéro 3 : écarté poulie vis-à-vis. »
+10. « Numéro 2 : développé couché haltères. »
+11. « Et le numéro 1… » (petite pause, regard caméra)
+12. « Développé incliné haltères. »
+13. « Abonne-toi : demain, je classe les épaules. »
+
+Légende courte : Pectoraux : les 10 meilleurs exos du pire au meilleur 📈 / Tu es d'accord avec le n°1 ? Dis-le en commentaire 👇 / 💾 Enregistre pour ta prochaine séance pecs. / #pectoraux #musculation #exercicespecs #prisedemuscle #coachingsportif
+
+---
+# VERSION LONGUE (justifiée, ~100 s) — gardée en réserve
+
 # Top 10 exercices PECS — du pire au meilleur (~100 s)
 
 Format calqué sur la réf Drive `ScreenRecording_12-13-2026 21-43-10_1.mp4` (id 1GVCiDRfqp9drBqZloExAXZy_cjVgnOdt, top 10 dos, en anglais).
