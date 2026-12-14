@@ -8,3 +8,4 @@
 - DA format « Ne jamais faire / Plutôt faire » sauvegardée : formats/ne-jamais-faire/ (DA.md + template/), lien dans CLAUDE.md.
 - 13/12 : série face caméra quotidienne 30-60 s, thème différent chaque jour. Plan = face-cam/CALENDRIER.md (rotation hebdo + 28 sujets). J1 courbatures : script donné en chat.
 - Scripts du jour : face-cam/scripts/AAAA-MM-JJ-jour-sujet.md (script + légende).
+- 14/12 : Sheets « Bloc Valentin » (id 1XEWvJWBGyaQOZxcbl2mu1_OSuW-Q0JsEFQlkG078U8g) : B12 S1 J4 squat F86:F89 valeurs brutes → formule %RM auto (KG/1RM 'MES 1RM'!D7:D9) + format 0% sur F10:F96 et W:X. Autres onglets vérifiés OK.
