@@ -1,0 +1,2 @@
+- Musique : « Lofi Fusion Background Music » — freesound.org/s/655516 (CC0, via Openverse).
+- Son clic : bibliothèque intégrée HyperFrames (sfx_001).

@@ -14,14 +14,14 @@ Réf : `proteines/` (14/12/2026). Simple, sans encadrés ni barres, sans sources
 - Fin : fondu au noir 100 % (0,25 s) dès la fin de la voix (cache les rushes hors caméra), puis + @alexisblq_coaching + « Abonne-toi : une vidéo sport chaque jour ».
 - Format IG : textes dans y 290→1248 (aperçu 4:5 + plein écran sans UI) ; `check --safe-zone reels` = 0 avertissement avant rendu final.
 - Écriture écran : question d'abord (« COMBIEN DE PROTÉINES PAR JOUR ? », « ET SANS SPORT ? ») puis réponse révélée au mot dit -> boucle de curiosité.
-- Regard hors caméra en fin de vidéo : finir sur le carton noir (handle + teaser « Demain : … » écrit) qui tombe avant le regard ; PAS d'insert plein écran (user n'aime pas). Jamais d'image figée.
+- Fin : carton noir (handle + teaser) dès la fin de la dernière phrase face cam regardée ; la phrase teaser (« Demain, on parle … ») reste DITE en voix off sur le carton, texte révélé mot à mot synchro. Pas d'insert plein écran. Jamais d'image figée.
 
 ## Finition pro (fixe)
 - Étalonnage caméra : `media-treatment` sur #cam : exposure -0.04, contrast 0.14, temperature 0.05, saturation 0.06, vignette 0.2.
 - Voix (render_cam2.py) : highpass 80 Hz, débruitage afftdn, -2 dB @250 Hz, +2,5 dB @3,2 kHz, compresseur 3:1, loudnorm -14 LUFS.
 - Vitesse ×1,15 ; plans coupés à durée multiple d'image (sync voix/image).
 - Caméra : punch-in sec à chaque chapitre (1 → 1,1 → 1 → 1,08…) + poussée lente continue ×1,035 par chapitre.
-- Sons : clic doux (assets/sfx/click.mp3, vol 0,35) sur chaque grande révélation de titre ; musique CC0 vol 0,10, fondu de sortie sur le carton.
+- Sons : clic doux (assets/sfx/click.mp3, vol 0,35) sur chaque grande révélation de titre ; musique calme CC0 différente à chaque vidéo (Openverse license=cc0), normalisée -30 LUFS, fondu de sortie ; noter dans CREDITS.md.
 
 ## Chaîne de travail (ordre)
 1. Rush Drive -> raw/ ; `tools/islands.py` (îlots transcrits) -> choisir PICK dans `tools/cut5.py` (meilleure prise, jamais de doublon).
