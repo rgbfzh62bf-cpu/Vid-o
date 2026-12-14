@@ -20,7 +20,7 @@ Réf : `proteines/` (14/12/2026). Simple, sans encadrés ni barres, sans sources
 - Étalonnage caméra : `media-treatment` sur #cam : exposure -0.04, contrast 0.14, temperature 0.05, saturation 0.06, vignette 0.2.
 - Voix (render_cam2.py) : highpass 80 Hz, débruitage afftdn, -2 dB @250 Hz, +2,5 dB @3,2 kHz, compresseur 3:1, loudnorm -14 LUFS.
 - Vitesse ×1,15 ; plans coupés à durée multiple d'image (sync voix/image).
-- Caméra : punch-in sec à chaque chapitre (1 → 1,1 → 1 → 1,08…) + poussée lente continue ×1,035 par chapitre.
+- Caméra (origine 50% 46%) : mélange coupes sèches (1 ↔ 1,1) à chaque chapitre + zooms fluides vers gros plan 1,2-1,22 (power2.inOut, 0,3-0,45 s ; montée lente 1,8 s pour un effet dramatique) sur chaque annonce importante (chiffre clé, « double », « pas obligatoire », « abonne-toi »), puis recul fluide 1,05-1,12 ; dérive lente ×1,025 entre les clés. Gros plan max 1,22 (la tête ne touche pas les titres).
 - Sons : clic doux (assets/sfx/click.mp3, vol 0,35) sur chaque grande révélation de titre ; musique calme CC0 différente à chaque vidéo (Openverse license=cc0), normalisée -30 LUFS, fondu de sortie ; noter dans CREDITS.md.
 
 ## Chaîne de travail (ordre)
