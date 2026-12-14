@@ -30,32 +30,46 @@
       // ===== SEULES DONNÉES À CHANGER =====
       // [rang, photo, t "Numéro X" (pop), t rangement dans la case]
       var E = [
-        [10, "10-souleve-de-terre",          2.90, 4.85],
-        [9,  "09-extension-lombaires",         5.30, 7.15],
-        [8,  "08-rowing-barre",           7.60, 9.45],
-        [7,  "07-rowing-inverse",           9.90, 11.75],
-        [6,  "06-pullover-poulie",            12.20, 14.05],
-        [5,  "05-tirage-horizontal",    14.50, 16.35],
-        [4,  "04-rowing-haltere",         16.80, 18.65],
-        [3,  "03-tractions",          19.10, 20.95],
-        [2,  "02-tirage-vertical", 21.40, 23.10],
-        [1,  "01-rowing-buste-appuye",25.30, 28.00]
+        [10, "10-souleve-de-terre", 2.98, 4.32],
+        [9, "09-extension-lombaires", 4.82, 6.25],
+        [8, "08-rowing-barre", 6.75, 8.25],
+        [7, "07-rowing-inverse", 8.75, 10.38],
+        [6, "06-pullover-poulie", 10.88, 12.62],
+        [5, "05-tirage-horizontal", 13.12, 14.92],
+        [4, "04-rowing-haltere", 15.42, 17.15],
+        [3, "03-tractions", 17.65, 18.78],
+        [2, "02-tirage-vertical", 19.28, 21.18],
+        [1, "01-rowing-buste-appuye", 22.93, 24.32]
       ];
-      // [texte, début, fin] — découpé auto en blocs de 3 mots (remplacé par les mots transcrits du rush)
+      // [texte, début, fin] — un bloc = un sous-titre (calé sur la voix du rush)
       var S = [
-        ["Les 10 meilleurs exos dos, du pire au meilleur.", 0.2, 2.8],
-        ["Numéro 10 : soulevé de terre.", 2.9, 5.2],
-        ["Numéro 9 : extension lombaires.", 5.3, 7.5],
-        ["Numéro 8 : rowing barre.", 7.6, 9.8],
-        ["Numéro 7 : rowing inversé.", 9.9, 12.1],
-        ["Numéro 6 : pull-over poulie.", 12.2, 14.4],
-        ["Numéro 5 : tirage horizontal.", 14.5, 16.7],
-        ["Numéro 4 : rowing haltère.", 16.8, 19.0],
-        ["Numéro 3 : tractions.", 19.1, 21.3],
-        ["Numéro 2 : tirage vertical.", 21.4, 23.5],
-        ["Et le numéro 1…", 23.6, 25.2],
-        ["Rowing buste appuyé.", 25.3, 27.6],
-        ["D'accord ou pas d'accord ? Fais ton top 3 en commentaire.", 27.7, 30.4]
+        ["Les 10 meilleurs", 0.00, 0.75],
+        ["exos dos,", 0.75, 1.75],
+        ["du pire au meilleur.", 1.75, 2.93],
+        ["Numéro 10,", 2.93, 3.83],
+        ["le soulevé de terre.", 3.83, 4.77],
+        ["Numéro 9,", 4.77, 5.50],
+        ["les extensions lombaires.", 5.50, 6.70],
+        ["Numéro 8,", 6.70, 7.53],
+        ["le rowing à la barre.", 7.53, 8.70],
+        ["Numéro 7,", 8.70, 9.63],
+        ["le rowing inversé.", 9.63, 10.83],
+        ["Numéro 6,", 10.83, 11.77],
+        ["le pull-over à la poulie.", 11.77, 13.07],
+        ["Numéro 5,", 13.07, 13.97],
+        ["le tirage horizontal.", 13.97, 15.37],
+        ["Numéro 4,", 15.37, 16.40],
+        ["le rowing aux haltères.", 16.40, 17.60],
+        ["Numéro 3,", 17.60, 18.50],
+        ["les tractions.", 18.50, 19.23],
+        ["Numéro 2,", 19.23, 20.13],
+        ["le tirage vertical.", 20.13, 21.63],
+        ["Et le numéro 1…", 21.63, 22.93],
+        ["le rowing", 22.93, 23.87],
+        ["buste appuyé.", 23.87, 24.77],
+        ["D'accord ou pas d'accord ?", 24.77, 25.87],
+        ["Fais ton top 3", 25.87, 26.37],
+        ["en commentaire.", 26.37, 27.20]
       ];
       // =====================================
       var COL = { 1:"#2BD62B", 2:"#55DE2A", 3:"#8FE22A", 4:"#C4E42A", 5:"#F2E12A", 6:"#F7C02A", 7:"#F79A2A", 8:"#F2702A", 9:"#EC4A2A", 10:"#E02626" };
@@ -70,11 +84,7 @@
         h += '<div id="c' + e[0] + '" class="abs card" style="top:' + (TOP + (e[0] - 1) * PITCH) + 'px"><img src="assets/exos/' + e[1] + '.jpg"></div>';
       });
       document.getElementById("ladder").innerHTML = h;
-      var caps = [], ch = "";
-      S.forEach(function (s) {
-        var w = s[0].replace(/ :/g, "").split(/\s+/), n = Math.ceil(w.length / 3), d = (s[2] - s[1]) / n;
-        for (var i = 0; i < n; i++) { caps.push([w.slice(i * 3, i * 3 + 3).join(" "), s[1] + i * d, s[1] + (i + 1) * d]); }
-      });
+      var caps = S, ch = "";
       caps.forEach(function (c, i) { ch += '<div id="k' + i + '" class="abs cap sh">' + c[0] + '</div>'; });
       document.getElementById("caps").innerHTML = ch;
 
