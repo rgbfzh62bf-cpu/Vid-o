@@ -18,7 +18,7 @@ Réf : `proteines/` (14/12/2026). Simple, sans encadrés ni barres, sans sources
 ## Finition pro (fixe)
 - Étalonnage caméra : `media-treatment` sur #cam : exposure -0.04, contrast 0.14, temperature 0.05, saturation 0.06, vignette 0.2.
 - Voix (render_cam2.py) : highpass 80 Hz, débruitage afftdn, -2 dB @250 Hz, +2,5 dB @3,2 kHz, compresseur 3:1, loudnorm -14 LUFS.
-- Vitesse ×1,15 ; plans coupés à durée multiple d'image (sync voix/image).
+- Vitesse ×1,05 ; plans coupés à durée multiple d'image (sync voix/image).
 - Caméra (origine 50% 38%) : zooms CONTINUS, jamais de coupe sèche : avance lente vers la tête (sine.inOut, 2-4 s) puis recul lent (4-7 s) ; GROS ZOOM rapide (0,25 s, power3.out) jusqu'à 1,2 max sur chaque info clé, puis recul lent. Max 1,2 (tête sous les titres, menton au-dessus des sous-titres).
 - Sons : clic doux (assets/sfx/click.mp3, vol 0,35) sur chaque grande révélation de titre ; musique calme CC0 dans le ton du sujet (sport/nutrition : chill hip-hop), différente à chaque vidéo, -34 LUFS (bien sous la voix), fondu de sortie.
 

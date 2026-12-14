@@ -24,11 +24,11 @@
       function out(tl,sel,t){tl.to(sel,{opacity:0,filter:"blur(30px)",scale:0.96,duration:0.24,ease:"power2.in"},t);}
       function live(tl,sel,a,b){tl.fromTo(sel,{scale:1},{scale:1.04,duration:Math.max(0.1,b-a),ease:"none"},a);}
       // image 0 : PROTÉINES flou (curiosité), net lettre par lettre quand il le dit
-      var END=3.15;
+      var END=3.45;
       var ch=split("#h1","c"); tl.set(ch,{filter:"blur(42px)",opacity:0.9},0);
-      tl.to(ch,{filter:"blur(0px)",opacity:1,duration:0.38,stagger:0.045,ease:"power2.out"},1.1);
+      tl.to(ch,{filter:"blur(0px)",opacity:1,duration:0.38,stagger:0.045,ease:"power2.out"},1.2);
       live(tl,"#h1",0,END);
-      rev(tl,"#h2",2.2,"w",0.08);
+      rev(tl,"#h2",2.41,"w",0.08);
       out(tl,["#h1","#h2","#shade"],END-0.22);
       window.__timelines["hook"]=tl;
     })();

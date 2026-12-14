@@ -31,8 +31,8 @@
       function rev(tl,sel,t,mode,st){tl.set(sel,{opacity:0},0);tl.set(sel,{opacity:1},t);tl.from(split(sel,mode||"c"),{opacity:0.6,filter:"blur(34px)",y:26,scale:1.25,duration:0.4,stagger:st||(mode==="w"?0.07:0.035),ease:"power3.out"},t);}
       function out(tl,sel,t){tl.to(sel,{opacity:0,filter:"blur(30px)",scale:0.96,duration:0.24,ease:"power2.in"},t);}
       function live(tl,sel,a,b){tl.fromTo(sel,{scale:1},{scale:1.04,duration:Math.max(0.1,b-a),ease:"none"},a);}
-      var T=[1.86,2.64,3.72,4.52], T_RULE=7.0, END=9.56;
-      rev(tl,"#t",0.12,"w"); rev(tl,"#t2",0.75,"w",0.05);
+      var T=[2.04,2.89,4.07,4.95], T_RULE=7.67, END=10.47;
+      rev(tl,"#t",0.13,"w"); rev(tl,"#t2",0.82,"w",0.05);
       ["#p1","#p2","#p3","#p4"].forEach(function(id,i){rev(tl,id,T[i],"w",0.06);});
       out(tl,["#t","#t2","#p1","#p2","#p3","#p4"],T_RULE-0.22);
       rev(tl,"#rule",T_RULE,"w",0.09); live(tl,"#rule",T_RULE,END);

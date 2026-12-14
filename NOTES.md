@@ -19,3 +19,4 @@
 - Gabarit face cam générique : project.json (src, pick, speed), WORKFLOW.md, words_fast.py. Protéines : l'utilisateur retourne le rush (débit trop lent) → remonter avec le gabarit.
 - Textes masqués avant révélation dans toutes les scènes (sauf hook, flou voulu).
 - 14/12 nouveau rush IMG_1705 (raw/v1 = ancien) : pick [3,4,6,10,18,42,43,44,45,46,52,57,58] → 42,4 s cam, vidéo 44,4 s ; scènes recalées sur cutcheck/words.json (corrigé). Rendu renders/proteines-final-v7.mp4. ⚠ Dit « 0,8 g par jour » sans « par kilo » (écran correct).
+- V8 : vitesse ×1,05 (au lieu de ×1,15, textes plus lisibles) ; tous les temps ×1,095 ; captions bottom 696. renders/proteines-final-v8.mp4 (48,6 s).
