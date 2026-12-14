@@ -4,7 +4,7 @@ B='/home/user/Vid-o/top10-exos/'; R=B+'raw/'; os.makedirs(R+'seg',exist_ok=True)
 P=json.load(open(B+'plan.json')); L=[]
 # Cadrage façon réf : visage poussé à droite de l'échelle (centre visé x=760, y=964), zoom alterné à chaque phrase.
 # raw/faces.json = centre visage (x,y,largeur) par plan, échelle 1080x1920 (détection OpenCV)
-F=json.load(open(R+'faces.json')); TY=900; TX=800; ZOOMS=[1.65,1.75]; PAD=200  # visage centré x=800 ; rush centré => bord gauche prolongé en miroir (mur) sur PAD px
+F=json.load(open(R+'faces.json')); TY=900; TX=900; ZOOMS=[1.95,2.05]; PAD=0  # pas de miroir (user) : image calée au bord gauche (x0=0), zoom 1.95/2.05 pour dégager la tête de l'échelle
 sent=[]; [sent.append(q['id'].rsplit('_',1)[0]) for q in P if q['id'].rsplit('_',1)[0] not in sent]
 ZS={}
 for i,sid in enumerate(sent):
@@ -13,7 +13,7 @@ for i,sid in enumerate(sent):
 print({k:round(v,2) for k,v in ZS.items()})
 def geo(sid,fx,fy):
     z=ZS[sid]; w,h=1080/z,1920/z; x0=max(-PAD,min(1080-w,fx-TX/z))+PAD; y0=max(0,min(1920-h,fy-TY/z))
-    return (f"scale=1080:1920:flags=lanczos,split[s1][s2];[s1]crop={PAD}:1920:0:0,hflip[mi];[mi][s2]hstack,"
+    return (f"scale=1080:1920:flags=lanczos,"
             f"crop={w:.1f}:{h:.1f}:{x0:.1f}:{y0:.1f},scale=1080:1920:flags=lanczos")
 import sys
 if "--dry" in sys.argv: sys.exit()
