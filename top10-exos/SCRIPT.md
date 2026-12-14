@@ -17,7 +17,7 @@ Pas de justification : on annonce juste les exos, débit rapide, une phrase par 
 10. « Numéro 2 : tirage vertical. »
 11. « Et le numéro 1… » (petite pause, regard caméra)
 12. « Rowing buste appuyé. »
-13. « Abonne-toi : demain, je classe les pecs. »
+13. « D'accord ou pas d'accord ? Fais ton top 3 en commentaire. »
 
 ## Classement / photos (free-exercise-db, domaine public)
 | # | Exo (réf EN) | Photo assets/exos/ |
@@ -35,6 +35,6 @@ Pas de justification : on annonce juste les exos, débit rapide, une phrase par 
 
 ## Légende Insta
 Dos : les 10 meilleurs exercices, du pire au meilleur 📈
-Tu es d'accord avec le n°1 ? Dis-le en commentaire 👇
+D'accord ou pas d'accord ? Fais ton top 3 en commentaire 👇
 💾 Enregistre pour ta prochaine séance dos.
 #dos #musculation #exercicesdos #prisedemuscle #coachingsportif
