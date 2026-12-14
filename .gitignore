@@ -8,3 +8,5 @@ proteines/.hyperframes/artifacts/
 proteines/assets/*.mp4
 proteines/assets/*.webm
 proteines/assets/*.wav
+proteines/.media/
+proteines/renders/

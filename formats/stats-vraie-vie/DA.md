@@ -24,3 +24,10 @@ Déclencheur : chaque vidéo de `face-cam/CALENDRIER.md` se tourne et se monte d
 
 ## Montage
 - Mêmes règles que les autres formats : tous les blancs coupés, aucun mot répété, aucun regard hors caméra, aucune image figée.
+
+## Pipeline (1re vidéo : proteines/, 14/12) — tout gratuit
+1. Rush Drive → `proteines/tools/cut.py` (prises + pauses) → `render_cam.py` (crop plan poitrine) → facecam.mp4 + voice.wav.
+2. Intro détourée : `tools/rvm.py raw/seg/hook_0.mp4 assets/hook_cut.webm` (RVM, ~2 min).
+3. Images : `npx hyperframes media-use resolve --type image --intent "..."` (HeyGen asset search gratuit ; CLI `heygen` installé via static.heygen.ai/cli/install.sh + `auth login --device`). Vérifier : pas de filigrane, pas de marque.
+4. Sous-titres : whisper mots sur voice.wav → raw/words.json → `tools/build.py` (groupes 1-3 mots, Poppins 700 84 px top 850, vignette 360×500 top 975, intro mosaïque 2×2 + détourage 810×1440 top 560 fondu bas, punch-in ×1.32 sur le CTA).
+5. `npx hyperframes check` → snapshot → `render --quality delivery`.
