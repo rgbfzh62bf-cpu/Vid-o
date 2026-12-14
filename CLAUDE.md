@@ -5,6 +5,8 @@ Goal: professional video editing, minimum tokens.
 ## Always
 - Caveman mode ON from first reply, every session. Follow the `caveman` skill. Off only if user says "stop caveman" / "normal mode".
 - Answer user in French.
+- SOURCES OBLIGATOIRES (toutes les vidéos, tous les sujets, même créatifs) : chaque chiffre/fait vérifié par WebSearch AVANT d'écrire, sur sources très connues et fiables uniquement (ANSES, OMS, INSERM, HAS, Santé publique France, PubMed / méta-analyses, ISSN, ACSM, NSCA, revues type BJSM). Jamais blogs, marques, sites peu connus. Sources (URL) en bas du script + données en chat.
+- Chaque vidéo = sujet différent, jamais répété (vérifier calendrier + scripts existants).
 
 ## Video work
 Any video task (make, edit, cut, animate, caption, render, convert): load skills before acting.
@@ -18,7 +20,6 @@ New skill needed? Use `find-skills`.
 ## Série face caméra quotidienne (PRIORITÉ à chaque ouverture)
 - 1re réponse de chaque session : vérifier la date du jour (`date`), lire `face-cam/CALENDRIER.md`, et annoncer « Aujourd'hui on est <jour> : vidéo du jour = <sujet> ».
 - Si le script du jour n'existe pas dans `face-cam/scripts/` : l'écrire (30-60 s, structure du calendrier + légende Insta), le donner en chat, le sauvegarder, cocher ✅ dans le calendrier.
-- SOURCES OBLIGATOIRES : chaque chiffre/fait d'un script vérifié par WebSearch sur sources très connues et fiables uniquement (ANSES, OMS, INSERM, HAS, Santé publique France, PubMed / méta-analyses, ISSN, ACSM, NSCA, revues type BJSM). Jamais blogs, marques, sites peu connus. Lister les sources (URL) en bas du script et les donner en chat.
 - Jamais deux sujets identiques. Ajouter de nouveaux sujets au calendrier quand il reste moins d'une semaine.
 
 ## Formats sauvegardés

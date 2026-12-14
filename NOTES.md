@@ -9,3 +9,4 @@
 - 13/12 : série face caméra quotidienne 30-60 s, thème différent chaque jour. Plan = face-cam/CALENDRIER.md (rotation hebdo + 28 sujets). J1 courbatures : script donné en chat.
 - Scripts du jour : face-cam/scripts/AAAA-MM-JJ-jour-sujet.md (script + légende).
 - 14/12 : règle sources fiables ajoutée (CLAUDE.md). Script protéines vérifié (ANSES 0,83 ; Morton BJSM 1,6 ; ISSN 1,4-2,0), comparaison corrigée 58 g.
+- Règle sources fiables étendue à toutes les vidéos (section Always de CLAUDE.md).
