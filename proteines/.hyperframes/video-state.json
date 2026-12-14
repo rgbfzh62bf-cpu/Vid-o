@@ -1502,5 +1502,16 @@
         "attribution": "unversioned"
       }
     ]
-  }
+  },
+  "renders": {
+    "latest": {
+      "id": "70043695-64a0-482c-8b74-bb4501b8f800",
+      "completedAt": 1797285949272,
+      "output": "/home/user/Vid-o/proteines/renders/proteines.mp4",
+      "status": "completed",
+      "revision": null
+    },
+    "retainedRevisions": []
+  },
+  "pendingArtifactCleanup": []
 }

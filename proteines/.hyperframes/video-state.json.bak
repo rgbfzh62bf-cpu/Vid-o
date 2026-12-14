@@ -1,7 +1,7 @@
 {
   "version": 1,
   "historyId": "c4ab8d54-7353-4789-b375-ac727e2a1040",
-  "currentRevision": "44f22279-55af-431a-9d6d-63c8b5ee5beb",
+  "currentRevision": "683f2f28-dff7-4f10-b478-5a8088e8f370",
   "pendingChanges": false,
   "files": {
     ".media/manifest.jsonl": {
@@ -1079,6 +1079,14 @@
     "snaps/rvm_test.webm": {
       "hash": "e931dd49b0c582d0b75f4337ff6f945639c943476648c144160a3ae6bbb82b34",
       "content": "/root/.cache/hyperframes/history/c4ab8d54-7353-4789-b375-ac727e2a1040/blobs/e9/e931dd49b0c582d0b75f4337ff6f945639c943476648c144160a3ae6bbb82b34"
+    },
+    "snaps/intro2.jpg": {
+      "hash": "cbcb341a76ac92934613b64fc7c91de7da9736f99ab8bccf2dd636ade2af68b8",
+      "content": "/root/.cache/hyperframes/history/c4ab8d54-7353-4789-b375-ac727e2a1040/blobs/cb/cbcb341a76ac92934613b64fc7c91de7da9736f99ab8bccf2dd636ade2af68b8"
+    },
+    "raw/render.log": {
+      "hash": "56fb81dba279c1cc2be24c3f6b2a81991c20156425fe0f02db517e909f6ea491",
+      "content": "/root/.cache/hyperframes/history/c4ab8d54-7353-4789-b375-ac727e2a1040/blobs/56/56fb81dba279c1cc2be24c3f6b2a81991c20156425fe0f02db517e909f6ea491"
     }
   },
   "revisions": {
@@ -1098,6 +1106,25 @@
         "tools/build.py": {
           "before": "/root/.cache/hyperframes/history/c4ab8d54-7353-4789-b375-ac727e2a1040/blobs/f5/f5349c6f728ea927ad5bc8dae473bd3203f8c1b317d66712b6c1f828d686e965",
           "after": "/root/.cache/hyperframes/history/c4ab8d54-7353-4789-b375-ac727e2a1040/blobs/39/39eb5626875057abd631284c4cb1627c9cfc08bc97c7c2d2c49b7558f719a62c"
+        }
+      }
+    },
+    "683f2f28-dff7-4f10-b478-5a8088e8f370": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1797285682438,
+      "endedAt": 1797285682443,
+      "files": {
+        "raw/render.log": {
+          "before": null,
+          "after": "/root/.cache/hyperframes/history/c4ab8d54-7353-4789-b375-ac727e2a1040/blobs/56/56fb81dba279c1cc2be24c3f6b2a81991c20156425fe0f02db517e909f6ea491"
+        },
+        "snaps/intro2.jpg": {
+          "before": null,
+          "after": "/root/.cache/hyperframes/history/c4ab8d54-7353-4789-b375-ac727e2a1040/blobs/cb/cbcb341a76ac92934613b64fc7c91de7da9736f99ab8bccf2dd636ade2af68b8"
         }
       }
     }
@@ -1475,5 +1502,15 @@
         "attribution": "unversioned"
       }
     ]
+  },
+  "renders": {
+    "latest": {
+      "id": "70043695-64a0-482c-8b74-bb4501b8f800",
+      "completedAt": 1797285949272,
+      "output": "/home/user/Vid-o/proteines/renders/proteines.mp4",
+      "status": "completed",
+      "revision": null
+    },
+    "retainedRevisions": []
   }
 }
