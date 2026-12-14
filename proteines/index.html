@@ -14,23 +14,23 @@
   </head>
   <body>
     <!-- Temps des scènes = estimations avant tournage ; recaler sur la voix du montage final -->
-    <div id="root" data-composition-id="main" data-start="0" data-duration="57.5" data-width="1080" data-height="1920">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="52.9" data-width="1080" data-height="1920">
       <div id="camwrap">
-        <video id="cam" class="clip" src="assets/facecam.mp4" data-start="0" data-duration="57.5" data-track-index="0" data-has-audio="true" data-volume="1"></video>
+        <video id="cam" class="clip" src="assets/facecam_fast.mp4" data-start="0" data-duration="52.3" data-track-index="0" data-has-audio="true" data-volume="1"></video>
       </div>
-      <div id="s-hook" data-composition-id="hook" data-composition-src="compositions/hook.html" data-start="0" data-duration="4.2" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:2"></div>
-      <div id="s-chiffre" data-composition-id="chiffre" data-composition-src="compositions/chiffre.html" data-start="4.2" data-duration="11.7" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:2"></div>
-      <div id="s-compare" data-composition-id="compare" data-composition-src="compositions/compare.html" data-start="15.9" data-duration="15.2" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:2"></div>
-      <div id="s-assiette" data-composition-id="assiette" data-composition-src="compositions/assiette.html" data-start="31.1" data-duration="11.3" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:2"></div>
-      <div id="s-whey" data-composition-id="whey" data-composition-src="compositions/whey.html" data-start="42.4" data-duration="7.0" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:2"></div>
-      <div id="s-cta" data-composition-id="cta" data-composition-src="compositions/cta.html" data-start="49.4" data-duration="8.1" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:2"></div>
-      <div id="s-captions" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="57.5" data-track-index="2" data-track-kind="captions" data-width="1080" data-height="1920" style="z-index:3"></div>
-      <audio id="music" class="clip" src="assets/music/bed.mp3" data-start="0" data-duration="57.5" data-track-index="3" data-volume="0.10"></audio>
+      <div id="s-hook" data-composition-id="hook" data-composition-src="compositions/hook.html" data-start="0" data-duration="3.82" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:2"></div>
+      <div id="s-chiffre" data-composition-id="chiffre" data-composition-src="compositions/chiffre.html" data-start="3.82" data-duration="10.64" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:2"></div>
+      <div id="s-compare" data-composition-id="compare" data-composition-src="compositions/compare.html" data-start="14.45" data-duration="13.82" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:2"></div>
+      <div id="s-assiette" data-composition-id="assiette" data-composition-src="compositions/assiette.html" data-start="28.27" data-duration="10.27" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:2"></div>
+      <div id="s-whey" data-composition-id="whey" data-composition-src="compositions/whey.html" data-start="38.55" data-duration="6.36" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:2"></div>
+      <div id="s-cta" data-composition-id="cta" data-composition-src="compositions/cta.html" data-start="44.91" data-duration="7.99" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:2"></div>
+      <div id="s-captions" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="52.9" data-track-index="2" data-track-kind="captions" data-width="1080" data-height="1920" style="z-index:3"></div>
+      <audio id="music" class="clip" src="assets/music/bed.mp3" data-start="0" data-duration="52.9" data-track-index="3" data-volume="0.10"></audio>
     </div>
     <script>
       // Punch-ins (zoom sec) sur les phrases clés — temps à recaler
       var tl = gsap.timeline({ paused: true });
-      [[4.2,1.1],[12.4,1],[15.9,1.08],[31.1,1],[42.4,1.1],[49.4,1]].forEach(function(p){ tl.set("#camwrap",{scale:p[1]},p[0]); });
+      [[3.82,1.1],[11.27,1],[14.45,1.08],[28.27,1],[38.55,1.1],[44.91,1]].forEach(function(p){ tl.set("#camwrap",{scale:p[1]},p[0]); });
       window.__timelines["main"] = tl;
     </script>
   </body>
