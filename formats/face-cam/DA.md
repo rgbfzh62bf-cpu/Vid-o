@@ -11,10 +11,9 @@ Réf : `proteines/` (14/12/2026). Simple, sans encadrés ni barres, sans sources
 - Montserrat 800-900, ombre forte (mur clair). Pas de cadres, pas de bulles, pas de barres.
 - Animations « qui donnent envie » : textes révélés lettre par lettre ou mot par mot flou→net (blur 34px, illisible tant que flou, y+26, scale 1.25, stagger 0,035-0,1 s), synchronisés au mot dit ; légère dérive scale 1→1,04 pendant le maintien ; sortie net→flou. Image 0 : mot-clé du hook TRÈS FLOU, illisible (blur 42px) (curiosité), net lettre par lettre quand il est prononcé. Sous-titres : PAS de flou, chaque mot apparaît net (léger pop) à son début, défilement simple.
 - Sources : seulement en bas du script + légende/chat, PAS à l'écran.
-- Fin : fondu au noir 100 % (0,25 s) dès la fin de la voix (cache les rushes hors caméra), puis + @alexisblq_coaching + « Abonne-toi : une vidéo sport chaque jour ».
 - Format IG : textes dans y 290→1248 (aperçu 4:5 + plein écran sans UI) ; `check --safe-zone reels` = 0 avertissement avant rendu final.
 - Écriture écran : question d'abord (« COMBIEN DE PROTÉINES PAR JOUR ? », « ET SANS SPORT ? ») puis réponse révélée au mot dit -> boucle de curiosité.
-- Fin : carton noir (handle + teaser) dès la fin de la dernière phrase face cam regardée ; la phrase teaser (« Demain, on parle … ») reste DITE en voix off sur le carton, texte révélé mot à mot synchro. Pas d'insert plein écran. Jamais d'image figée.
+- Fin (teaser) : « Demain, on parle X » DIT face cam. Voile noir 0,9 + « DEMAIN » flou→net (masque tout regard hors caméra), voile redescend 0,3 pendant « on parle X » + mot X en accent. Puis noir : accroche question de demain (mots-clés accent), sous-ligne curiosité, @alexisblq_coaching + « Abonne-toi pour ne pas rater la suite ». Pas d'insert plein écran, jamais d'image figée.
 
 ## Finition pro (fixe)
 - Étalonnage caméra : `media-treatment` sur #cam : exposure -0.04, contrast 0.14, temperature 0.05, saturation 0.06, vignette 0.2.
