@@ -1,322 +1,218 @@
 [
  {
-  "id": "accroche_0",
+  "id": "i3_0",
   "src": "IMG_1703.MOV",
-  "src_in": 13.95,
-  "src_out": 14.6,
+  "src_in": 9.29,
+  "src_out": 11.46,
   "start": 0,
-  "end": 0.65
+  "end": 2.17
  },
  {
-  "id": "accroche_1",
+  "id": "i4_0",
   "src": "IMG_1703.MOV",
-  "src_in": 14.79,
-  "src_out": 16.63,
-  "start": 0.65,
-  "end": 2.49
+  "src_in": 11.69,
+  "src_out": 13.7,
+  "start": 2.17,
+  "end": 4.18
  },
  {
-  "id": "accroche_2",
+  "id": "i9_0",
   "src": "IMG_1703.MOV",
-  "src_in": 16.95,
-  "src_out": 18.88,
-  "start": 2.49,
-  "end": 4.42
+  "src_in": 46.32,
+  "src_out": 54.45,
+  "start": 4.18,
+  "end": 12.31
  },
  {
-  "id": "chiffre_0",
-  "src": "IMG_1703.MOV",
-  "src_in": 46.39,
-  "src_out": 54.36,
-  "start": 4.42,
-  "end": 12.39
- },
- {
-  "id": "chiffre_1",
-  "src": "IMG_1703.MOV",
-  "src_in": 58.17,
-  "src_out": 58.28,
-  "start": 12.39,
-  "end": 12.5
- },
- {
-  "id": "ex70_0",
+  "id": "i11_0",
   "src": "IMG_1703.MOV",
   "src_in": 65.58,
   "src_out": 66.93,
-  "start": 12.5,
-  "end": 13.85
+  "start": 12.31,
+  "end": 13.66
  },
  {
-  "id": "ex70_1",
+  "id": "i11_1",
   "src": "IMG_1703.MOV",
   "src_in": 67.24,
-  "src_out": 69.27,
-  "start": 13.85,
-  "end": 15.88
+  "src_out": 69.36,
+  "start": 13.66,
+  "end": 15.78
  },
  {
-  "id": "ex70_2",
+  "id": "i14_0",
   "src": "IMG_1703.MOV",
-  "src_in": 72.01,
-  "src_out": 72.28,
-  "start": 15.88,
-  "end": 16.15
- },
- {
-  "id": "sans_0",
-  "src": "IMG_1703.MOV",
-  "src_in": 78.94,
-  "src_out": 79.17,
-  "start": 16.15,
-  "end": 16.38
- },
- {
-  "id": "sans_1",
-  "src": "IMG_1703.MOV",
-  "src_in": 83.46,
+  "src_in": 83.41,
   "src_out": 85.38,
-  "start": 16.38,
-  "end": 18.3
+  "start": 15.78,
+  "end": 17.75
  },
  {
-  "id": "sans_2",
+  "id": "i14_1",
   "src": "IMG_1703.MOV",
   "src_in": 85.58,
   "src_out": 89.72,
-  "start": 18.3,
-  "end": 22.44
+  "start": 17.75,
+  "end": 21.89
  },
  {
-  "id": "sans_3",
+  "id": "i14_2",
   "src": "IMG_1703.MOV",
   "src_in": 90.03,
-  "src_out": 91.95,
-  "start": 22.44,
-  "end": 24.36
+  "src_out": 92.04,
+  "start": 21.89,
+  "end": 23.9
  },
  {
-  "id": "sans_4",
+  "id": "i16_0",
   "src": "IMG_1703.MOV",
-  "src_in": 98.69,
-  "src_out": 99.25,
-  "start": 24.36,
-  "end": 24.92
- },
- {
-  "id": "sans_5",
-  "src": "IMG_1703.MOV",
-  "src_in": 100.06,
-  "src_out": 100.23,
-  "start": 24.92,
-  "end": 25.09
- },
- {
-  "id": "sans_6",
-  "src": "IMG_1703.MOV",
-  "src_in": 101.43,
-  "src_out": 102.04,
-  "start": 25.09,
-  "end": 25.7
- },
- {
-  "id": "sans_7",
-  "src": "IMG_1703.MOV",
-  "src_in": 102.2,
+  "src_in": 101.38,
   "src_out": 103.43,
-  "start": 25.7,
-  "end": 26.93
+  "start": 23.9,
+  "end": 25.95
  },
  {
-  "id": "sans_8",
+  "id": "i16_1",
   "src": "IMG_1703.MOV",
   "src_in": 103.64,
-  "src_out": 105.66,
-  "start": 26.93,
-  "end": 28.95
+  "src_out": 106.04,
+  "start": 25.95,
+  "end": 28.35
  },
  {
-  "id": "toi_0",
+  "id": "i18_0",
   "src": "IMG_1703.MOV",
-  "src_in": 115.7,
+  "src_in": 115.56,
   "src_out": 116.18,
-  "start": 28.95,
-  "end": 29.43
+  "start": 28.35,
+  "end": 28.97
  },
  {
-  "id": "toi_1",
+  "id": "i18_1",
   "src": "IMG_1703.MOV",
   "src_in": 116.48,
   "src_out": 117.32,
-  "start": 29.43,
-  "end": 30.27
+  "start": 28.97,
+  "end": 29.81
  },
  {
-  "id": "toi_2",
+  "id": "i18_2",
   "src": "IMG_1703.MOV",
   "src_in": 117.57,
-  "src_out": 118.6,
-  "start": 30.27,
-  "end": 31.3
+  "src_out": 118.84,
+  "start": 29.81,
+  "end": 31.08
  },
  {
-  "id": "concret_0",
+  "id": "i27_0",
   "src": "IMG_1703.MOV",
-  "src_in": 140.82,
-  "src_out": 141.07,
-  "start": 31.3,
-  "end": 31.55
- },
- {
-  "id": "concret_1",
-  "src": "IMG_1703.MOV",
-  "src_in": 146.74,
+  "src_in": 146.69,
   "src_out": 147.5,
-  "start": 31.55,
-  "end": 32.31
+  "start": 31.08,
+  "end": 31.89
  },
  {
-  "id": "concret_2",
+  "id": "i27_1",
   "src": "IMG_1703.MOV",
   "src_in": 147.72,
-  "src_out": 149.11,
-  "start": 32.31,
-  "end": 33.7
+  "src_out": 149.2,
+  "start": 31.89,
+  "end": 33.37
  },
  {
-  "id": "concret_3",
+  "id": "i28_0",
   "src": "IMG_1703.MOV",
-  "src_in": 149.79,
-  "src_out": 150.9,
-  "start": 33.7,
-  "end": 34.81
+  "src_in": 149.74,
+  "src_out": 150.99,
+  "start": 33.37,
+  "end": 34.62
  },
  {
-  "id": "concret_4",
+  "id": "i24_0",
   "src": "IMG_1703.MOV",
-  "src_in": 151.88,
-  "src_out": 153.09,
-  "start": 34.81,
-  "end": 36.02
+  "src_in": 136.18,
+  "src_out": 137.47,
+  "start": 34.62,
+  "end": 35.91
  },
  {
-  "id": "concret_5",
+  "id": "i30_0",
   "src": "IMG_1703.MOV",
-  "src_in": 153.91,
-  "src_out": 154.95,
-  "start": 36.02,
-  "end": 37.06
+  "src_in": 153.86,
+  "src_out": 155.04,
+  "start": 35.91,
+  "end": 37.09
  },
  {
-  "id": "concret_6",
+  "id": "i31_0",
   "src": "IMG_1703.MOV",
-  "src_in": 155.71,
-  "src_out": 157.12,
-  "start": 37.06,
-  "end": 38.47
+  "src_in": 155.66,
+  "src_out": 157.28,
+  "start": 37.09,
+  "end": 38.71
  },
  {
-  "id": "simple_0",
+  "id": "i32_0",
   "src": "IMG_1703.MOV",
-  "src_in": 157.02,
-  "src_out": 157.19,
-  "start": 38.47,
-  "end": 38.64
+  "src_in": 162.13,
+  "src_out": 163.15,
+  "start": 38.71,
+  "end": 39.73
  },
  {
-  "id": "simple_1",
+  "id": "i33_0",
   "src": "IMG_1703.MOV",
-  "src_in": 162.18,
-  "src_out": 163.06,
-  "start": 38.64,
-  "end": 39.52
+  "src_in": 163.67,
+  "src_out": 166.31,
+  "start": 39.73,
+  "end": 42.37
  },
  {
-  "id": "simple_2",
+  "id": "i34_0",
   "src": "IMG_1703.MOV",
-  "src_in": 163.72,
-  "src_out": 166.02,
-  "start": 39.52,
-  "end": 41.82
+  "src_in": 171.04,
+  "src_out": 171.77,
+  "start": 42.37,
+  "end": 43.1
  },
  {
-  "id": "whey_0",
+  "id": "i35_0",
   "src": "IMG_1703.MOV",
-  "src_in": 165.92,
-  "src_out": 166.22,
-  "start": 41.82,
-  "end": 42.12
+  "src_in": 172.21,
+  "src_out": 174.22,
+  "start": 43.1,
+  "end": 45.11
  },
  {
-  "id": "whey_1",
+  "id": "i36_0",
   "src": "IMG_1703.MOV",
-  "src_in": 171.09,
-  "src_out": 171.68,
-  "start": 42.12,
-  "end": 42.71
+  "src_in": 177.51,
+  "src_out": 179.69,
+  "start": 45.11,
+  "end": 47.29
  },
  {
-  "id": "whey_2",
-  "src": "IMG_1703.MOV",
-  "src_in": 172.26,
-  "src_out": 174.13,
-  "start": 42.71,
-  "end": 44.58
- },
- {
-  "id": "whey_3",
-  "src": "IMG_1703.MOV",
-  "src_in": 177.56,
-  "src_out": 179.6,
-  "start": 44.58,
-  "end": 46.62
- },
- {
-  "id": "whey_4",
+  "id": "i36_1",
   "src": "IMG_1703.MOV",
   "src_in": 179.89,
-  "src_out": 181.75,
-  "start": 46.62,
-  "end": 48.48
+  "src_out": 181.84,
+  "start": 47.29,
+  "end": 49.24
  },
  {
-  "id": "whey_5",
+  "id": "i39_0",
   "src": "IMG_1703.MOV",
-  "src_in": 183.04,
-  "src_out": 183.46,
-  "start": 48.48,
-  "end": 48.9
+  "src_in": 187.77,
+  "src_out": 190.83,
+  "start": 49.24,
+  "end": 52.3
  },
  {
-  "id": "whey_6",
+  "id": "i40_0",
   "src": "IMG_1703.MOV",
-  "src_in": 186.84,
-  "src_out": 187.22,
-  "start": 48.9,
-  "end": 49.28
- },
- {
-  "id": "whey_7",
-  "src": "IMG_1703.MOV",
-  "src_in": 187.75,
-  "src_out": 188.12,
-  "start": 49.28,
-  "end": 49.65
- },
- {
-  "id": "cta_0",
-  "src": "IMG_1703.MOV",
-  "src_in": 187.73,
-  "src_out": 190.74,
-  "start": 49.65,
-  "end": 52.66
- },
- {
-  "id": "cta_1",
-  "src": "IMG_1703.MOV",
-  "src_in": 193.87,
+  "src_in": 193.82,
   "src_out": 198.88,
-  "start": 52.66,
-  "end": 57.67
+  "start": 52.3,
+  "end": 57.36
  }
 ]

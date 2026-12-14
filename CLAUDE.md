@@ -25,6 +25,8 @@ New skill needed? Use `find-skills`.
 ## Formats sauvegardés
 - « Ne jamais faire / Plutôt faire » : lire `formats/ne-jamais-faire/DA.md` et partir de `formats/ne-jamais-faire/template/`. DA identique, seuls texte et temps changent.
 
+- Série face caméra : lire `formats/face-cam/DA.md`. DA identique à chaque vidéo, seule la couleur d'accent change = couleur du haut porté (tools/accent.py).
+
 ## Légendes Instagram
 - Toujours écrire une légende Insta pour chaque vidéo livrée. Mot clé principal en 1er mot de la légende (SEO Insta), puis accroche, corps court, CTA, hashtags.
 

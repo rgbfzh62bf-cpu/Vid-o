@@ -1,23 +1,21 @@
 <template>
   <style>
     #compare{position:absolute;inset:0;font-family:"Montserrat",sans-serif;color:#fff}
-    .abs{position:absolute}.sh{text-shadow:0 4px 22px rgba(0,0,0,.75),0 2px 5px rgba(0,0,0,.8)}.c{left:0;width:1080px;text-align:center}.y{color:#E3262E}.src{font-weight:600;font-size:28px;opacity:.85}
-    #shade{left:0;top:0;width:1080px;height:900px;background:linear-gradient(to bottom,rgba(0,0,0,.5),rgba(0,0,0,.22) 65%,rgba(0,0,0,0))}
-    .lab{font-weight:800;font-size:44px}
-    .val{font-weight:900;font-size:110px;line-height:1}
-    #l1{top:300px} #b1{top:360px}
-    #l2{top:500px} #b2{top:560px}
-    #x2{left:790px;top:540px;font-weight:900;font-size:120px}
+    .abs{position:absolute}.sh{text-shadow:0 4px 22px rgba(0,0,0,.75),0 2px 5px rgba(0,0,0,.8)}.c{left:0;width:1080px;text-align:center}.y{color:#EA2348}.src{font-weight:600;font-size:28px;opacity:.85}
+    #shade{left:0;top:0;width:1080px;height:700px;background:linear-gradient(to bottom,rgba(0,0,0,.45),rgba(0,0,0,.18) 55%,rgba(0,0,0,0))}
+    .lab{width:440px;text-align:center;font-weight:800;font-size:34px}
+    .val{width:440px;text-align:center;font-weight:900;font-size:100px;line-height:1}
+    #l1,#b1{left:100px} #l2,#b2{left:540px} #l1,#l2{top:300px} #b1,#b2{top:350px}
+    #x2{left:0;width:1080px;text-align:center;top:470px;font-weight:900;font-size:80px}
     #s{top:700px}
   </style>
   <div id="compare" data-composition-id="compare" data-width="1080" data-height="1920">
     <div id="shade" class="abs"></div>
-    <div id="l1" class="abs c lab sh">SANS SPORT · 0,8 g/kg</div>
-    <div id="b1" class="abs c val sh">58 g</div>
-    <div id="l2" class="abs c lab sh">TOI QUI T'ENTRAÎNES · 1,6 g/kg</div>
-    <div id="b2" class="abs c val sh y">110 g</div>
+    <div id="l1" class="abs lab sh">SANS SPORT</div>
+    <div id="b1" class="abs val sh">58 g</div>
+    <div id="l2" class="abs lab sh">TOI, SPORTIF</div>
+    <div id="b2" class="abs val sh y">110 g</div>
     <div id="x2" class="abs sh y">×2</div>
-    <div id="s" class="abs c sh src">Source : ANSES · pour 70 kg</div>
   </div>
   <script>
     (function(){
@@ -25,7 +23,6 @@
       var tl=gsap.timeline({paused:true});
       tl.from("#l1",{opacity:0,y:20,duration:0.25},0.05);
       tl.from("#b1",{opacity:0,scale:0.7,duration:0.3,ease:"back.out(2)"},0.15);
-      tl.from("#s",{opacity:0,duration:0.3},0.4);
       tl.from("#l2",{opacity:0,y:20,duration:0.25},T_B2);
       tl.from("#b2",{opacity:0,scale:0.7,duration:0.3,ease:"back.out(2)"},T_B2+0.1);
       tl.set("#x2",{rotation:-8},0);
