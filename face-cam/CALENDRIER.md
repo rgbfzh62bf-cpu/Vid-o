@@ -18,6 +18,9 @@
 4. Conseil concret
 5. CTA abonnement
 
+## Format vidéo
+Depuis le 14/12 : DA « Les stats de la vraie vie » (formats/stats-vraie-vie/DA.md). Chaque sujet = 1 stat réelle sourcée vs la fausse norme des réseaux.
+
 ## Sujets
 ### Semaine 1
 - Dim 13/12 : Les courbatures, c'est quoi ? ✅ script écrit

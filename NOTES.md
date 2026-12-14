@@ -8,3 +8,4 @@
 - DA format « Ne jamais faire / Plutôt faire » sauvegardée : formats/ne-jamais-faire/ (DA.md + template/), lien dans CLAUDE.md.
 - 13/12 : série face caméra quotidienne 30-60 s, thème différent chaque jour. Plan = face-cam/CALENDRIER.md (rotation hebdo + 28 sujets). J1 courbatures : script donné en chat.
 - Scripts du jour : face-cam/scripts/AAAA-MM-JJ-jour-sujet.md (script + légende).
+- 14/12 : nouvelle DA série quotidienne = « Les stats de la vraie vie » (réf Drive id 1G_UHDYzNKvwx4EmaW3MpKo5IOJUFhP-4, ~10 k vues) → formats/stats-vraie-vie/DA.md. Script protéines réécrit dans ce format. Pas encore de template HyperFrames (à faire au 1er rush).

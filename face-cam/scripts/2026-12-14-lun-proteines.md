@@ -1,27 +1,29 @@
-# Lun 14/12 : Combien de protéines par jour ? (~50 s)
+# Lun 14/12 : Combien de protéines par jour ? — format « Stats de la vraie vie » (~32 s)
+DA : formats/stats-vraie-vie/DA.md
 
-**[ACCROCHE 0-5 s]**
-« Tu manges sûrement pas assez de protéines. Et je vais te donner le chiffre exact. »
+**[ACCROCHE]** « Les stats de la vraie vie que t'as complètement oubliées à cause des réseaux sociaux. »
+B-roll : mosaïque sport + titre fixe.
 
-**[LE CHIFFRE 5-18 s]**
-« Si tu fais du sport et que tu veux prendre du muscle, vise environ 1,6 gramme de protéines par kilo de poids de corps, par jour. Tu fais 70 kilos ? Ça fait à peu près 110 grammes. »
+**[STAT]** « En France, en moyenne, les adultes mangent déjà assez de protéines. Oui, même sans shaker. »
+B-roll : assiette classique (steak, pâtes, yaourt).
 
-**[COMPARAISON 18-25 s]**
-« Une personne qui ne fait pas de sport, c'est plutôt 0,8 gramme par kilo. Donc quand tu t'entraînes, c'est presque le double. »
+**[RÉSEAUX]** « Et pourtant, sur Instagram, t'as l'impression qu'il faut 200 grammes par jour, de la whey à chaque repas et douze œufs au réveil. »
+B-roll : pot de whey, shaker, boîte d'œufs.
 
-**[CONCRÈTEMENT 25-40 s]**
-« Concrètement, 110 grammes, c'est quoi ? Trois œufs le matin, un blanc de poulet le midi, un skyr au goûter et un pavé de poisson le soir. Et le plus simple : mets une source de protéines à chaque repas. »
+**[VRAI REPÈRE]** « En vrai, même pour prendre du muscle, les études tournent autour de 1,6 gramme par kilo. Tu fais 70 kilos ? Environ 110 grammes. Une vraie source de protéines à chaque repas, et t'y es presque. »
+B-roll : poulet, œufs, skyr, poisson.
 
-**[IDÉE REÇUE 40-47 s]**
-« Et non, la whey n'est pas obligatoire. C'est juste de la protéine en poudre, pratique quand tu manques de temps. »
+**[CLÔTURE]** « Ne laisse pas les réseaux te vendre ce dont t'as pas besoin. »
+Sans vignette.
 
-**[CTA 47-52 s]**
-« Calcule ton chiffre en commentaire, et abonne-toi : demain, on parle entraînement. »
+**[CTA]** « Abonne-toi surtout. » (zoom avant)
+
+Sources : ANSES (référence adulte 0,83 g/kg/j ; apports en France atteignent les références) ; Morton et al. 2018, méta-analyse (plateau ~1,6 g/kg/j pour la prise de muscle).
 
 ---
 **Légende Insta**
-Protéines : combien par jour pour prendre du muscle ? 💪
-Le chiffre exact + comment l'atteindre sans te prendre la tête.
-💬 Écris ton poids × 1,6 en commentaire, je te dis si tu y es.
-➡️ Abonne-toi, une vidéo sport chaque jour.
-#protéines #nutritionsportive #musculation #priseDeMuscle #fitness #sport #alimentation
+Protéines : t'en manges sûrement déjà assez 👀
+Les réseaux te parlent de 200 g par jour. La vraie vie, c'est ~1,6 g par kilo, même pour prendre du muscle.
+💬 Écris ton poids en commentaire, je te donne ton chiffre.
+➡️ Abonne-toi : une stat de la vraie vie chaque jour.
+#protéines #nutritionsportive #musculation #priseDeMuscle #fitness

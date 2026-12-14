@@ -1,0 +1,24 @@
+# Format « Les stats de la vraie vie » — DA (série face caméra quotidienne)
+Réf : Drive `ScreenRecording_12-14-2026 21-36-23_1.mp4` (id 1G_UHDYzNKvwx4EmaW3MpKo5IOJUFhP-4), réel @alexisblq_coaching ~10 k vues, 30 s.
+Déclencheur : chaque vidéo de `face-cam/CALENDRIER.md` se tourne et se monte dans ce format (décision 14/12).
+
+## Script (structure fixe, ~30 s, ~80-95 mots)
+1. Accroche signature (0-5 s), toujours la même : « Les stats de la vraie vie que t'as complètement oubliées à cause des réseaux sociaux. »
+2. LA stat réelle + relance familière (« mais genre… », « oui, même… »).
+3. « Et pourtant, sur Instagram, t'as l'impression que… » = la fausse norme des réseaux.
+4. Le vrai repère / ce que ça veut dire pour toi (valoriser le spectateur, chiffre concret).
+5. « Ne laisse pas les réseaux… » (1 phrase).
+6. CTA court : « Abonne-toi surtout. »
+- Stat obligatoirement sourcée (ANSES, Santé publique France, INSEE, méta-analyse). Source notée dans le script, jamais inventée.
+- Ton : rassurant, anti-pression des réseaux, tutoiement, oral.
+
+## Écran (1080×1920)
+- Intro 0-5 s : mosaïque B-roll sport (4 tuiles : salle, piste, coureur, effort) + face cam en petit au centre. Titre fixe 2 lignes en haut (blanc, gras, ~42 px, ombre) = la phrase d'accroche.
+- Corps : face cam plein cadre, plan poitrine, intérieur chaud.
+- Sous-titres mot à mot (2-3 mots par carton), blanc, sans-serif gras arrondi, ~80 px, ombre douce, centrés à ~47 % de la hauteur.
+- B-roll en vignette portrait (~32 % largeur, ~ratio 2:3) centrée sous les sous-titres, change à chaque idée et illustre le mot dit.
+- Phrase 5 : plus de vignette. CTA : zoom avant (punch-in ~130 %) sur le visage.
+- Son : voix seule en avant, pas de carton de fin.
+
+## Montage
+- Mêmes règles que les autres formats : tous les blancs coupés, aucun mot répété, aucun regard hors caméra, aucune image figée.
