@@ -1,8 +1,8 @@
 <template>
   <style>
     #assiette{position:absolute;inset:0;font-family:"Montserrat",sans-serif;color:#fff}
-    .abs{position:absolute}.sh{text-shadow:0 6px 18px rgba(0,0,0,.55),0 2px 4px rgba(0,0,0,.6)}.c{left:0;width:1080px;text-align:center}.y{color:#E3262E}.src{font-weight:600;font-size:28px;opacity:.85}
-    #shade{left:0;top:0;width:1080px;height:960px;background:linear-gradient(to bottom,rgba(0,0,0,.35),rgba(0,0,0,.15) 65%,rgba(0,0,0,0))}
+    .abs{position:absolute}.sh{text-shadow:0 4px 22px rgba(0,0,0,.75),0 2px 5px rgba(0,0,0,.8)}.c{left:0;width:1080px;text-align:center}.y{color:#E3262E}.src{font-weight:600;font-size:28px;opacity:.85}
+    #shade{left:0;top:0;width:1080px;height:960px;background:linear-gradient(to bottom,rgba(0,0,0,.5),rgba(0,0,0,.22) 65%,rgba(0,0,0,0))}
     #t{top:296px;font-weight:900;font-size:58px}
     .p{left:0;width:1080px;text-align:center;font-size:52px;font-weight:800;text-shadow:0 4px 14px rgba(0,0,0,.55),0 1px 3px rgba(0,0,0,.6)}
     .p b{color:#E3262E;font-weight:900}
@@ -20,7 +20,7 @@
   </div>
   <script>
     (function(){
-      var T=[2.2,3.6,5.0,6.3], T_RULE=8.6, END=14.5; // relatifs (à recaler)
+      var T=[2.0,2.9,4.1,5.4], T_RULE=7.5, END=10.4; // relatifs (à recaler)
       var tl=gsap.timeline({paused:true});
       tl.from("#t",{opacity:0,y:20,duration:0.3},0.05);
       ["#p1","#p2","#p3","#p4"].forEach(function(id,i){tl.from(id,{x:-80,opacity:0,duration:0.3,ease:"power3.out"},T[i]);});
