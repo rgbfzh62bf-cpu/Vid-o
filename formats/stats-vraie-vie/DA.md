@@ -9,7 +9,7 @@ Déclencheur : chaque vidéo de `face-cam/CALENDRIER.md` se tourne et se monte d
 4. Le vrai repère + exemple chiffré.
 4b. Concrètement : exemples du quotidien (aliments, gestes) + idée reçue corrigée en 1 phrase.
 5. « Ne laisse pas les réseaux… » (1 phrase).
-6. CTA + teaser du sujet du lendemain (lire CALENDRIER.md) : « Abonne-toi, parce que demain <sujet de demain dit comme une promesse>. » Toujours tourner la vidéo annoncée le lendemain.
+6. CTA = 1 action simple et personnelle en commentaire (réponse promise, user répond à chaque commentaire) + teaser du sujet du lendemain (lire CALENDRIER.md) : « Abonne-toi, parce que demain <sujet de demain dit comme une promesse>. » Toujours tourner la vidéo annoncée le lendemain.
 - RÈGLE (user 14/12) : chaque chiffre dit doit être confirmé par une source réelle LUE à la source (organisme officiel, méta-analyse, Ciqual), jamais un site secondaire ni la mémoire. Tableau Sources (chiffre, source, URL) en bas de chaque script. Chiffre introuvable = on ne le dit pas.
 - Hosts ajoutés à l'environnement : anses.fr, ciqual.anses.fr (lire via Playwright), santepubliquefrance.fr, efsa.europa.eu, pubmed, pmc. Pages www.anses.fr = anti-robot, inaccessibles.
 - Ton : rassurant, anti-pression des réseaux, tutoiement, oral.
