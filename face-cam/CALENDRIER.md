@@ -12,11 +12,14 @@
 | Dim | Mental & habitudes |
 
 ## Structure fixe de chaque vidéo
-1. Accroche FIXE : « Les stats de la vraie vie que les réseaux te font oublier. » + vraie stat sourcée (0-6 s)
+1. Accroche FIXE : « Les stats de la vraie vie que t'as complètement oubliées à cause des réseaux sociaux. » (0-5 s)
 2. Explication simple (1 idée)
 3. Le « vrai » chiffre ou fait marquant
 4. Conseil concret
 5. CTA abonnement
+
+## Format vidéo
+Depuis le 14/12 : DA « Les stats de la vraie vie » (formats/stats-vraie-vie/DA.md). Chaque sujet = 1 stat réelle sourcée vs la fausse norme des réseaux.
 
 ## Sujets
 ### Semaine 1

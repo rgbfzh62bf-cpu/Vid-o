@@ -18,11 +18,15 @@ New skill needed? Use `find-skills`.
 ## Série face caméra quotidienne (PRIORITÉ à chaque ouverture)
 - 1re réponse de chaque session : vérifier la date du jour (`date`), lire `face-cam/CALENDRIER.md`, et annoncer « Aujourd'hui on est <jour> : vidéo du jour = <sujet> ».
 - Si le script du jour n'existe pas dans `face-cam/scripts/` : l'écrire (30-60 s, structure du calendrier + légende Insta), le donner en chat, le sauvegarder, cocher ✅ dans le calendrier.
-- Format FIXE de chaque script = celui de `face-cam/scripts/2026-12-15-mar-series-repetitions.md` : sections ACCROCHE / EXPLICATION / LE VRAI FAIT / CONSEIL CONCRET / CTA + légende.
-- PHRASE D'ACCROCHE FIXE, mot pour mot, en ouverture de CHAQUE vidéo de la série : « Les stats de la vraie vie que les réseaux te font oublier. » Puis enchaîner direct sur une vraie stat sourcée du sujet du jour (texte écran : chiffre exact + source). Jamais de chiffre inventé ; arrondi oral ok si le texte écran donne le vrai. « Le vrai fait » développe la stat sans la répéter.
+- Chaque vidéo de la série = format « Les stats de la vraie vie » (`formats/stats-vraie-vie/DA.md`), sujet différent chaque jour. Accroche fixe mot pour mot : « Les stats de la vraie vie que t'as complètement oubliées à cause des réseaux sociaux. »
 - Jamais deux sujets identiques. Ajouter de nouveaux sujets au calendrier quand il reste moins d'une semaine.
 
+## Outils : 100 % GRATUIT (règle user 14/12)
+- Jamais d'outil ou d'API payant. Chercher et installer librement tout outil/skill/modèle gratuit (find-skills, pip, modèles open source) pour le meilleur résultat.
+- Détourage vidéo : `proteines/tools/rvm.py` (RobustVideoMatting ResNet50 onnx, local, ~1 s/image CPU, sans liseré). BiRefNet (`tools/cutout.py`) = secours pour image fixe.
+
 ## Formats sauvegardés
+- Série face caméra quotidienne : DA « Les stats de la vraie vie », lire `formats/stats-vraie-vie/DA.md`.
 - « Ne jamais faire / Plutôt faire » : lire `formats/ne-jamais-faire/DA.md` et partir de `formats/ne-jamais-faire/template/`. DA identique, seuls texte et temps changent.
 
 ## Légendes Instagram

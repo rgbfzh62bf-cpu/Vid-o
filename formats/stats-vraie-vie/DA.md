@@ -1,0 +1,33 @@
+# Format « Les stats de la vraie vie » — DA (série face caméra quotidienne)
+Réf : Drive `ScreenRecording_12-14-2026 21-36-23_1.mp4` (id 1G_UHDYzNKvwx4EmaW3MpKo5IOJUFhP-4), réel @alexisblq_coaching ~10 k vues, 30 s.
+Déclencheur : chaque vidéo de `face-cam/CALENDRIER.md` se tourne et se monte dans ce format (décision 14/12).
+
+## Script (structure fixe, 30-45 s, ~80-130 mots ; user préfère version détaillée)
+1. Accroche signature (0-5 s), toujours la même : « Les stats de la vraie vie que t'as complètement oubliées à cause des réseaux sociaux. »
+2. LA stat réelle + relance familière (« mais genre… », « oui, même… »).
+3. « Et pourtant, sur Instagram, t'as l'impression que… » = la fausse norme des réseaux.
+4. Le vrai repère + exemple chiffré.
+4b. Concrètement : exemples du quotidien (aliments, gestes) + idée reçue corrigée en 1 phrase.
+5. « Ne laisse pas les réseaux… » (1 phrase).
+6. CTA = 1 action simple et personnelle en commentaire (réponse promise, user répond à chaque commentaire) + teaser du sujet du lendemain (lire CALENDRIER.md) : « Abonne-toi, parce que demain <sujet de demain dit comme une promesse>. » Toujours tourner la vidéo annoncée le lendemain.
+- RÈGLE (user 14/12) : chaque chiffre dit doit être confirmé par une source réelle LUE à la source (organisme officiel, méta-analyse, Ciqual), jamais un site secondaire ni la mémoire. Tableau Sources (chiffre, source, URL) en bas de chaque script. Chiffre introuvable = on ne le dit pas.
+- Hosts ajoutés à l'environnement : anses.fr, ciqual.anses.fr (lire via Playwright), santepubliquefrance.fr, efsa.europa.eu, pubmed, pmc. Pages www.anses.fr = anti-robot, inaccessibles.
+- Ton : rassurant, anti-pression des réseaux, tutoiement, oral.
+
+## Écran (1080×1920)
+- Intro 0-5 s : mosaïque B-roll sport (4 tuiles : salle, piste, coureur, effort) + face cam en petit au centre. Titre fixe 2 lignes en haut (blanc, gras, ~42 px, ombre) = la phrase d'accroche.
+- Corps : face cam plein cadre, plan poitrine, intérieur chaud.
+- Sous-titres mot à mot (2-3 mots par carton), blanc, sans-serif gras arrondi, ~80 px, ombre douce, centrés à ~47 % de la hauteur.
+- B-roll en vignette portrait (~32 % largeur, ~ratio 2:3) centrée sous les sous-titres, change à chaque idée et illustre le mot dit.
+- Phrase 5 : plus de vignette. CTA : zoom avant (punch-in ~130 %) sur le visage.
+- Son : voix seule en avant, pas de carton de fin.
+
+## Montage
+- Mêmes règles que les autres formats : tous les blancs coupés, aucun mot répété, aucun regard hors caméra, aucune image figée.
+
+## Pipeline (1re vidéo : proteines/, 14/12) — tout gratuit
+1. Rush Drive → `proteines/tools/cut.py` (prises + pauses) → `render_cam.py` (crop plan poitrine) → facecam.mp4 + voice.wav.
+2. Intro détourée : `tools/rvm.py raw/seg/hook_0.mp4 assets/hook_cut.webm` (RVM, ~2 min).
+3. Images : `npx hyperframes media-use resolve --type image --intent "..."` (HeyGen asset search gratuit ; CLI `heygen` installé via static.heygen.ai/cli/install.sh + `auth login --device`). Vérifier : pas de filigrane, pas de marque.
+4. Sous-titres : whisper mots sur voice.wav → raw/words.json → `tools/build.py` (groupes 1-3 mots, Poppins 700 84 px top 850, vignette 360×500 top 975, intro mosaïque 2×2 + détourage 810×1440 top 560 fondu bas, punch-in ×1.32 sur le CTA).
+5. `npx hyperframes check` → snapshot → `render --quality delivery`.

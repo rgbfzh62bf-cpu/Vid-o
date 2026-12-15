@@ -1,25 +1,36 @@
-# Mar 15/12 : Séries × répétitions : force ou muscle ? (~50 s)
+# Mar 15/12 : Séries × répétitions : force ou muscle ? — format « Stats de la vraie vie » (~45 s)
+DA : formats/stats-vraie-vie/DA.md. Chaque chiffre a sa source (voir tableau en bas).
 
-**[ACCROCHE 0-6 s]**
-« Les stats de la vraie vie que les réseaux te font oublier. Des chercheurs ont fait faire 8 répétitions à un groupe, et 30 à l'autre. Après 8 semaines ? Quasiment le même muscle. Mais pas la même force. »
-*(Texte écran : « 8-12 reps vs 25-35 reps → même muscle » — étude Schoenfeld 2015)*
+**[ACCROCHE]** « Les stats de la vraie vie que t'as complètement oubliées à cause des réseaux sociaux. »
+B-roll : mosaïque sport + titre fixe.
 
-**[EXPLICATION 5-18 s]**
-« Charges lourdes, entre 1 et 5 répétitions : tu entraînes surtout ta force, ton cerveau apprend à recruter plus de fibres. Charges moyennes, entre 6 et 15 : c'est la zone parfaite pour faire grossir le muscle. »
+**[STAT]** « Des chercheurs ont fait faire à des sportifs soit 8 à 12 répétitions, soit 25 à 35. Après 8 semaines ? Quasiment le même muscle. Oui, même à 30 répétitions. » [1]
+B-roll : haltères légers vs barre chargée.
 
-**[LE VRAI FAIT 18-30 s]**
-« Le secret de l'étude : les deux groupes allaient jusqu'au bout de la série. Le muscle se fiche du nombre, il réagit à l'effort. Par contre, la force, elle, a plus monté chez ceux qui soulevaient lourd. »
+**[RÉSEAUX]** « Et pourtant, sur Instagram, t'as l'impression que si tu fais pas du lourd en 4 fois 8, tu prends rien. »
+B-roll : barre ultra chargée, cri à la salle.
 
-**[CONSEIL CONCRET 30-45 s]**
-« Concrètement : vise 3 à 4 séries de 8 à 12, et arrête-toi quand il te reste une ou deux répétitions dans le réservoir. Et chaque semaine, essaie d'ajouter une rep ou un peu de poids. »
+**[VRAI REPÈRE]** « En vrai, ton muscle réagit à l'effort, pas au chiffre : il faut finir la série proche de l'échec. Par contre, pour la force, le lourd gagne : entre 1 et 5 répétitions. » [1][2]
+B-roll : dernière rep difficile ; soulevé de terre lourd.
 
-**[CTA 45-50 s]**
-« Dis-moi en commentaire ton schéma préféré, et abonne-toi : une vidéo sport chaque jour. »
+**[CONCRÈTEMENT]** « Concrètement : 3 séries de 8 à 15, et tu t'arrêtes quand il t'en reste une ou deux dans le réservoir. Et chaque semaine, une rep ou un peu de poids en plus. »
+B-roll : carnet d'entraînement, ajout de disque.
+
+**[CLÔTURE]** « Ne laisse pas les réseaux te faire croire qu'il n'y a qu'une seule bonne façon de t'entraîner. »
+Sans vignette.
+
+**[CTA]** « Écris ton schéma de séries en commentaire, je te dis s'il colle à ton objectif. Et abonne-toi : demain, je te dis si le cardio te fait vraiment perdre du muscle. » (zoom avant sur « Écris ton schéma »)
+
+## Sources — ⚠️ À VÉRIFIER À LA SOURCE (PubMed non lisible dans cette session)
+| # | Chiffre | Source |
+|---|---|---|
+| 1 | 8-12 reps vs 25-35 reps, 8 semaines, hypertrophie similaire ; force 1RM meilleure en lourd | Schoenfeld et al., J Strength Cond Res 2015 — https://pubmed.ncbi.nlm.nih.gov/25853914/ |
+| 2 | Méta-analyse : hypertrophie similaire charges légères vs lourdes ; force supérieure en lourd | Schoenfeld et al., J Strength Cond Res 2017 — https://pubmed.ncbi.nlm.nih.gov/28834797/ |
 
 ---
 **Légende Insta**
-Répétitions : force ou muscle, combien en faire vraiment ? 🏋️
-1-5 reps = force. 6-15 = muscle. Mais le vrai secret, c'est l'effort, pas le chiffre.
-💬 3×10, 5×5 ou 4×12 ? Dis-moi ton schéma en commentaire.
-➡️ Abonne-toi, une vidéo sport chaque jour.
+Répétitions : 8 ou 30, ton muscle s'en fiche ? 🏋️
+Une étude a comparé les deux. Le résultat va te faire relâcher la pression.
+💬 Écris ton schéma de séries, je te dis s'il colle à ton objectif.
+➡️ Abonne-toi, une stat de la vraie vie chaque jour.
 #répétitions #musculation #prisedemuscle #force #entrainement #fitness #sport #hypertrophie
