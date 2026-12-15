@@ -13,6 +13,7 @@ Déclencheur : chaque vidéo de `face-cam/CALENDRIER.md` se tourne et se monte d
 - RÈGLE (user 14/12) : chaque chiffre dit doit être confirmé par une source réelle LUE à la source (organisme officiel, méta-analyse, Ciqual), jamais un site secondaire ni la mémoire. Tableau Sources (chiffre, source, URL) en bas de chaque script. Chiffre introuvable = on ne le dit pas.
 - Hosts ajoutés à l'environnement : anses.fr, ciqual.anses.fr (lire via Playwright), santepubliquefrance.fr, efsa.europa.eu, pubmed, pmc. Pages www.anses.fr = anti-robot, inaccessibles.
 - RÈGLE (user 15/12) : chaque phrase de fait (chiffres ET conseils) vérifiée à la source, sans extrapolation ; seules « réseaux » et clôture = opinion. Vérif phrase par phrase + pertinence avant livraison.
+- Légende : section « 📚 Sources » avec chaque étude (auteurs, année, revue, PMID).
 - Ton : rassurant, anti-pression des réseaux, tutoiement, oral.
 
 ## Écran (1080×1920)

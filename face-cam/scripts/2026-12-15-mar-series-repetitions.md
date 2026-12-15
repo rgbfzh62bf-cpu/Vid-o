@@ -33,7 +33,13 @@ Sans vignette.
 ---
 **Légende Insta**
 Répétitions : 8 ou 30, ton muscle s'en fiche ? 🏋️
-Une étude a comparé les deux. Le résultat va te faire relâcher la pression.
+Des études ont comparé les séries légères et lourdes. Résultat : même gain de muscle, mais plus de force avec le lourd. Et si tu prends léger, va au bout de la série.
 💬 Écris ton schéma de séries, je te dis s'il colle à ton objectif.
 ➡️ Abonne-toi, une stat de la vraie vie chaque jour.
+
+📚 Sources :
+1. Schoenfeld et al., 2015, J Strength Cond Res (PMID 25853914) : 8-12 vs 25-35 reps, 8 semaines
+2. Schoenfeld et al., 2017, J Strength Cond Res (PMID 28834797) : méta-analyse de 21 études
+3. Lasevicius et al., 2022, J Strength Cond Res (PMID 31895290) : séries légères avec ou sans échec
+
 #répétitions #musculation #prisedemuscle #force #entrainement #fitness #sport #hypertrophie
