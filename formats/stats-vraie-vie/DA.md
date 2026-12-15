@@ -27,6 +27,8 @@ Déclencheur : chaque vidéo de `face-cam/CALENDRIER.md` se tourne et se monte d
 - Son : voix seule en avant, pas de carton de fin.
 
 ## Montage
+- RÈGLE (user 15/12) : NE PAS sur-couper. Dans une phrase, les blancs < 0.6 s restent (phrase telle quelle) ; seuls les blancs ≥ 0.6 s sont ramenés à ~0.3 s. Entre phrases ~0.25 s. (cut.py GAP 0.6 / tighten.py)
+- RÈGLE (user 15/12) : aucune coupe sèche visible -> « morph cut » automatique (render_cam.py : 4 images interpolées par flux optique, son intact).
 - Mêmes règles que les autres formats : tous les blancs coupés, aucun mot répété, aucun regard hors caméra, aucune image figée.
 
 ## Pipeline (1re vidéo : proteines/, 14/12) — tout gratuit

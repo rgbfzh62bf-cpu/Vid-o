@@ -8,10 +8,28 @@ FPS=30; w=wave.open(R+'a48.wav'); A=np.frombuffer(w.readframes(w.getnframes()),n
 for s in p:   # synchro : bornes calées sur la grille image, son coupé aux mêmes bornes exactes
     f0=round(s['src_in']*FPS); f1=max(f0+1,round(s['src_out']*FPS)); s['n']=f1-f0; s['src_in']=f0/FPS
     V.append(A[f0*1600:f1*1600])
-for s in p:
+XF=4   # RÈGLE (user 15/12) : jamais de saut aux coupes -> « morph cut » : XF images interpolées (flux optique minterpolate)
+       # de la dernière image de la coupe précédente vers l'image XF de la nouvelle. Son intact, durée inchangée.
+import tempfile, shutil
+enc=['-c:v','libx264','-crf','14','-preset','fast','-pix_fmt','yuv420p']
+prev=None
+for i,s in enumerate(p):
     f=R+'seg/'+s['id']+'.mp4'; L.append("file '%s'"%f)
-    subprocess.run(['ffmpeg','-v','error','-y','-ss',f"{s['src_in']:.5f}",'-i',R+s['src'],'-frames:v',str(s['n']),'-an','-vf',CROP,
-      '-c:v','libx264','-crf','14','-preset','fast','-pix_fmt','yuv420p',f],check=True)
+    q=p[i-1] if i else None
+    jump=q is not None and abs(q['src_in']+q['n']/FPS-s['src_in'])>0.5/FPS and s['n']>=3
+    xf=min(XF,s['n']-2)   # morceau court : fondu raccourci
+    raw=f if not jump else f+'.raw.mp4'
+    subprocess.run(['ffmpeg','-v','error','-y','-ss',f"{s['src_in']:.5f}",'-i',R+s['src'],'-frames:v',str(s['n']),'-an','-vf',CROP]+enc+[raw],check=True)
+    if jump:
+        t=tempfile.mkdtemp()
+        subprocess.run(['ffmpeg','-v','error','-y','-sseof','-0.2','-i',prev,'-update','1','-frames:v','999',t+'/0.png'],check=True)   # dernière image affichée
+        subprocess.run(['ffmpeg','-v','error','-y','-i',raw,'-vf',f'select=eq(n\\,{xf})','-frames:v','1',t+'/1.png'],check=True)
+        shutil.copy(t+'/1.png',t+'/2.png'); shutil.copy(t+'/1.png',t+'/3.png')
+        subprocess.run(['ffmpeg','-v','error','-y','-framerate','1','-start_number','0','-i',t+'/%d.png','-vf',f'minterpolate=fps={xf+1}:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1','-pix_fmt','rgb24',t+'/i_%02d.png'],check=True)
+        fc=f"[0:v]trim=end_frame={xf},fps={FPS},format=yuv420p,setpts=N/{FPS}/TB[m];[1:v]trim=start_frame={xf},setpts=PTS-STARTPTS[b];[m][b]concat=n=2:v=1[x]"
+        subprocess.run(['ffmpeg','-v','error','-y','-framerate',str(FPS),'-start_number','2','-i',t+'/i_%02d.png','-i',raw,'-filter_complex',fc,'-map','[x]','-frames:v',str(s['n'])]+enc+[f],check=True)
+        shutil.rmtree(t); os.remove(raw)
+    prev=f
 open(R+'seg/list.txt','w').write('\n'.join(L))
 subprocess.run(['ffmpeg','-v','error','-y','-f','concat','-safe','0','-i',R+'seg/list.txt','-an','-c:v','libx264','-crf','14','-preset','medium','-pix_fmt','yuv420p','-movflags','+faststart',D+'assets/facecam.mp4'],check=True)
 v=np.concatenate(V); ww=wave.open(R+'voice_raw.wav','wb'); ww.setnchannels(1); ww.setsampwidth(2); ww.setframerate(48000); ww.writeframes(v.tobytes()); ww.close()

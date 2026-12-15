@@ -7,7 +7,7 @@ S=[('hook',7.2,11.4),('stat',39.2,46.3),('semaines',62.0,65.0),('trente',70.2,72
    ('meta',92.9,96.5),('pareil',104.4,107.4),('force',114.0,117.2),('squat',129.2,131.42),('squat2',144.5,147.1),('concret',167.8,168.75),('concret2',170.85,174.4),
    ('attention',185.2,189.9),('sansca',198.0,202.2),('lourd',207.4,209.8),('laisse',222.5,227.6),
    ('cta1',256.3,260.5),('cta2',276.0,280.9)]
-P0,P1,GAP,KEEP=0.04,0.07,0.22,0.06
+P0,P1,GAP,KEEP=0.04,0.07,0.6,0.3   # RÈGLE user 15/12 : dans une phrase on ne coupe QUE les longs blancs (>=0.6 s), ramenés à 0.3 s
 out=[];T=0;cuts=0
 for sid,w0,w1 in S:
     i0,i1=int(w0*100),int(w1*100); v=np.where(db[i0:i1]>=th)[0]
