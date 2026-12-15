@@ -15,11 +15,15 @@ INTRO=round(W[_i+1][0]-0.03 if _i+1<len(W) else W[_i][1]+0.1,2)
 # Passage calé PILE sur la coupe entre la prise de l'accroche et la prise suivante (sinon saut de prise en plein fondu) :
 # fin de la transition = 1re image de la prise suivante, si elle tombe après « sociaux ».
 # (même calcul d'images que render_cam.py : n = round(out*30) - round(in*30))
+SMOOTH=False; TRANS=""   # transition fluide (zoom+fondu) : voir historique git (commit « Transition intro fluide »)
 _P=json.load(open(D+'plan.json')); _nf=0; _cut=None
 for x in _P:
     if not x['id'].startswith('hook'): _cut=_nf/30; break
     f0=round(x['src_in']*30); _nf+=max(f0+1,round(x['src_out']*30))-f0
-if _cut and W[_i][1]-0.05<=_cut<=INTRO+0.3: INTRO=round(_cut,3); ZOOM=round(at('Écris')-0.05,2)
+SPEED=1.08   # = render_cam.py
+if _cut: _cut=round(round(_cut/SPEED*30)/30,3)
+if _cut and abs(_cut-INTRO)<0.6: INTRO=_cut   # la prise 'hook' finit par définition juste après « sociaux »
+ZOOM=round(at('Écris')-0.05,2)
 # --- mots : fusion des élisions + corrections de transcription
 M=[]
 for s,e,t in W:
@@ -111,11 +115,10 @@ open(D+'compositions/intro.html','w').write(f'''<template>
   <script>
     const tl = gsap.timeline({{ paused: true }});
     tl.fromTo("#intro .tile img", {{scale:1.08}}, {{scale:1.0, duration:{INTRO}, ease:"none"}}, 0);
-    // RÈGLE (user 15/12) : passage fluide vers le plein cadre. Le détourage grossit jusqu'à coïncider pile avec la face cam
+    // FORMAT FIGÉ (user 15/12) : passage DIRECT au plein cadre (comme protéines). Transition fluide désactivée (SMOOTH=False).
+    // (ancienne option) passage fluide vers le plein cadre. Le détourage grossit jusqu'à coïncider pile avec la face cam
     // (810x1440 @135,560 -> 1080x1920 @0,0), puis mosaïque + titre s'effacent : la coupe finale est invisible.
-    tl.fromTo("#pwrap", {{x:0, y:0, scale:1}}, {{x:-135, y:-560, scale:1080/810, transformOrigin:"0 0", duration:0.4, ease:"power2.inOut"}}, {round(INTRO-0.62,2)});
-    tl.fromTo("#person", {{webkitMaskImage:"linear-gradient(to bottom,#000 72%,transparent 92%)", maskImage:"linear-gradient(to bottom,#000 72%,transparent 92%)"}}, {{webkitMaskImage:"linear-gradient(to bottom,#000 100%,transparent 100%)", maskImage:"linear-gradient(to bottom,#000 100%,transparent 100%)", duration:0.4, ease:"power2.inOut"}}, {round(INTRO-0.62,2)});
-    tl.fromTo(["#intro #bg","#intro .tile","#intro #shade","#intro #title"], {{opacity:1}}, {{opacity:0, duration:0.22, ease:"power1.out"}}, {round(INTRO-0.22,2)});
+{TRANS}
     window.__timelines["intro"] = tl;
   </script>
 </template>

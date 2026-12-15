@@ -13,7 +13,8 @@ KS=0.12  # entre deux phrases : petit blanc ~0.25 s
 BND=[x['start'] for i,x in enumerate(p) if i and x['id'].split('_')[0]!=p[i-1]['id'].split('_')[0]]
 for s,e in zip(S,E):
     bnd=any(s-0.02<=t0<=e+0.02 for t0 in BND)
-    if not bnd and s>=0.01 and e-s<0.6: continue   # RÈGLE user 15/12 : blanc court DANS une phrase = on garde la phrase telle quelle
+    if not bnd and s>=0.01 and e-s<0.6: continue   # FORMAT FIGÉ (user 15/12) : petit blanc DANS une phrase = gardé (l'accélération x1.08 le resserre)
+    # long blanc dans une phrase -> ~0.3 s ; entre phrases -> ~0.25 s
     k=KS if bnd else 0.15                          # long blanc dans une phrase -> ramené à ~0.3 s
     a=0 if s<0.01 else s+k
     if s<0.01: e=e+KEEP-0.02  # début : on attaque direct sur la voix
