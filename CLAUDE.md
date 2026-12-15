@@ -35,6 +35,7 @@ New skill needed? Use `find-skills`.
 - « Ne jamais faire / Plutôt faire » : lire `formats/ne-jamais-faire/DA.md` et partir de `formats/ne-jamais-faire/template/`. DA identique, seuls texte et temps changent.
 
 ## Légendes Instagram
+- À CHAQUE rendu envoyé (V1, V2, V3… même une simple correction) : remettre la légende Insta complète (avec 📚 Sources) juste sous la vidéo, dans le même message. Le user ne doit jamais la redemander.
 - Toujours écrire une légende Insta pour chaque vidéo livrée. Mot clé principal en 1er mot de la légende (SEO Insta), puis accroche, corps court, CTA, hashtags.
 
 ## Token rules
