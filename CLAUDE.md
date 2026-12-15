@@ -19,6 +19,7 @@ New skill needed? Use `find-skills`.
 - 1re réponse de chaque session : vérifier la date du jour (`date`), lire `face-cam/CALENDRIER.md`, et annoncer « Aujourd'hui on est <jour> : vidéo du jour = <sujet> ».
 - Si le script du jour n'existe pas dans `face-cam/scripts/` : l'écrire (30-60 s, structure du calendrier + légende Insta), le donner en chat, le sauvegarder, cocher ✅ dans le calendrier.
 - Chaque vidéo de la série = format « Les stats de la vraie vie » (`formats/stats-vraie-vie/DA.md`), sujet différent chaque jour. Accroche fixe mot pour mot : « Les stats de la vraie vie que t'as complètement oubliées à cause des réseaux sociaux. »
+- RÈGLE ABSOLUE « stats de la vraie vie » (user 15/12) : TOUT ce que le user dit doit être vrai et vérifié. Chaque affirmation de fait (chiffre, conseil, « les études montrent ») = source sûre LUE à la source (méta-analyse, étude PubMed, organisme officiel), notée dans le tableau Sources du script. Jamais extrapoler au-delà de ce que dit l'étude (bornes, population). Pas de source = on ne le dit pas. Seules la phrase « réseaux » et la clôture peuvent être une opinion. Avant de livrer : relire phrase par phrase, signaler les limites (petit échantillon…), et viser le plus pertinent/utile pour le spectateur. Études : API Europe PMC (www.ebi.ac.uk/europepmc/webservices/rest), PubMed/PMC = captcha.
 - Jamais deux sujets identiques. Ajouter de nouveaux sujets au calendrier quand il reste moins d'une semaine.
 
 ## Outils : 100 % GRATUIT (règle user 14/12)
