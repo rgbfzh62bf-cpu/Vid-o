@@ -9,6 +9,8 @@ S=[('hook',7.2,11.4),('stat',39.2,46.3),('semaines',62.0,65.0),('trente',70.2,72
    ('attention',185.2,189.9),('sansca',198.0,202.2),('lourd',207.4,209.8),('laisse',222.5,227.6),
    ('cta1',256.3,260.5),('cta2',276.0,280.9)]
 P0,P1,GAP,KEEP=0.04,0.07,0.6,0.3   # FORMAT FIGÉ (user 15/12) : dans une phrase, seuls les LONGS blancs (>=0.6 s) sont coupés (ramenés à 0.3 s)
+# À ADAPTER : prises dont on garde la fin de phrase posée (s de silence naturel gardé après le dernier mot), ex. après un chiffre clé (user 15/12)
+TAIL={}
 out=[];T=0;cuts=0
 for sid,w0,w1 in S:
     i0,i1=int(w0*100),int(w1*100); v=np.where(db[i0:i1]>=th)[0]
@@ -25,7 +27,7 @@ for sid,w0,w1 in S:
         else: j+=1
     parts.append((st,s1))
     for m,(p,q) in enumerate(parts):
-        a0=p-(P0 if m==0 else 0); a1=q+(P1 if m==len(parts)-1 else 0)
+        a0=p-(P0 if m==0 else 0); a1=q+(P1+TAIL.get(sid,0) if m==len(parts)-1 else 0)
         out.append({'id':f'{sid}_{m}','src':'IMG_1749.MOV','src_in':round(a0,3),'src_out':round(a1,3),'start':round(T,3)}); T+=a1-a0; out[-1]['end']=round(T,3)
 json.dump(out,open(D+'plan.json','w'),indent=1)
 print('pauses coupées',cuts,'plans',len(out),'total',round(T,2))

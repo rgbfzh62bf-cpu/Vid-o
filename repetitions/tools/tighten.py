@@ -1,4 +1,4 @@
-# Coupe tous les blancs restants : silences ≥ 0.12 s (−35 dB sur voice.wav) réduits à 0.05 s de chaque côté -> nouveau plan.json
+# Coupe tous les blancs restants : silences ≥ 0.12 s (−45 dB : garde les fins de phrase douces, user 15/12 sur voice.wav) réduits à 0.05 s de chaque côté -> nouveau plan.json
 import json, subprocess, re, shutil
 D='/home/user/Vid-o/repetitions/'; KEEP=0.05
 p=json.load(open(D+'plan.json')); shutil.copy(D+'plan.json',D+'plan_v1.json')
@@ -6,16 +6,20 @@ import wave, numpy as np
 w=wave.open(D+'raw/a48.wav'); A=np.frombuffer(w.readframes(w.getnframes()),np.int16)
 v=np.concatenate([A[int(s['src_in']*48000):int(s['src_out']*48000)] for s in p])
 ww=wave.open(D+'raw/plan_voice.wav','wb'); ww.setnchannels(1); ww.setsampwidth(2); ww.setframerate(48000); ww.writeframes(v.tobytes()); ww.close()
-o=subprocess.run(['ffmpeg','-v','info','-i',D+'raw/plan_voice.wav','-af','silencedetect=n=-35dB:d=0.12','-f','null','-'],capture_output=True,text=True).stderr
+o=subprocess.run(['ffmpeg','-v','info','-i',D+'raw/plan_voice.wav','-af','silencedetect=n=-45dB:d=0.12','-f','null','-'],capture_output=True,text=True).stderr
 S=[float(x) for x in re.findall(r'silence_start: ([0-9.]+)',o)]; E=[float(x) for x in re.findall(r'silence_end: ([0-9.]+)',o)]
 total=p[-1]['end']; cut=[]
 KS=0.12  # entre deux phrases : petit blanc ~0.25 s
 BND=[x['start'] for i,x in enumerate(p) if i and x['id'].split('_')[0]!=p[i-1]['id'].split('_')[0]]
+# À ADAPTER : prises AVANT lesquelles on laisse respirer la fin de phrase (pause plus longue, k en s de chaque côté), ex. après un chiffre clé
+HOLD={'concret':0.2}
+HB={x['start']:HOLD[x['id'].split('_')[0]] for x in p if x['id'].split('_')[0] in HOLD}
 for s,e in zip(S,E):
     bnd=any(s-0.02<=t0<=e+0.02 for t0 in BND)
     if not bnd and s>=0.01 and e-s<0.6: continue   # FORMAT FIGÉ (user 15/12) : petit blanc DANS une phrase = gardé (l'accélération x1.08 le resserre)
     # long blanc dans une phrase -> ~0.3 s ; entre phrases -> ~0.25 s
-    k=KS if bnd else 0.15                          # long blanc dans une phrase -> ramené à ~0.3 s
+    hk=[v for t0,v in HB.items() if s-0.02<=t0<=e+0.02]
+    k=(hk[0] if hk else KS) if bnd else 0.15                          # long blanc dans une phrase -> ramené à ~0.3 s
     a=0 if s<0.01 else s+k
     if s<0.01: e=e+KEEP-0.02  # début : on attaque direct sur la voix
     b=total if e>=total-0.01 else e-k

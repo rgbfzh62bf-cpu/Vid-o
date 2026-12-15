@@ -54,3 +54,4 @@ Déclencheur : chaque vidéo de `face-cam/CALENDRIER.md` se tourne et se monte d
 - Zoom final : COUPE SÈCHE (pas d'animation) x1.55 sur « Écris », transform-origin 348px 14px.
 - Vignettes b-roll : 392x525 à (345,1237), bords nets, SANS ombre (mesuré sur la référence coureurs, image « tapis de course »).
 - Valeurs déjà dans `template/tools/build.py` : ne rien retoucher, seul sujet + 4 images changent.
+- Fins de phrase (user 15/12) : jamais couper la fin d'un mot qui retombe → seuil silence −45 dB (cut/tighten). Après un chiffre clé, laisser respirer (~0.4 s) avant d'enchaîner : `TAIL` (cut.py) + `HOLD` (tighten.py).
