@@ -18,17 +18,17 @@
     <div class="tile" id="t_muscu" style="left:0px;top:960px"><img src="assets/img/muscu.jpg" alt=""></div>
     <div class="tile" id="t_halteres" style="left:540px;top:960px"><img src="assets/img/halteres.webp" alt=""></div>
     <div id="shade"></div>
-    <div id="pwrap"><video id="person" class="clip" src="assets/hook_cut.webm" data-start="0" data-duration="3.31" data-track-index="0" muted></video></div>
+    <div id="pwrap"><video id="person" class="clip" src="assets/hook_cut.webm" data-start="0" data-duration="3.233" data-track-index="0" muted></video></div>
     <div id="title">les stats de la vraie vie<br>que t'as oubliées à cause des réseaux</div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#intro .tile img", {scale:1.08}, {scale:1.0, duration:3.31, ease:"none"}, 0);
+    tl.fromTo("#intro .tile img", {scale:1.08}, {scale:1.0, duration:3.233, ease:"none"}, 0);
     // RÈGLE (user 15/12) : passage fluide vers le plein cadre. Le détourage grossit jusqu'à coïncider pile avec la face cam
     // (810x1440 @135,560 -> 1080x1920 @0,0), puis mosaïque + titre s'effacent : la coupe finale est invisible.
-    tl.fromTo("#pwrap", {x:0, y:0, scale:1}, {x:-135, y:-560, scale:1080/810, transformOrigin:"0 0", duration:0.4, ease:"power2.inOut"}, 2.69);
-    tl.fromTo("#person", {webkitMaskImage:"linear-gradient(to bottom,#000 72%,transparent 92%)", maskImage:"linear-gradient(to bottom,#000 72%,transparent 92%)"}, {webkitMaskImage:"linear-gradient(to bottom,#000 100%,transparent 100%)", maskImage:"linear-gradient(to bottom,#000 100%,transparent 100%)", duration:0.4, ease:"power2.inOut"}, 2.69);
-    tl.fromTo(["#intro #bg","#intro .tile","#intro #shade","#intro #title"], {opacity:1}, {opacity:0, duration:0.22, ease:"power1.out"}, 3.09);
+    tl.fromTo("#pwrap", {x:0, y:0, scale:1}, {x:-135, y:-560, scale:1080/810, transformOrigin:"0 0", duration:0.4, ease:"power2.inOut"}, 2.61);
+    tl.fromTo("#person", {webkitMaskImage:"linear-gradient(to bottom,#000 72%,transparent 92%)", maskImage:"linear-gradient(to bottom,#000 72%,transparent 92%)"}, {webkitMaskImage:"linear-gradient(to bottom,#000 100%,transparent 100%)", maskImage:"linear-gradient(to bottom,#000 100%,transparent 100%)", duration:0.4, ease:"power2.inOut"}, 2.61);
+    tl.fromTo(["#intro #bg","#intro .tile","#intro #shade","#intro #title"], {opacity:1}, {opacity:0, duration:0.22, ease:"power1.out"}, 3.01);
     window.__timelines["intro"] = tl;
   </script>
 </template>

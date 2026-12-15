@@ -11,7 +11,15 @@ def at(word,after=0.0):
 _v=_w.open(D+'assets/voice.wav'); DUR=round(_v.getnframes()/_v.getframerate()+0.3,2)
 # RÈGLE (user 15/12) : la mosaïque (4 images) reste jusqu'à la FIN de « réseaux sociaux », coupe au début du mot suivant
 _i=next(i for i,(a,b,t) in enumerate(W) if re.sub(r"[.,?!]",'',t).lower()=='sociaux')
-INTRO=round(W[_i+1][0]-0.03 if _i+1<len(W) else W[_i][1]+0.1,2); ZOOM=round(at('Écris')-0.05,2)
+INTRO=round(W[_i+1][0]-0.03 if _i+1<len(W) else W[_i][1]+0.1,2)
+# Passage calé PILE sur la coupe entre la prise de l'accroche et la prise suivante (sinon saut de prise en plein fondu) :
+# fin de la transition = 1re image de la prise suivante, si elle tombe après « sociaux ».
+# (même calcul d'images que render_cam.py : n = round(out*30) - round(in*30))
+_P=json.load(open(D+'plan.json')); _nf=0; _cut=None
+for x in _P:
+    if not x['id'].startswith('hook'): _cut=_nf/30; break
+    f0=round(x['src_in']*30); _nf+=max(f0+1,round(x['src_out']*30))-f0
+if _cut and W[_i][1]-0.05<=_cut<=INTRO+0.3: INTRO=round(_cut,3); ZOOM=round(at('Écris')-0.05,2)
 # --- mots : fusion des élisions + corrections de transcription
 M=[]
 for s,e,t in W:
