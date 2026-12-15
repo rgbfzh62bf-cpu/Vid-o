@@ -10,3 +10,8 @@ proteines/assets/*.webm
 proteines/assets/*.wav
 proteines/.media/
 proteines/renders/
+repetitions/raw/
+repetitions/.hyperframes/artifacts/
+repetitions/assets/*.mp4
+repetitions/assets/*.webm
+repetitions/assets/*.wav

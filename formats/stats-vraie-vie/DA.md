@@ -33,3 +33,9 @@ Déclencheur : chaque vidéo de `face-cam/CALENDRIER.md` se tourne et se monte d
 3. Images : `npx hyperframes media-use resolve --type image --intent "..."` (HeyGen asset search gratuit ; CLI `heygen` installé via static.heygen.ai/cli/install.sh + `auth login --device`). Vérifier : pas de filigrane, pas de marque.
 4. Sous-titres : whisper mots sur voice.wav → raw/words.json → `tools/build.py` (groupes 1-3 mots, Poppins 700 84 px top 850, vignette 360×500 top 975, intro mosaïque 2×2 + détourage 810×1440 top 560 fondu bas, punch-in ×1.32 sur le CTA).
 5. `npx hyperframes check` → snapshot → `render --quality delivery`.
+
+## Pipeline v2 (repetitions/, 15/12)
+- Transcription : faster-whisper medium int8 (pip), audio passé en numpy (av.open bug). Vérif après coupe : re-transcrire voice.wav, aucun blanc > 0.3 s.
+- tighten.py : micro-plans < 0.1 s supprimés (pas de flash). Prises : fenêtres séparées si bruit au milieu.
+- Détourage `repetitions/tools/rvm.py in out 0 x0,y0,x1,y1` : downsample 0.5, préchauffage 20 images, plus grande zone gardée, trous du corps remplis (vêtement clair/mur clair), zone objet clair fixe (lampe) nettoyée par luminance. Contrôle : décoder le webm SANS -ss (sinon alpha faux), composer sur couleur.
+- Images : Space HF FLUX schnell gratuit (tools/gen_img.py, ~7 images/quota) ; Openverse via curl (throttle long) ; flickr bloqué -> vignettes Openverse 600 px. CC BY = crédit dans la légende.

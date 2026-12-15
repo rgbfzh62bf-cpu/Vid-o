@@ -42,4 +42,6 @@ Des études ont comparé les séries légères et lourdes. Résultat : même gai
 2. Schoenfeld et al., 2017, J Strength Cond Res (PMID 28834797) : méta-analyse de 21 études
 3. Lasevicius et al., 2022, J Strength Cond Res (PMID 31895290) : séries légères avec ou sans échec
 
+📸 Photo disques : Brett Jordan (CC BY 2.0)
+
 #répétitions #musculation #prisedemuscle #force #entrainement #fitness #sport #hypertrophie
