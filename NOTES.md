@@ -16,3 +16,4 @@
 - 14/12 : images = HeyGen asset search gratuit (CLI heygen ~/.local/bin, login fait). Compo HyperFrames proteines/ (build.py génère tout). V1 livrée 50.2 s. V2 LIVRÉE renders/proteines_v2.mp4 42 s : 2e prise meta (160.1-167.3), tighten.py (tous blancs ≥0.12 s → 0.05 s, début direct), synchro = bornes calées image 30 i/s + son coupé aux mêmes bornes (render_cam.py). RÈGLES user : couper TOUS les blancs dont le début, vérifier la synchro. Pipeline noté dans formats/stats-vraie-vie/DA.md.
 - V3 LIVRÉE renders/proteines_v3.mp4 43.6 s : blancs coupés dans les phrases (0.05 s), petit blanc ~0.25 s ENTRE phrases (tighten.py KS=0.12). RÈGLE user. Vidéo jamais accélérée.
 - 15/12 : branche charming-franklin (format stats-vraie-vie + proteines/) fusionnée. Script mar séries×reps réécrit au format DA. Montage en attente du rush.
+- 15/12 : sources = Europe PMC API (www.ebi.ac.uk, ajouté env) car PubMed/PMC = captcha. Script séries×reps vérifié (Schoenfeld 2015 + méta 2017).
