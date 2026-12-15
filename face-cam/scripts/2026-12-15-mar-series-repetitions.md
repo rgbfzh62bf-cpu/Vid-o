@@ -1,8 +1,8 @@
 # Mar 15/12 : Séries × répétitions : force ou muscle ? (~50 s)
 
 **[ACCROCHE 0-5 s]**
-« Des chercheurs ont fait faire 8 répétitions à un groupe, et 30 à l'autre. Après 8 semaines ? Exactement le même muscle. Mais pas la même force. »
-*(Texte écran : « 8 reps vs 30 reps → même muscle » — étude Schoenfeld 2015)*
+« Des chercheurs ont fait faire 8 répétitions à un groupe, et 30 à l'autre. Après 8 semaines ? Quasiment le même muscle. Mais pas la même force. »
+*(Texte écran : « 8-12 reps vs 25-35 reps → même muscle » — étude Schoenfeld 2015)*
 
 **[EXPLICATION 5-18 s]**
 « Charges lourdes, entre 1 et 5 répétitions : tu entraînes surtout ta force, ton cerveau apprend à recruter plus de fibres. Charges moyennes, entre 6 et 15 : c'est la zone parfaite pour faire grossir le muscle. »
