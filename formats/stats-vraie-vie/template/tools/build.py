@@ -83,24 +83,32 @@ T=[('force',0,0),('i4',540,0),('muscu',0,960),('halteres',540,960)]
 tiles='\n'.join(f'    <div class="tile" id="t_{k}" style="left:{x}px;top:{y}px"><img src="{img(k)}" alt=""></div>' for k,x,y in T)
 open(D+'compositions/intro.html','w').write(f'''<template>
   <style>
-    #intro {{ position:absolute; inset:0; background:#0d0d0d; overflow:hidden; }}
+    #intro {{ position:absolute; inset:0; overflow:hidden; }}
+    #intro #bg {{ position:absolute; inset:0; background:#0d0d0d; }}
     #intro .tile {{ position:absolute; width:540px; height:960px; overflow:hidden; background:radial-gradient(circle at 50% 45%,#2a2a2a,#0d0d0d); }}
     #intro .tile img {{ width:100%; height:100%; object-fit:cover; }}
         #intro #shade {{ position:absolute; inset:0; background:linear-gradient(to bottom, rgba(0,0,0,.45), rgba(0,0,0,0) 30%, rgba(0,0,0,0) 70%, rgba(0,0,0,.35)); }}
-    #intro #person {{ position:absolute; left:135px; top:560px; width:810px; height:1440px;
+    #intro #pwrap {{ position:absolute; left:135px; top:560px; width:810px; height:1440px; }}
+    #intro #person {{ position:absolute; left:0; top:0; width:810px; height:1440px;
       -webkit-mask-image:linear-gradient(to bottom,#000 72%,transparent 92%); mask-image:linear-gradient(to bottom,#000 72%,transparent 92%); }}
     #intro #title {{ position:absolute; left:40px; width:1000px; top:200px; text-align:center; font-family:"Poppins",sans-serif; font-weight:700;
       font-size:46px; line-height:1.2; color:#fff; text-shadow:0 3px 10px rgba(0,0,0,.7); }}
   </style>
   <div id="intro" data-composition-id="intro" data-width="1080" data-height="1920">
+    <div id="bg"></div>
 {tiles}
     <div id="shade"></div>
-    <video id="person" class="clip" src="assets/hook_cut.webm" data-start="0" data-duration="{INTRO}" data-track-index="0" muted></video>
+    <div id="pwrap"><video id="person" class="clip" src="assets/hook_cut.webm" data-start="0" data-duration="{INTRO}" data-track-index="0" muted></video></div>
     <div id="title">les stats de la vraie vie<br>que t'as oubliées à cause des réseaux</div>
   </div>
   <script>
     const tl = gsap.timeline({{ paused: true }});
     tl.fromTo("#intro .tile img", {{scale:1.08}}, {{scale:1.0, duration:{INTRO}, ease:"none"}}, 0);
+    // RÈGLE (user 15/12) : passage fluide vers le plein cadre. Le détourage grossit jusqu'à coïncider pile avec la face cam
+    // (810x1440 @135,560 -> 1080x1920 @0,0), puis mosaïque + titre s'effacent : la coupe finale est invisible.
+    tl.fromTo("#pwrap", {{x:0, y:0, scale:1}}, {{x:-135, y:-560, scale:1080/810, transformOrigin:"0 0", duration:0.4, ease:"power2.inOut"}}, {round(INTRO-0.62,2)});
+    tl.fromTo("#person", {{webkitMaskImage:"linear-gradient(to bottom,#000 72%,transparent 92%)", maskImage:"linear-gradient(to bottom,#000 72%,transparent 92%)"}}, {{webkitMaskImage:"linear-gradient(to bottom,#000 100%,transparent 100%)", maskImage:"linear-gradient(to bottom,#000 100%,transparent 100%)", duration:0.4, ease:"power2.inOut"}}, {round(INTRO-0.62,2)});
+    tl.fromTo(["#intro #bg","#intro .tile","#intro #shade","#intro #title"], {{opacity:1}}, {{opacity:0, duration:0.22, ease:"power1.out"}}, {round(INTRO-0.22,2)});
     window.__timelines["intro"] = tl;
   </script>
 </template>
