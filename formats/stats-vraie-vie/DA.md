@@ -18,6 +18,7 @@ Déclencheur : chaque vidéo de `face-cam/CALENDRIER.md` se tourne et se monte d
 
 ## Écran (1080×1920)
 - Intro 0-5 s : mosaïque B-roll sport (4 tuiles : salle, piste, coureur, effort) + face cam en petit au centre. Titre fixe 2 lignes en haut (blanc, gras, ~42 px, ombre) = la phrase d'accroche.
+- RÈGLE (user 15/12) : la mosaïque 4 images + détourage restent jusqu'à la FIN de « …réseaux sociaux » ; on passe au plein cadre au mot suivant (build.py le fait automatiquement). Détourage = au moins jusqu'à cette fin (+0.2 s).
 - Corps : face cam plein cadre, plan poitrine, intérieur chaud.
 - Sous-titres mot à mot (2-3 mots par carton), blanc, sans-serif gras arrondi, ~80 px, ombre douce, centrés à ~47 % de la hauteur.
 - B-roll en vignette portrait (~32 % largeur, ~ratio 2:3) centrée sous les sous-titres, change à chaque idée et illustre le mot dit.

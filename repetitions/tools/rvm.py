@@ -17,7 +17,8 @@ while True:
 run=lambda x,r: s.run(None,{'src':x.transpose(2,0,1)[None],'r1i':r[0],'r2i':r[1],'r3i':r[2],'r4i':r[3],'downsample_ratio':ds})
 for x in FR[:20][::-1]: _,_,*r=run(x,r)   # préchauffage de la mémoire : 1re image aussi propre que les autres
 # Objet clair fixe du décor (lampe) : zone (x0,y0,x1,y1) en coords 1080x1920 ; on y efface les pixels clairs (cheveux = foncés, gardés)
-LAMP=[int(v) for v in sys.argv[4].split(',')] if len(sys.argv)>4 else None
+# Défaut = lampe du décor habituel (angle face cam standard, crop 1440:2560:380:740). Passer 'none' pour désactiver.
+LAMP=None if (len(sys.argv)>4 and sys.argv[4]=='none') else [int(v) for v in (sys.argv[4] if len(sys.argv)>4 else '640,0,1080,500').split(',')]
 for x in FR:
     fgr,pha,*r=run(x,r)
     a=pha[0,0]; f=fgr[0].transpose(1,2,0)   # fgr = couleurs décontaminées (pas de liseré du mur)

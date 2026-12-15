@@ -9,7 +9,9 @@ def at(word,after=0.0):
         if re.sub(r"[.,?!]",'',t).lower()==word.lower() and a>=after-1e-6: return a
     raise SystemExit('mot introuvable: '+word)
 _v=_w.open(D+'assets/voice.wav'); DUR=round(_v.getnframes()/_v.getframerate()+0.3,2)
-INTRO=round(at('Des')-0.06,2); ZOOM=round(at('Écris')-0.05,2)
+# RÈGLE (user 15/12) : la mosaïque (4 images) reste jusqu'à la FIN de « réseaux sociaux », coupe au début du mot suivant
+_i=next(i for i,(a,b,t) in enumerate(W) if re.sub(r"[.,?!]",'',t).lower()=='sociaux')
+INTRO=round(W[_i+1][0]-0.03 if _i+1<len(W) else W[_i][1]+0.1,2); ZOOM=round(at('Écris')-0.05,2)
 # --- mots : fusion des élisions + corrections de transcription
 M=[]
 for s,e,t in W:
