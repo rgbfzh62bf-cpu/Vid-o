@@ -9,4 +9,4 @@
 - 13/12 : série face caméra quotidienne 30-60 s, thème différent chaque jour. Plan = face-cam/CALENDRIER.md (rotation hebdo + 28 sujets). J1 courbatures : script donné en chat.
 - Scripts du jour : face-cam/scripts/AAAA-MM-JJ-jour-sujet.md (script + légende).
 - 15/12 : script mar séries×reps écrit. Montage en attente du rush user.
-- Règle : format + hook stat réelle (script 15/12) = modèle pour tous les scripts (CLAUDE.md).
+- Règle série : chaque vidéo ouvre par « Les stats de la vraie vie que les réseaux te font oublier. » + vraie stat sourcée ; format = script 15/12 (CLAUDE.md).

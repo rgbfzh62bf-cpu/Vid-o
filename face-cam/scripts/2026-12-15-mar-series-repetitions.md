@@ -1,7 +1,7 @@
 # Mar 15/12 : Séries × répétitions : force ou muscle ? (~50 s)
 
-**[ACCROCHE 0-5 s]**
-« Des chercheurs ont fait faire 8 répétitions à un groupe, et 30 à l'autre. Après 8 semaines ? Quasiment le même muscle. Mais pas la même force. »
+**[ACCROCHE 0-6 s]**
+« Les stats de la vraie vie que les réseaux te font oublier. Des chercheurs ont fait faire 8 répétitions à un groupe, et 30 à l'autre. Après 8 semaines ? Quasiment le même muscle. Mais pas la même force. »
 *(Texte écran : « 8-12 reps vs 25-35 reps → même muscle » — étude Schoenfeld 2015)*
 
 **[EXPLICATION 5-18 s]**

@@ -19,7 +19,7 @@ New skill needed? Use `find-skills`.
 - 1re réponse de chaque session : vérifier la date du jour (`date`), lire `face-cam/CALENDRIER.md`, et annoncer « Aujourd'hui on est <jour> : vidéo du jour = <sujet> ».
 - Si le script du jour n'existe pas dans `face-cam/scripts/` : l'écrire (30-60 s, structure du calendrier + légende Insta), le donner en chat, le sauvegarder, cocher ✅ dans le calendrier.
 - Format FIXE de chaque script = celui de `face-cam/scripts/2026-12-15-mar-series-repetitions.md` : sections ACCROCHE / EXPLICATION / LE VRAI FAIT / CONSEIL CONCRET / CTA + légende.
-- Hook OBLIGATOIRE = stat de la vraie vie (étude, chiffre réel sourcé) : « Des chercheurs ont… Résultat ? … Mais … » + texte écran avec le chiffre exact et la source. Chiffres exacts, jamais inventés ; arrondi oral ok si le texte écran donne le vrai chiffre. « Le vrai fait » développe l'étude sans répéter le hook.
+- PHRASE D'ACCROCHE FIXE, mot pour mot, en ouverture de CHAQUE vidéo de la série : « Les stats de la vraie vie que les réseaux te font oublier. » Puis enchaîner direct sur une vraie stat sourcée du sujet du jour (texte écran : chiffre exact + source). Jamais de chiffre inventé ; arrondi oral ok si le texte écran donne le vrai. « Le vrai fait » développe la stat sans la répéter.
 - Jamais deux sujets identiques. Ajouter de nouveaux sujets au calendrier quand il reste moins d'une semaine.
 
 ## Formats sauvegardés

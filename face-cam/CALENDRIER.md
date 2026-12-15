@@ -12,7 +12,7 @@
 | Dim | Mental & habitudes |
 
 ## Structure fixe de chaque vidéo
-1. Accroche choc (0-5 s)
+1. Accroche FIXE : « Les stats de la vraie vie que les réseaux te font oublier. » + vraie stat sourcée (0-6 s)
 2. Explication simple (1 idée)
 3. Le « vrai » chiffre ou fait marquant
 4. Conseil concret
