@@ -22,3 +22,4 @@
 - V10 (15/12) : vignettes = taille référence 392x525 (345,1237), sans ombre → renders/repetitions_v10.mp4
 - V11 (15/12) : cadrage visage, encadré intro large, zoom final x1.55 sec = réf. coureurs → renders/repetitions_v11.mp4
 - V12 (15/12) : saut 24.9 s corrigé (phrase squat = 1 seule prise 129.2-133.6) → renders/repetitions_v12.mp4
+- V13 (15/12) : image labo (appareil type pistolet) → presse à cuisses Wikimedia CC BY ; quota FLUX Space épuisé, Openverse+upload.wikimedia (thumb 960px) OK → renders/repetitions_v13.mp4
