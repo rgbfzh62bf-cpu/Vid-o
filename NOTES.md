@@ -8,3 +8,4 @@
 - DA format « Ne jamais faire / Plutôt faire » sauvegardée : formats/ne-jamais-faire/ (DA.md + template/), lien dans CLAUDE.md.
 - 13/12 : série face caméra quotidienne 30-60 s, thème différent chaque jour. Plan = face-cam/CALENDRIER.md (rotation hebdo + 28 sujets). J1 courbatures : script donné en chat.
 - Scripts du jour : face-cam/scripts/AAAA-MM-JJ-jour-sujet.md (script + légende).
+- 15/12 : skills instagram-seo + instagram-growth installés (.agents/skills, texte seul, vérifiés).

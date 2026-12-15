@@ -1,68 +1,82 @@
 {
-  "version": 2,
   "skills": {
     "caveman": {
-      "source": "juliusbrussee/caveman",
       "commit": "a192894723a8f47e7f504c7b5041967ff1f18e55",
-      "sourceType": "github",
+      "computedHash": "b51af74aacdadbc3c2d6bb79f05db58dc521854b87f7ffabd48faf286a81ed31",
       "skillPath": "skills/caveman/SKILL.md",
-      "computedHash": "b51af74aacdadbc3c2d6bb79f05db58dc521854b87f7ffabd48faf286a81ed31"
+      "source": "juliusbrussee/caveman",
+      "sourceType": "github"
     },
     "caveman-compress": {
-      "source": "juliusbrussee/caveman",
       "commit": "e74a11ccdb38b98d15c9f9545787c907dd15f0ab",
-      "sourceType": "github",
+      "computedHash": "fe66a5fe14b80da85b027dcefccf5618aa5cf84ec2c21b7b1e454c489618c259",
       "skillPath": "skills/caveman-compress/SKILL.md",
-      "computedHash": "fe66a5fe14b80da85b027dcefccf5618aa5cf84ec2c21b7b1e454c489618c259"
+      "source": "juliusbrussee/caveman",
+      "sourceType": "github"
     },
     "find-skills": {
-      "source": "vercel-labs/skills",
       "commit": "57217cf86ba38148a57af9e90d14a4c049558330",
-      "sourceType": "github",
+      "computedHash": "7bc223e2aafbdbf6e50ea243ba6ef67fe432bb069ab439fea0390795dac0bf7f",
       "skillPath": "skills/find-skills/SKILL.md",
-      "computedHash": "7bc223e2aafbdbf6e50ea243ba6ef67fe432bb069ab439fea0390795dac0bf7f"
+      "source": "vercel-labs/skills",
+      "sourceType": "github"
     },
     "hyperframes": {
-      "source": "heygen-com/hyperframes",
       "commit": "71dc6f2fe1fdbd797ea72c35a420f649ba88a905",
-      "sourceType": "github",
+      "computedHash": "10efb1144c3ac424135e538fac9fb98c812153c2d017e57e2f4f770994d77550",
       "skillPath": "skills/hyperframes/SKILL.md",
-      "computedHash": "10efb1144c3ac424135e538fac9fb98c812153c2d017e57e2f4f770994d77550"
+      "source": "heygen-com/hyperframes",
+      "sourceType": "github"
     },
     "hyperframes-cli": {
-      "source": "heygen-com/hyperframes",
       "commit": "71dc6f2fe1fdbd797ea72c35a420f649ba88a905",
-      "sourceType": "github",
+      "computedHash": "2f1c85dc9e017eeb66abcc106da475b60bef55a625a7cdceede206b89bc69054",
       "skillPath": "skills/hyperframes-cli/SKILL.md",
-      "computedHash": "2f1c85dc9e017eeb66abcc106da475b60bef55a625a7cdceede206b89bc69054"
+      "source": "heygen-com/hyperframes",
+      "sourceType": "github"
     },
     "hyperframes-registry": {
-      "source": "heygen-com/hyperframes",
       "commit": "71dc6f2fe1fdbd797ea72c35a420f649ba88a905",
-      "sourceType": "github",
+      "computedHash": "b22ef066fd753edd221fc1873273e8479e97b34ebed3a342027df46afa77241f",
       "skillPath": "skills/hyperframes-registry/SKILL.md",
-      "computedHash": "b22ef066fd753edd221fc1873273e8479e97b34ebed3a342027df46afa77241f"
+      "source": "heygen-com/hyperframes",
+      "sourceType": "github"
+    },
+    "instagram-growth": {
+      "commit": "f28cef2b7067ec64e79c9d85421c022c06659e03",
+      "computedHash": "5a38bd26d67f0846544fb56d83ce3569ba1f25dbf15e9bee15c83ca3efcb4b4f",
+      "skillPath": "skills/instagram-growth/SKILL.md",
+      "source": "social-media-skills/skills",
+      "sourceType": "github"
+    },
+    "instagram-seo": {
+      "commit": "f28cef2b7067ec64e79c9d85421c022c06659e03",
+      "computedHash": "4e8c20376cbf42dc435eed54238c41d29c715a8203ed485869c5fe71e56d54cb",
+      "skillPath": "skills/instagram-seo/SKILL.md",
+      "source": "social-media-skills/skills",
+      "sourceType": "github"
     },
     "media-use": {
-      "source": "heygen-com/hyperframes",
       "commit": "71dc6f2fe1fdbd797ea72c35a420f649ba88a905",
-      "sourceType": "github",
+      "computedHash": "92dd44f9a4271af5e8d20950dfb977e0147a3dbcf8335360ed13d825244aca8c",
       "skillPath": "skills/media-use/SKILL.md",
-      "computedHash": "92dd44f9a4271af5e8d20950dfb977e0147a3dbcf8335360ed13d825244aca8c"
+      "source": "heygen-com/hyperframes",
+      "sourceType": "github"
     },
     "reverse-any-video": {
-      "source": "heygen-com/hyperframes",
       "commit": "71dc6f2fe1fdbd797ea72c35a420f649ba88a905",
-      "sourceType": "github",
+      "computedHash": "ff697348c4f2b0590f156b939fcf7e550c7a17bc40bf210d07e71ccbd42db753",
       "skillPath": "skills/reverse-any-video/SKILL.md",
-      "computedHash": "ff697348c4f2b0590f156b939fcf7e550c7a17bc40bf210d07e71ccbd42db753"
+      "source": "heygen-com/hyperframes",
+      "sourceType": "github"
     },
     "ultracave": {
-      "source": "juliusbrussee/caveman",
       "commit": "e74a11ccdb38b98d15c9f9545787c907dd15f0ab",
-      "sourceType": "github",
+      "computedHash": "b9814ef35fbc9f4359f682c7f2e4944b30428f8c8d79463efa070f99fffaa453",
       "skillPath": "skills/ultracave/SKILL.md",
-      "computedHash": "b9814ef35fbc9f4359f682c7f2e4944b30428f8c8d79463efa070f99fffaa453"
+      "source": "juliusbrussee/caveman",
+      "sourceType": "github"
     }
-  }
+  },
+  "version": 2
 }

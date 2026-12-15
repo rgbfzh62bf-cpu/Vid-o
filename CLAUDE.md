@@ -24,6 +24,7 @@ New skill needed? Use `find-skills`.
 - « Ne jamais faire / Plutôt faire » : lire `formats/ne-jamais-faire/DA.md` et partir de `formats/ne-jamais-faire/template/`. DA identique, seuls texte et temps changent.
 
 ## Légendes Instagram
+- Skills `instagram-seo` (légendes) et `instagram-growth` (stratégie) installés : les charger pour légendes/stratégie Insta.
 - Toujours écrire une légende Insta pour chaque vidéo livrée. Mot clé principal en 1er mot de la légende (SEO Insta), puis accroche, corps court, CTA, hashtags.
 
 ## Token rules
