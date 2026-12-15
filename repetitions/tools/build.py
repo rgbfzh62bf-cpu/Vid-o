@@ -61,8 +61,8 @@ cap_html='\n'.join(f'    <div id="c{i}" class="clip cap" data-start="{s}" data-d
 open(D+'compositions/captions.html','w').write(f'''<template>
   <style>
     #captions {{ position:absolute; inset:0; }}
-    #captions .cap {{ position:absolute; left:40px; width:1000px; top:850px; text-align:center; font-family:"Poppins",sans-serif; font-weight:700;
-      font-size:84px; line-height:1.05; color:#fff; letter-spacing:-0.01em; white-space:nowrap;
+    #captions .cap {{ position:absolute; left:40px; width:1000px; top:1054px; text-align:center; font-family:"Poppins",sans-serif; font-weight:700;
+      font-size:70px; line-height:1.05; color:#fff; letter-spacing:-0.01em; white-space:nowrap;
       text-shadow:0 4px 14px rgba(0,0,0,.55), 0 1px 3px rgba(0,0,0,.7); }}
   </style>
   <div id="captions" data-composition-id="captions" data-width="1080" data-height="1920">
@@ -76,7 +76,7 @@ tw='\n'.join(f'    tl.fromTo("#b_{k} img", {{scale:1.0}}, {{scale:1.06, duration
 open(D+'compositions/broll.html','w').write(f'''<template>
   <style>
     #broll {{ position:absolute; inset:0; }}
-    #broll .vig {{ position:absolute; left:360px; top:975px; width:360px; height:500px; overflow:hidden; background:#141414;
+    #broll .vig {{ position:absolute; left:340px; top:1230px; width:400px; height:540px; overflow:hidden; background:#141414;
       box-shadow:0 10px 30px rgba(0,0,0,.35); }}
     #broll .vig img {{ width:100%; height:100%; object-fit:cover; }}
   </style>
@@ -90,25 +90,24 @@ open(D+'compositions/broll.html','w').write(f'''<template>
   </script>
 </template>
 ''')
-T=[('force',0,0),('i4',540,0),('muscu',0,960),('halteres',540,960)]
-tiles='\n'.join(f'    <div class="tile" id="t_{k}" style="left:{x}px;top:{y}px"><img src="{img(k)}" alt=""></div>' for k,x,y in T)
+# Mosaïque comme la référence : rangée haute 1000 px, séparations 497 (haut) / 520 (bas)
+T=[('force',0,0,497,1000),('i4',497,0,583,1000),('muscu',0,1000,520,920),('halteres',520,1000,560,920)]
+tiles='\n'.join(f'    <div class="tile" id="t_{k}" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px"><img src="{img(k)}" alt=""></div>' for k,x,y,w,h in T)
 open(D+'compositions/intro.html','w').write(f'''<template>
   <style>
     #intro {{ position:absolute; inset:0; overflow:hidden; }}
     #intro #bg {{ position:absolute; inset:0; background:#0d0d0d; }}
-    #intro .tile {{ position:absolute; width:540px; height:960px; overflow:hidden; background:radial-gradient(circle at 50% 45%,#2a2a2a,#0d0d0d); }}
+    #intro .tile {{ position:absolute; overflow:hidden; background:radial-gradient(circle at 50% 45%,#2a2a2a,#0d0d0d); }}
     #intro .tile img {{ width:100%; height:100%; object-fit:cover; }}
-        #intro #shade {{ position:absolute; inset:0; background:linear-gradient(to bottom, rgba(0,0,0,.45), rgba(0,0,0,0) 30%, rgba(0,0,0,0) 70%, rgba(0,0,0,.35)); }}
-    #intro #pwrap {{ position:absolute; left:135px; top:560px; width:810px; height:1440px; }}
-    #intro #person {{ position:absolute; left:0; top:0; width:810px; height:1440px;
-      -webkit-mask-image:linear-gradient(to bottom,#000 72%,transparent 92%); mask-image:linear-gradient(to bottom,#000 72%,transparent 92%); }}
-    #intro #title {{ position:absolute; left:40px; width:1000px; top:200px; text-align:center; font-family:"Poppins",sans-serif; font-weight:700;
-      font-size:46px; line-height:1.2; color:#fff; text-shadow:0 3px 10px rgba(0,0,0,.7); }}
+    /* petit encadré comme la référence : détourage 400 px de large, coupé net en bas à y=1197 */
+    #intro #pwrap {{ position:absolute; left:0; top:0; width:1080px; height:1197px; overflow:hidden; }}
+    #intro #person {{ position:absolute; left:308px; top:572px; width:472px; height:839px; }}
+    #intro #title {{ position:absolute; left:40px; width:1000px; top:275px; text-align:center; font-family:"Poppins",sans-serif; font-weight:700;
+      font-size:40px; line-height:1.2; color:#fff; text-shadow:0 3px 10px rgba(0,0,0,.7); }}
   </style>
   <div id="intro" data-composition-id="intro" data-width="1080" data-height="1920">
     <div id="bg"></div>
 {tiles}
-    <div id="shade"></div>
     <div id="pwrap"><video id="person" class="clip" src="assets/hook_cut.webm" data-start="0" data-duration="{INTRO}" data-track-index="0" muted></video></div>
     <div id="title">les stats de la vraie vie<br>que t'as oubliées à cause des réseaux</div>
   </div>

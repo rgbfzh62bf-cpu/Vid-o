@@ -44,3 +44,10 @@ Déclencheur : chaque vidéo de `face-cam/CALENDRIER.md` se tourne et se monte d
 - tighten.py : micro-plans < 0.1 s supprimés (pas de flash). Prises : fenêtres séparées si bruit au milieu.
 - Détourage `repetitions/tools/rvm.py in out 0 x0,y0,x1,y1` : downsample 0.5, préchauffage 20 images, plus grande zone gardée, trous du corps remplis (vêtement clair/mur clair), zone objet clair fixe (lampe) nettoyée par luminance. Contrôle : décoder le webm SANS -ss (sinon alpha faux), composer sur couleur.
 - Images : Space HF FLUX schnell gratuit (tools/gen_img.py, ~7 images/quota) ; Openverse via curl (throttle long) ; flickr bloqué -> vignettes Openverse 600 px. CC BY = crédit dans la légende.
+
+## DA mesurée sur le reel de référence (FIGÉE 15/12, coords 1080x1920)
+- Police Poppins Bold blanche partout. Sous-titres 70 px, top 1054 (centre ≈1091). Titre hook 40 px, top 275.
+- Intro : mosaïque 4 images, ligne horizontale à y=1000 ; coupures verticales x=497 (haut) / 520 (bas). Pas de dégradé.
+- Petit encadré : détourage 472x839 à (308,572), coupé net à y=1197 (#pwrap). Ne PAS grossir (erreur vidéo protéines).
+- Vignettes b-roll : 400x540 à (340,1230).
+- Valeurs déjà dans `template/tools/build.py` : ne rien retoucher, seul sujet + 4 images changent.
