@@ -4,7 +4,7 @@ D='/home/user/Vid-o/repetitions/'
 w=wave.open(D+'raw/a16.wav'); a=np.frombuffer(w.readframes(w.getnframes()),np.int16).astype(np.float32)/32768
 hop=160; e=np.sqrt(np.convolve(a**2,np.ones(hop)/hop,'same')[::hop]); db=20*np.log10(e+1e-9); th=np.percentile(db,10)+14
 S=[('hook',7.2,11.4),('stat',39.2,46.3),('semaines',62.0,65.0),('trente',70.2,72.0),('reseaux',81.0,85.6),
-   ('meta',92.9,96.5),('pareil',104.4,107.4),('force',114.0,117.2),('squat',129.2,131.42),('squat2',144.5,147.1),('concret',167.8,168.75),('concret2',170.85,174.4),
+   ('meta',92.9,96.5),('pareil',104.4,107.4),('force',114.0,117.2),('squat',129.2,133.6),('concret',167.8,168.75),('concret2',170.85,174.4),
    ('attention',185.2,189.9),('sansca',198.0,202.2),('lourd',207.4,209.8),('laisse',222.5,227.6),
    ('cta1',256.3,260.5),('cta2',276.0,280.9)]
 P0,P1,GAP,KEEP=0.04,0.07,0.6,0.3   # FORMAT FIGÉ (user 15/12) : dans une phrase, seuls les LONGS blancs (>=0.6 s) sont coupés (ramenés à 0.3 s)

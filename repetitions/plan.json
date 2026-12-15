@@ -75,88 +75,80 @@
   "id": "squat_0_13",
   "src": "IMG_1749.MOV",
   "src_in": 129.49,
-  "src_out": 131.49,
+  "src_out": 133.68,
   "start": 24.889,
-  "end": 26.889
+  "end": 29.079
  },
  {
-  "id": "squat2_0_14",
-  "src": "IMG_1749.MOV",
-  "src_in": 144.6,
-  "src_out": 147.11,
-  "start": 26.889,
-  "end": 29.399
- },
- {
-  "id": "concret_0_15",
+  "id": "concret_0_14",
   "src": "IMG_1749.MOV",
   "src_in": 167.81,
   "src_out": 168.452,
-  "start": 29.399,
-  "end": 30.041
+  "start": 29.079,
+  "end": 29.721
  },
  {
-  "id": "concret2_0_17",
+  "id": "concret2_0_16",
   "src": "IMG_1749.MOV",
   "src_in": 170.93,
   "src_out": 174.255,
-  "start": 30.041,
-  "end": 33.366
+  "start": 29.721,
+  "end": 33.046
+ },
+ {
+  "id": "attention_0_17",
+  "src": "IMG_1749.MOV",
+  "src_in": 185.257,
+  "src_out": 187.913,
+  "start": 33.046,
+  "end": 35.702
  },
  {
   "id": "attention_0_18",
   "src": "IMG_1749.MOV",
-  "src_in": 185.257,
-  "src_out": 187.913,
-  "start": 33.366,
-  "end": 36.022
- },
- {
-  "id": "attention_0_19",
-  "src": "IMG_1749.MOV",
   "src_in": 188.252,
   "src_out": 189.687,
-  "start": 36.022,
-  "end": 37.457
+  "start": 35.702,
+  "end": 37.137
  },
  {
-  "id": "sansca_0_21",
+  "id": "sansca_0_20",
   "src": "IMG_1749.MOV",
   "src_in": 198.48,
   "src_out": 202.042,
-  "start": 37.457,
-  "end": 41.019
+  "start": 37.137,
+  "end": 40.699
  },
  {
-  "id": "lourd_0_23",
+  "id": "lourd_0_22",
   "src": "IMG_1749.MOV",
   "src_in": 207.61,
   "src_out": 209.387,
-  "start": 41.019,
-  "end": 42.796
+  "start": 40.699,
+  "end": 42.476
  },
  {
-  "id": "laisse_0_25",
+  "id": "laisse_0_24",
   "src": "IMG_1749.MOV",
   "src_in": 222.87,
   "src_out": 226.661,
-  "start": 42.796,
-  "end": 46.587
+  "start": 42.476,
+  "end": 46.267
  },
  {
-  "id": "cta1_0_27",
+  "id": "cta1_0_26",
   "src": "IMG_1749.MOV",
   "src_in": 256.55,
   "src_out": 260.252,
-  "start": 46.587,
-  "end": 50.289
+  "start": 46.267,
+  "end": 49.969
  },
  {
-  "id": "cta2_0_29",
+  "id": "cta2_0_28",
   "src": "IMG_1749.MOV",
   "src_in": 276.43,
   "src_out": 280.53,
-  "start": 50.289,
-  "end": 54.389
+  "start": 49.969,
+  "end": 54.069
  }
 ]

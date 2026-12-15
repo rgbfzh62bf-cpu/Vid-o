@@ -67,80 +67,72 @@
   "id": "squat_0",
   "src": "IMG_1749.MOV",
   "src_in": 129.49,
-  "src_out": 131.49,
+  "src_out": 133.68,
   "start": 27.24,
-  "end": 29.24
- },
- {
-  "id": "squat2_0",
-  "src": "IMG_1749.MOV",
-  "src_in": 144.6,
-  "src_out": 147.11,
-  "start": 29.24,
-  "end": 31.75
+  "end": 31.43
  },
  {
   "id": "concret_0",
   "src": "IMG_1749.MOV",
   "src_in": 167.81,
   "src_out": 168.58,
-  "start": 31.75,
-  "end": 32.52
+  "start": 31.43,
+  "end": 32.2
  },
  {
   "id": "concret2_0",
   "src": "IMG_1749.MOV",
   "src_in": 170.93,
   "src_out": 174.34,
-  "start": 32.52,
-  "end": 35.93
+  "start": 32.2,
+  "end": 35.61
  },
  {
   "id": "attention_0",
   "src": "IMG_1749.MOV",
   "src_in": 185.24,
   "src_out": 189.8,
-  "start": 35.93,
-  "end": 40.49
+  "start": 35.61,
+  "end": 40.17
  },
  {
   "id": "sansca_0",
   "src": "IMG_1749.MOV",
   "src_in": 198.48,
   "src_out": 202.16,
-  "start": 40.49,
-  "end": 44.17
+  "start": 40.17,
+  "end": 43.85
  },
  {
   "id": "lourd_0",
   "src": "IMG_1749.MOV",
   "src_in": 207.61,
   "src_out": 209.52,
-  "start": 44.17,
-  "end": 46.08
+  "start": 43.85,
+  "end": 45.76
  },
  {
   "id": "laisse_0",
   "src": "IMG_1749.MOV",
   "src_in": 222.87,
   "src_out": 226.75,
-  "start": 46.08,
-  "end": 49.96
+  "start": 45.76,
+  "end": 49.64
  },
  {
   "id": "cta1_0",
   "src": "IMG_1749.MOV",
   "src_in": 256.55,
   "src_out": 260.42,
-  "start": 49.96,
-  "end": 53.83
+  "start": 49.64,
+  "end": 53.51
  },
  {
   "id": "cta2_0",
   "src": "IMG_1749.MOV",
   "src_in": 276.43,
   "src_out": 280.53,
-  "start": 53.83,
-  "end": 57.93
+  "start": 53.51,
+  "end": 57.61
  }
 ]
