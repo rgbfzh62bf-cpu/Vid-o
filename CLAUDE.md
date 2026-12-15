@@ -25,7 +25,7 @@ New skill needed? Use `find-skills`.
 
 ## Légendes Instagram
 - Skills `instagram-seo` (légendes) et `instagram-growth` (stratégie) installés : les charger pour légendes/stratégie Insta.
-- Toujours écrire une légende Insta pour chaque vidéo livrée. Mot clé principal en 1er mot de la légende (SEO Insta), puis accroche, corps court, CTA, hashtags.
+- Toujours écrire une légende Insta pour chaque vidéo livrée. Mot clé principal en 1er mot de la légende (SEO Insta), puis accroche, corps court, CTA, hashtags (MAX 5 : limite Insta depuis déc. 2025). Reels : poster 20h-21h en semaine (à valider avec les stats du compte).
 
 ## Token rules
 - Reuse registry blocks over custom code.

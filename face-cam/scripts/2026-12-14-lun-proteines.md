@@ -24,4 +24,4 @@ Protéines : combien par jour pour prendre du muscle ? 💪
 Le chiffre exact + comment l'atteindre sans te prendre la tête.
 💬 Écris ton poids × 1,6 en commentaire, je te dis si tu y es.
 ➡️ Abonne-toi, une vidéo sport chaque jour.
-#protéines #nutritionsportive #musculation #priseDeMuscle #fitness #sport #alimentation
+#protéines #nutritionsportive #musculation #priseDeMuscle #alimentation

@@ -21,4 +21,4 @@ Répétitions : combien en faire pour la force ou pour le muscle ? 🏋️
 3×10 par habitude ? Voilà ce que disent vraiment les études.
 💬 Écris ton schéma séries × reps en commentaire.
 ➡️ Abonne-toi, une vidéo sport chaque jour.
-#musculation #répétitions #priseDeMuscle #force #entrainement #fitness #sport
+#musculation #répétitions #priseDeMuscle #force #entrainement
