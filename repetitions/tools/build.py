@@ -76,8 +76,7 @@ tw='\n'.join(f'    tl.fromTo("#b_{k} img", {{scale:1.0}}, {{scale:1.06, duration
 open(D+'compositions/broll.html','w').write(f'''<template>
   <style>
     #broll {{ position:absolute; inset:0; }}
-    #broll .vig {{ position:absolute; left:340px; top:1230px; width:400px; height:540px; overflow:hidden; background:#141414;
-      box-shadow:0 10px 30px rgba(0,0,0,.35); }}
+    #broll .vig {{ position:absolute; left:345px; top:1237px; width:392px; height:525px; overflow:hidden; background:#141414; }}
     #broll .vig img {{ width:100%; height:100%; object-fit:cover; }}
   </style>
   <div id="broll" data-composition-id="broll" data-width="1080" data-height="1920">
