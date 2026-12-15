@@ -1,7 +1,7 @@
 # Découpe + recadrage plan poitrine (crop 1440x2560 depuis 2160x3840) -> assets/facecam.mp4 + assets/voice.wav (-14 LUFS)
 import json, subprocess, os
 D=__import__('os').getcwd()+'/'; R=D+'raw/'; os.makedirs(R+'seg',exist_ok=True); os.makedirs(D+'assets',exist_ok=True)
-CROP='crop=1440:2560:380:740,scale=1080:1920:flags=lanczos,unsharp=5:5:0.4,fps=30'
+CROP='crop=1140:2026:592:973,scale=1080:1920:flags=lanczos,unsharp=5:5:0.4,fps=30'
 p=json.load(open(D+'plan.json')); L=[]
 import wave, numpy as np
 FPS=30; w=wave.open(R+'a48.wav'); A=np.frombuffer(w.readframes(w.getnframes()),np.int16); V=[]
@@ -40,5 +40,13 @@ SPEED=1.08
 os.replace(D+'assets/facecam.mp4',R+'facecam_1x.mp4'); os.replace(D+'assets/voice.wav',R+'voice_1x.wav')
 subprocess.run(['ffmpeg','-v','error','-y','-i',R+'facecam_1x.mp4','-vf',f'setpts=PTS/{SPEED},fps={FPS}','-an','-c:v','libx264','-crf','14','-preset','medium','-pix_fmt','yuv420p','-movflags','+faststart',D+'assets/facecam.mp4'],check=True)
 subprocess.run(['ffmpeg','-v','error','-y','-i',R+'voice_1x.wav','-af',f'atempo={SPEED}','-ar','48000',D+'assets/voice.wav'],check=True)
+# Intro (petit encadré) : la réf. coureurs montre le buste plus large que le plein cadre -> source détourage = cadrage large HOOKCROP
+HOOKCROP='crop=1640:2916:395:665,scale=1080:1920:flags=lanczos,unsharp=5:5:0.4,fps=30'; HL=[]; acc=0
+for s in p:
+    if acc>6: break
+    f=R+'seg/H_'+s['id']+'.mp4'; HL.append("file '%s'"%f); acc+=s['n']/FPS
+    subprocess.run(['ffmpeg','-v','error','-y','-ss',f"{s['src_in']:.5f}",'-i',R+s['src'],'-frames:v',str(s['n']),'-an','-vf',HOOKCROP]+enc+[f],check=True)
+open(R+'seg/hlist.txt','w').write('\n'.join(HL))
+subprocess.run(['ffmpeg','-v','error','-y','-f','concat','-safe','0','-i',R+'seg/hlist.txt','-vf',f'setpts=PTS/{SPEED},fps={FPS}','-an']+enc+[R+'hook_wide.mp4'],check=True)
 print('images',sum(s['n'] for s in p),'=',round(sum(s['n'] for s in p)/FPS,3),'s ; son',round(len(v)/48000,3),'s')
 print('ok')

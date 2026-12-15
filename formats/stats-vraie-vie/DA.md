@@ -49,6 +49,8 @@ Déclencheur : chaque vidéo de `face-cam/CALENDRIER.md` se tourne et se monte d
 - Référence = reel « coureurs » (piste d'athlé, joggeur) : images dans `reference/` (planche + 2 frames 1080). Toute nouvelle vidéo doit matcher ces images.
 - Police Poppins Bold blanche partout. Sous-titres 70 px, top 1054 (centre ≈1091). Titre hook 40 px, top 275.
 - Intro : mosaïque 4 images, ligne horizontale à y=1000 ; coupures verticales x=497 (haut) / 520 (bas). Pas de dégradé.
-- Petit encadré : détourage 472x839 à (308,572), coupé net à y=1197 (#pwrap). Ne PAS grossir (erreur vidéo protéines).
+- Petit encadré : détourage 485x862 à (326,570), coupé net à y=1197 (#pwrap), source = cadrage LARGE `raw/hook_wide.mp4` (crop 1640x2916:395:665) ; visage ≈162 px centré (537,865) comme la réf. Ne PAS grossir (erreur vidéo protéines).
+- Plein cadre : crop 1140x2026:592:973 du rush 2160x3840 → visage ≈495 px centré (492,658) comme la réf. Si le user est placé autrement dans un nouveau rush : recaler crop pour retrouver ces valeurs (détection visage cv2 haarcascade, opencv-python-headless<5).
+- Zoom final : COUPE SÈCHE (pas d'animation) x1.55 sur « Écris », transform-origin 348px 14px.
 - Vignettes b-roll : 392x525 à (345,1237), bords nets, SANS ombre (mesuré sur la référence coureurs, image « tapis de course »).
 - Valeurs déjà dans `template/tools/build.py` : ne rien retoucher, seul sujet + 4 images changent.

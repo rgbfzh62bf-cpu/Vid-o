@@ -100,7 +100,7 @@ open(D+'compositions/intro.html','w').write(f'''<template>
     #intro .tile img {{ width:100%; height:100%; object-fit:cover; }}
     /* petit encadré comme la référence : détourage 400 px de large, coupé net en bas à y=1197 */
     #intro #pwrap {{ position:absolute; left:0; top:0; width:1080px; height:1197px; overflow:hidden; }}
-    #intro #person {{ position:absolute; left:308px; top:572px; width:472px; height:839px; }}
+    #intro #person {{ position:absolute; left:326px; top:570px; width:485px; height:862px; }}
     #intro #title {{ position:absolute; left:40px; width:1000px; top:275px; text-align:center; font-family:"Poppins",sans-serif; font-weight:700;
       font-size:40px; line-height:1.2; color:#fff; text-shadow:0 3px 10px rgba(0,0,0,.7); }}
   </style>
@@ -131,7 +131,7 @@ open(D+'index.html','w').write(f'''<!doctype html>
       * {{ margin:0; padding:0; box-sizing:border-box; }}
       html, body {{ width:1080px; height:1920px; overflow:hidden; background:#000; }}
       #root {{ position:relative; width:100%; height:100%; overflow:hidden; }}
-      #camwrap {{ position:absolute; inset:0; transform-origin:50% 33%; }}
+      #camwrap {{ position:absolute; inset:0; transform-origin:348px 14px; }}
       #cam {{ position:absolute; left:0; top:0; width:1080px; height:1920px; object-fit:cover; }}
     </style>
   </head>
@@ -145,7 +145,7 @@ open(D+'index.html','w').write(f'''<!doctype html>
     </div>
     <script>
       const tl = gsap.timeline({{ paused: true }});
-      tl.fromTo("#camwrap", {{scale:1}}, {{scale:1.32, duration:0.22, ease:"power2.out"}}, {ZOOM});
+      tl.set("#camwrap", {{scale:1.55}}, {ZOOM});
       window.__timelines["main"] = tl;
     </script>
   </body>
