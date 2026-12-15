@@ -46,6 +46,7 @@ Déclencheur : chaque vidéo de `face-cam/CALENDRIER.md` se tourne et se monte d
 - Images : Space HF FLUX schnell gratuit (tools/gen_img.py, ~7 images/quota) ; Openverse via curl (throttle long) ; flickr bloqué -> vignettes Openverse 600 px. CC BY = crédit dans la légende.
 
 ## DA mesurée sur le reel de référence (FIGÉE 15/12, coords 1080x1920)
+- Référence = reel « coureurs » (piste d'athlé, joggeur) : images dans `reference/` (planche + 2 frames 1080). Toute nouvelle vidéo doit matcher ces images.
 - Police Poppins Bold blanche partout. Sous-titres 70 px, top 1054 (centre ≈1091). Titre hook 40 px, top 275.
 - Intro : mosaïque 4 images, ligne horizontale à y=1000 ; coupures verticales x=497 (haut) / 520 (bas). Pas de dégradé.
 - Petit encadré : détourage 472x839 à (308,572), coupé net à y=1197 (#pwrap). Ne PAS grossir (erreur vidéo protéines).
