@@ -1,0 +1,8 @@
+{
+ "nutrition":    {"nom":"Nutrition","c":"#B87500","a":"#FFD66B"},
+ "entrainement": {"nom":"Méthode d'entraînement","c":"#1F63B5","a":"#A8D8FF"},
+ "recup":        {"nom":"Récupération","c":"#5E43B3","a":"#DCCBFF"},
+ "idees":        {"nom":"Idées reçues","c":"#B23A2E","a":"#FFC2B5"},
+ "mental":       {"nom":"Mental & habitudes","c":"#94603A","a":"#FFE3B8"},
+ "corps":        {"nom":"Corps & muscles","c":"#3F7552","a":"#CDEFC4"}
+}
