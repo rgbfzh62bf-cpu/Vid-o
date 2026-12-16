@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<!-- Miniature « 5 choses à ne jamais faire ». Params URL : ?bg=fond.png&sujet=EN PRISE DE MUSCLE&non=MANGER PEU&oui=VISER UN SURPLUS -->
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family:Montserrat,sans-serif;color:#fff}
+#bg{position:absolute;left:0;top:110px;width:1080px;height:1920px;background-size:1080px 1920px;filter:saturate(1.1) contrast(1.05)}
+#top{position:absolute;left:0;right:0;top:0;height:720px;background:linear-gradient(#000 0,#000 680px,rgba(0,0,0,0) 720px)}
+#bot{position:absolute;left:0;right:0;top:1020px;bottom:0;background:linear-gradient(rgba(0,0,0,0),#000 70px)}
+.t1{position:absolute;top:330px;width:100%;text-align:center;font-weight:900;font-size:200px;line-height:1;color:#FFB200;letter-spacing:-2px;text-shadow:0 8px 30px rgba(0,0,0,.6)}
+.t2{position:absolute;top:545px;width:100%;text-align:center;font-weight:900;font-size:84px;line-height:1}
+.t2 b{color:#FF2B1C}
+.sujet{position:absolute;top:668px;z-index:3;left:50%;transform:translateX(-50%) rotate(-2deg);background:#FFB200;color:#000;font-weight:900;font-size:68px;padding:10px 34px;min-width:1120px;text-align:center;white-space:nowrap;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.card{position:absolute;top:1150px;width:486px;height:330px;border-radius:26px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;box-shadow:0 14px 40px rgba(0,0,0,.55)}
+.card .ic{font-weight:900;font-size:130px;line-height:1}
+.card .lb{font-weight:900;font-size:50px;text-align:center;line-height:1.05;text-shadow:0 3px 10px rgba(0,0,0,.35)}
+.no{left:34px;background:#FF1E00}
+.yes{left:560px;background:#00C800}
+.no .lb{text-decoration:line-through 7px}
+.vs{position:absolute;top:1260px;left:50%;transform:translateX(-50%);width:110px;height:110px;border-radius:50%;background:#000;border:6px solid #fff;font-weight:900;font-size:44px;display:flex;align-items:center;justify-content:center;z-index:2}
+.handle{position:absolute;top:1530px;width:100%;text-align:center;font-weight:700;font-size:36px;opacity:.85}
+</style></head><body>
+<div id="bg"></div><div id="top"></div><div id="bot"></div>
+<div class="t1">5 CHOSES</div>
+<div class="t2">À <b>NE JAMAIS</b> FAIRE</div>
+<div class="sujet" id="sujet"></div>
+<div class="card no"><div class="ic">✕</div><div class="lb" id="non"></div></div>
+<div class="vs">VS</div>
+<div class="card yes"><div class="ic">✓</div><div class="lb" id="oui"></div></div>
+<div class="handle">@ALEXISBLQ_COACHING</div>
+<script>
+const p=new URLSearchParams(location.search);
+document.getElementById('bg').style.backgroundImage=`url('${p.get('bg')||'fond.png'}')`;
+document.getElementById('sujet').textContent=p.get('sujet')||'EN PRISE DE MUSCLE';
+document.getElementById('non').innerHTML=(p.get('non')||'MANGER PEU').replace('|','<br>');
+document.getElementById('oui').innerHTML=(p.get('oui')||'VISER UN|SURPLUS').replace('|','<br>');
+</script></body></html>

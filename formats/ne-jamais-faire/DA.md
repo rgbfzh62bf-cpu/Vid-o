@@ -34,3 +34,6 @@ Déclencheur : user demande une vidéo « ne jamais faire / plutôt faire » →
 2. `tools/cut3.py` : liste S des îlots gardés → plan.json. `tools/render_cam.py` → assets/facecam.mp4 (+2,2 s figé final sous le carton noir seulement).
 3. overlay.html : tableau R (mots + temps), END = fin du CTA ; index.html : durée = END + 2,2.
 4. `hyperframes check`, render `--quality delivery --video-frame-format png`, loudnorm -14.
+
+## Miniature
+`miniature/` : 1080×1920, « 5 CHOSES » jaune + « À NE JAMAIS FAIRE » + bandeau jaune sujet + visage + cartes rouge ✕ / vert ✓ (1 paire phare) + @handle. Rendu : `node miniature/render.js <fond.png> <out.png> "EN <SUJET>" "NON" "OUI"` (| = retour ligne). Fond idéal : image face cam SANS texte, visage y≈580-1000.
