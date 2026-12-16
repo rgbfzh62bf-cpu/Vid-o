@@ -23,7 +23,7 @@
 - Dim 13/12 : Les courbatures, c'est quoi ? ✅ script écrit
 - Lun 14/12 : Combien de protéines par jour ? ✅ face-cam/scripts/2026-12-14-lun-proteines.md
 - Mar 15/12 : Séries × répétitions : force ou muscle ?
-- Jeu : « Le cardio fait perdre du muscle » : vrai ou faux ?
+- Mer 16/12 : « Le cardio fait perdre du muscle » : vrai ou faux ? ✅ face-cam/scripts/2026-12-16-mer-cardio-muscle.md
 - Ven : Manger avant ou après la séance ?
 - Sam : Pourquoi le muscle grandit pendant le sommeil
 - Dim : Motivation ou discipline ?
