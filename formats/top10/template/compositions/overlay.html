@@ -1,0 +1,122 @@
+<template>
+  <style>
+    /* Mesures relevées sur la réf (ScreenRecording_12-16-2026 10-53-43_1 (top 10 épaules ibraheem.fit)), ramenées en 1080x1920 */
+    #overlay { position: absolute; inset: 0; overflow: hidden; color: #fff; }
+    #overlay .abs { position: absolute; }
+    #title { left: 0; width: 1080px; top: 369px; transform: translateY(-50%); text-align: center; font-family: "Inter", sans-serif; font-weight: 700; font-size: 66px;
+             letter-spacing: -0.01em; line-height: 1; white-space: nowrap;
+             text-shadow: 0 0 10px rgba(0,0,0,.55), 0 3px 6px rgba(0,0,0,.6), 0 0 2px rgba(0,0,0,.8); }
+    .cell { width: 204px; height: 87px; border-radius: 11px; display: flex; align-items: center; justify-content: center;
+            font-family: "Inter", sans-serif; font-weight: 700; font-style: italic; font-size: 46px; color: #121212;
+            box-shadow: 0 2px 5px rgba(0,0,0,.25); }
+    .cell::after { content: ""; position: absolute; inset: 0; border-radius: 11px; background: linear-gradient(to bottom, rgba(255,255,255,.10), rgba(0,0,0,.06)); }
+    .slot { width: 210px; height: 87px; border-radius: 11px; background: rgba(112,112,112,.55); }
+    .thumb { height: 60px; background: #fff; opacity: 0; }
+    .thumb img, .pop img { height: 100%; display: block; }
+    .pop { top: 1222px; height: 350px; background: #fff; opacity: 0; }
+    /* « hold here for 2x speed » de la réf : 2 lignes, calé à droite x984, top 489, ~26 px */
+    #x2 { right: 50px; top: 512px; text-align: right; font-family: "Inter", sans-serif; font-weight: 600; font-size: 26px; line-height: 34px;
+          text-shadow: 0 1px 3px rgba(0,0,0,.6); }
+    .cap { left: 0; width: 1080px; top: 1542px; text-align: center; font-family: "Montserrat", sans-serif; font-weight: 800; font-style: italic;
+           font-size: 82px; line-height: 1; text-transform: uppercase; white-space: nowrap; letter-spacing: -0.02em; opacity: 0;
+           transform: scaleX(0.84); text-shadow: 0 0 8px rgba(0,0,0,.45), 0 4px 6px rgba(0,0,0,.55); z-index: 5; }
+  </style>
+  <div id="overlay" data-composition-id="overlay" data-width="1080" data-height="1920">
+    <div id="title" class="abs"><span id="tt">Top 10 Exercices Quadriceps 📈</span></div>
+    <div id="x2" class="abs">appuie ici pour<br>la vitesse x2 ⏩</div>
+    <div id="ladder"></div>
+    <div id="caps"></div>
+  </div>
+  <script>
+    (function () {
+      // ===== DONNÉES (remplies par tools/data_top10.py) =====
+      // [rang, photo, t apparition (« Numéro X »), t disparition de la grande photo]
+      var E = [
+        [10, "10-souleve-de-terre", 2.98, 4.77],
+        [9, "09-extension-lombaires", 4.82, 6.70],
+        [8, "08-rowing-barre", 6.75, 8.70],
+        [7, "07-rowing-inverse", 8.75, 10.83],
+        [6, "06-pullover-poulie", 10.88, 13.07],
+        [5, "05-tirage-horizontal", 13.12, 15.37],
+        [4, "04-rowing-haltere", 15.42, 17.60],
+        [3, "03-tractions", 17.65, 19.23],
+        [2, "02-tirage-vertical", 19.28, 21.63],
+        [1, "01-rowing-buste-appuye", 22.93, 24.77]
+      ];
+      // [texte, début, fin] — un bloc = un sous-titre (calé sur la voix du rush)
+      var S = [
+        ["Les 10 meilleurs", 0.00, 0.75],
+        ["exos dos,", 0.75, 1.75],
+        ["du pire au meilleur.", 1.75, 2.93],
+        ["N°10,", 2.93, 3.83],
+        ["le soulevé", 3.83, 4.31],
+        ["de terre.", 4.31, 4.77],
+        ["N°9,", 4.77, 5.50],
+        ["les extensions", 5.50, 6.13],
+        ["lombaires.", 6.13, 6.70],
+        ["N°8,", 6.70, 7.53],
+        ["le rowing", 7.53, 8.05],
+        ["à la barre.", 8.05, 8.70],
+        ["N°7,", 8.70, 9.63],
+        ["le rowing inversé.", 9.63, 10.83],
+        ["N°6,", 10.83, 11.77],
+        ["le pull-over", 11.77, 12.35],
+        ["à la poulie.", 12.35, 13.07],
+        ["N°5,", 13.07, 13.97],
+        ["le tirage horizontal.", 13.97, 15.37],
+        ["N°4,", 15.37, 16.40],
+        ["le rowing", 16.40, 16.91],
+        ["aux haltères.", 16.91, 17.60],
+        ["N°3,", 17.60, 18.50],
+        ["les tractions.", 18.50, 19.23],
+        ["N°2,", 19.23, 20.13],
+        ["le tirage vertical.", 20.13, 21.63],
+        ["Et le n°1…", 21.63, 22.93],
+        ["le rowing", 22.93, 23.87],
+        ["buste appuyé.", 23.87, 24.77],
+        ["D'accord ou", 24.77, 25.11],
+        ["pas d'accord ?", 25.11, 25.87],
+        ["Fais ton top 3", 25.87, 26.37],
+        ["en commentaire.", 26.37, 27.20]
+      ];
+      // =====================================
+      var COL = { 1:"rgb(54,255,43)", 2:"rgb(96,255,39)", 3:"rgb(140,255,45)", 4:"rgb(182,255,45)", 5:"rgb(222,255,44)",
+                  6:"rgb(241,227,47)", 7:"rgb(235,172,41)", 8:"rgb(235,117,43)", 9:"rgb(230,66,40)", 10:"rgb(226,13,38)" };
+      var TOP = 587, PITCH = 91, X0 = 54, SX = 0, SLOT = 206;   // mesuré réf épaules : cases x54-258, cases grises x260-470
+      var AR = { "10-souleve-de-terre":678, "09-extension-lombaires":953, "08-rowing-barre":678, "07-rowing-inverse":1269,
+                 "06-pullover-poulie":678, "05-tirage-horizontal":678, "04-rowing-haltere":911, "03-tractions":678,
+                 "02-tirage-vertical":678, "01-rowing-buste-appuye":1176 };  // largeur pour 480 de haut
+      var h = "";
+      for (var r = 1; r <= 10; r++) {
+        var y = TOP + (r - 1) * PITCH, x = X0 + (r - 1) * SX;
+        h += '<div class="abs cell" style="left:' + x + 'px;top:' + y + 'px;background:' + COL[r] + '">' + r + '</div>' +
+             '<div class="abs slot" style="left:' + (x + SLOT) + 'px;top:' + y + 'px"></div>';
+      }
+      E.forEach(function (e) {
+        var r = e[0], y = TOP + (r - 1) * PITCH, x = X0 + (r - 1) * SX + SLOT, ar = (AR[e[1]] || 521) / 480;   // illustrations réf = 380x350 → 521 par défaut
+        var tw = Math.min(118, 60 * ar), th = tw / ar, pw = Math.min(380, 350 * ar), ph = pw / ar;
+        h += '<div id="t' + r + '" class="abs thumb" style="left:' + (x + 105 - tw / 2) + 'px;top:' + (y + 43.5 - th / 2) + 'px;width:' + tw + 'px;height:' + th + 'px"><img src="assets/exos/' + e[1] + '.jpg" style="width:100%;height:100%"></div>' +
+             '<div id="p' + r + '" class="abs pop" style="left:' + (936 - pw) + 'px;top:' + (1572 - ph) + 'px;width:' + pw + 'px;height:' + ph + 'px"><img src="assets/exos/' + e[1] + '.jpg" style="width:100%;height:100%"></div>';
+      });
+      document.getElementById("ladder").innerHTML = h;
+      var T = document.getElementById("title"), fs = 66; T.style.fontSize = fs + "px";
+      var TT = document.getElementById("tt");
+      while (TT.offsetWidth > 792 && fs > 40) { fs--; T.style.fontSize = fs + "px"; }
+      T.style.left = "0"; T.style.width = "1080px";
+      var ch = "";
+      S.forEach(function (c, i) { ch += '<div id="k' + i + '" class="abs cap">' + c[0] + '</div>'; });
+      document.getElementById("caps").innerHTML = ch;
+
+      var tl = gsap.timeline({ paused: true });
+      E.forEach(function (e) {
+        tl.set(["#t" + e[0], "#p" + e[0]], { opacity: 1 }, e[2]);   // coupe sèche, comme la réf
+        tl.set("#p" + e[0], { opacity: 0 }, e[3]);
+      });
+      S.forEach(function (c, i) {
+        tl.fromTo("#k" + i, { opacity: 0 }, { opacity: 1, duration: 0.1, ease: "none" }, c[1]);
+        tl.set("#k" + i, { opacity: 0 }, c[2]);
+      });
+      window.__timelines["overlay"] = tl;
+    })();
+  </script>
+</template>

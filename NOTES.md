@@ -8,3 +8,5 @@
 - DA format « Ne jamais faire / Plutôt faire » sauvegardée : formats/ne-jamais-faire/ (DA.md + template/), lien dans CLAUDE.md.
 - 13/12 : série face caméra quotidienne 30-60 s, thème différent chaque jour. Plan = face-cam/CALENDRIER.md (rotation hebdo + 28 sujets). J1 courbatures : script donné en chat.
 - Scripts du jour : face-cam/scripts/AAAA-MM-JJ-jour-sujet.md (script + légende).
+- 16/12 : DA top 10 UNIFIÉE → formats/top10/ (DA.md + template mesuré sur nouvelle réf Drive ScreenRecording_12-16-2026 10-53-43_1, id 1xUGt9Y3dB5tpEoGrj4H5DnVkJEFG58GG, épaules ibraheem.fit). Anciennes DA (triceps/biceps/dos) abandonnées. Base = overlay V2 dos (branche quirky-euler) recalé + « appuie ici x2 ». Vérif = superposition overlay sur image réf (scratchpad shot.js). top10-quadriceps/ : SCRIPT.md (sources) + caption.txt. EN ATTENTE : rush user + 10 illustrations style réf (anatomique fond blanc, quadri rouge).
+- 16/12 : script face-cam mer = séries × répétitions.

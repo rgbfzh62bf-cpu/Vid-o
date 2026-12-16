@@ -22,6 +22,7 @@ New skill needed? Use `find-skills`.
 
 ## Formats sauvegardés
 - « Ne jamais faire / Plutôt faire » : lire `formats/ne-jamais-faire/DA.md` et partir de `formats/ne-jamais-faire/template/`. DA identique, seuls texte et temps changent.
+- « Top 10 exercices du pire au meilleur » : lire `formats/top10/DA.md` (DA VERROUILLÉE, réf unique épaules 16/12) et partir de `formats/top10/template/`. Seuls titre, sous-titres, illustrations et temps changent. Aucune autre valeur modifiée.
 
 ## Légendes Instagram
 - Toujours écrire une légende Insta pour chaque vidéo livrée. Mot clé principal en 1er mot de la légende (SEO Insta), puis accroche, corps court, CTA, hashtags.
