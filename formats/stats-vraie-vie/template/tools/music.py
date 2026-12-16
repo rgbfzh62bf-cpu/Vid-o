@@ -12,6 +12,8 @@ n=1
 while n*L-(n-1)*1.0<dur-START: n+=1
 inp=sum([['-i',src] for _ in range(n)],[]); fc=''; last='[0:a]'
 for i in range(1,n): fc+=f'{last}[{i}:a]acrossfade=d=1[x{i}];'; last=f'[x{i}]'
-fc+=f'{last}atrim=0:{dur-START:.2f},loudnorm=I=-30:TP=-9:LRA=7,afade=t=in:d=0.2,afade=t=out:st={dur-START-1.5:.2f}:d=1.5,adelay={int(START*1000)}:all=1,apad,atrim=0:{dur:.2f}[o]'
-subprocess.run(['ffmpeg','-v','error','-y']+inp+['-filter_complex',fc,'-map','[o]','-ar','48000','-ac','2',out],check=True)
+fc+=f'{last}atrim=0:{dur-START:.2f},loudnorm=I=-30:TP=-9:LRA=7,afade=t=in:d=0.2,afade=t=out:st={dur-START-1.5:.2f}:d=1.5[o]'
+subprocess.run(['ffmpeg','-v','error','-y']+inp+['-filter_complex',fc,'-map','[o]','-ar','48000','-ac','2',out+'.tmp.wav'],check=True)
+subprocess.run(['ffmpeg','-v','error','-y','-i',out+'.tmp.wav','-af',f'adelay={int(START*1000)}:all=1','-ar','48000',out],check=True)   # silence pendant l intro
+import os; os.remove(out+'.tmp.wav')
 print('ok',round(dur,2),'boucles',n,'début musique',START)

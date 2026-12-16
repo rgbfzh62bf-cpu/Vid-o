@@ -1,7 +1,7 @@
 {
   "version": 1,
   "historyId": "18ecf9fd-7722-4c00-a1cf-01a93318b036",
-  "currentRevision": "fb6aeba4-4d42-41b8-b1fa-ee3da6192590",
+  "currentRevision": "b44b2169-279b-4981-a149-854725af6b7d",
   "pendingChanges": false,
   "files": {
     "compositions/broll.html": {
@@ -305,12 +305,12 @@
       "content": "/root/.cache/hyperframes/history/18ecf9fd-7722-4c00-a1cf-01a93318b036/blobs/34/34e62f23ae44ccf253260c71fdb198a200c6b91c9380cdbc5df96154e938f89d"
     },
     "tools/music.py": {
-      "hash": "6720b137868f7a640e307045d8d0d459e87bd890d0319ad7f0d9b838cdb79821",
-      "content": "/root/.cache/hyperframes/history/18ecf9fd-7722-4c00-a1cf-01a93318b036/blobs/67/6720b137868f7a640e307045d8d0d459e87bd890d0319ad7f0d9b838cdb79821"
+      "hash": "bd19f2bfda0aecd1c1de646e3f471f86655d24e261f1b6d19bec5f70903d1125",
+      "content": "/root/.cache/hyperframes/history/18ecf9fd-7722-4c00-a1cf-01a93318b036/blobs/bd/bd19f2bfda0aecd1c1de646e3f471f86655d24e261f1b6d19bec5f70903d1125"
     },
     "assets/bgm.wav": {
-      "hash": "34a51e9fcfc469ce0ed5780cd6a928e92b555865df78abbfda96fd2e9ab1f162",
-      "content": "/root/.cache/hyperframes/history/18ecf9fd-7722-4c00-a1cf-01a93318b036/blobs/34/34a51e9fcfc469ce0ed5780cd6a928e92b555865df78abbfda96fd2e9ab1f162"
+      "hash": "d131d0080fd695a8e1543237e991f214b02a7528541e4ae3cab8f102df325445",
+      "content": "/root/.cache/hyperframes/history/18ecf9fd-7722-4c00-a1cf-01a93318b036/blobs/d1/d131d0080fd695a8e1543237e991f214b02a7528541e4ae3cab8f102df325445"
     },
     "raw/bgm_A.wav": {
       "hash": "fcceb708d83b815480968cf18df41baf57c00af357bddf71b7c5c220272c1f63",
@@ -526,6 +526,25 @@
         "tools/music.py": {
           "before": "/root/.cache/hyperframes/history/18ecf9fd-7722-4c00-a1cf-01a93318b036/blobs/6c/6c6e34c2037ce990572034d395ea76dfc413b8302469756973b241147e70e5d3",
           "after": "/root/.cache/hyperframes/history/18ecf9fd-7722-4c00-a1cf-01a93318b036/blobs/67/6720b137868f7a640e307045d8d0d459e87bd890d0319ad7f0d9b838cdb79821"
+        }
+      }
+    },
+    "b44b2169-279b-4981-a149-854725af6b7d": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1797427155244,
+      "endedAt": 1797427155254,
+      "files": {
+        "assets/bgm.wav": {
+          "before": "/root/.cache/hyperframes/history/18ecf9fd-7722-4c00-a1cf-01a93318b036/blobs/34/34a51e9fcfc469ce0ed5780cd6a928e92b555865df78abbfda96fd2e9ab1f162",
+          "after": "/root/.cache/hyperframes/history/18ecf9fd-7722-4c00-a1cf-01a93318b036/blobs/d1/d131d0080fd695a8e1543237e991f214b02a7528541e4ae3cab8f102df325445"
+        },
+        "tools/music.py": {
+          "before": "/root/.cache/hyperframes/history/18ecf9fd-7722-4c00-a1cf-01a93318b036/blobs/67/6720b137868f7a640e307045d8d0d459e87bd890d0319ad7f0d9b838cdb79821",
+          "after": "/root/.cache/hyperframes/history/18ecf9fd-7722-4c00-a1cf-01a93318b036/blobs/bd/bd19f2bfda0aecd1c1de646e3f471f86655d24e261f1b6d19bec5f70903d1125"
         }
       }
     }
@@ -817,15 +836,15 @@
   },
   "renders": {
     "latest": {
-      "id": "73426959-847a-4835-b7e7-093a7ceca20d",
-      "completedAt": 1797427123631,
+      "id": "b2eebe69-990f-4957-886d-bcc3f6a8a33c",
+      "completedAt": 1797427353708,
       "output": "/home/user/Vid-o/renders/cardio_v5.mp4",
       "status": "completed",
-      "revision": "fb6aeba4-4d42-41b8-b1fa-ee3da6192590"
+      "revision": "b44b2169-279b-4981-a149-854725af6b7d"
     },
     "retainedRevisions": [
-      "fb6aeba4-4d42-41b8-b1fa-ee3da6192590",
-      "c7e0305b-40f2-4d0b-b20c-414c89c182f7"
+      "b44b2169-279b-4981-a149-854725af6b7d",
+      "fb6aeba4-4d42-41b8-b1fa-ee3da6192590"
     ]
   },
   "pendingArtifactCleanup": []
