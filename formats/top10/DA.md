@@ -27,6 +27,8 @@ Réf = enregistrement d'écran 888×1920. Reel 1080×1920 = écran ×1,111 + 47 
 - Vignette (max 118×60, forme de l'image) centrée dans la case grise : apparaît au « Numéro » SUIVANT (au moment où la grande image disparaît), puis reste.
 - N°1 : grande image jusqu'à la fin ; sa vignette n'apparaît jamais (case 1 vide).
 - Style illustration : planche anatomique 3D grise, fond blanc, 2 vues (départ / arrivée), muscle ciblé en ROUGE, pas de décor.
+- COHÉRENCE (exigence user 16/12) : l'image doit montrer SANS AMBIGUÏTÉ l'exercice nommé. Aucun personnage parasite (ex. bonhomme debout derrière le mur de la chaise → recadré), position clé reconnaissable (sissy squat = sur la pointe des pieds, genoux loin devant, ligne droite genoux-tête penchée en arrière).
+  Si l'IA rate la pose : dessiner un mannequin de la pose (PIL) puis `tools/gen_pose.py` (FLUX edit). Muscle rouge = uniquement le muscle ciblé (retouche PIL si besoin). Vérifier les 10 sur une planche avant rendu.
 
 ## Caméra
 - Face cam plein cadre, sans miroir, coupes sèches entre phrases.
@@ -52,7 +54,9 @@ Réf = enregistrement d'écran 888×1920. Reel 1080×1920 = écran ×1,111 + 47 
 1. `tools/cut_top10.py <rush>` → plan.json (1 îlot par phrase, dernière bonne prise).
    FLUIDITÉ (exigence user 16/12, VERROUILLÉE) : blancs trop longs coupés MAIS parole fluide et naturelle.
    - aucune coupe dans une phrase si pause < 0,6 s ; pause ≥ 0,6 s → raccourcie à 0,3 s ;
-   - entre phrases : 0,10 s avant la voix + 0,15 s après (blanc ~0,25 s) ; jamais rogner l'attaque du 1er mot ;
+   - ENTRE PHRASES (règle user 16/12, toutes les vidéos) : AUCUN grand blanc ni respiration entre la fin d'une phrase et le début de la suivante (ex. fin du n°6 → « Numéro 7 »).
+     Bornes = voix nette (> -30 dB) prolongée sur les attaques/fins douces (> -60 dB, creux ≤ 40-60 ms tolérés), puis 0,08 s avant / 0,12 s après → blanc ~0,16 s une fois accéléré.
+     Contrôle : blanc début+fin de chaque plan ≈ 0,18 s ; plan seul transcrit sans mot rogné (« cuisses », « Et »…) sinon FORCE/FIX.
    - fragments < 0,25 s (clic, souffle) supprimés ; FIX = bornes forcées au cas par cas.
 1b. `tools/track_faces.py` → raw/track.json. Puis planche 1re/dernière image de CHAQUE plan : regard caméra, pas de clignement, pas de flou de mouvement → sinon décaler la borne (FIX).
 2. `tools/render_cam_top10.py` → assets/facecam.mp4 (segments = nb entier d'images, son ET image, sinon décalage).

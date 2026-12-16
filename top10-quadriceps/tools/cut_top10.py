@@ -29,7 +29,8 @@ S=[('hook',2.84,7.95,0),
 P0,P1,GAP,KEEP,MINP=0.10,0.15,0.60,0.30,0.25
 def speech(t): return db[int(t*100)]>=th
 out=[];T=0
-FIX={'n1e':(None,627.05),'n10b':(22.58,25.38),'top3c':(386.62,None),'n2d':(527.57,None),'n1b':(539.40,None)}   # bornes forcées (début, fin) : n°1 tenu jusqu'à la fin, regard caméra
+FIX={'n1e':(None,627.05),'n10b':(22.58,25.38),'top3c':(386.62,None),'n2d':(527.57,None),'n1b':(539.40,None)}
+FORCE={'cta2':417.50,'n2c':516.18}   # début imposé tel quel (mot doux que le seuil rate : « Et »)   # bornes forcées (début, fin) : n°1 tenu jusqu'à la fin, regard caméra
 for sid,s0,s1,hold in S:
     w0=s0; s0-=0.3; s1+=0.4
     while s0<s1 and not speech(s0): s0+=0.01
@@ -50,11 +51,26 @@ for sid,s0,s1,hold in S:
         a0=p-(P0 if m==0 else 0); a1=q+(P1 if m==len(parts)-1 else 0)
         if m==0 and p-w0<0.3: a0=min(a0,w0-0.05)   # ne jamais rogner l'attaque du 1er mot (« Numéro »)
         f=FIX.get(sid,(None,None))
-        if m==0 and f[0]: a0=f[0]
-        if m==0:   # resserrer : jamais plus de 0,12 s de blanc avant la voix (seuil -60 dB, attaques douces comprises)
-            on=next((j/100 for j in range(int(a0*100),int(a1*100)) if db[j]>-60),a0)
-            if on-a0>0.2: a0=max(on-0.12,f[0] or 0)
-        if m==len(parts)-1 and f[1]: a1=f[1]
+        # BLANCS ENTRE PHRASES (règle user 16/12, tous les top 10) : on coupe tout blanc et toute respiration entre deux phrases.
+        # bornes = voix nette (> -30 dB) + consonnes collées (> -48 dB, sans trou) ; 0,08 s avant / 0,12 s après -> ~0,17 s une fois accéléré.
+        if m==0:
+            j=next((j for j in range(int(a0*100),int(a1*100)) if db[j]>-30),int(a0*100))
+            k=j   # attaques douces (« s », « ç », « f ») : on remonte à -60 dB en tolérant des creux de 40 ms (pas les respirations isolées)
+            while k>int(a0*100)-40:
+                if db[k-1]>-60: k-=1; j=k
+                elif any(db[k-1-q]>-60 for q in range(1,5)): k-=1
+                else: break
+            a0=max(j/100-0.08,f[0] or 0)
+            if sid in FORCE: a0=FORCE[sid]
+        if m==len(parts)-1 and not f[1]:
+            j=next((j for j in range(int(a1*100),int(a0*100),-1) if db[j]>-30),int(a1*100))
+            k=j   # fins douces (« -sses », « -ffe ») : on suit la queue du mot à -56 dB en tolérant des creux de 60 ms
+            while k<int(a1*100)+40:
+                if db[k+1]>-56: k+=1; j=k
+                elif any(db[k+1+q]>-56 for q in range(1,7)): k+=1
+                else: break
+            a1=j/100+0.12
+        elif m==len(parts)-1 and f[1]: a1=f[1]
         out.append({'id':f'{sid}_{m}','src':SRC,'src_in':round(a0,3),'src_out':round(a1,3),'start':round(T,3)}); T+=a1-a0; out[-1]['end']=round(T,3)
 json.dump(out,open(B+'plan.json','w'),indent=1)
 for o in out: print(o['id'],o['src_in'],o['src_out'],o['start'])
