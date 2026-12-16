@@ -26,9 +26,10 @@ Réf = enregistrement d'écran 888×1920. Reel 1080×1920 = écran ×1,111 + 47 
 - Grande illustration fond blanc, taille selon la forme de l'image (réf : 453×371 haute, 486×322 large, 380×350) → max 490×365, bord gauche x520, bas y1545 : apparaît sur le NOM de l'exo, disparaît au « Numéro » suivant. Les sous-titres passent par-dessus.
 - Vignette (max 118×60, forme de l'image) centrée dans la case grise : apparaît au « Numéro » SUIVANT (au moment où la grande image disparaît), puis reste.
 - N°1 : grande image jusqu'à la fin ; sa vignette n'apparaît jamais (case 1 vide).
-- Style illustration : planche anatomique 3D grise, fond blanc, 2 vues (départ / arrivée), muscle ciblé en ROUGE, pas de décor.
+- ILLUSTRATIONS (règle user 16/12, remplace l'ancien style 3D) : PHOTOS GRATUITES d'UNE SEULE SOURCE pour toutes les vidéos du format = free-exercise-db (domaine public, même studio, ~870 exos ; github yuhonas/free-exercise-db). Photo départ | photo arrivée côte à côte, recadrées sur la personne, séparateur blanc 8 px : `tools/ex_fdb.py` (table CROP).
+  Autre source gratuite SEULEMENT si l'exo n'existe pas dans free-exercise-db (ex. chaise contre le mur) — le signaler au user. JAMAIS de génération payante (RunComfy etc.) sans accord explicite.
 - COHÉRENCE (exigence user 16/12) : l'image doit montrer SANS AMBIGUÏTÉ l'exercice nommé. Aucun personnage parasite (ex. bonhomme debout derrière le mur de la chaise → recadré), position clé reconnaissable (sissy squat = sur la pointe des pieds, genoux loin devant, ligne droite genoux-tête penchée en arrière).
-  Si l'IA rate la pose : dessiner un mannequin de la pose (PIL) puis `tools/gen_pose.py` (FLUX edit). Muscle rouge = uniquement le muscle ciblé (retouche PIL si besoin). Vérifier les 10 sur une planche avant rendu.
+  Vérifier les 10 sur une planche avant rendu (exo reconnaissable, aucun personnage parasite).
 
 ## Caméra
 - Face cam plein cadre, sans miroir, coupes sèches entre phrases.

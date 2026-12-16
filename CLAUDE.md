@@ -24,6 +24,11 @@ New skill needed? Use `find-skills`.
 - « Ne jamais faire / Plutôt faire » : lire `formats/ne-jamais-faire/DA.md` et partir de `formats/ne-jamais-faire/template/`. DA identique, seuls texte et temps changent.
 - « Top 10 exercices du pire au meilleur » : lire `formats/top10/DA.md` (DA VERROUILLÉE, réf unique épaules 16/12) et partir de `formats/top10/template/`. Seuls titre, sous-titres, illustrations et temps changent. Aucune autre valeur modifiée.
 
+## Règles permanentes (user 16/12)
+- Même format = MÊME montage pour toutes les vidéos : DA, outils, règles de coupe, sons, illustrations, contrôles. Aucune différence d'une vidéo à l'autre. Toute nouvelle règle validée s'applique à toutes les vidéos du format (l'écrire dans la DA du format).
+- Tout GRATUIT : aucune dépense (génération IA payante, banques payantes) sans accord explicite du user.
+- Ne rien ajouter qui n'est pas dans la vidéo de référence sans demander.
+
 ## Légendes Instagram
 - Toujours écrire une légende Insta pour chaque vidéo livrée. Mot clé principal en 1er mot de la légende (SEO Insta), puis accroche, corps court, CTA, hashtags.
 
