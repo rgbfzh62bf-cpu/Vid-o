@@ -24,7 +24,7 @@ New skill needed? Use `find-skills`.
 - « Ne jamais faire / Plutôt faire » : lire `formats/ne-jamais-faire/DA.md` et partir de `formats/ne-jamais-faire/template/`. DA identique, seuls texte et temps changent.
 
 ## Légendes Instagram
-- Toujours écrire une légende Insta pour chaque vidéo livrée. Mot clé principal en 1er mot de la légende (SEO Insta), puis accroche, corps court, CTA, hashtags. COURTE : 2-3 phrases max + 3 hashtags, jamais de pavé.
+- Toujours écrire une légende Insta pour chaque vidéo livrée. Mot clé principal en 1er mot de la légende (SEO Insta), puis accroche, corps court, CTA, hashtags. COURTE : 2-3 phrases max + 3 hashtags, jamais de pavé. Si sources : 1 ligne « 📚 Sources : Auteur année (revue) · … » avant les hashtags.
 
 ## Token rules
 - Reuse registry blocks over custom code.

@@ -22,4 +22,5 @@ Durée visée : ~40 s. DA = format « stats de la vraie vie » (identique à la 
 ## Légende Insta
 Cardio : il te fait vraiment perdre du muscle ? 🫀
 Spoiler : non, si tu manges assez. Abonne-toi pour la suite 🔔
+📚 Sources : Schumann 2022 (Sports Med) · Wilson 2012 (JSCR)
 #cardio #musculation #fitness
