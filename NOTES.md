@@ -8,4 +8,4 @@
 - DA format « Ne jamais faire / Plutôt faire » sauvegardée : formats/ne-jamais-faire/ (DA.md + template/), lien dans CLAUDE.md.
 - 13/12 : série face caméra quotidienne 30-60 s, thème différent chaque jour. Plan = face-cam/CALENDRIER.md (rotation hebdo + 28 sujets). J1 courbatures : script donné en chat.
 - Scripts du jour : face-cam/scripts/AAAA-MM-JJ-jour-sujet.md (script + légende).
-- 16/12 : Sheets « Programmation Fred Dos » (copie DA Eren, id 1bswj2-VdpQ7ReV1bzCtmw7oZuP24C4VKs4mOeVA4D0U). Onglet PROGRAMME : J7 = n° semaine auto (TODAY vs K7=02/12), RÉP = col P (base S1) + semaine-1. Script face-cam 16/12 fait.
+- 16/12 : Sheets « Programmation Fred Dos » (copie DA Eren, id 1bswj2-VdpQ7ReV1bzCtmw7oZuP24C4VKs4mOeVA4D0U). Onglet PROGRAMME : J7 = n° semaine auto (TODAY vs K7=02/12), RÉP = col P (base S1) + semaine-1. Script face-cam 16/12 fait. MAJ : onglets figés S1 · 02/12 (reps photo) + S3 · 16/12 (+1 rép, 1 seule séance faite) + PROCHAINE SÉANCE auto (réf S3, J7=3+semaines écoulées, RÉP=P+J7-3).
