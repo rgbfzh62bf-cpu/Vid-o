@@ -18,7 +18,7 @@ _P=json.load(open(D+'plan.json')); _nf=0; _cut=None
 for x in _P:
     if not x['id'].startswith('hook'): _cut=_nf/30; break
     f0=round(x['src_in']*30); _nf+=max(f0+1,round(x['src_out']*30))-f0
-SPEED=1.08   # = render_cam.py
+SPEED=1.12   # = render_cam.py
 if _cut: _cut=round(round(_cut/SPEED*30)/30,3)
 if _cut and abs(_cut-INTRO)<0.6: INTRO=_cut   # la prise 'hook' finit par définition juste après « sociaux »
 ZOOM=round([a for a,b,t in W if t=='T'][0]-0.05,2)   # zoom sec sur « T'avais peur »
@@ -53,7 +53,7 @@ for k,w in A:
     if k: B.append([k,x,None])
     t=x+0.06
 B=[tuple(b) for b in B]
-REP={'43 études':'43 études'}
+REP={"s'il veut bien":"s'il vaut mieux"}
 caps=[(a,b,__import__('functools').reduce(lambda t,kv:t.replace(*kv),REP.items(),c)) for a,b,c in caps]
 cap_html='\n'.join(f'    <div id="c{i}" class="clip cap" data-start="{s}" data-duration="{d}" data-track-index="0">{t}</div>' for i,(s,d,t) in enumerate(caps))
 open(D+'compositions/captions.html','w').write(f'''<template>

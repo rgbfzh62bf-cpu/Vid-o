@@ -5,7 +5,7 @@ w=wave.open(D+'raw/a16.wav'); a=np.frombuffer(w.readframes(w.getnframes()),np.in
 hop=160; e=np.sqrt(np.convolve(a**2,np.ones(hop)/hop,'same')[::hop]); db=20*np.log10(e+1e-9); th=np.percentile(db,10)+14
 S=[('hook',5.0,8.6),('stat',22.7,25.0),('seule',37.35,39.95),('resultat',44.7,47.0),('force',53.2,57.0),
    ('reseaux',70.4,74.95),('vrai',94.3,98.15),('sauts',104.8,112.85),('concret',118.2,120.6),('seches',125.1,127.8),('aide',134.5,136.55),
-   ('laisse',141.9,145.1),('cta1',150.8,153.3),('cta2',158.1,160.6),('cta3',169.6,175.35)]
+   ('laisse',141.9,145.1),('cta1',150.8,153.3),('cta2',158.1,160.6),('cta3',171.05,175.35)]
 P0,P1,GAP,KEEP=0.04,0.07,0.6,0.3   # FORMAT FIGÉ (user 15/12) : dans une phrase, seuls les LONGS blancs (>=0.6 s) sont coupés (ramenés à 0.3 s)
 # À ADAPTER : prises dont on garde la fin de phrase posée (s de silence naturel gardé après le dernier mot), ex. après un chiffre clé (user 15/12)
 TAIL={}

@@ -36,7 +36,7 @@ subprocess.run(['ffmpeg','-v','error','-y','-f','concat','-safe','0','-i',R+'seg
 v=np.concatenate(V); ww=wave.open(R+'voice_raw.wav','wb'); ww.setnchannels(1); ww.setsampwidth(2); ww.setframerate(48000); ww.writeframes(v.tobytes()); ww.close()
 subprocess.run(['ffmpeg','-v','error','-y','-i',R+'voice_raw.wav','-af','highpass=f=80,loudnorm=I=-14:TP=-1.5:LRA=11','-ar','48000',D+'assets/voice.wav'],check=True)
 # FORMAT FIGÉ (user 15/12) : légère accélération globale x1.08 (voix non déformée : atempo) pour un rythme fluide sans sur-couper
-SPEED=1.08
+SPEED=1.12
 os.replace(D+'assets/facecam.mp4',R+'facecam_1x.mp4'); os.replace(D+'assets/voice.wav',R+'voice_1x.wav')
 subprocess.run(['ffmpeg','-v','error','-y','-i',R+'facecam_1x.mp4','-vf',f'setpts=PTS/{SPEED},fps={FPS}','-an','-c:v','libx264','-crf','14','-preset','medium','-pix_fmt','yuv420p','-movflags','+faststart',D+'assets/facecam.mp4'],check=True)
 subprocess.run(['ffmpeg','-v','error','-y','-i',R+'voice_1x.wav','-af',f'atempo={SPEED}','-ar','48000',D+'assets/voice.wav'],check=True)

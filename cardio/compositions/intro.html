@@ -16,12 +16,12 @@
     <div class="tile" id="t_jog" style="left:497px;top:0px;width:583px;height:1000px"><img src="assets/img/jog.png" alt=""></div>
     <div class="tile" id="t_muscu" style="left:0px;top:1000px;width:520px;height:920px"><img src="assets/img/muscu.png" alt=""></div>
     <div class="tile" id="t_sprint" style="left:520px;top:1000px;width:560px;height:920px"><img src="assets/img/sprint.png" alt=""></div>
-    <div id="pwrap"><video id="person" class="clip" src="assets/hook_cut.webm" data-start="0" data-duration="3.1" data-track-index="0" muted></video></div>
+    <div id="pwrap"><video id="person" class="clip" src="assets/hook_cut.webm" data-start="0" data-duration="2.967" data-track-index="0" muted></video></div>
     <div id="title">les stats de la vraie vie<br>que t'as oubliées à cause des réseaux</div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#intro .tile img", {scale:1.08}, {scale:1.0, duration:3.1, ease:"none"}, 0);
+    tl.fromTo("#intro .tile img", {scale:1.08}, {scale:1.0, duration:2.967, ease:"none"}, 0);
     // FORMAT FIGÉ (user 15/12) : passage DIRECT au plein cadre (comme protéines). Transition fluide désactivée (SMOOTH=False).
     // (ancienne option) passage fluide vers le plein cadre. Le détourage grossit jusqu'à coïncider pile avec la face cam
     // (810x1440 @135,560 -> 1080x1920 @0,0), puis mosaïque + titre s'effacent : la coupe finale est invisible.
