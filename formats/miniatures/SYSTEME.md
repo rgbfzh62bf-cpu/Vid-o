@@ -1,4 +1,4 @@
-# Système miniatures (PROPOSITION 16/12, à valider)
+# Système miniatures — STYLE CHOISI user 16/12 : « Cadre couleur » (alt.html mode=cadre)
 - Couleur = THÈME (6 max, palette.json), pas format. Style VALIDÉ user = « A » : fond sombre teinté de la couleur du titre + halo clair en haut + dégradé vers le noir (vignette) + rayures légères. (A2 clair rejeté.)
 - Format = mise en page + étiquette (ex. pastille « STATS DE LA VRAIE VIE »).
 - Gabarits : ne-jamais-faire/miniature/miniature.html (params c,t1,t2b,ban,h,flat,face=0) ; miniatures/stats.html (c,a,tag,num,txt,sujet).
