@@ -60,4 +60,11 @@ Réf = enregistrement d'écran 888×1920. Reel 1080×1920 = écran ×1,111 + 47 
 4. `tools/data_top10.py .` (lit top10.json) → remplit INTRO / E / S + durée.
 5. Rendu hyperframes → -14 LUFS → contrôle planche d'images vs réf.
 Règles : pas de mot répété, jamais d'image figée, pas de regard hors caméra, aucun saut dans une phrase, aucun bug.
-Contrôle final OBLIGATOIRE avant livraison : whisper sur le montage (aucun mot coupé/manquant), planche des coupes (avant/après chaque raccord), vidéo vérifiée en entier.
+Contrôle final OBLIGATOIRE avant livraison (prendre le temps, ne JAMAIS livrer avec un défaut) :
+- `tools/qa_alone.py` : chaque plan transcrit SEUL = ce qu'on entend (aucun bout de mot au début/à la fin).
+- bornes dans un silence (< -55 dB), blanc de début ≤ 0,12 s ; sinon FIX.
+- planche regard 1re/dernière image de chaque plan (pas de clignement, pas de flou).
+- `tools/qa_words.py` : texte entendu du montage relu phrase par phrase.
+- `tools/qa_frames.py <vidéo> plan.json 1.15` : 0 image figée, sauts uniquement aux raccords / images.
+- `tools/qa_cuts.py <vidéo> planche.jpg` : planche avant|après de chaque raccord.
+- Vitesse : SPEED=1.15 dans render_cam (débit ~3,35 mots/s ; user parle lentement). Export -14 LUFS 2 passes, couper les images figées de fin.

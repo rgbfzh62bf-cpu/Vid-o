@@ -12,3 +12,4 @@
 - top10-quadriceps/ : script v2 validé user (10 chaise, 9 fentes, 8 step-up, 7 sissy, 6 goblet, 5 bulgare, 4 presse, 3 squat barre, 2 hack, 1 leg extension incliné ; « mon n°1 », « le PLUS », pas « le seul »), caption, top10.json testé (data_top10 OK). Illustrations FAITES (RunComfy validé user, ~1,8 $) : assets/ex/01..10.jpg, sources raw/ex_gen (ignoré git), aperçu apercu-illus.jpg. Grande image dimensionnée selon forme (règle réf). EN ATTENTE : rush + photo intro (assets/ex/intro.jpg).
 - 16/12 : script face-cam mer = séries × répétitions.
 - 16/12 Top10 quadriceps V1 livrée (top10-quadriceps/top10-quadriceps-v1.mp4, 115 s, -14 LUFS). Pas de photo intro (user n'en met jamais). Musique bouclée auto (bed_loop). Option ×1.1 proposée.
+- 16/12 V2 top10 quadriceps livrée (105 s, ×1.15, suivi visage YuNet, 0 coupe intra-phrase, QA complète). Règles fluidité + QA dans formats/top10/DA.md.

@@ -2,7 +2,7 @@
 # RÈGLES FLUIDITÉ (validées 16/12, tous les top 10) :
 #  - jamais de coupe dans une phrase pour une pause < 0,6 s (respiration naturelle gardée)
 #  - pause >= 0,6 s dans une phrase : raccourcie à 0,3 s, pas supprimée
-#  - entre deux phrases : 0,10 s avant + 0,15 s après la voix (blanc ~0,25 s, fluide)
+#  - entre deux phrases : 0,10-0,12 s avant + 0,15 s après la voix (blanc ~0,25 s, fluide) ; blanc de début > 0,2 s resserré
 #  - fragment < 0,25 s (clic, souffle) supprimé
 #  - ensuite : contrôle visuel 1re/dernière image de chaque plan (regard caméra) + écoute whisper du montage
 import json, wave, numpy as np, sys, os
@@ -29,7 +29,7 @@ S=[('hook',2.84,7.95,0),
 P0,P1,GAP,KEEP,MINP=0.10,0.15,0.60,0.30,0.25
 def speech(t): return db[int(t*100)]>=th
 out=[];T=0
-FIX={'n1e':(None,627.05),'n10b':(22.58,None),'top3c':(386.62,None)}   # bornes forcées (début, fin) : n°1 tenu jusqu'à la fin, regard caméra
+FIX={'n1e':(None,627.05),'n10b':(22.58,25.38),'top3c':(386.62,None),'n2d':(527.57,None),'n1b':(539.40,None)}   # bornes forcées (début, fin) : n°1 tenu jusqu'à la fin, regard caméra
 for sid,s0,s1,hold in S:
     w0=s0; s0-=0.3; s1+=0.4
     while s0<s1 and not speech(s0): s0+=0.01
@@ -51,6 +51,9 @@ for sid,s0,s1,hold in S:
         if m==0 and p-w0<0.3: a0=min(a0,w0-0.05)   # ne jamais rogner l'attaque du 1er mot (« Numéro »)
         f=FIX.get(sid,(None,None))
         if m==0 and f[0]: a0=f[0]
+        if m==0:   # resserrer : jamais plus de 0,12 s de blanc avant la voix (seuil -60 dB, attaques douces comprises)
+            on=next((j/100 for j in range(int(a0*100),int(a1*100)) if db[j]>-60),a0)
+            if on-a0>0.2: a0=max(on-0.12,f[0] or 0)
         if m==len(parts)-1 and f[1]: a1=f[1]
         out.append({'id':f'{sid}_{m}','src':SRC,'src_in':round(a0,3),'src_out':round(a1,3),'start':round(T,3)}); T+=a1-a0; out[-1]['end']=round(T,3)
 json.dump(out,open(B+'plan.json','w'),indent=1)

@@ -35,6 +35,9 @@ for s in P:
       '-filter_complex',f"[0:v]{geo(s['id'])},unsharp=5:5:0.5:5:5:0,format=yuv420p[v];[0:a]aresample=48000,apad,atrim=0:{d:.3f}[au]",
       '-map','[v]','-map','[au]','-c:v','libx264','-crf','14','-preset','medium','-c:a','pcm_s16le','-t',f'{d:.4f}',o],check=True)
 open(R+'seg/list.txt','w').write('\n'.join(L))
-subprocess.run(['ffmpeg','-v','error','-y','-f','concat','-safe','0','-i',R+'seg/list.txt','-c:v','libx264','-crf','14','-preset','medium','-pix_fmt','yuv420p',
-  '-af','loudnorm=I=-14:TP=-1.5:LRA=11','-ar','48000','-c:a','aac','-b:a','256k',B+'assets/facecam.mp4'],check=True)
+# SPEED : accélération uniforme (voix à hauteur normale) — débit naturel 2,9 mots/s -> ~3,35 (validé user 16/12 : « accélère un petit peu »)
+SPEED=1.15
+subprocess.run(['ffmpeg','-v','error','-y','-f','concat','-safe','0','-i',R+'seg/list.txt',
+  '-filter_complex',f'[0:v]setpts=PTS/{SPEED},fps=30[v];[0:a]atempo={SPEED},loudnorm=I=-14:TP=-1.5:LRA=11[a]','-map','[v]','-map','[a]',
+  '-c:v','libx264','-crf','14','-preset','medium','-pix_fmt','yuv420p','-ar','48000','-c:a','aac','-b:a','256k',B+'assets/facecam.mp4'],check=True)
 print('ok')

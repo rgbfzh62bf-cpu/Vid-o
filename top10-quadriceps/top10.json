@@ -54,7 +54,13 @@
   "hack squat",
   "leg extension",
   "sissy squat",
-  "step-up"
+  "step-up",
+  "à fond",
+  "change tout",
+  "en bas",
+  "descendre bas",
+  "du travail",
+  "la cuisse"
  ],
  "corr": {
   "si-si": "sissy",
@@ -62,6 +68,11 @@
   "step up": "step-up",
   "ponche": "penche",
   "guidé": "guidée",
-  "descend": "descends"
+  "descend": "descends",
+  "cc": "sissy",
+  "CC": "sissy",
+  "trois là": "trois-là",
+  "enregistre là": "enregistre-la",
+  "exo-jambe": "exos jambes"
  }
 }
