@@ -18,13 +18,27 @@ New skill needed? Use `find-skills`.
 ## Série face caméra quotidienne (PRIORITÉ à chaque ouverture)
 - 1re réponse de chaque session : vérifier la date du jour (`date`), lire `face-cam/CALENDRIER.md`, et annoncer « Aujourd'hui on est <jour> : vidéo du jour = <sujet> ».
 - Si le script du jour n'existe pas dans `face-cam/scripts/` : l'écrire (30-60 s, structure du calendrier + légende Insta), le donner en chat, le sauvegarder, cocher ✅ dans le calendrier.
+- Chaque vidéo de la série = format « Les stats de la vraie vie » (`formats/stats-vraie-vie/DA.md`), sujet différent chaque jour. Accroche fixe mot pour mot : « Les stats de la vraie vie que t'as complètement oubliées à cause des réseaux sociaux. »
+- MONTAGE IDENTIQUE à chaque vidéo de la série (user 15/12) : même DA, même montage, seul le sujet change. Partir TOUJOURS de `formats/stats-vraie-vie/template/` (README = étapes + outils).
+- Intro : les 4 images de fond restent jusqu'à la fin de « réseaux sociaux », puis COUPE DIRECTE au plein cadre (comme protéines), calée sur la coupe de prise.
+- DA visuelle = reel de référence, valeurs mesurées dans DA.md (encadré 485x862 cadrage large, plein cadre visage ≈495 px, vignettes 392x525, zoom final x1.55 sec, sous-titres 70 px Poppins Bold). Ne pas modifier.
+- FORMAT FIGÉ (user 15/12) = la série est « la même vidéo, seul le sujet change » : on ne change QUE le sujet et les 4 images de la mosaïque, tout le reste identique (outils du template, aucun réglage à refaire). Coupes : entre phrases = blancs coupés (~0.25 s) ; dans une phrase = seulement les longs blancs (≥0.6 s → 0.3 s), sinon phrase intacte ; accélération globale x1.08 (atempo) ; coupes brutes.
+- Décor face cam habituel = même angle + LAMPE au-dessus : tout détourage retire la lampe avec `template/tools/rvm.py` (zone lampe par défaut). Garder et améliorer ces outils, jamais les perdre.
+- RÈGLE ABSOLUE « stats de la vraie vie » (user 15/12) : TOUT ce que le user dit doit être vrai et vérifié. Chaque affirmation de fait (chiffre, conseil, « les études montrent ») = source sûre LUE à la source (méta-analyse, étude PubMed, organisme officiel), notée dans le tableau Sources du script. Jamais extrapoler au-delà de ce que dit l'étude (bornes, population). Pas de source = on ne le dit pas. Seules la phrase « réseaux » et la clôture peuvent être une opinion. Avant de livrer : relire phrase par phrase, signaler les limites (petit échantillon…), et viser le plus pertinent/utile pour le spectateur. Études : API Europe PMC (www.ebi.ac.uk/europepmc/webservices/rest), PubMed/PMC = captcha.
+- Légende Insta de chaque vidéo de la série : TOUJOURS une section « 📚 Sources » listant chaque étude citée (auteurs, année, revue, PMID ou lien) → le public voit que ça sort d'une étude, pas de l'avis du user.
 - Jamais deux sujets identiques. Ajouter de nouveaux sujets au calendrier quand il reste moins d'une semaine.
 
+## Outils : 100 % GRATUIT (règle user 14/12)
+- Jamais d'outil ou d'API payant. Chercher et installer librement tout outil/skill/modèle gratuit (find-skills, pip, modèles open source) pour le meilleur résultat.
+- Détourage vidéo : `proteines/tools/rvm.py` (RobustVideoMatting ResNet50 onnx, local, ~1 s/image CPU, sans liseré). BiRefNet (`tools/cutout.py`) = secours pour image fixe.
+
 ## Formats sauvegardés
+- Série face caméra quotidienne : DA « Les stats de la vraie vie », lire `formats/stats-vraie-vie/DA.md`.
 - « Ne jamais faire / Plutôt faire » : lire `formats/ne-jamais-faire/DA.md` et partir de `formats/ne-jamais-faire/template/`. DA identique, seuls texte et temps changent.
 
 ## Légendes Instagram
-- Toujours écrire une légende Insta pour chaque vidéo livrée. Mot clé principal en 1er mot de la légende (SEO Insta), puis accroche, corps court, CTA, hashtags. COURTE : 2-3 phrases max + 3 hashtags, jamais de pavé. Si sources : 1 ligne « 📚 Sources : Auteur année (revue) · … » avant les hashtags.
+- À CHAQUE rendu envoyé (V1, V2, V3… même une simple correction) : remettre la légende Insta complète (avec 📚 Sources) juste sous la vidéo, dans le même message. Le user ne doit jamais la redemander.
+- Toujours écrire une légende Insta pour chaque vidéo livrée. Mot clé principal en 1er mot de la légende (SEO Insta), puis accroche, corps court, CTA, hashtags (MAX 5). COURTE : 2-3 phrases max, jamais de pavé. Si sources : 1 ligne « 📚 Sources : Auteur année (revue) · … » avant les hashtags.
 
 ## Token rules
 - Reuse registry blocks over custom code.

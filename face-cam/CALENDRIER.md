@@ -12,17 +12,20 @@
 | Dim | Mental & habitudes |
 
 ## Structure fixe de chaque vidéo
-1. Accroche choc (0-5 s)
+1. Accroche FIXE : « Les stats de la vraie vie que t'as complètement oubliées à cause des réseaux sociaux. » (0-5 s)
 2. Explication simple (1 idée)
 3. Le « vrai » chiffre ou fait marquant
 4. Conseil concret
 5. CTA abonnement
 
+## Format vidéo
+Depuis le 14/12 : DA « Les stats de la vraie vie » (formats/stats-vraie-vie/DA.md). Chaque sujet = 1 stat réelle sourcée vs la fausse norme des réseaux.
+
 ## Sujets
 ### Semaine 1
 - Dim 13/12 : Les courbatures, c'est quoi ? ✅ script écrit
 - Lun 14/12 : Combien de protéines par jour ? ✅ face-cam/scripts/2026-12-14-lun-proteines.md
-- Mar 15/12 : Séries × répétitions : force ou muscle ?
+- Mar 15/12 : Séries × répétitions : force ou muscle ? ✅ face-cam/scripts/2026-12-15-mar-series-repetitions.md
 - Mer 16/12 : « Le cardio fait perdre du muscle » : vrai ou faux ? ✅ face-cam/scripts/2026-12-16-mer-cardio-muscle.md
 - Ven : Manger avant ou après la séance ?
 - Sam : Pourquoi le muscle grandit pendant le sommeil
