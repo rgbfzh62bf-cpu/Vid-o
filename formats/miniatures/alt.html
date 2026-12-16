@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<!-- Alternatives couverture. Params : mode (cadre|youtube|split), c, a, big, sub, img -->
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;font-family:Montserrat,sans-serif;color:#fff;background:var(--c);position:relative}
+#img{position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover}
+/* A cadre */
+.cadre #img{left:44px;top:44px;width:992px;height:1832px;border-radius:40px}
+.cadre .box{position:absolute;top:300px;left:50%;transform:translateX(-50%) rotate(-3deg);text-align:center}
+.cadre .big{display:inline-block;background:var(--a);color:#000;font-weight:900;font-size:170px;line-height:1;padding:14px 40px;border-radius:24px;white-space:nowrap;box-shadow:0 14px 0 rgba(0,0,0,.3)}
+.cadre .sub{display:inline-block;margin-top:18px;background:#000;color:#fff;font-weight:900;font-size:58px;padding:10px 30px;border-radius:14px;white-space:nowrap}
+/* B youtube */
+.youtube #img{top:-180px}
+.youtube::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1100px;background:linear-gradient(transparent,var(--c) 55%,var(--c))}
+.youtube .box{position:absolute;top:1150px;width:100%;text-align:center;z-index:2}
+.youtube .big{font-weight:900;font-size:200px;line-height:1;color:var(--a);white-space:nowrap;-webkit-text-stroke:10px #000;paint-order:stroke fill;text-shadow:0 14px 0 #000}
+.youtube .sub{font-weight:900;font-size:80px;line-height:1.05;-webkit-text-stroke:8px #000;paint-order:stroke fill;margin-top:10px}
+/* C split */
+.split #img{top:160px;clip-path:polygon(0 640px,100% 520px,100% 100%,0 100%)}
+.split::before{content:"";position:absolute;inset:0;background:radial-gradient(900px 600px at 50% 20%,rgba(255,255,255,.2),transparent 70%),radial-gradient(1300px 1100px at 50% 60%,transparent 55%,rgba(0,0,0,.35))}
+.split .bar{position:absolute;left:0;right:0;top:160px;height:1920px;background:var(--a);clip-path:polygon(0 620px,100% 500px,100% 520px,0 640px)}
+.split .box{position:absolute;top:290px;width:100%;text-align:center}
+.split .big{font-weight:900;font-size:200px;line-height:1;color:var(--a);white-space:nowrap;text-shadow:0 12px 0 rgba(0,0,0,.25)}
+.split .sub{font-weight:900;font-size:72px;margin-top:6px}
+.big{display:inline-block}
+</style></head><body>
+<img id="img"><div class="bar"></div><div class="box"><div class="big" id="big"></div><br><div class="sub" id="sub"></div></div>
+<script>
+const p=new URLSearchParams(location.search),$=i=>document.getElementById(i),s=document.body.style;
+document.body.className=p.get('mode');s.setProperty('--c',p.get('c'));s.setProperty('--a',p.get('a'));
+$('img').src=p.get('img');$('big').textContent=p.get('big');$('sub').innerHTML=(p.get('sub')||'').split('|').join('<br>');
+document.fonts.ready.then(()=>{const b=$('big');let f=parseInt(getComputedStyle(b).fontSize);while(b.offsetWidth>980&&f>90){f-=8;b.style.fontSize=f+'px';}});
+</script></body></html>

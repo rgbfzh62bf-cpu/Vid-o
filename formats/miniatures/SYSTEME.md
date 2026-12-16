@@ -7,3 +7,4 @@
 - Stats des aperçus = exemples, à vérifier avant publication.
 - RECOMMANDATION Claude (16/12) : couverture universelle AVEC VISAGE = miniatures/cover.html (c,a,fmt,big,sub,sujet,face). Pastille format + accroche 1-2 mots couleur + ligne blanche + bande visage fondue + bandeau sujet. Aperçu : apercu-grille-visage.png (`node apercu-visage.js <face.png>`). Face démo = crop rendu muscle (basse qualité) ; en vrai : 1 image par vidéo, expression différente, sans texte.
 - Version SIMPLE (reco finale) : miniatures/simple.html (img = image vidéo sans texte, fx/fy centre visage, z zoom) + titre court couleur thème. Aperçu apercu-grille-simple.png (démo : visage recadré du rendu muscle, bandes = limite de la source).
+- Alternatives (alt.html mode=cadre|youtube|split, apercu-alternatives.png) : A cadre couleur + étiquettes, B titre en bas contour noir, C split diagonal. portrait-demo.png = visage démo recomposé.
