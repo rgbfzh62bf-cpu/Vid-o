@@ -31,7 +31,7 @@ Réf = enregistrement d'écran 888×1920. Reel 1080×1920 = écran ×1,111 + 47 
 ## Caméra
 - Face cam plein cadre, sans miroir, coupes sèches entre phrases.
 - Visage (détecteur haar, 186 images mesurées) : centre x690 y979, largeur 462 px ; zoom alterné ×0,97 / ×1,03 d'une phrase à l'autre (réf 430-491 px).
-- Le cadrage SUIT la tête dans chaque plan (`tools/track_faces.py`, YuNet toutes les 0,2 s, lissé) : jamais décentré en début de plan.
+- Cadre FIXE par plan (pas de suivi caméra, refusé par le user 16/12) : position = médiane du visage dans le plan (`tools/track_faces.py`, YuNet). `FOLLOW=False` dans render_cam.
 - Réglages dans `tools/render_cam_top10.py` (TX=690, TY=987, REFW=462/1.189 en unités YuNet, ALT=[0.97,1.03]).
 
 ## Son

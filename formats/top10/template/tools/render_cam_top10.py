@@ -14,6 +14,7 @@ for i,sid in enumerate(sent):
     segs=[q for q in P if q['id'].rsplit('_',1)[0]==sid]
     ZS[sid]=REFW/(sum(F[q['id']][2] for q in segs)/len(segs))*ALT[i%2]
 print({k:round(v,2) for k,v in ZS.items()})
+FOLLOW=False   # True = le cadre suit la tête ; REFUSÉ par le user le 16/12 -> cadre fixe par plan
 def lerp(pts):   # [(t,v)...] -> expression ffmpeg linéaire par morceaux en t
     e=f"{pts[-1][1]:.1f}"
     for (t0,v0),(t1,v1) in reversed(list(zip(pts,pts[1:]))):
@@ -23,6 +24,8 @@ def geo(seg):
     z=ZS[seg.rsplit('_',1)[0]]; w,h=1080/z,1920/z
     xs=[(t,max(0,min(1080-w,fx-TX/z))) for t,fx,fy,fw in TR[seg]]
     ys=[(t,max(0,min(1920-h,fy-TY/z))) for t,fx,fy,fw in TR[seg]]
+    if not FOLLOW:   # cadre FIXE par plan (user 16/12 : pas de suivi caméra) = position médiane du visage dans le plan
+        xs=[(0,float(np.median([v for _,v in xs])))]; ys=[(0,float(np.median([v for _,v in ys])))]
     return (f"fps=30,scale=1080:1920:flags=lanczos,"
             f"crop=w={w:.1f}:h={h:.1f}:x='{lerp(xs)}':y='{lerp(ys)}',scale=1080:1920:flags=lanczos")
 import sys
