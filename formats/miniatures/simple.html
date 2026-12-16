@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<!-- Couverture SIMPLE : image de la vidéo + titre court. Params : c, a, big, sub, img, fx, fy (centre visage px dans img 1080x1920), z (zoom) -->
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;font-family:Montserrat,sans-serif;color:#fff;background:var(--c);position:relative}
+#img{position:absolute;transform-origin:0 0}
+#top{position:absolute;left:0;right:0;top:0;height:760px;background:linear-gradient(var(--c) 0,var(--c) 690px,transparent 760px)}
+#top::after,#bot::after{content:"";position:absolute;inset:0;background:radial-gradient(800px 600px at 50% 40%,rgba(255,255,255,.14),transparent 70%)}
+#bot{position:absolute;left:0;right:0;top:1310px;bottom:0;background:linear-gradient(transparent 0,var(--c) 70px)}
+.big{position:absolute;top:300px;left:50%;transform:translateX(-50%);white-space:nowrap;font-weight:900;font-size:200px;line-height:1;color:var(--a);letter-spacing:-3px;text-shadow:0 12px 0 rgba(0,0,0,.25)}
+.sub{position:absolute;top:525px;width:100%;text-align:center;font-weight:900;font-size:76px;line-height:1.05;text-shadow:0 5px 0 rgba(0,0,0,.25)}
+</style></head><body>
+<img id="img"><div id="top"></div><div id="bot"></div>
+<div class="big" id="big"></div><div class="sub" id="sub"></div>
+<script>
+const p=new URLSearchParams(location.search),$=i=>document.getElementById(i);
+const c=p.get('c');document.body.style.setProperty('--c',c);document.body.style.setProperty('--a',p.get('a'));
+const z=+(p.get('z')||1.6),fx=+(p.get('fx')||640),fy=+(p.get('fy')||790),im=$('img');
+im.src=p.get('img');im.style.width='1080px';im.style.left=(540-fx*z)+'px';im.style.top=(1080-fy*z)+'px';im.style.transform=`scale(${z})`;
+$('big').textContent=p.get('big');$('sub').innerHTML=(p.get('sub')||'').split('|').join('<br>');
+document.fonts.ready.then(()=>{const b=$('big');let f=200;while(b.offsetWidth>1000&&f>100){f-=8;b.style.fontSize=f+'px';}});
+</script></body></html>
