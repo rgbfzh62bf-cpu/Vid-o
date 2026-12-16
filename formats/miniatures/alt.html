@@ -12,6 +12,8 @@ body{width:1080px;height:1920px;overflow:hidden;font-family:Montserrat,sans-seri
 .cadre .big{display:inline-block;background:var(--a);color:#000;font-weight:900;font-size:170px;line-height:1;padding:14px 40px;border-radius:24px;white-space:nowrap;box-shadow:0 14px 0 rgba(0,0,0,.3)}
 .cadre .sub{display:inline-block;margin-top:18px;background:#000;color:#fff;font-weight:900;font-size:58px;padding:10px 30px;border-radius:14px;white-space:nowrap}
 .cadre.bas .box{top:1230px}
+.cadre.dy #img{height:auto;object-fit:initial;-webkit-mask-image:linear-gradient(transparent 0,#000 220px);mask-image:linear-gradient(transparent 0,#000 220px)}
+.cadre.dy::before{content:'';position:absolute;left:44px;top:44px;width:992px;height:1832px;border-radius:40px;background:radial-gradient(800px 600px at 50% 15%,rgba(255,255,255,.18),transparent 70%),var(--c);filter:brightness(1.25)}
 /* B youtube */
 .youtube #img{top:-180px}
 .youtube::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1100px;background:linear-gradient(transparent,var(--c) 55%,var(--c))}
@@ -31,6 +33,6 @@ body{width:1080px;height:1920px;overflow:hidden;font-family:Montserrat,sans-seri
 <script>
 const p=new URLSearchParams(location.search),$=i=>document.getElementById(i),s=document.body.style;
 document.body.className=p.get('mode')+(p.get('pos')==='bas'?' bas':'');s.setProperty('--c',p.get('c'));s.setProperty('--a',p.get('a'));
-$('img').src=p.get('img');$('big').textContent=p.get('big');$('sub').innerHTML=(p.get('sub')||'').split('|').join('<br>');
+$('img').src=p.get('img');if(p.get('dy')){document.body.classList.add('dy');$('img').style.top=(44+ +p.get('dy'))+'px';}$('big').textContent=p.get('big');$('sub').innerHTML=(p.get('sub')||'').split('|').join('<br>');
 document.fonts.ready.then(()=>{const b=$('big');let f=parseInt(getComputedStyle(b).fontSize);while(b.offsetWidth>980&&f>90){f-=8;b.style.fontSize=f+'px';}});
 </script></body></html>
