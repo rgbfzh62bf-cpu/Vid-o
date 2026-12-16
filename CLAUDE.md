@@ -20,6 +20,9 @@ New skill needed? Use `find-skills`.
 - Si le script du jour n'existe pas dans `face-cam/scripts/` : l'écrire (30-60 s, structure du calendrier + légende Insta), le donner en chat, le sauvegarder, cocher ✅ dans le calendrier.
 - Jamais deux sujets identiques. Ajouter de nouveaux sujets au calendrier quand il reste moins d'une semaine.
 
+## Rappels ponctuels (1re réponse de session, puis supprimer la ligne une fois fait)
+- À partir du 17/12/2026 : renvoyer en entier la liste de `formats/miniatures/SHOOTING-POSES.md` (tournage poses couverture à faire). Supprimer ce rappel quand user a envoyé la vidéo des poses.
+
 ## Formats sauvegardés
 - « Ne jamais faire / Plutôt faire » : lire `formats/ne-jamais-faire/DA.md` et partir de `formats/ne-jamais-faire/template/`. DA identique, seuls texte et temps changent.
 
