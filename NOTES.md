@@ -27,3 +27,4 @@
 - 16/12 : cardio/ = vidéo cardio (copie pipeline repetitions/). Rush Drive IMG_1755.MOV (id 1JD3ajHvdLVC6lZa45VdzSPCYGoezJ4nw). Crop plein 1332x2368:379:919, large 1916x3406:148:434, lampe RVM 600,0,1080,600. Images = tools/rc_t2i.py (RunComfy nano-banana ; Pexels 401, FLUX Space quota). Zoom sec sur « T'avais ». V1 → renders/cardio_v1.mp4.
 - V2 : faux départ « Et… » avant « Et abonne-toi » coupé (cta3 171.05), vitesse x1.12 (user : un poil plus fluide), 38.9 s → renders/cardio_v2.mp4.
 - 16/12 : couvertures rapatriées (face-cam/couvertures, branche hopeful-maxwell). Cardio : cover 2026-12-16-cardio-muscle.png. ⚠ images cardio faites avec RunComfy (payant) → contraire règle 100 % gratuit.
+- V3 : musique chill HeyGen (bgm_004 « soft positive acoustic », 55 s) via tools/music.py -30 LUFS → renders/cardio_v3.mp4. HeyGen connecté (device login).

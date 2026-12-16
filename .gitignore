@@ -21,3 +21,4 @@ cardio/.hyperframes/artifacts/
 cardio/assets/*.mp4
 cardio/assets/*.webm
 cardio/assets/*.wav
+cardio/.media/
