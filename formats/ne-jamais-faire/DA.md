@@ -36,4 +36,4 @@ Déclencheur : user demande une vidéo « ne jamais faire / plutôt faire » →
 4. `hyperframes check`, render `--quality delivery --video-frame-format png`, loudnorm -14.
 
 ## Miniature
-`miniature/` : 1080×1920, « 5 CHOSES » jaune + « À NE JAMAIS FAIRE » + bandeau jaune sujet + visage + cartes rouge ✕ / vert ✓ (1 paire phare) + @handle. Rendu : `node miniature/render.js <fond.png> <out.png> "EN <SUJET>" "NON" "OUI"` (| = retour ligne). Fond idéal : image face cam SANS texte, visage y≈580-1000.
+`miniature/` : 1080×1920, « 5 CHOSES » jaune + « À NE JAMAIS FAIRE » + bandeau jaune sujet + visage + cartes rouge ✕ / vert ✓ (1 paire phare) + @handle. Rendu : `node miniature/render.js <fond.png> <out.png> "EN <SUJET>" "NON" "OUI"` (| = retour ligne). Sans visage (préféré user pour déficit) : fond = `none`. Fond idéal si visage : image face cam SANS texte, visage y≈580-1000.

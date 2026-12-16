@@ -20,6 +20,17 @@ body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family:Mont
 .no .lb{text-decoration:line-through 7px}
 .vs{position:absolute;top:1260px;left:50%;transform:translateX(-50%);width:110px;height:110px;border-radius:50%;background:#000;border:6px solid #fff;font-weight:900;font-size:44px;display:flex;align-items:center;justify-content:center;z-index:2}
 .handle{position:absolute;top:1530px;width:100%;text-align:center;font-weight:700;font-size:36px;opacity:.85}
+/* variante sans visage : ?face=0 */
+body.noface{background:radial-gradient(700px 600px at 15% 62%,rgba(255,30,0,.28),transparent 70%),radial-gradient(700px 600px at 85% 62%,rgba(0,200,0,.25),transparent 70%),radial-gradient(900px 500px at 50% 25%,rgba(255,178,0,.18),transparent 70%),#0b0b0b}
+.noface #bg,.noface #top,.noface #bot{display:none}
+.noface .t1{top:400px;white-space:nowrap}
+.noface .t2{top:625px;font-size:88px}
+.noface .sujet{top:760px}
+.noface .card{top:960px;height:420px}
+.noface .card .ic{font-size:160px}
+.noface .card .lb{font-size:56px}
+.noface .vs{top:1115px}
+.noface .handle{top:1470px}
 </style></head><body>
 <div id="bg"></div><div id="top"></div><div id="bot"></div>
 <div class="t1">5 CHOSES</div>
@@ -31,6 +42,7 @@ body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family:Mont
 <div class="handle">@ALEXISBLQ_COACHING</div>
 <script>
 const p=new URLSearchParams(location.search);
+if(p.get('face')==='0')document.body.classList.add('noface');
 document.getElementById('bg').style.backgroundImage=`url('${p.get('bg')||'fond.png'}')`;
 document.getElementById('sujet').textContent=p.get('sujet')||'EN PRISE DE MUSCLE';
 document.getElementById('non').innerHTML=(p.get('non')||'MANGER PEU').replace('|','<br>');
