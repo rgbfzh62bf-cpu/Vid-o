@@ -19,7 +19,7 @@ B-roll : tapis de course ; assiette riche en protéines.
 **[CLÔTURE]** « Ne laisse pas les réseaux te faire peur d'un simple footing. »
 Sans vignette.
 
-**[CTA]** « Écris en commentaire combien de cardio tu fais par semaine, je te réponds. Et abonne-toi : demain, je te dis s'il vaut mieux manger avant ou après ta séance. » (zoom avant sur « Écris en commentaire »)
+**[CTA]** « T'avais peur que le cardio te fasse perdre du muscle ? Écris oui ou non en commentaire. Et abonne-toi : demain, je te dis s'il vaut mieux manger avant ou après ta séance. » (zoom avant sur « T'avais peur »)
 
 ## Sources (vérifiées le 16/12/2026, résumés lus à la source via Europe PMC)
 | # | Ce qui est dit | Ce que dit la source | Référence |
@@ -33,6 +33,6 @@ Sans vignette.
 ---
 **Légende Insta**
 Cardio : 43 études, même gain de muscle avec ou sans 🫀
-💬 Dis-moi combien de cardio tu fais par semaine.
+💬 T'avais peur pour tes muscles ? Oui ou non en commentaire.
 📚 Sources : Schumann 2022 (Sports Med) · Jäger 2017 (JISSN)
 #cardio #musculation #prisedemuscle #fitness #sport
