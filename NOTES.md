@@ -28,3 +28,4 @@
 - V2 : faux départ « Et… » avant « Et abonne-toi » coupé (cta3 171.05), vitesse x1.12 (user : un poil plus fluide), 38.9 s → renders/cardio_v2.mp4.
 - 16/12 : couvertures rapatriées (face-cam/couvertures, branche hopeful-maxwell). Cardio : cover 2026-12-16-cardio-muscle.png. ⚠ images cardio faites avec RunComfy (payant) → contraire règle 100 % gratuit.
 - V3 : musique chill HeyGen (bgm_004 « soft positive acoustic », 55 s) via tools/music.py -30 LUFS → renders/cardio_v3.mp4. HeyGen connecté (device login).
+- V4 : musique A = lo-fi hip hop (bgm_002, 15 s bouclée) validée user → renders/cardio_v4.mp4.
