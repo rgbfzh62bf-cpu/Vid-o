@@ -87,8 +87,7 @@ Et toi, c'est quoi ton classement ? Dis-le en commentaire 👇
 ```
 LÉGENDE redonnée en entier à chaque livraison.
 
-## Couverture (identique pour toutes les vidéos du format)
-- `python3 tools/cover_top10.py <t_facecam> "<MUSCLE>"` → `cover.jpg` 1080×1920.
-- Fond = image de la face cam (regard caméra, bouche fermée). Échelle 1→10 = mêmes couleurs/positions que la vidéo, cases vides.
-- Titre Barlow 700 italique MAJ blanc contour noir : « TOP 10 » 150 px / « <MUSCLE> » 118 px / « du pire au meilleur 📈 » 58 px, au-dessus de l'échelle (zone 3:4 de la grille).
-- Seuls le muscle et l'image de fond changent.
+## Couverture (identique pour toutes les vidéos du format, user 16/12 : SANS visage)
+- Même genre que les couvertures « stats de la vraie vie » (fond sombre radial, Montserrat 900, pastille, @ALEXISBLQ_COACHING), accent VERT #27F125 + mini-échelle 10→1 aux couleurs de la vidéo.
+- `python3 tools/cover_top10.py "<MUSCLE>"` → `cover.jpg` 1080×1920 (+ raw/cover_grille.jpg aperçu 3:4). Taille mot clé 140 TOUJOURS ; seulement si trop long : 2 lignes (`<br>`), plus petit.
+- Seul le muscle change. Pastille « TOP 10 » et « Du pire au meilleur » fixes. Livraison = vidéo + couverture + légende.

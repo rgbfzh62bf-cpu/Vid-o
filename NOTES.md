@@ -17,3 +17,4 @@
 - 16/12 V5 livrée (100 s) : blancs entre phrases coupés (~0,16 s, règle DA), musique dès 0 s, illus 10 recadrée + 07 sissy refaite (mannequin+gen_pose, mollets dé-rougis). Cadre fixe.
 - 16/12 V6 livrée : illus = photos free-exercise-db (9/10) ; chaise contre le mur = ancien dessin 3D faute de source gratuite (Pexels clé KO, Openverse throttle, Wikimedia rien). Règle source unique dans CLAUDE.md + DA.
 - 16/12 : couverture cover.jpg (tools/cover_top10.py, t=99.6). Modèle dans formats/top10/template + DA.
+- 16/12 : couverture refaite SANS visage (genre stats de la vraie vie, accent vert + mini-échelle).
