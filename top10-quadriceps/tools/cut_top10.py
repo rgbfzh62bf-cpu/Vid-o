@@ -1,4 +1,10 @@
-# Rush top 10 -> plan.json : 1 îlot par phrase (bornes whisper affinées à l'énergie), blancs internes coupés.
+# Rush top 10 -> plan.json : 1 îlot par phrase (bornes whisper affinées à l'énergie).
+# RÈGLES FLUIDITÉ (validées 16/12, tous les top 10) :
+#  - jamais de coupe dans une phrase pour une pause < 0,6 s (respiration naturelle gardée)
+#  - pause >= 0,6 s dans une phrase : raccourcie à 0,3 s, pas supprimée
+#  - entre deux phrases : 0,10 s avant + 0,15 s après la voix (blanc ~0,25 s, fluide)
+#  - fragment < 0,25 s (clic, souffle) supprimé
+#  - ensuite : contrôle visuel 1re/dernière image de chaque plan (regard caméra) + écoute whisper du montage
 import json, wave, numpy as np, sys, os
 B=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+'/'; R=B+'raw/'; SRC=sys.argv[1] if len(sys.argv)>1 else 'IMG_1756.MOV'
 w=wave.open(R+'a.wav'); a=np.frombuffer(w.readframes(w.getnframes()),np.int16).astype(np.float32)/32768
@@ -20,11 +26,12 @@ S=[('hook',2.84,7.95,0),
    ('n2a',482.21,484.05,0),('n2b',489.19,491.05,0),('n2c',516.09,519.55,0),('n2d',527.35,528.95,0),
    ('n1a',535.69,536.50,0),('n1b',539.57,541.10,0),('n1c',542.00,550.05,0),('n1d',612.55,619.95,0),
    ('n1e',623.97,626.20,0)]
-P0,P1,GAP,KEEP=0.05,0.08,0.22,0.06
+P0,P1,GAP,KEEP,MINP=0.10,0.15,0.60,0.30,0.25
 def speech(t): return db[int(t*100)]>=th
 out=[];T=0
+FIX={'n1e':(None,627.05),'n10b':(22.58,None),'top3c':(386.62,None)}   # bornes forcées (début, fin) : n°1 tenu jusqu'à la fin, regard caméra
 for sid,s0,s1,hold in S:
-    s0-=0.3; s1+=0.4
+    w0=s0; s0-=0.3; s1+=0.4
     while s0<s1 and not speech(s0): s0+=0.01
     while s1>s0 and not speech(s1): s1-=0.01
     i0,i1=int(s0*100),int(s1*100); sil=db[i0:i1]<th
@@ -38,9 +45,13 @@ for sid,s0,s1,hold in S:
                 parts.append((st,s0+j/100+keep/2)); st=s0+k/100-keep/2
             j=k
         else: j+=1
-    parts.append((st,s1))
+    parts.append((st,s1)); parts=[q for q in parts if q[1]-q[0]>=MINP]
     for m,(p,q) in enumerate(parts):
         a0=p-(P0 if m==0 else 0); a1=q+(P1 if m==len(parts)-1 else 0)
+        if m==0 and p-w0<0.3: a0=min(a0,w0-0.05)   # ne jamais rogner l'attaque du 1er mot (« Numéro »)
+        f=FIX.get(sid,(None,None))
+        if m==0 and f[0]: a0=f[0]
+        if m==len(parts)-1 and f[1]: a1=f[1]
         out.append({'id':f'{sid}_{m}','src':SRC,'src_in':round(a0,3),'src_out':round(a1,3),'start':round(T,3)}); T+=a1-a0; out[-1]['end']=round(T,3)
 json.dump(out,open(B+'plan.json','w'),indent=1)
 for o in out: print(o['id'],o['src_in'],o['src_out'],o['start'])

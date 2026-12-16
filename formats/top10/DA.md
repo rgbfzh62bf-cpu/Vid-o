@@ -31,7 +31,8 @@ Réf = enregistrement d'écran 888×1920. Reel 1080×1920 = écran ×1,111 + 47 
 ## Caméra
 - Face cam plein cadre, sans miroir, coupes sèches entre phrases.
 - Visage (détecteur haar, 186 images mesurées) : centre x690 y979, largeur 462 px ; zoom alterné ×0,97 / ×1,03 d'une phrase à l'autre (réf 430-491 px).
-- Réglages dans `tools/render_cam_top10.py` (TX=690, TY=979, REFW=462, ALT=[0.97,1.03]).
+- Le cadrage SUIT la tête dans chaque plan (`tools/track_faces.py`, YuNet toutes les 0,2 s, lissé) : jamais décentré en début de plan.
+- Réglages dans `tools/render_cam_top10.py` (TX=690, TY=987, REFW=462/1.189 en unités YuNet, ALT=[0.97,1.03]).
 
 ## Son
 - Voix seule au premier plan, musique beat discrète vol .10, final -14 LUFS.
@@ -48,9 +49,15 @@ Réf = enregistrement d'écran 888×1920. Reel 1080×1920 = écran ×1,111 + 47 
 - Même nombre de phrases, longueurs proches de la réf ; jamais une phrase recopiée ; justifs appuyées sur des études (sources dans SCRIPT.md).
 
 ## Montage (pipeline)
-1. `tools/cut_top10.py <rush>` → plan.json (1 îlot par phrase, blancs coupés, dernière bonne prise).
+1. `tools/cut_top10.py <rush>` → plan.json (1 îlot par phrase, dernière bonne prise).
+   FLUIDITÉ (exigence user 16/12, VERROUILLÉE) : blancs trop longs coupés MAIS parole fluide et naturelle.
+   - aucune coupe dans une phrase si pause < 0,6 s ; pause ≥ 0,6 s → raccourcie à 0,3 s ;
+   - entre phrases : 0,10 s avant la voix + 0,15 s après (blanc ~0,25 s) ; jamais rogner l'attaque du 1er mot ;
+   - fragments < 0,25 s (clic, souffle) supprimés ; FIX = bornes forcées au cas par cas.
+1b. `tools/track_faces.py` → raw/track.json. Puis planche 1re/dernière image de CHAQUE plan : regard caméra, pas de clignement, pas de flou de mouvement → sinon décaler la borne (FIX).
 2. `tools/render_cam_top10.py` → assets/facecam.mp4 (segments = nb entier d'images, son ET image, sinon décalage).
 3. whisper mots sur facecam → raw/fcwords.json.
 4. `tools/data_top10.py .` (lit top10.json) → remplit INTRO / E / S + durée.
 5. Rendu hyperframes → -14 LUFS → contrôle planche d'images vs réf.
-Règles : pas de mot répété, jamais d'image figée, pas de regard hors caméra.
+Règles : pas de mot répété, jamais d'image figée, pas de regard hors caméra, aucun saut dans une phrase, aucun bug.
+Contrôle final OBLIGATOIRE avant livraison : whisper sur le montage (aucun mot coupé/manquant), planche des coupes (avant/après chaque raccord), vidéo vérifiée en entier.
