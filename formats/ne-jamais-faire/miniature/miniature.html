@@ -31,6 +31,22 @@ body.noface{background:radial-gradient(700px 600px at 15% 62%,rgba(255,30,0,.28)
 .noface .card .lb{font-size:56px}
 .noface .vs{top:1115px}
 .noface .handle{top:1470px}
+/* thèmes couleur (?theme=...) : fond uni + texture, titre blanc, bandeau noir */
+body.th{background:var(--c);}
+body.th::before{content:"";position:absolute;inset:0;background:radial-gradient(900px 700px at 50% 30%,rgba(255,255,255,.22),transparent 70%),repeating-linear-gradient(-45deg,rgba(0,0,0,.06) 0 26px,transparent 26px 52px),radial-gradient(1300px 1100px at 50% 60%,transparent 55%,rgba(0,0,0,.35))}
+.th .t1{color:var(--t1);text-shadow:0 10px 0 rgba(0,0,0,.18)}
+.th .t2{color:#fff;text-shadow:0 5px 0 rgba(0,0,0,.18)}
+.th .t2 b{color:var(--t2b)}
+.th .sujet{background:#000;color:var(--ban)}
+.th .card{border:8px solid #fff;box-shadow:0 18px 0 rgba(0,0,0,.22)}
+.th .vs{background:#fff;color:#000;border-color:#000}
+.th .handle{color:var(--h);opacity:1}
+.nutrition{--c:#FF6B1A;--t1:#fff;--t2b:#000;--ban:#FF6B1A;--h:#000}
+.entrainement{--c:#1F3BFF;--t1:#FFD400;--t2b:#FF9A1F;--ban:#FFD400;--h:#fff}
+.recup{--c:#6A2BE0;--t1:#7CF4FF;--t2b:#FFD400;--ban:#7CF4FF;--h:#fff}
+.idees{--c:#FFC400;--t1:#000;--t2b:#E00000;--ban:#FFC400;--h:#000}
+.idees .t2{color:#000;text-shadow:none}
+.mental{--c:#FF3D7F;--t1:#fff;--t2b:#000;--ban:#FF3D7F;--h:#000}
 </style></head><body>
 <div id="bg"></div><div id="top"></div><div id="bot"></div>
 <div class="t1">5 CHOSES</div>
@@ -43,6 +59,7 @@ body.noface{background:radial-gradient(700px 600px at 15% 62%,rgba(255,30,0,.28)
 <script>
 const p=new URLSearchParams(location.search);
 if(p.get('face')==='0')document.body.classList.add('noface');
+if(p.get('theme'))document.body.classList.add('th',p.get('theme'));
 document.getElementById('bg').style.backgroundImage=`url('${p.get('bg')||'fond.png'}')`;
 document.getElementById('sujet').textContent=p.get('sujet')||'EN PRISE DE MUSCLE';
 document.getElementById('non').innerHTML=(p.get('non')||'MANGER PEU').replace('|','<br>');
