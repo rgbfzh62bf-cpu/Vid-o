@@ -30,6 +30,7 @@ New skill needed? Use `find-skills`.
 - Ne rien ajouter qui n'est pas dans la vidéo de référence sans demander.
 
 ## Légendes Instagram
+- Légende COURTE (≈4-6 lignes) : mot clé 1er mot + titre, 1 accroche, CTA (enregistre / abonne-toi), 6-8 hashtags actuels pertinents. Pas de sources, pas de long corps de texte.
 - Toujours écrire une légende Insta pour chaque vidéo livrée, ET la redonner en entier dans le chat à CHAQUE livraison (chaque version V1, V2…), même si elle n'a pas changé. Mot clé principal en 1er mot de la légende (SEO Insta), puis accroche, corps court, CTA, hashtags.
 
 ## Token rules
