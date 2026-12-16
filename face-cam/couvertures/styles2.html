@@ -1,0 +1,73 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:M;font-weight:500;src:url(fonts/montserrat-latin-500-normal.woff2)}
+@font-face{font-family:M;font-weight:800;src:url(fonts/montserrat-latin-800-normal.woff2)}
+@font-face{font-family:M;font-weight:900;src:url(fonts/montserrat-latin-900-normal.woff2)}
+*{margin:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;font-family:M;position:relative}
+.ab{position:absolute}.c{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.safe{position:absolute;left:0;top:240px;width:1080px;height:1440px}
+.h{font-weight:800;font-size:32px;letter-spacing:.08em}
+.ph{background:url(photo-exemple.jpg) center 30%/cover}
+/* E magazine */
+.E{background:#000;color:#fff}
+.E .ph{position:absolute;left:0;top:240px;width:1080px;height:1440px;background-size:cover;background-position:center 35%;filter:brightness(.8)}
+.E .mast{top:280px;left:0;width:1080px;text-align:center;white-space:nowrap;font-weight:900;font-size:92px;letter-spacing:.04em;color:#FFB200}
+.E .ep{top:395px;left:0;width:1080px;text-align:center;font-weight:800;font-size:30px;letter-spacing:.3em}
+.E .kw{left:60px;top:1240px;font-weight:900;font-size:150px;line-height:.9}
+.E .q{left:64px;top:1390px;font-weight:800;font-size:64px;color:#FFB200}
+.E .side{right:60px;top:820px;width:300px;text-align:right;font-weight:800;font-size:40px;line-height:1.15}
+.E .side b{color:#FFB200;font-size:76px;display:block}
+/* F papier surligneur */
+.F{background:#FBF8F1;color:#1a1a1a;background-image:repeating-linear-gradient(#FBF8F1 0 78px,#DCE6F2 78px 81px)}
+.F .margin{left:120px;top:0;width:4px;height:1920px;background:#F2A9A0}
+.F .t{left:170px;top:560px;font-weight:500;font-size:44px;color:#666}
+.F .kw{left:160px;top:650px;font-weight:900;font-size:128px;line-height:1}
+.F .kw span{background:linear-gradient(transparent 45%,#FFE14D 45% 88%,transparent 88%)}
+.F .q{left:170px;top:830px;font-weight:800;font-size:86px;line-height:1.1}
+.F .q span{background:linear-gradient(transparent 55%,#9FE8A9 55% 90%,transparent 90%)}
+.F .h{left:170px;top:1120px;color:#555}
+/* G split */
+.G{background:#111;color:#fff}
+.G .top{left:0;top:0;width:1080px;height:960px;background:#FFB200}
+.G .kw{left:0;top:780px;width:1080px;text-align:center;font-weight:900;font-size:180px;line-height:1;color:#111;letter-spacing:-.03em}
+.G .kw2{left:0;top:780px;width:1080px;text-align:center;font-weight:900;font-size:180px;line-height:1;color:#FFB200;letter-spacing:-.03em;clip-path:inset(180px 0 0 0)}
+.G .tag{left:0;top:620px;width:1080px;text-align:center;font-weight:800;font-size:38px;letter-spacing:.25em;color:#111}
+.G .q{left:0;top:1040px;width:1080px;text-align:center;font-weight:900;font-size:90px;line-height:1.05}
+.G .h{left:0;top:1300px;width:1080px;text-align:center;opacity:.8}
+/* H barre de recherche */
+.H{background:linear-gradient(180deg,#f5f5f5,#e9e9e9);color:#202124}
+.H .kw{left:0;top:520px;width:1080px;text-align:center;font-weight:900;font-size:150px;letter-spacing:-.02em}
+.H .bar{left:70px;top:760px;width:940px;height:150px;background:#fff;border-radius:80px;box-shadow:0 10px 40px rgba(0,0,0,.12);display:flex;align-items:center;padding:0 46px;gap:30px;font-weight:500;font-size:46px}
+.H .lens{width:52px;height:52px;border:8px solid #888;border-radius:50%;position:relative;flex:none}
+.H .lens:after{content:"";position:absolute;width:8px;height:26px;background:#888;right:-12px;bottom:-22px;transform:rotate(-45deg)}
+.H .cur{width:4px;height:60px;background:#1a73e8;margin-left:-20px}
+.H .rep{left:70px;top:960px;width:940px;font-weight:800;font-size:52px;text-align:center;color:#555}
+.H .rep b{color:#E0301E}
+.H .h{left:0;top:1120px;width:1080px;text-align:center;color:#777}
+/* I verre dégradé */
+.I{background:radial-gradient(800px 900px at 20% 20%,#FF7A18,transparent),radial-gradient(900px 900px at 90% 80%,#D6246E,transparent),#3b0a45;color:#fff}
+.I .card{left:90px;top:560px;width:900px;height:760px;border-radius:60px;background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.35);backdrop-filter:blur(20px);gap:36px}
+.I .tag{font-weight:800;font-size:34px;letter-spacing:.25em;opacity:.9}
+.I .kw{font-weight:900;font-size:140px;line-height:1}
+.I .q{font-weight:800;font-size:80px;line-height:1.1}
+/* J bulle + photo ronde */
+.J{background:#FFB200;color:#111}
+.J .rond{left:340px;top:330px;width:400px;height:400px;border-radius:50%;border:12px solid #111;background-size:cover;background-position:center 20%}
+.J .bulle{left:80px;top:800px;width:920px;background:#fff;border-radius:50px;padding:60px 50px;text-align:center;box-shadow:0 14px 0 #111}
+.J .bulle:before{content:"";position:absolute;left:470px;top:-48px;border:30px solid transparent;border-bottom:30px solid #fff;border-bottom-width:50px;transform:translateX(-30px)}
+.J .q1{font-weight:500;font-size:60px}
+.J .kw{font-weight:900;font-size:130px;line-height:1.05}
+.J .q2{font-weight:900;font-size:76px}
+.J .h{left:0;top:1430px;width:1080px;text-align:center}
+</style></head><body>
+<script>
+const s=new URLSearchParams(location.search).get('s');document.body.className=s;
+const H={
+E:`<div class="ph"></div><div class="ab" style="inset:0;background:linear-gradient(180deg,rgba(0,0,0,.6) 0,transparent 30%,transparent 45%,rgba(0,0,0,.92) 72%,#000 88%)"></div><div class="ab mast">ALEXIS COACHING</div><div class="ab ep">ÉPISODE 01 · NUTRITION</div><div class="ab side"><b>1,6 g</b>le vrai chiffre</div><div class="ab kw">PROTÉINES</div><div class="ab q">Combien par jour ?</div>`,
+F:`<div class="ab margin"></div><div class="ab t">Leçon n°1 —</div><div class="ab kw"><span>PROTÉINES</span></div><div class="ab q"><span>Combien</span><br>par jour ?</div><div class="ab h">@ALEXISBLQ_COACHING</div>`,
+G:`<div class="ab top"></div><div class="ab tag">NUTRITION</div><div class="ab kw">PROTÉINES</div><div class="ab kw2">PROTÉINES</div><div class="ab q">COMBIEN<br>PAR JOUR ?</div><div class="ab h">@ALEXISBLQ_COACHING</div>`,
+H:`<div class="ab kw">PROTÉINES</div><div class="ab bar"><div class="lens"></div>combien par jour pour …<div class="cur"></div></div><div class="ab rep">La <b>vraie</b> réponse en 50 s</div><div class="ab h">@ALEXISBLQ_COACHING</div>`,
+I:`<div class="ab card c"><div class="tag">NUTRITION</div><div class="kw">PROTÉINES</div><div class="q">Combien<br>par jour ?</div><div class="h" style="opacity:.85">@ALEXISBLQ_COACHING</div></div>`,
+J:`<div class="ab rond ph"></div><div class="ab bulle"><div class="q1">Tu manges assez de</div><div class="kw">PROTÉINES</div><div class="q2">par jour ?</div></div><div class="ab h">@ALEXISBLQ_COACHING</div>`};
+document.body.innerHTML+=H[s];
+</script></body></html>
