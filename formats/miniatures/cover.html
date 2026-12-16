@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<!-- Couverture universelle AVEC VISAGE. Params : c, a, fmt (pastille format), big (accroche couleur), sub (ligne blanche), sujet, face (image) -->
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;font-family:Montserrat,sans-serif;color:#fff;background:var(--c);position:relative}
+body::before{content:"";position:absolute;inset:0;background:radial-gradient(900px 700px at 50% 30%,rgba(255,255,255,.22),transparent 70%),repeating-linear-gradient(-45deg,rgba(0,0,0,.06) 0 26px,transparent 26px 52px),radial-gradient(1300px 1100px at 50% 60%,transparent 55%,rgba(0,0,0,.35))}
+.fmt{position:absolute;top:290px;left:50%;transform:translateX(-50%);border:5px solid var(--a);color:var(--a);font-weight:900;font-size:40px;letter-spacing:3px;padding:10px 28px;border-radius:60px;white-space:nowrap;z-index:3}
+.big{position:absolute;top:385px;left:50%;transform:translateX(-50%);text-align:center;font-weight:900;font-size:190px;line-height:1;color:var(--a);letter-spacing:-3px;text-shadow:0 12px 0 rgba(0,0,0,.25);white-space:nowrap;z-index:3}
+.sub{position:absolute;top:590px;width:100%;text-align:center;font-weight:900;font-size:66px;line-height:1.05;text-shadow:0 5px 0 rgba(0,0,0,.25);z-index:3}
+.face{position:absolute;top:720px;left:0;width:1080px;height:560px;background:var(--face) center/cover;
+ -webkit-mask-image:linear-gradient(transparent 0,#000 110px,#000 440px,transparent 560px);mask-image:linear-gradient(transparent 0,#000 110px,#000 440px,transparent 560px)}
+.face::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--c) 0,transparent 22%,transparent 78%,var(--c) 100%);opacity:.85}
+.sujet{position:absolute;top:1250px;left:50%;transform:translateX(-50%) rotate(-2deg);background:#000;color:var(--a);font-weight:900;font-size:62px;padding:10px 34px;min-width:1120px;text-align:center;white-space:nowrap;z-index:3}
+.handle{position:absolute;top:1560px;width:100%;text-align:center;font-weight:700;font-size:36px}
+</style></head><body>
+<div class="fmt" id="fmt"></div><div class="big" id="big"></div><div class="sub" id="sub"></div>
+<div class="face"></div><div class="sujet" id="sujet"></div><div class="handle">@ALEXISBLQ_COACHING</div>
+<script>
+const p=new URLSearchParams(location.search),$=i=>document.getElementById(i),s=document.body.style;
+s.setProperty('--c',p.get('c'));s.setProperty('--a',p.get('a'));s.setProperty('--face',`url('${p.get('face')}')`);
+for(const k of ['fmt','big','sujet'])$(k).textContent=p.get(k)||'';$('sub').innerHTML=(p.get('sub')||'').split('|').join('<br>');
+document.fonts.ready.then(()=>{const b=$('big');let f=190;while(b.scrollWidth>1000&&f>100){f-=8;b.style.fontSize=f+'px';}});
+</script></body></html>

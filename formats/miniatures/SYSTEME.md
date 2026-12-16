@@ -5,3 +5,4 @@
 - Top 10 : miniatures/top10.html (c,a,quoi,sujet,l = #2..#4 séparés par |). Top 10 exercices = toujours entraînement (bleu), top 10 aliments = nutrition (ambre).
 - Aperçus : `node formats/miniatures/apercu.js` → apercu/ ; planche-systeme.png ; apercu-grille-insta.png (crop 3:4 profil).
 - Stats des aperçus = exemples, à vérifier avant publication.
+- RECOMMANDATION Claude (16/12) : couverture universelle AVEC VISAGE = miniatures/cover.html (c,a,fmt,big,sub,sujet,face). Pastille format + accroche 1-2 mots couleur + ligne blanche + bande visage fondue + bandeau sujet. Aperçu : apercu-grille-visage.png (`node apercu-visage.js <face.png>`). Face démo = crop rendu muscle (basse qualité) ; en vrai : 1 image par vidéo, expression différente, sans texte.
