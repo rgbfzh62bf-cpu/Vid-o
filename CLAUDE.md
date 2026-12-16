@@ -18,6 +18,8 @@ New skill needed? Use `find-skills`.
 ## Série face caméra quotidienne (PRIORITÉ à chaque ouverture)
 - 1re réponse de chaque session : vérifier la date du jour (`date`), lire `face-cam/CALENDRIER.md`, et annoncer « Aujourd'hui on est <jour> : vidéo du jour = <sujet> ».
 - Si le script du jour n'existe pas dans `face-cam/scripts/` : l'écrire (30-60 s, structure du calendrier + légende Insta), le donner en chat, le sauvegarder, cocher ✅ dans le calendrier.
+- Livraison de chaque vidéo de la série = 3 éléments, toujours : vidéo + photo de couverture + légende Insta.
+- Couverture : DA jaune/noir validée (`face-cam/couvertures/`, cover.html + render.js). Ajouter une ligne dans `C` de render.js (tag = domaine du jour, kw = mot clé, q = question), `node render.js`, envoyer le PNG 1080×1920. Pas de lettre en fond. Texte dans la zone 3:4 (visible dans la grille du profil).
 - Jamais deux sujets identiques. Ajouter de nouveaux sujets au calendrier quand il reste moins d'une semaine.
 
 ## Formats sauvegardés
