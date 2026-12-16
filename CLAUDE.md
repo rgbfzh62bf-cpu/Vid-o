@@ -22,7 +22,7 @@ New skill needed? Use `find-skills`.
 
 ## Formats sauvegardés
 - « Ne jamais faire / Plutôt faire » : lire `formats/ne-jamais-faire/DA.md` et partir de `formats/ne-jamais-faire/template/`. DA identique, seuls texte et temps changent.
-- « Top 10 exercices du pire au meilleur » : lire `formats/top10/DA.md` (DA VERROUILLÉE, réf unique épaules 16/12) et partir de `formats/top10/template/`. Seuls titre, sous-titres, illustrations et temps changent. Aucune autre valeur modifiée.
+- « Top 10 exercices du pire au meilleur » : lire `formats/top10/DA.md` (DA VERROUILLÉE, réf unique épaules 16/12) et partir de `formats/top10/template/`. Seuls titre, sous-titres, illustrations et temps changent. Aucune autre valeur modifiée. Illustrations = TOUJOURS photos free-exercise-db (même source pour toutes les vidéos du format, seuls les mouvements changent ; `tools/ex_fdb.py`).
 
 ## Règles permanentes (user 16/12)
 - Même format = MÊME montage pour toutes les vidéos : DA, outils, règles de coupe, sons, illustrations, contrôles. Aucune différence d'une vidéo à l'autre. Toute nouvelle règle validée s'applique à toutes les vidéos du format (l'écrire dans la DA du format).
