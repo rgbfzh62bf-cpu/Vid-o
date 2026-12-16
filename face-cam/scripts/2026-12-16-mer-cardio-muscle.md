@@ -20,9 +20,6 @@ Durée visée : ~40 s. DA = format « stats de la vraie vie » (identique à la 
 - Murlasits et al. 2018, *J Sports Sci* — même séance : muscu avant cardio = meilleurs gains de force bas du corps.
 
 ## Légende Insta
-Cardio et muscle : le cardio te fait vraiment perdre du muscle ? 🫀💪
-Une méta-analyse de 2022 est claire : muscu + cardio = même prise de muscle que muscu seule.
-Le vrai danger, c'est le manque de calories et de protéines.
-👉 Vélo ou marche inclinée, muscu d'abord, cardio après.
-Abonne-toi pour la suite de la série 🔔
-#cardio #musculation #prisedemuscle #fitness #sciencedusport #idéereçue #coachsportif #sport
+Cardio : il te fait vraiment perdre du muscle ? 🫀
+Spoiler : non, si tu manges assez. Abonne-toi pour la suite 🔔
+#cardio #musculation #fitness
