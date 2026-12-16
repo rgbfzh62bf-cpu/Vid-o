@@ -25,3 +25,4 @@
 - V13 (15/12) : image labo (appareil type pistolet) → presse à cuisses Wikimedia CC BY ; quota FLUX Space épuisé, Openverse+upload.wikimedia (thumb 960px) OK → renders/repetitions_v13.mp4
 - V14 (15/12) : fin « contre 9 % » posée (~0.4 s) avant « Concrètement », seuil −45 dB → renders/repetitions_v14.mp4
 - 16/12 : cardio/ = vidéo cardio (copie pipeline repetitions/). Rush Drive IMG_1755.MOV (id 1JD3ajHvdLVC6lZa45VdzSPCYGoezJ4nw). Crop plein 1332x2368:379:919, large 1916x3406:148:434, lampe RVM 600,0,1080,600. Images = tools/rc_t2i.py (RunComfy nano-banana ; Pexels 401, FLUX Space quota). Zoom sec sur « T'avais ». V1 → renders/cardio_v1.mp4.
+- 16/12 : couvertures rapatriées (face-cam/couvertures, branche hopeful-maxwell). Cardio : cover 2026-12-16-cardio-muscle.png. ⚠ images cardio faites avec RunComfy (payant) → contraire règle 100 % gratuit.

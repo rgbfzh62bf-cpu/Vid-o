@@ -37,6 +37,7 @@ New skill needed? Use `find-skills`.
 - « Ne jamais faire / Plutôt faire » : lire `formats/ne-jamais-faire/DA.md` et partir de `formats/ne-jamais-faire/template/`. DA identique, seuls texte et temps changent.
 
 ## Légendes Instagram
+- LIVRAISON FINALE de chaque vidéo « stats de la vraie vie » = 3 éléments dans le même message, toujours : vidéo + photo de couverture + légende. Couverture : DA jaune/noir `face-cam/couvertures/` (ajouter une ligne dans `C` de render.js : f, tag = domaine, kw = mot clé, size, q = question ; `node render.js` ; envoyer le PNG 1080×1920).
 - À CHAQUE rendu envoyé (V1, V2, V3… même une simple correction) : remettre la légende Insta complète (avec 📚 Sources) juste sous la vidéo, dans le même message. Le user ne doit jamais la redemander.
 - Toujours écrire une légende Insta pour chaque vidéo livrée. Mot clé principal en 1er mot de la légende (SEO Insta), puis accroche, corps court, CTA, hashtags (MAX 5). COURTE : 2-3 phrases max, jamais de pavé. Si sources : 1 ligne « 📚 Sources : Auteur année (revue) · … » avant les hashtags.
 

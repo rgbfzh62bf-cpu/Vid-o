@@ -34,5 +34,5 @@ Sans vignette.
 **Légende Insta**
 Cardio : 43 études, même gain de muscle avec ou sans 🫀
 💬 T'avais peur pour tes muscles ? Oui ou non en commentaire.
-📚 Sources : Schumann 2022 (Sports Med) · Jäger 2017 (JISSN)
+📚 Sources : Schumann et al. 2022, Sports Med (PMID 34757594) · Jäger et al. 2017, JISSN (PMID 28642676)
 #cardio #musculation #prisedemuscle #fitness #sport
