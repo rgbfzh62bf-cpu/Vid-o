@@ -69,7 +69,7 @@
         var z = fit(AR[f], POP.maxW, POP.maxH);
         return '<div id="' + id + '" class="abs pop" style="left:' + POP.l + 'px;top:' + (POP.b - z.h) + 'px;width:' + z.w + 'px;height:' + z.h + 'px"><img src="assets/ex/' + f + '.jpg"></div>';
       }
-      h += pop("pi", INTRO[0]);
+      if (INTRO[2] > 0) h += pop("pi", INTRO[0]);
       E.forEach(function (e) {
         var y = TOP + (e[0] - 1) * PITCH, z = fit(AR[e[1]], TH.maxW, TH.maxH), x = X0 + SLOT + 105 - z.w / 2;
         h += '<div id="t' + e[0] + '" class="abs thumb" style="left:' + x + 'px;top:' + (y + 43.5 - z.h / 2) + 'px;width:' + z.w + 'px;height:' + z.h + 'px"><img src="assets/ex/' + e[1] + '.jpg"></div>' + pop("p" + e[0], e[1]);
@@ -82,7 +82,7 @@
       document.getElementById("caps").innerHTML = ch;
 
       var tl = gsap.timeline({ paused: true });
-      tl.set("#pi", { opacity: 1 }, INTRO[1]).set("#pi", { opacity: 0 }, INTRO[2]);
+      if (INTRO[2] > 0) tl.set("#pi", { opacity: 1 }, INTRO[1]).set("#pi", { opacity: 0 }, INTRO[2]);
       E.forEach(function (e) {                                  // coupes sèches, comme la réf
         tl.set("#p" + e[0], { opacity: 1 }, e[2]);
         if (e[3] != null) { tl.set("#p" + e[0], { opacity: 0 }, e[3]); tl.set("#t" + e[0], { opacity: 1 }, e[3]); }

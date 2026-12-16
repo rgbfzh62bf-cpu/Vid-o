@@ -52,6 +52,16 @@
   "presse à cuisses",
   "squat à la barre",
   "hack squat",
-  "leg extension"
- ]
+  "leg extension",
+  "sissy squat",
+  "step-up"
+ ],
+ "corr": {
+  "si-si": "sissy",
+  "exo-jambes": "exos jambes",
+  "step up": "step-up",
+  "ponche": "penche",
+  "guidé": "guidée",
+  "descend": "descends"
+ }
 }
