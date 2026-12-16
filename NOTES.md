@@ -9,3 +9,4 @@
 - 13/12 : série face caméra quotidienne 30-60 s, thème différent chaque jour. Plan = face-cam/CALENDRIER.md (rotation hebdo + 28 sujets). J1 courbatures : script donné en chat.
 - Scripts du jour : face-cam/scripts/AAAA-MM-JJ-jour-sujet.md (script + légende).
 - 16/12 : Sheets « Programmation Fred Dos » (copie DA Eren, id 1bswj2-VdpQ7ReV1bzCtmw7oZuP24C4VKs4mOeVA4D0U). Onglet PROGRAMME : J7 = n° semaine auto (TODAY vs K7=02/12), RÉP = col P (base S1) + semaine-1. Script face-cam 16/12 fait. MAJ : onglets figés S1 · 02/12 (reps photo) + S2 · 09/12 (+1) + S3 · 16/12 (+2). Plus d onglet auto : S3 = formules (J7=SHEET(), K7=DATE(2026;12;2)+7*(J7-1), RÉP=P+J7-1) → dupliquer le dernier onglet = semaine suivante auto.
+- 16/12 : Eren + Fred : colonnes CHARGE FAITE / RPE FAIT supprimées (comme Valentin, id 1XEWvJWBGyaQOZxcbl2mu1_OSuW-Q0JsEFQlkG078U8g). Tonnage réalisé retiré, K6/K7 = SÉANCES (Eren) / DATE SÉANCE (Fred). Fred S3 : base reps col N, helper M.
