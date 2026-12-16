@@ -13,3 +13,4 @@
 - 16/12 : script face-cam mer = séries × répétitions.
 - 16/12 Top10 quadriceps V1 livrée (top10-quadriceps/top10-quadriceps-v1.mp4, 115 s, -14 LUFS). Pas de photo intro (user n'en met jamais). Musique bouclée auto (bed_loop). Option ×1.1 proposée.
 - 16/12 V2 top10 quadriceps livrée (105 s, ×1.15, suivi visage YuNet, 0 coupe intra-phrase, QA complète). Règles fluidité + QA dans formats/top10/DA.md.
+- 16/12 V3 livrée : suivi caméra retiré (cadre fixe par plan, comme réf). User : format À L'IDENTIQUE, ne rien ajouter sans demander.
