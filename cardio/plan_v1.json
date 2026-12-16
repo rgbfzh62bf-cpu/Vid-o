@@ -1,0 +1,130 @@
+[
+ {
+  "id": "hook_0",
+  "src": "IMG_1755.MOV",
+  "src_in": 5.12,
+  "src_out": 8.53,
+  "start": 0,
+  "end": 3.41
+ },
+ {
+  "id": "stat_0",
+  "src": "IMG_1755.MOV",
+  "src_in": 22.8,
+  "src_out": 25.03,
+  "start": 3.41,
+  "end": 5.64
+ },
+ {
+  "id": "seule_0",
+  "src": "IMG_1755.MOV",
+  "src_in": 37.44,
+  "src_out": 39.92,
+  "start": 5.64,
+  "end": 8.12
+ },
+ {
+  "id": "resultat_0",
+  "src": "IMG_1755.MOV",
+  "src_in": 44.81,
+  "src_out": 46.97,
+  "start": 8.12,
+  "end": 10.28
+ },
+ {
+  "id": "force_0",
+  "src": "IMG_1755.MOV",
+  "src_in": 53.28,
+  "src_out": 56.94,
+  "start": 10.28,
+  "end": 13.94
+ },
+ {
+  "id": "reseaux_0",
+  "src": "IMG_1755.MOV",
+  "src_in": 70.58,
+  "src_out": 74.89,
+  "start": 13.94,
+  "end": 18.25
+ },
+ {
+  "id": "vrai_0",
+  "src": "IMG_1755.MOV",
+  "src_in": 94.42,
+  "src_out": 98.11,
+  "start": 18.25,
+  "end": 21.94
+ },
+ {
+  "id": "sauts_0",
+  "src": "IMG_1755.MOV",
+  "src_in": 104.88,
+  "src_out": 107.34,
+  "start": 21.94,
+  "end": 24.4
+ },
+ {
+  "id": "sauts_1",
+  "src": "IMG_1755.MOV",
+  "src_in": 109.87,
+  "src_out": 112.75,
+  "start": 24.4,
+  "end": 27.28
+ },
+ {
+  "id": "concret_0",
+  "src": "IMG_1755.MOV",
+  "src_in": 118.34,
+  "src_out": 120.5,
+  "start": 27.28,
+  "end": 29.44
+ },
+ {
+  "id": "seches_0",
+  "src": "IMG_1755.MOV",
+  "src_in": 125.18,
+  "src_out": 127.75,
+  "start": 29.44,
+  "end": 32.01
+ },
+ {
+  "id": "aide_0",
+  "src": "IMG_1755.MOV",
+  "src_in": 134.64,
+  "src_out": 136.47,
+  "start": 32.01,
+  "end": 33.84
+ },
+ {
+  "id": "laisse_0",
+  "src": "IMG_1755.MOV",
+  "src_in": 142.02,
+  "src_out": 145.02,
+  "start": 33.84,
+  "end": 36.84
+ },
+ {
+  "id": "cta1_0",
+  "src": "IMG_1755.MOV",
+  "src_in": 150.91,
+  "src_out": 153.24,
+  "start": 36.84,
+  "end": 39.17
+ },
+ {
+  "id": "cta2_0",
+  "src": "IMG_1755.MOV",
+  "src_in": 158.19,
+  "src_out": 160.57,
+  "start": 39.17,
+  "end": 41.55
+ },
+ {
+  "id": "cta3_0",
+  "src": "IMG_1755.MOV",
+  "src_in": 169.66,
+  "src_out": 175.29,
+  "start": 41.55,
+  "end": 47.18
+ }
+]

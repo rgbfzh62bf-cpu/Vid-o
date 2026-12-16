@@ -16,3 +16,8 @@ repetitions/assets/*.mp4
 repetitions/assets/*.webm
 repetitions/assets/*.wav
 renders/
+cardio/raw/
+cardio/.hyperframes/artifacts/
+cardio/assets/*.mp4
+cardio/assets/*.webm
+cardio/assets/*.wav
