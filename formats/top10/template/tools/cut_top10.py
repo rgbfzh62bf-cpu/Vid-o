@@ -1,6 +1,6 @@
 # Rush top 10 -> plan.json : 1 îlot par phrase (bornes whisper affinées à l'énergie), blancs internes coupés.
-import json, wave, numpy as np, sys
-B='/home/user/Vid-o/top10-exos/'; R=B+'raw/'; SRC=sys.argv[1] if len(sys.argv)>1 else 'IMG_1728.MOV'
+import json, wave, numpy as np, sys, os
+B=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+'/'; R=B+'raw/'; SRC=sys.argv[1] if len(sys.argv)>1 else 'IMG_1728.MOV'
 w=wave.open(R+'a.wav'); a=np.frombuffer(w.readframes(w.getnframes()),np.int16).astype(np.float32)/32768
 hop=160; e=np.sqrt(np.convolve(a**2,np.ones(hop)/hop,'same')[::hop]); db=20*np.log10(e+1e-9); th=np.percentile(db,10)+14
 # (id, début whisper, fin whisper, pause interne max gardée)

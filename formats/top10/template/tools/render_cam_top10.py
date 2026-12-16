@@ -1,10 +1,10 @@
 # plan.json -> assets/facecam.mp4 (1080x1920 30fps, netteté, -14 LUFS). Pas d'étirement : le rush a déjà de la place en haut.
 import json, subprocess, os
-B='/home/user/Vid-o/top10-exos/'; R=B+'raw/'; os.makedirs(R+'seg',exist_ok=True)
+B=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+'/'; R=B+'raw/'; os.makedirs(R+'seg',exist_ok=True)
 P=json.load(open(B+'plan.json')); L=[]
-# Cadrage façon réf : visage poussé à droite de l'échelle (centre visé x=760, y=964), zoom alterné à chaque phrase.
+# Cadrage = réf épaules 16/12 (mesuré haar sur 186 images) : visage centre x690 y979, largeur 462 px, zoom alterné ±3 % par phrase (réf p10-p90 430-491).
 # raw/faces.json = centre visage (x,y,largeur) par plan, échelle 1080x1920 (détection OpenCV)
-F=json.load(open(R+'faces.json')); TY=1060; TX=730; REFW=560; ALT=[1.0,1.06]; PAD=0  # visage = même taille/position que la réf (largeur visage 525 px, centre 698,999), sans miroir
+F=json.load(open(R+"faces.json")); TY=979; TX=690; REFW=462; ALT=[0.97,1.03]; PAD=0  # sans miroir
 sent=[]; [sent.append(q['id'].rsplit('_',1)[0]) for q in P if q['id'].rsplit('_',1)[0] not in sent]
 ZS={}
 for i,sid in enumerate(sent):
