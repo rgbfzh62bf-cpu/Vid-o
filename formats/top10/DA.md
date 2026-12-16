@@ -35,7 +35,7 @@ Réf = enregistrement d'écran 888×1920. Reel 1080×1920 = écran ×1,111 + 47 
 - Réglages dans `tools/render_cam_top10.py` (TX=690, TY=987, REFW=462/1.189 en unités YuNet, ALT=[0.97,1.03]).
 
 ## Son
-- Voix seule au premier plan, musique beat discrète vol .10, final -14 LUFS.
+- Voix seule au premier plan, musique beat discrète vol .10 DÈS LA 1re SECONDE (silence de tête de bed.mp3 retiré, boucle sans trou), final -14 LUFS.
 
 ## Script (structure réf, ~95 s, AUCUN CTA à la fin)
 1. Accroche : « Voici mon classement des 10 meilleurs exercices pour <muscle>, du pire au meilleur. »
