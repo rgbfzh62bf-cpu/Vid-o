@@ -1,0 +1,1 @@
+- 16/12 : couverture cover.jpg (tools/cover_top10.py, t=99.6). Modèle dans formats/top10/template + DA.

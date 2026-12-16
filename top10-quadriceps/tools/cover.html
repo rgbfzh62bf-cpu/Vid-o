@@ -1,0 +1,24 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face { font-family: "T10Inter"; src: url("../assets/fonts/inter-600.woff2") format("woff2"); font-weight: 600; }
+@font-face { font-family: "T10Barlow"; src: url("../assets/fonts/barlow-700i.woff2") format("woff2"); font-weight: 700; font-style: italic; }
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#000}
+#bg{position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover}
+.abs{position:absolute}
+/* Échelle = identique à la vidéo (DA) */
+.cell{width:204px;height:87px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-family:"T10Barlow";font-weight:700;font-style:italic;font-size:50px;color:#111;-webkit-text-stroke:3px #fff;paint-order:stroke fill}
+.slot{width:210px;height:87px;border-radius:12px;background:rgba(90,90,90,.42);border:1.5px solid rgba(255,255,255,.28);box-sizing:border-box}
+/* Titre de couverture : style sous-titres (Barlow Bold Italic MAJ, blanc, contour noir), centré dans la zone 3:4 de la grille */
+.t{left:0;width:1080px;text-align:center;font-family:"T10Barlow";font-weight:700;font-style:italic;text-transform:uppercase;color:#fff;line-height:1;white-space:nowrap;
+   -webkit-text-stroke:10px #000;paint-order:stroke fill;text-shadow:0 6px 18px rgba(0,0,0,.6)}
+#t1{top:225px;font-size:150px} #t2{top:373px;font-size:118px} #t3{top:500px;font-size:58px;-webkit-text-stroke:7px #000}
+</style></head><body>
+<img id="bg" src="../raw/cover_bg.jpg">
+<div id="lad"></div>
+<div class="abs t" id="t1">TOP 10</div>
+<div class="abs t" id="t2">__MUSCLE__</div>
+<div class="abs t" id="t3">du pire au meilleur 📈</div>
+<script>
+var COL={1:"rgb(39,241,37)",2:"rgb(85,239,35)",3:"rgb(133,241,36)",4:"rgb(176,240,36)",5:"rgb(222,240,34)",6:"rgb(244,218,38)",7:"rgb(243,171,35)",8:"rgb(244,124,36)",9:"rgb(245,80,36)",10:"rgb(245,34,37)"};
+var h="";for(var r=1;r<=10;r++){var y=587+(r-1)*91;h+='<div class="abs cell" style="left:54px;top:'+y+'px;background:'+COL[r]+'">'+r+'</div><div class="abs slot" style="left:260px;top:'+y+'px"></div>';}
+document.getElementById("lad").innerHTML=h;
+</script></body></html>

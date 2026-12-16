@@ -73,3 +73,22 @@ Contrôle final OBLIGATOIRE avant livraison (prendre le temps, ne JAMAIS livrer 
 - `tools/qa_frames.py <vidéo> plan.json 1.15` : 0 image figée, sauts uniquement aux raccords / images.
 - `tools/qa_cuts.py <vidéo> planche.jpg` : planche avant|après de chaque raccord.
 - Vitesse : SPEED=1.15 dans render_cam (débit ~3,35 mots/s ; user parle lentement). Export -14 LUFS 2 passes, couper les images figées de fin.
+
+## Légende Insta (même modèle pour toutes les vidéos du format)
+```
+<Muscle> : mon top 10 des exercices, du pire au meilleur 📈
+
+Et toi, c'est quoi ton classement ? Dis-le en commentaire 👇
+
+📌 Enregistre pour ta prochaine séance <jambes/haut du corps…>
+➕ Abonne-toi : un nouveau muscle classé chaque semaine
+
+#<muscle> + 6-7 hashtags fitness FR actuels
+```
+LÉGENDE redonnée en entier à chaque livraison.
+
+## Couverture (identique pour toutes les vidéos du format)
+- `python3 tools/cover_top10.py <t_facecam> "<MUSCLE>"` → `cover.jpg` 1080×1920.
+- Fond = image de la face cam (regard caméra, bouche fermée). Échelle 1→10 = mêmes couleurs/positions que la vidéo, cases vides.
+- Titre Barlow 700 italique MAJ blanc contour noir : « TOP 10 » 150 px / « <MUSCLE> » 118 px / « du pire au meilleur 📈 » 58 px, au-dessus de l'échelle (zone 3:4 de la grille).
+- Seuls le muscle et l'image de fond changent.
