@@ -9,4 +9,4 @@
 - 13/12 : série face caméra quotidienne 30-60 s, thème différent chaque jour. Plan = face-cam/CALENDRIER.md (rotation hebdo + 28 sujets). J1 courbatures : script donné en chat.
 - Scripts du jour : face-cam/scripts/AAAA-MM-JJ-jour-sujet.md (script + légende).
 - 16/12 : miniature format « ne jamais faire » = formats/ne-jamais-faire/miniature/ (miniature.html + render.js : `node render.js fond.png out.png "EN <SUJET>" "MOT|NON" "MOT|OUI"`). Fond = 1re image rendu (rush brut absent) → mieux : photo propre face cam. Muscle : ne-pas-faire-muscle/miniature/miniature.png ; déficit calorique (sujet voulu par user) : miniature-deficit-calorique.png (SAUTER DES REPAS / MANGER PROTÉINÉ). User veut SANS visage : `render.js none …` → miniature-deficit-calorique-sans-visage.png. Lien DA.md.
-- 16/12 : proposé 5 DA couleur par thème (miniature/propositions/planche.png), attente choix user.
+- 16/12 : proposé 5 DA couleur par thème (miniature/propositions/planche.png), user pas fan → 3 palettes alt A sombre / B crème / C terreux (planche-A/B/C), attente choix.

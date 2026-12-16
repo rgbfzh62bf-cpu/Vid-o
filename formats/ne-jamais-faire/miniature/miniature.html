@@ -35,9 +35,9 @@ body.noface{background:radial-gradient(700px 600px at 15% 62%,rgba(255,30,0,.28)
 body.th{background:var(--c);}
 body.th::before{content:"";position:absolute;inset:0;background:radial-gradient(900px 700px at 50% 30%,rgba(255,255,255,.22),transparent 70%),repeating-linear-gradient(-45deg,rgba(0,0,0,.06) 0 26px,transparent 26px 52px),radial-gradient(1300px 1100px at 50% 60%,transparent 55%,rgba(0,0,0,.35))}
 .th .t1{color:var(--t1);text-shadow:0 10px 0 rgba(0,0,0,.18)}
-.th .t2{color:#fff;text-shadow:0 5px 0 rgba(0,0,0,.18)}
+.th .t2{color:var(--t2,#fff);text-shadow:0 5px 0 rgba(0,0,0,.18)}
 .th .t2 b{color:var(--t2b)}
-.th .sujet{background:#000;color:var(--ban)}
+.th .sujet{background:var(--banbg,#000);color:var(--ban)}
 .th .card{border:8px solid #fff;box-shadow:0 18px 0 rgba(0,0,0,.22)}
 .th .vs{background:#fff;color:#000;border-color:#000}
 .th .handle{color:var(--h);opacity:1}
@@ -47,6 +47,7 @@ body.th::before{content:"";position:absolute;inset:0;background:radial-gradient(
 .idees{--c:#FFC400;--t1:#000;--t2b:#E00000;--ban:#FFC400;--h:#000}
 .idees .t2{color:#000;text-shadow:none}
 .mental{--c:#FF3D7F;--t1:#fff;--t2b:#000;--ban:#FF3D7F;--h:#000}
+.th.flat::before{background:radial-gradient(900px 700px at 50% 30%,rgba(255,255,255,.10),transparent 70%),repeating-linear-gradient(-45deg,rgba(0,0,0,.025) 0 26px,transparent 26px 52px)}
 </style></head><body>
 <div id="bg"></div><div id="top"></div><div id="bot"></div>
 <div class="t1">5 CHOSES</div>
@@ -60,6 +61,8 @@ body.th::before{content:"";position:absolute;inset:0;background:radial-gradient(
 const p=new URLSearchParams(location.search);
 if(p.get('face')==='0')document.body.classList.add('noface');
 if(p.get('theme'))document.body.classList.add('th',p.get('theme'));
+for(const k of ['c','t1','t2','t2b','banbg','ban','h']){if(p.get(k)){document.body.classList.add('th');document.body.style.setProperty('--'+k,p.get(k));}}
+if(p.get('flat'))document.body.classList.add('flat');
 document.getElementById('bg').style.backgroundImage=`url('${p.get('bg')||'fond.png'}')`;
 document.getElementById('sujet').textContent=p.get('sujet')||'EN PRISE DE MUSCLE';
 document.getElementById('non').innerHTML=(p.get('non')||'MANGER PEU').replace('|','<br>');
