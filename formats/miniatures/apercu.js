@@ -7,7 +7,7 @@ const TOP=[['entrainement','EXERCICES','POUR LES PECS','DIPS|DÉVELOPPÉ INCLIN�
 (async()=>{const b=await chromium.launch();const pg=await b.newPage({viewport:{width:1080,height:1920}});
 const shot=async(file,q,f)=>{await pg.goto('file://'+file+'?'+new URLSearchParams(q));await pg.evaluate(()=>document.fonts.ready);await pg.waitForTimeout(120);await pg.screenshot({path:path.join(out,f)});};
 for(const k in P){const {c,a}=P[k];
- const [sujet,non,oui]=NJ[k];await shot(path.resolve(__dirname,'../ne-jamais-faire/miniature/miniature.html'),{face:'0',sujet,non,oui,c,t1:a,t2b:a,ban:a,h:'#fff',flat:1},`nj-${k}.png`);
+ const [sujet,non,oui]=NJ[k];await shot(path.resolve(__dirname,'../ne-jamais-faire/miniature/miniature.html'),{face:'0',sujet,non,oui,c,t1:a,t2b:a,ban:a,h:'#fff'},`nj-${k}.png`);
  const [num,txt,s]=ST[k];await shot(path.resolve(__dirname,'stats.html'),{c,a,num,txt,sujet:s},`st-${k}.png`);}
 for(const [k,quoi,sujet,l] of TOP){const {c,a}=P[k];await shot(path.resolve(__dirname,'top10.html'),{c,a,quoi,sujet,l},`top-${sujet.split(' ').pop().toLowerCase()}.png`);}
 await b.close();})();
