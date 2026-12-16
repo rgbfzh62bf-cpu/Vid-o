@@ -4,7 +4,7 @@ const C=[
  {f:'2026-12-14-proteines',tag:'NUTRITION',kw:'PROTÉINES',size:158,q:'Combien<br>par jour ?'},
  {f:'2026-12-15-series-repetitions',tag:'ENTRAÎNEMENT',kw:'SÉRIES ×<br>RÉPÉTITIONS',size:122,q:'Force<br>ou muscle ?'},
  {f:'2026-12-16-cardio-muscle',tag:'ENTRAÎNEMENT',kw:'CARDIO',size:190,q:'Il te fait perdre<br>du muscle ?'},
- {f:'2026-12-13-stats-sport',tag:'MOTIVATION',kw:'SPORT',size:200,q:'T\'en fais plus<br>que tu crois ?'},
+ {f:'2026-12-13-stats-sport',tag:'MOTIVATION',kw:'SPORT',size:200,q:'T\'en fais déjà<br>plus que tu crois'},
 ];
 (async()=>{const b=await chromium.launch();const pg=await b.newPage({viewport:{width:1080,height:1920}});
 for(const c of C){const u='file://'+path.join(__dirname,'cover.html')+'?'+new URLSearchParams(c);
