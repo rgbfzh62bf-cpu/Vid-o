@@ -13,7 +13,7 @@ Réf = enregistrement d'écran 888×1920. Reel 1080×1920 = écran ×1,111 + 47 
 | Titre « Top 10 Exercices <Muscle> 📈 » | Inter 600 (≈ SF Pro réf) | 58 px max (réduit auto si > 792 px), centré x540, centre y369 | blanc, contour noir 4 px + halo noir |
 | 📈 | SVG `assets/ui/chart.svg` (copie Apple) | 50×62, 23 px après le texte | — |
 | « appuie ici pour / la vitesse x2 ⏩ » (= « hold here for 2x speed ») | Inter 500 | 28 px, interligne 37, aligné à droite x1030, top 506 | blanc, ombre légère ; ⏩ = `assets/ui/ff.svg` 29×29 |
-| Sous-titres | Barlow Bold Italic (91 % de correspondance pixel) | 60 px, MAJUSCULES, centrés, top 1548 (capitales y1561-1601) | blanc, contour noir 7 px + ombre noire ; 2-3 mots, ponctuation gardée ; « Numéro 10 » écrit « N°10 » ; entrée fondu 0,1 s, sortie sèche |
+| Sous-titres | Barlow Bold Italic (91 % de correspondance pixel) | 60 px, MAJUSCULES, centrés, top 1548 (capitales y1561-1601) | blanc, contour noir 7 px + ombre noire ; 2-3 mots, ponctuation gardée, nom d'exo jamais coupé (liste « noms » de top10.json) ; « Numéro 10 » écrit « N°10 » ; entrée fondu 0,1 s, sortie sèche |
 | Chiffres de l'échelle | Barlow Bold Italic | 50 px | noir, contour blanc 3 px |
 
 ## Échelle (tout le long, dès la 1re image)
@@ -23,8 +23,8 @@ Réf = enregistrement d'écran 888×1920. Reel 1080×1920 = écran ×1,111 + 47 
 
 ## Images (coupes sèches, aucune animation)
 - INTRO : photo physique (torse, bras croisés) dans la grande case dès 0 s → coupée au « Numéro 10 ».
-- Grande illustration 380×350, fond blanc, coin bas-droit x936 / y1572 : apparaît sur le NOM de l'exo, disparaît au « Numéro » suivant. Les sous-titres passent par-dessus.
-- Vignette 118×60 centrée dans la case grise : apparaît au « Numéro » SUIVANT (au moment où la grande image disparaît), puis reste.
+- Grande illustration fond blanc, taille selon la forme de l'image (réf : 453×371 haute, 486×322 large, 380×350) → max 490×365, bord gauche x520, bas y1545 : apparaît sur le NOM de l'exo, disparaît au « Numéro » suivant. Les sous-titres passent par-dessus.
+- Vignette (max 118×60, forme de l'image) centrée dans la case grise : apparaît au « Numéro » SUIVANT (au moment où la grande image disparaît), puis reste.
 - N°1 : grande image jusqu'à la fin ; sa vignette n'apparaît jamais (case 1 vide).
 - Style illustration : planche anatomique 3D grise, fond blanc, 2 vues (départ / arrivée), muscle ciblé en ROUGE, pas de décor.
 

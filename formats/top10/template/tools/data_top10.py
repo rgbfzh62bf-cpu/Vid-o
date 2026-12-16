@@ -20,12 +20,14 @@ while i < len(W):
         if n: words.append(['N°' + n + W[i + 1][0][len(W[i + 1][0].rstrip('.,:;')):], w[1], W[i + 1][2], n]); i += 2; continue
     words.append([w[0], w[1], w[2], None]); i += 1
 # 2) blocs de sous-titres
+KEEP = {' '.join(norm(x) for x in n.split()[i:i+2]) for n in cfg.get('noms', []) for i in range(len(n.split()) - 1)}
 S, cur = [], []
 for k, w in enumerate(words):
     cur.append(w)
     txt = ' '.join(x[0] for x in cur)
     nxt = words[k + 1] if k + 1 < len(words) else None
-    if (re.search(r'[.,!?…:]$', w[0]) or len(cur) == 3 or (nxt and len(txt + ' ' + nxt[0]) > 24) or not nxt or (nxt and nxt[3])):
+    glue = nxt and (norm(w[0]) + ' ' + norm(nxt[0])) in KEEP          # ne jamais couper un nom d'exo (« LEG EXTENSION. »)
+    if not glue and (re.search(r'[.,!?…:]$', w[0]) or len(cur) >= 3 or (nxt and len(txt + ' ' + nxt[0]) > 24) or not nxt or (nxt and nxt[3])):
         S.append([txt, cur[0][1], None]); cur = []
 END = words[-1][2] + 0.15
 for k in range(len(S)): S[k][2] = S[k + 1][1] if k + 1 < len(S) else END
@@ -41,6 +43,10 @@ for k, n in enumerate(order):
     off = None if n == '1' else first[order[k + 1]]
     E.append([int(n), f, round(on, 2), None if off is None else round(off, 2)])
 p = B + '/compositions/overlay.html'; s = open(p).read()
+from PIL import Image
+import glob, os
+ar = {os.path.basename(f)[:-4]: round(Image.open(f).width / Image.open(f).height, 3) for f in glob.glob(B + '/assets/ex/*.jpg')}
+s = re.sub(r'window.T10_AR = \{.*?\};', 'window.T10_AR = ' + json.dumps(ar) + ';', s)
 s = re.sub(r'var INTRO = \[.*?\];', 'var INTRO = ["intro", 0, %.2f];' % first['10'], s)
 s = re.sub(r'      var E = \[.*?\];', '      var E = [\n' + ',\n'.join('        [%d, "%s", %.2f, %s]' % (e[0], e[1], e[2], 'null' if e[3] is None else '%.2f' % e[3]) for e in E) + '\n      ];', s, flags=re.S)
 s = re.sub(r'      var S = \[.*?\];', '      var S = [\n' + ',\n'.join('        [%s, %.2f, %.2f]' % (json.dumps(c[0], ensure_ascii=False), c[1], c[2]) for c in S) + '\n      ];', s, flags=re.S)
