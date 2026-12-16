@@ -15,3 +15,4 @@
 - 16/12 V2 top10 quadriceps livrée (105 s, ×1.15, suivi visage YuNet, 0 coupe intra-phrase, QA complète). Règles fluidité + QA dans formats/top10/DA.md.
 - 16/12 V3 livrée : suivi caméra retiré (cadre fixe par plan, comme réf). User : format À L'IDENTIQUE, ne rien ajouter sans demander.
 - 16/12 V5 livrée (100 s) : blancs entre phrases coupés (~0,16 s, règle DA), musique dès 0 s, illus 10 recadrée + 07 sissy refaite (mannequin+gen_pose, mollets dé-rougis). Cadre fixe.
+- 16/12 V6 livrée : illus = photos free-exercise-db (9/10) ; chaise contre le mur = ancien dessin 3D faute de source gratuite (Pexels clé KO, Openverse throttle, Wikimedia rien). Règle source unique dans CLAUDE.md + DA.
