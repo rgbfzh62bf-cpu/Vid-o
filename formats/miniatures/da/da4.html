@@ -1,0 +1,49 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@600;800;900&family=Caveat:wght@700&family=Permanent+Marker&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+body{margin:0;width:1080px;height:1920px;overflow:hidden;position:relative;font-family:Montserrat}
+#bg,.fg{position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover}
+#t{position:absolute;inset:0}
+.c{position:absolute;left:0;right:0;text-align:center;white-space:nowrap}
+.up{text-transform:uppercase}
+.st{-webkit-text-stroke:10px #000;paint-order:stroke fill}
+</style></head><body><img id="bg"><div id="fgs"></div><div id="t"></div>
+<script>
+// DA format « 3 piliers » : big = titre, sub = "mot1|mot2|mot3", ic = "e1|e2|e3"
+const p=new URLSearchParams(location.search),$=i=>document.getElementById(i);
+const A=p.get('a'),B=p.get('big'),W=(p.get('sub')||'').split('|'),I=(p.get('ic')||'🔥|🍽️|⏳').split('|');
+$('bg').src=p.get('img');$('fgs').innerHTML=`<img class="fg" src="${p.get('fg')}">`;
+const D=[
+// 0 Checklist cochée
+()=>`<div class="c up st" style="top:300px;font:400 170px/1 Anton;color:#fff">${B}</div>
+<div style="position:absolute;left:70px;top:1270px">${W.map(w=>`<div style="display:flex;align-items:center;margin:14px 0"><span style="display:inline-block;width:78px;height:78px;border-radius:16px;background:${A};border:6px solid #000;font:900 62px/78px Montserrat;text-align:center;color:#000">✓</span><span class="up" style="margin-left:24px;font:900 64px Montserrat;color:#fff;-webkit-text-stroke:9px #000;paint-order:stroke fill">${w}</span></div>`).join('')}</div>`,
+// 1 Trois stickers inclinés autour de la tête
+()=>`<div class="c up" style="top:300px"><span style="display:inline-block;background:#fff;color:#000;font:900 92px Montserrat;padding:10px 34px;transform:rotate(-2deg);box-shadow:10px 10px 0 ${A}">${B}</span></div>
+${W.map((w,i)=>`<div class="up" style="position:absolute;${['left:50px;top:1270px;transform:rotate(-6deg)','right:50px;top:1370px;transform:rotate(5deg)','left:120px;top:1480px;transform:rotate(-3deg)'][i]};background:${A};color:#000;font:900 58px Montserrat;padding:14px 28px;border:6px solid #000;border-radius:18px;box-shadow:8px 8px 0 #000">${I[i]} ${w}</div>`).join('')}`,
+// 2 Équation
+()=>`<div class="c up st" style="top:300px;font:400 150px/1 Anton;color:${A}">${B}</div>
+<div class="c" style="top:1300px;white-space:normal;padding:0 50px;font:900 60px/1.45 Montserrat;color:#fff;-webkit-text-stroke:9px #000;paint-order:stroke fill" class="up">${W.map(w=>`<span style="text-transform:uppercase">${w}</span>`).join(` <span style="color:${A}">+</span> `)}<br><span style="color:${A}">=</span> <span style="background:${A};color:#000;-webkit-text-stroke:0;padding:0 18px;border-radius:10px;text-transform:uppercase">${B}</span></div>`,
+// 3 Étapes numérotées verticales à gauche
+()=>`<div class="c up st" style="top:300px;font:400 160px/1 Anton;color:#fff">${B}</div>
+${W.map((w,i)=>`<div style="position:absolute;left:40px;top:${1240+i*120}px;display:flex;align-items:center"><span style="width:96px;height:96px;border-radius:50%;background:${A};font:400 70px/96px Anton;text-align:center;color:#000;border:6px solid #000">${i+1}</span><span class="up" style="margin-left:22px;background:#000;color:#fff;font:900 52px Montserrat;padding:8px 22px;border-radius:10px">${w}</span></div>`).join('')}`,
+// 4 Post-it
+()=>`<div class="c up st" style="top:300px;font:400 160px/1 'Bebas Neue';color:#fff;letter-spacing:4px">${B}</div>
+${W.map((w,i)=>`<div style="position:absolute;${['left:30px;top:800px;transform:rotate(-7deg)','right:30px;top:1000px;transform:rotate(6deg)','left:300px;top:1330px;transform:rotate(-3deg)'][i]};width:300px;padding:26px 18px;background:#ffe866;box-shadow:0 14px 30px rgba(0,0,0,.4);font:700 72px/1 Caveat;color:#222;text-align:center">${w}</div>`).join('')}`,
+// 5 Trois bandes colorées en bas
+()=>`<div class="c up st" style="top:300px;font:400 170px/1 Anton;color:#fff">${B}</div>
+${W.map((w,i)=>`<div class="c up" style="top:${1250+i*112}px;left:${[60,140,220][i]}px;right:${[220,140,60][i]}px;background:${['#000',A,'#fff'][i]};color:${['#fff','#000','#000'][i]};font:900 62px/100px Montserrat;transform:skewX(-10deg)">${I[i]} ${w}</div>`).join('')}`,
+// 6 Mot géant empilé (titre en 3 mots colorés)
+()=>`<div class="c up" style="top:300px"><span style="background:#000;color:#fff;font:800 48px Montserrat;padding:10px 26px;border-radius:40px">${B}</span></div>
+<div class="up" style="position:absolute;left:0;right:0;text-align:center;top:1250px;font:400 110px/1.02 Anton">${W.map((w,i)=>`<div style="color:${i==1?A:'#fff'};-webkit-text-stroke:9px #000;paint-order:stroke fill">${w}</div>`).join('')}</div>`,
+// 7 Barres de chargement
+()=>`<div class="c up st" style="top:300px;font:400 160px/1 Anton;color:#fff">${B}</div>
+${W.map((w,i)=>`<div style="position:absolute;left:90px;right:90px;top:${1250+i*115}px"><div class="up" style="font:900 40px Montserrat;color:#fff;text-shadow:0 3px 8px #000">${I[i]} ${w}</div><div style="height:30px;margin-top:8px;border:5px solid #000;border-radius:20px;background:#fff;overflow:hidden"><div style="height:100%;width:100%;background:${A}"></div></div></div>`).join('')}`,
+// 8 Pastilles en haut, titre en bas
+()=>`<div style="position:absolute;left:0;right:0;top:330px;display:flex;justify-content:center;gap:16px">${W.map((w,i)=>`<span class="up" style="white-space:nowrap;background:${A};color:#000;font:900 40px Montserrat;padding:12px 22px;border-radius:60px;border:5px solid #000">${I[i]} ${w}</span>`).join('')}</div>
+<div class="c up st" style="top:1300px;font:400 180px/1 Anton;color:#fff">${B}</div>`,
+// 9 Flèches vers la tête
+()=>`<div class="c up st" style="top:300px;font:400 160px/1 Anton;color:${A}">${B}</div>
+${W.map((w,i)=>`<div style="position:absolute;${['left:30px;top:820px','right:30px;top:820px','left:0;right:0;text-align:center;top:1320px'][i]}"><div class="up" style="font:900 56px Montserrat;color:#fff;-webkit-text-stroke:9px #000;paint-order:stroke fill">${w}</div><div style="font:900 90px/1 Montserrat;color:${A};-webkit-text-stroke:6px #000;paint-order:stroke fill;text-align:center">${['↘','↙','↑'][i]}</div></div>`).join('')}`,
+];
+window.N=D.length;$('t').innerHTML=D[+p.get('n')]();
+</script></body></html>
