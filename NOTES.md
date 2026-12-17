@@ -9,4 +9,5 @@
 - 13/12 : série face caméra quotidienne 30-60 s, thème différent chaque jour. Plan = face-cam/CALENDRIER.md (rotation hebdo + 28 sujets). J1 courbatures : script donné en chat.
 - Scripts du jour : face-cam/scripts/AAAA-MM-JJ-jour-sujet.md (script + légende).
 - 17/12 : Sheets « Programmation Romain » au format Fred/Eren (onglets S1 26/11 → S4 17/12 + Évolution). Reps = col N (13) + semaine − 1 ; gainage 30 s +5 s/sem.
-- 17/12 : Tableurs clients harmonisés (Romain, Fred, Eren) : onglets S1…Sn (« Sx · jj/mm »), MODÈLE, ÉVOLUTION (même design, tab names en ligne 4, INDIRECT). En-tête semaine = SEMAINE N° (=SHEET()) + DATE SÉANCE. Nouvelle semaine : dupliquer MODÈLE avant MODÈLE + écrire nom onglet dans ÉVOLUTION ligne 4.
+- 17/12 : Tableurs clients harmonisés (Romain, Fred, Eren) : onglets S1…Sn (« Sx · jj/mm »), MODÈLE, ÉVOLUTION (même design, tab names en ligne 4, INDIRECT). En-tête semaine = SEMAINE N° (=SHEET()) + DATE SÉANCE. Nouvelle semaine : dupliquer la DERNIÈRE semaine (copie se place juste après, avant MODÈLE) + écrire nom onglet dans ÉVOLUTION ligne 4.
+- Romain : circuit 2 = 3 tours (C1 = 4). Reps +1/sem, gainage +5 s/sem, auto via =SHEET().
