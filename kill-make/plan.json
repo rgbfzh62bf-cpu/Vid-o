@@ -1,130 +1,160 @@
 [
  {
-  "id": "g1",
-  "src_in": 7.7,
-  "src_out": 9.35,
+  "id": "g1_0",
+  "sent": "g1",
+  "src": "IMG_1813.MOV",
+  "src_in": 3.79,
+  "src_out": 5.49,
   "start": 0,
-  "show": 0.36,
-  "end": 1.633
+  "show": 0.43,
+  "end": 1.7
  },
  {
-  "id": "d1",
-  "src_in": 14.18,
-  "src_out": 15.92,
-  "start": 1.633,
-  "show": 2.133,
-  "end": 3.367
+  "id": "d1_0",
+  "sent": "d1",
+  "src": "IMG_1813.MOV",
+  "src_in": 8.29,
+  "src_out": 10.09,
+  "start": 1.7,
+  "show": 2.21,
+  "end": 3.5
  },
  {
-  "id": "g2",
-  "src_in": 21.28,
-  "src_out": 23.71,
-  "start": 3.367,
-  "show": 3.727,
-  "end": 5.8
+  "id": "g2_0",
+  "sent": "g2",
+  "src": "IMG_1813.MOV",
+  "src_in": 15.06,
+  "src_out": 17.327,
+  "start": 3.5,
+  "show": 3.87,
+  "end": 5.767
  },
  {
-  "id": "d2",
-  "src_in": 27.17,
-  "src_out": 29.69,
-  "start": 5.8,
-  "show": 6.37,
-  "end": 8.333
+  "id": "d2_0",
+  "sent": "d2",
+  "src": "IMG_1813.MOV",
+  "src_in": 20.47,
+  "src_out": 23.237,
+  "start": 5.767,
+  "show": 6.717,
+  "end": 8.533
  },
  {
-  "id": "g3",
-  "src_in": 37.55,
-  "src_out": 40.46,
-  "start": 8.333,
-  "show": 8.793,
-  "end": 11.233
+  "id": "g3_0",
+  "sent": "g3",
+  "src": "IMG_1813.MOV",
+  "src_in": 29.58,
+  "src_out": 32.38,
+  "start": 8.533,
+  "show": 8.913,
+  "end": 11.333
  },
  {
-  "id": "d3",
-  "src_in": 51.75,
-  "src_out": 54.96,
-  "start": 11.233,
-  "show": 11.673,
-  "end": 14.433
+  "id": "d3_0",
+  "sent": "d3",
+  "src": "IMG_1813.MOV",
+  "src_in": 40.2,
+  "src_out": 43.833,
+  "start": 11.333,
+  "show": 11.743,
+  "end": 14.967
  },
  {
-  "id": "g4",
-  "src_in": 60.88,
-  "src_out": 63.18,
-  "start": 14.433,
-  "show": 15.323,
-  "end": 16.733
+  "id": "g4_0",
+  "sent": "g4",
+  "src": "IMG_1813.MOV",
+  "src_in": 50.35,
+  "src_out": 52.55,
+  "start": 14.967,
+  "show": 15.777,
+  "end": 17.167
  },
  {
-  "id": "d4",
-  "src_in": 66.34,
-  "src_out": 67.78,
-  "start": 16.733,
-  "show": 17.233,
-  "end": 18.167
+  "id": "d4_0",
+  "sent": "d4",
+  "src": "IMG_1813.MOV",
+  "src_in": 54.84,
+  "src_out": 56.407,
+  "start": 17.167,
+  "show": 17.807,
+  "end": 18.733
  },
  {
-  "id": "g5",
-  "src_in": 73.34,
-  "src_out": 75.09,
-  "start": 18.167,
-  "show": 18.767,
-  "end": 19.9
+  "id": "g5_0",
+  "sent": "g5",
+  "src": "IMG_1813.MOV",
+  "src_in": 65.33,
+  "src_out": 67.097,
+  "start": 18.733,
+  "show": 19.403,
+  "end": 20.5
  },
  {
-  "id": "d5",
-  "src_in": 79.63,
-  "src_out": 82.13,
-  "start": 19.9,
-  "show": 20.49,
-  "end": 22.4
+  "id": "d5_0",
+  "sent": "d5",
+  "src": "IMG_1813.MOV",
+  "src_in": 70.84,
+  "src_out": 73.373,
+  "start": 20.5,
+  "show": 21.14,
+  "end": 23.033
  },
  {
-  "id": "g6",
-  "src_in": 87.76,
-  "src_out": 90.29,
-  "start": 22.4,
-  "show": 23.38,
-  "end": 24.933
+  "id": "g6_0",
+  "sent": "g6",
+  "src": "IMG_1813.MOV",
+  "src_in": 77.16,
+  "src_out": 79.46,
+  "start": 23.033,
+  "show": 24.003,
+  "end": 25.333
  },
  {
-  "id": "d6",
-  "src_in": 95.92,
-  "src_out": 99.11,
-  "start": 24.933,
-  "show": 25.553,
-  "end": 28.133
+  "id": "d6_0",
+  "sent": "d6",
+  "src": "IMG_1813.MOV",
+  "src_in": 96.59,
+  "src_out": 99.657,
+  "start": 25.333,
+  "show": 26.073,
+  "end": 28.4
  },
  {
-  "id": "g7",
-  "src_in": 106.73,
-  "src_out": 108.5,
-  "start": 28.133,
-  "show": 28.423,
-  "end": 29.9
+  "id": "g7_0",
+  "sent": "g7",
+  "src": "IMG_1813.MOV",
+  "src_in": 105.59,
+  "src_out": 108.223,
+  "start": 28.4,
+  "show": 29.19,
+  "end": 31.033
  },
  {
-  "id": "d7",
-  "src_in": 112.38,
-  "src_out": 114.43,
-  "start": 29.9,
-  "show": 30.58,
-  "end": 31.967
+  "id": "d7_0",
+  "sent": "d7",
+  "src": "IMG_1813.MOV",
+  "src_in": 111.26,
+  "src_out": 113.427,
+  "start": 31.033,
+  "show": 31.743,
+  "end": 33.2
  },
  {
-  "id": "e0",
-  "src_in": 116.88,
-  "src_out": 118.16,
-  "start": 31.967,
-  "show": null,
-  "end": 33.233
- },
- {
-  "id": "e1",
-  "src_in": 120.91,
-  "src_out": 122.25,
-  "start": 33.233,
-  "show": null,
+  "id": "e0_0",
+  "sent": "e0",
+  "src": "IMG_1813.MOV",
+  "src_in": 116.09,
+  "src_out": 117.457,
+  "start": 33.2,
   "end": 34.567
+ },
+ {
+  "id": "e1_0",
+  "sent": "e1",
+  "src": "IMG_1813.MOV",
+  "src_in": 118.65,
+  "src_out": 120.017,
+  "start": 34.567,
+  "end": 35.933
  }
 ]
