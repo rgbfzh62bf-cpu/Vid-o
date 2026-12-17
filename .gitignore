@@ -8,3 +8,5 @@ kill-make/assets/ai/
 kill-make/assets/src_*.png
 .hyperframes/
 kill-make/.hyperframes/
+kill-make/raw/
+kill-make/assets/facecam.mp4
