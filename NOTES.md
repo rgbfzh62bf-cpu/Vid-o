@@ -16,3 +16,4 @@
 - 17/12 centrage : formats/miniatures/da/center.py <dir> (tête au centre, bande libérée floutée) → photo_c/fg_c. 51 DA titres : da50.html/da50.js (n=0..50, ty=haut texte derrière tête) → miniatures/lot2/50-DA.jpg. Attente choix user.
 - 17/12 30 DA "hors cadre" (52-81) : da/da2.html (HTML=da2.html OFF=51 node da50.js ...) → miniatures/lot2/30-DA-originales.jpg.
 - Choix user : 54 avant/après = format kill-make ; 63 échelle = Top 10. Rendu : da/one.js <html> <index0> ... → miniatures/lot2/styles/. Format "stats vraie vie" = style da2 index 30 (B="chiffre|SUJET|taille", ty) : cardio, séries, protéines, sport.
+- Stats : badge ne chevauche plus le chiffre (auto, accents compris). 12 DA stats alternatives : da/da3.html (B="chiffre|unité|SUJET|%") → miniatures/lot2/DA-stats.jpg. Attente choix.

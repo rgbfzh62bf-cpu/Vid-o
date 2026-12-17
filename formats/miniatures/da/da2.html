@@ -54,5 +54,6 @@ if(o.body)document.body.style.background=o.body;
 $('deco').innerHTML=o.deco||'';$('fgs').innerHTML=d[2];$('t').innerHTML=d[3];
 if((d[4]||{}).zoom){const z=d[4].zoom;$('bg').style.transform=`scale(${z})`;$('bg').style.transformOrigin=`50% ${(TY+400)/19.2}%`;}
 window.N=D.length;
+if(d[0]==='Stat de la vraie vie'){const bd=document.querySelector('#t span').getBoundingClientRect();const nb=document.querySelector('#deco .c');const r=nb.getBoundingClientRect();const fs=parseFloat(getComputedStyle(nb).fontSize);const glyphTop=r.top-(/[ÉÈÊÀÂÔÛÎ]/.test(nb.textContent)?fs*0.1:-fs*0.04);if(glyphTop<bd.bottom+25)nb.style.top=(parseFloat(nb.style.top)+(bd.bottom+25-glyphTop))+'px';}
 for(const e of document.querySelectorAll('.c')){let f=parseFloat(getComputedStyle(e).fontSize);while(e.scrollWidth>1080&&f>30){f-=4;e.style.fontSize=f+'px';}}
 </script></body></html>
