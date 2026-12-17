@@ -9,3 +9,4 @@
 - 13/12 : série face caméra quotidienne 30-60 s, thème différent chaque jour. Plan = face-cam/CALENDRIER.md (rotation hebdo + 28 sujets). J1 courbatures : script donné en chat.
 - Scripts du jour : face-cam/scripts/AAAA-MM-JJ-jour-sujet.md (script + légende).
 - 17/12 : script cardio/muscle. Idée miniature = frame extraite de la vidéo (pose tenue 1-2 s en fin de prise) + gros texte, au lieu de photos posées séparées.
+- 17/12 : miniatures/miniature-top10-gras.jpg (9:16 + -4x5) depuis capture IG : UI retirée (bouton play = joue miroir + seamlessClone, reste inpaint), titre Inter Black jaune/blanc. HF inference = plus de crédits.
