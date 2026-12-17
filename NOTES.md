@@ -11,3 +11,4 @@
 - 17/12 : script cardio/muscle. Idée miniature = frame extraite de la vidéo (pose tenue 1-2 s en fin de prise) + gros texte, au lieu de photos posées séparées.
 - 17/12 : miniatures = style cadre couleur (festive-einstein, formats/miniatures/ copié ici) via miniature.js. Workflow : user envoie 1 capture par vidéo + titre → miniature. Fait : miniatures/miniature-top10-gras.png (nutrition, capture IG nettoyée : play retiré par joue miroir).
 - 17/12 : 8 miniatures miniatures/01..08-*.png (+ planche-8.jpg), têtes détourées dézoomées, titres = couvertures grille IG. Défauts dus aux captures IG ; demander vidéos d'origine.
+- Miniatures lot 8 v2 : frames v1=60 v2=323 v3=148 v8=88 (index cv2, vidéos VFR → jamais ffmpeg -ss). Pipeline : scan.py (bouche fermée) → clean.py (LaMa retire UI/textes/micro) → remove-background best → final.py → lot-8.sh.
