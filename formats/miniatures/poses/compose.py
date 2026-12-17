@@ -15,11 +15,14 @@ for k,(bg,theme) in CFG.items():
     img=cv2.resize(cut,None,fx=s,fy=s,interpolation=cv2.INTER_AREA)
     a0=cut[...,3]>127; xs=np.where(a0.any(0))[0]; bx0,bx1=xs[0],xs[-1]
     s=min(s*(0.82 if kk=='6' else 1),(Wc-90)/(bx1-bx0))
+    cs=(x0+x1)/2; s=min(s*(1 if kk=='6' else 1.1),(Wc/2-45)/(bx1-cs))
+    if bx0>0: s=min(s,(Wc/2-45)/(cs-bx0))
+    elif Wc/2-cs*s>0: s=min(Wc/2/cs,(Wc-40)/bx1)  # bord coupé : collé à gauche
     img=cv2.resize(cut,None,fx=s,fy=s,interpolation=cv2.INTER_AREA)
     rgb=img[...,:3].astype(np.float32); img[...,:3]=np.clip(rgb+0.6*(rgb-cv2.GaussianBlur(rgb,(0,0),1.3)),0,255).astype(np.uint8)
-    ht=(y0-0.65*(y1-y0))*s; cx=(x0+x1)/2*s; ox=int(Wc*(0.42 if kk=='6' else 0.5)-cx); oy=int(HEAD-ht)
-    ox=int(min(max(ox,45-bx0*s),Wc-45-bx1*s)) if bx0>0 else min(ox,0);
-    print(k,'s',round(s,3),'bbox',int(ox+bx0*s),int(ox+bx1*s))
+    ht=(y0-0.65*(y1-y0))*s; cx=(x0+x1)/2*s; ox=int(Wc*0.5-cx); oy=int(HEAD-ht)
+    ox=int(Wc/2-cx) if (bx0>0 or Wc/2-cx<=0) else 0;
+    print(k,'s',round(s,3),'bbox',int(ox+bx0*s),int(ox+bx1*s),'face',round((ox+cx)/Wc,2))
     if bg=='room':
         import onnxruntime as ort
         src=cv2.imread(c['src'])[c['top']:].copy()
