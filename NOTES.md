@@ -15,4 +15,4 @@
 - 17/12 lot2 v2 : dézoom (outpaint seedream sur bords + recalage SIFT + original recollé au centre, src/dz), gras refait (68.09, tête droite). Crédit RunComfy épuisé (0,01 $). Propositions DA titres : formats/miniatures/da/ (da.js modes impact|bandeau|derriere|surligne, TY=haut texte derrière tête, fg.py) → miniatures/lot2/propositions-DA.jpg. Attente choix user.
 - 17/12 centrage : formats/miniatures/da/center.py <dir> (tête au centre, bande libérée floutée) → photo_c/fg_c. 51 DA titres : da50.html/da50.js (n=0..50, ty=haut texte derrière tête) → miniatures/lot2/50-DA.jpg. Attente choix user.
 - 17/12 30 DA "hors cadre" (52-81) : da/da2.html (HTML=da2.html OFF=51 node da50.js ...) → miniatures/lot2/30-DA-originales.jpg.
-- Choix user : 54 avant/après = format kill-make ; 63 échelle = Top 10. Rendu : da/one.js <html> <index0> ... → miniatures/lot2/styles/.
+- Choix user : 54 avant/après = format kill-make ; 63 échelle = Top 10. Rendu : da/one.js <html> <index0> ... → miniatures/lot2/styles/. Format "stats vraie vie" = style da2 index 30 (B="chiffre|SUJET|taille", ty) : cardio, séries, protéines, sport.
