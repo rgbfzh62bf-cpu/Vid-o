@@ -19,8 +19,10 @@ def lama(img,mask):
     o=sess.run(None,{'image':a.transpose(2,0,1)[None],'mask':m[None,None]})[0][0].transpose(1,2,0)
     if o.max()<=1.5: o=o*255
     return np.clip(o,0,255).astype(np.uint8)[:,:,::-1]
-info={}
-for i,c in CFG.items():
+import os
+info=json.load(open("s2/info.json")) if os.path.exists("s2/info.json") else {}
+import sys
+for i,c in [(k,CFG[k]) for k in map(int,sys.argv[1:])] or CFG.items():
     f=cv2.imread(f's2/v{i}.png'); H,W=f.shape[:2]
     p=lm.detect(mp.Image(image_format=mp.ImageFormat.SRGB,data=cv2.cvtColor(f,cv2.COLOR_BGR2RGB))).face_landmarks[0]
     xs=[q.x*W for q in p]; ys=[q.y*H for q in p]; x0,x1,y0,y1=min(xs),max(xs),min(ys),max(ys)
@@ -36,5 +38,5 @@ for i,c in CFG.items():
         k=cv2.GaussianBlur(cv2.dilate(ms,np.ones((5,5))),(0,0),2).astype(np.float32)[...,None]/255
         out[t0:t0+S]=(sq*(1-k)+o*k).astype(np.uint8)
     cv2.imwrite(f's2/clean{i}.png',out); cv2.imwrite(f's2/mask{i}.png',m)
-    info[i]=dict(top=top,face=[x0,x1,y0,y1])
+    info[str(i)]=dict(top=top,face=[x0,x1,y0,y1])
 json.dump(info,open('s2/info.json','w'))
