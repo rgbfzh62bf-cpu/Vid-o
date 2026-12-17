@@ -27,7 +27,7 @@ New skill needed? Use `find-skills`.
 - Toute vidéo livrée avec un titre (format donné par l'user ou vidéo proposée) = livrer la miniature EN MÊME TEMPS que la vidéo.
 - Image tirée du rush : user neutre, léger sourire, bouche fermée, regard caméra, pas trop zoomé (buste visible), index levé si possible, rien de flou.
 - RÈGLE : 1 FORMAT = 1 DA DE MINIATURE, toujours la même. Format déjà fait → reprendre EXACTEMENT sa DA (lire `formats/miniatures/DA-formats.md`), seuls la photo (bonne image de la vidéo) et le texte changent. Nouveau format → proposer une planche de DA, l'user choisit, puis l'ajouter à DA-formats.md.
-- Toujours : fond flouté, détourage très propre sans halo, textes dans la zone grille Insta 3:4 (y 290–1600 sur 1920), visage jamais couvert.
+- Toujours : fond flouté, détourage très propre sans halo, textes dans la zone visible du profil Insta, 3:4 ET 4:5 (titres ≥ y 340, rien sous y 1590 sur 1920 ; vérifier avec ffmpeg crop=1080:1350:0:285), visage jamais couvert.
 - Moment choisi par Claude ; ne changer de moment que si l'user le demande.
 
 ## Légendes Instagram
