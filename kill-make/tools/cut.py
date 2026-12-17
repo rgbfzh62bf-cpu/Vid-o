@@ -27,6 +27,17 @@ for n,(sid,isl,kw) in enumerate(S):
         seg={'id':f'{sid}_{q}','sent':sid,'src':SRC,'src_in':round(a0,3),'src_out':round(a1,3),'start':round(T,3)}
         if kw is not None and a0<=kw<a1: seg['show']=round(T+kw-a0,3)
         T+=N/30; seg['end']=round(T,3); plan.append(seg)
+# regard hors caméra au début de g7 : image démarre à 105.74, son 0.08 s plus tôt (J-cut sur le plan précédent)
+for k,p in enumerate(plan):
+    if p['sent']=='g7':
+        d=round(105.74-p['src_in'],3); p['src_in']=105.74; p['a_lead']=0.08
+        N=round((p['src_out']-p['src_in'])*30); p['src_out']=round(p['src_in']+N/30,3)
+        if p.get('show') is not None: p['show']=round(p['show']-d,3)
+        sh=p['end']-p['start']-N/30
+        p['end']=round(p['start']+N/30,3)
+        for q in plan[k+1:]:
+            q['start']=round(q['start']-sh,3); q['end']=round(q['end']-sh,3)
+            if q.get('show') is not None: q['show']=round(q['show']-sh,3)
 json.dump(plan,open(B+'plan.json','w'),indent=1)
 for p in plan: print(p['id'],p['src_in'],p['src_out'],p['start'],p.get('show'))
 print('total',round(T,3))

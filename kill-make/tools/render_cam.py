@@ -13,6 +13,16 @@ for s in P:
       '-c:v','libx264','-crf','14','-preset','medium','-c:a','pcm_s16le',o],check=True)
     L.append(f"file '{o}'")
 open(R+'seg/list.txt','w').write('\n'.join(L))
-subprocess.run(['ffmpeg','-v','error','-y','-f','concat','-safe','0','-i',R+'seg/list.txt','-c:v','libx264','-crf','14','-preset','medium','-pix_fmt','yuv420p',
+# piste son : chaque plan, avec J-cut (a_lead) qui raccourcit le son du plan précédent
+A=[]
+for k,s in enumerate(P):
+    N=round((s['src_out']-s['src_in'])*30); d=N/30
+    lead=s.get('a_lead',0); nxt=P[k+1].get('a_lead',0) if k+1<len(P) else 0
+    a0=s['src_in']-lead; ad=d+lead-nxt; o=R+f"seg/{s['id']}.wav"
+    subprocess.run(['ffmpeg','-v','error','-y','-ss',f'{a0:.3f}','-i',R+s['src'],'-map','0:a:0','-af',f'aresample=48000,apad,atrim=0:{ad:.4f}','-ac','1','-c:a','pcm_s16le',o],check=True)
+    A.append(f"file '{o}'")
+open(R+'seg/alist.txt','w').write('\n'.join(A))
+subprocess.run(['ffmpeg','-v','error','-y','-f','concat','-safe','0','-i',R+'seg/list.txt','-f','concat','-safe','0','-i',R+'seg/alist.txt',
+  '-map','0:v','-map','1:a','-c:v','libx264','-crf','14','-preset','medium','-pix_fmt','yuv420p',
   '-af','highpass=f=70,loudnorm=I=-14:TP=-1.5:LRA=11','-ar','48000','-c:a','aac','-b:a','256k',B+'assets/facecam.mp4'],check=True)
 print('ok')
