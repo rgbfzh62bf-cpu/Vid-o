@@ -6,6 +6,6 @@ Rendu : `node formats/miniatures/da/one.js <html> <index> <photo> <fg> <thème> 
 | Stat de la vraie vie | gros chiffre DERRIÈRE la tête + étiquette « STAT DE LA VRAIE VIE » n°2 | da2.html 30, BS=13, B="CHIFFRE MOT|SUJET[|taille]", ty≈730, photo descendue ~150 px |
 | Top 10 (du pire au meilleur) | échelle colorée 1→10 à gauche + TOP 10 | da2.html 11, "TOP 10" "exercices <muscle>" |
 | Ne jamais faire / Plutôt faire | avant/après N&B ↔ couleur, ✗ / ✓ | da2.html 2, "<MOT>" "<accroche>" |
-| 3 piliers (ça fait fondre / coupe / tient…) | EN ATTENTE choix user (planche miniatures/lot3/DA-3-piliers.jpg, da4.html) | |
+| 3 piliers (ça fait fondre / coupe / tient…) | TITRE blanc en haut + étapes numérotées 1-2-3 (pastilles couleur + mots sur fond noir) à gauche en bas, dégradé noir bas | da4.html 3, "<TITRE>" "mot1|mot2|mot3" (ex : miniatures/lot3/03..05) |
 | 10 vérités / liste cachée | EN ATTENTE choix user (miniatures/lot3/DA-10-verites.jpg, da6.html) | |
-| Personnage IA (pompes, biceps…) | EN ATTENTE choix user (miniatures/lot3/DA-IA.jpg, da5.html) | |
+| Personnage IA (pompes, biceps…) | avatar N&B sur fond flou, TITRE noir Anton en haut, tampon rouge incliné « accroche » en bas | da5.html 4, "<TITRE>" "<accroche>", fg bas fondu (ex : miniatures/lot3/06-ia-pompes.png) |
