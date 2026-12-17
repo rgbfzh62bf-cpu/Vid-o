@@ -5,11 +5,19 @@ CFG={'1':('gym','entrainement'),'2':('kitchen','nutrition'),'3':('room','entrain
      '5':('cardio','idees'),'6':('dark','entrainement'),'7':('color','entrainement'),'8':('parc','mental')}
 Wc,Hc=992,1832; FW=float(sys.argv[1]) if len(sys.argv)>1 else 230; HEAD=620
 def hexbgr(h): h=h.lstrip('#'); return np.array([int(h[4:6],16),int(h[2:4],16),int(h[0:2],16)],np.float32)
+import os
+ALT=os.environ.get('ALT')
+SRC={} if ALT else {'4':'1','6':'1','7':'1'}
 for k,(bg,theme) in CFG.items():
-    c=J['p'+k]; x0,x1,y0,y1=c['face']; fw=x1-x0; s=FW/fw
-    cut=cv2.imread(f'cut_p{k}.png',cv2.IMREAD_UNCHANGED); 
+    if ALT and k not in '467': continue
+    kk=SRC.get(k,k); bg='gym' if kk=='1' else bg; c=J['p'+kk]; x0,x1,y0,y1=c['face']; fw=x1-x0; s=FW/fw
+    cut=cv2.imread(f'cut_p{kk}.png',cv2.IMREAD_UNCHANGED); 
     img=cv2.resize(cut,None,fx=s,fy=s,interpolation=cv2.INTER_AREA)
-    ht=(y0-0.65*(y1-y0))*s; cx=(x0+x1)/2*s; ox=int(Wc*(0.40 if k=='6' else 0.5)-cx); oy=int(HEAD-ht)
+    a0=cut[...,3]>127; xs=np.where(a0.any(0))[0]; bx0,bx1=xs[0],xs[-1]
+    s=min(s*(0.82 if kk=='6' else 1),(Wc-90)/(bx1-bx0))
+    img=cv2.resize(cut,None,fx=s,fy=s,interpolation=cv2.INTER_AREA)
+    ht=(y0-0.65*(y1-y0))*s; cx=(x0+x1)/2*s; ox=int(Wc*(0.42 if kk=='6' else 0.5)-cx); oy=int(HEAD-ht)
+    ox=int(min(max(ox,45-bx0*s),Wc-45-bx1*s)) if bx0>0 else min(ox,0); print(k,'s',round(s,3),'bbox',int(ox+bx0*s),int(ox+bx1*s))
     if bg=='room':
         import onnxruntime as ort
         src=cv2.imread(c['src'])[c['top']:].copy()
@@ -57,4 +65,4 @@ for k,(bg,theme) in CFG.items():
         sh=cv2.GaussianBlur(a[...,0],(0,0),25)[...,None]*0.35
         back=back*(1-sh)
         out=fg*a+back*(1-a)
-    cv2.imwrite(f'/home/user/Vid-o/formats/miniatures/photos/videos/detoure-{k}.png',np.clip(out,0,255).astype(np.uint8)); print(k,bg,round(s,3))
+    cv2.imwrite(f'/home/user/Vid-o/formats/miniatures/photos/videos/detoure-{k}{"-alt" if ALT else ""}.png',np.clip(out,0,255).astype(np.uint8)); print(k,bg,round(s,3))
