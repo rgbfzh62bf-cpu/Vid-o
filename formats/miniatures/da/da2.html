@@ -1,5 +1,5 @@
 <!doctype html><html><head><meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,600;0,800;0,900;1,900&family=Anton&family=Bebas+Neue&family=Permanent+Marker&family=Playfair+Display:ital,wght@0,900;1,700&family=Caveat:wght@700&family=Courier+Prime:wght@700&family=Space+Mono:wght@700&family=Black+Ops+One&family=Monoton&family=Rubik+Glitch&family=Shrikhand&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,600;0,800;0,900;1,900&family=Anton&family=Bebas+Neue&family=Permanent+Marker&family=Playfair+Display:ital,wght@0,900;1,700&family=Caveat:wght@700&family=Courier+Prime:wght@700&family=Space+Mono:wght@700&family=Black+Ops+One&family=Monoton&family=Rubik+Glitch&family=Shrikhand&family=Bangers&family=Rubik+Mono+One&family=Archivo+Black&family=Oswald:wght@700&family=Bebas+Neue&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{width:1080px;height:1920px;overflow:hidden;position:relative;font-family:Montserrat;background:#111}
@@ -27,6 +27,15 @@ const BADGE=[
 `<span style="display:inline-flex;align-items:center;gap:20px"><span style="width:130px;height:130px;border-radius:50%;background:${A};color:#111;font:400 46px/130px Anton;text-align:center;transform:rotate(-10deg);box-shadow:0 6px 0 #111">STAT</span><span style="font:900 46px/1.05 Montserrat;color:#fff;text-align:left;text-shadow:0 3px 12px #000">DE LA<br>VRAIE VIE</span></span>`,
 `<span style="display:inline-block;background:rgba(255,255,255,.22);backdrop-filter:blur(18px);border:2px solid rgba(255,255,255,.55);color:#fff;font:800 46px Montserrat;padding:16px 40px;border-radius:60px;letter-spacing:2px">STAT DE LA VRAIE VIE</span>`,
 ];
+{const FT=[["900 50px Montserrat",1],["400 66px Anton",1],["400 74px 'Bebas Neue'",1],["400 56px 'Permanent Marker'",0],["700 84px Caveat",0],["italic 700 62px 'Playfair Display'",0],["700 50px 'Courier Prime'",1],["400 42px 'Rubik Mono One'",1],["400 64px Bangers",1],["400 58px Shrikhand",0]];
+const TX=u=>u?'STAT DE LA VRAIE VIE':'Stat de la vraie vie';
+const TR=[
+(f,t)=>`<span style="display:inline-block;font:${f};color:#fff;-webkit-text-stroke:8px #000;paint-order:stroke fill;text-shadow:0 6px 0 #000;letter-spacing:1px">${t}</span>`,
+(f,t)=>`<span style="display:inline-block;font:${f};color:#111;background:${A};padding:8px 30px;transform:rotate(-2deg);border-radius:6px;box-shadow:0 6px 0 #111">${t}</span>`,
+(f,t)=>`<span style="display:inline-block;font:${f};color:#fff;background:rgba(10,10,10,.82);padding:10px 34px 10px 28px;border-left:14px solid ${A};border-radius:8px">${t}</span>`,
+(f,t)=>`<span style="display:inline-block;font:${f};color:#fff;padding:0 16px;background:linear-gradient(transparent 58%,${A} 58%,${A} 92%,transparent 92%);text-shadow:0 3px 10px rgba(0,0,0,.5)">${t}</span>`,
+(f,t)=>`<span style="display:inline-block;font:${f};color:#fff;border:5px solid #fff;padding:8px 30px;border-radius:4px;text-shadow:0 3px 10px rgba(0,0,0,.5);box-shadow:inset 0 0 0 4px rgba(0,0,0,.15),0 4px 14px rgba(0,0,0,.25)">${t}</span>`];
+for(let i=0;i<FT.length;i++)for(let j=0;j<TR.length;j++)BADGE.push(TR[j](FT[i][0],TX(FT[i][1])));}
 const K='-webkit-text-stroke';
 const out='drop-shadow(0 0 0 #fff)'; const stk=`drop-shadow(8px 0 0 #fff) drop-shadow(-8px 0 0 #fff) drop-shadow(0 8px 0 #fff) drop-shadow(0 -8px 0 #fff) drop-shadow(0 20px 30px rgba(0,0,0,.4))`;
 const D=[
