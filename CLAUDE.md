@@ -26,11 +26,18 @@ New skill needed? Use `find-skills`.
 ## Miniature (OBLIGATOIRE)
 - Toute vidéo livrée avec un titre (format donné par l'user ou vidéo proposée) = livrer la miniature EN MÊME TEMPS que la vidéo.
 - Image tirée du rush : user neutre, léger sourire, bouche fermée, regard caméra, pas trop zoomé (buste visible), index levé si possible, rien de flou.
-- Style : titre cadre couleur (formats/miniatures/miniature.js, couleur = thème), fond flouté, détourage très propre sans halo. Pipeline : `RUSH=<rush> bash formats/miniatures/rush/make.sh <t> <out.png> [crop]` (exemple : kill-make/miniature/).
+- RÈGLE : 1 FORMAT = 1 DA DE MINIATURE, toujours la même. Format déjà fait → reprendre EXACTEMENT sa DA (lire `formats/miniatures/DA-formats.md`), seuls la photo (bonne image de la vidéo) et le texte changent. Nouveau format → proposer une planche de DA, l'user choisit, puis l'ajouter à DA-formats.md.
+- Toujours : fond flouté, détourage très propre sans halo, textes dans la zone grille Insta 3:4 (y 290–1600 sur 1920), visage jamais couvert.
 - Moment choisi par Claude ; ne changer de moment que si l'user le demande.
 
 ## Légendes Instagram
-- Toujours écrire une légende Insta pour chaque vidéo livrée. Mot clé principal en 1er mot de la légende (SEO Insta), puis accroche, corps court, CTA, hashtags.
+- Toute vidéo livrée = vidéo + miniature + légende, ensemble, toujours.
+- Légende COURTE, 4 lignes max :
+  1. une phrase avec le mot-clé principal (1er mot, SEO Insta) ;
+  2. une phrase résumé ;
+  3. un call to action (ex : Commente « MOT » / Écris « MOT » en DM / Enregistre) ;
+  4. hashtags pertinents qui marchent (5-8 max).
+- Jamais de pavé de 10 phrases.
 
 ## Token rules
 - Reuse registry blocks over custom code.
