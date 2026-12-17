@@ -23,6 +23,12 @@ New skill needed? Use `find-skills`.
 ## Formats sauvegardés
 - « Ne jamais faire / Plutôt faire » : lire `formats/ne-jamais-faire/DA.md` et partir de `formats/ne-jamais-faire/template/`. DA identique, seuls texte et temps changent.
 
+## Miniature (OBLIGATOIRE)
+- Toute vidéo livrée avec un titre (format donné par l'user ou vidéo proposée) = livrer la miniature EN MÊME TEMPS que la vidéo.
+- Image tirée du rush : user neutre, léger sourire, bouche fermée, regard caméra, pas trop zoomé (buste visible), index levé si possible, rien de flou.
+- Style : titre cadre couleur (formats/miniatures/miniature.js, couleur = thème), fond flouté, détourage très propre sans halo. Pipeline : `RUSH=<rush> bash formats/miniatures/rush/make.sh <t> <out.png> [crop]` (exemple : kill-make/miniature/).
+- Moment choisi par Claude ; ne changer de moment que si l'user le demande.
+
 ## Légendes Instagram
 - Toujours écrire une légende Insta pour chaque vidéo livrée. Mot clé principal en 1er mot de la légende (SEO Insta), puis accroche, corps court, CTA, hashtags.
 
