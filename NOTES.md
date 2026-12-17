@@ -8,4 +8,4 @@
 - DA format « Ne jamais faire / Plutôt faire » sauvegardée : formats/ne-jamais-faire/ (DA.md + template/), lien dans CLAUDE.md.
 - 13/12 : série face caméra quotidienne 30-60 s, thème différent chaque jour. Plan = face-cam/CALENDRIER.md (rotation hebdo + 28 sujets). J1 courbatures : script donné en chat.
 - Scripts du jour : face-cam/scripts/AAAA-MM-JJ-jour-sujet.md (script + légende).
-- 17/12 : Programme Romain S1-S4 (10→16 reps, gainage 30→45 s) dans Google Sheets « Romain — Semaine 4 » (onglets S1-S4 + Évolution). Fichiers locaux : programmes/.
+- 17/12 : Sheets « Programmation Romain » au format Fred/Eren (onglets S1 26/11 → S4 17/12 + Évolution). Reps = col N (13) + semaine − 1 ; gainage 30 s +5 s/sem.
