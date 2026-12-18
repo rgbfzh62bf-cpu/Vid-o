@@ -27,7 +27,7 @@ New skill needed? Use `find-skills`.
 - Toute vidéo livrée avec un titre (format donné par l'user ou vidéo proposée) = livrer la miniature EN MÊME TEMPS que la vidéo.
 - Image tirée du rush : user neutre, léger sourire, bouche fermée, regard caméra, pas trop zoomé (buste visible), index levé si possible, rien de flou.
 - RÈGLE : 1 FORMAT = 1 DA DE MINIATURE, toujours la même. Format déjà fait → reprendre EXACTEMENT sa DA (lire `formats/miniatures/DA-formats.md`), seuls la photo (bonne image de la vidéo) et le texte changent. Nouveau format → proposer une planche de DA, l'user choisit, puis l'ajouter à DA-formats.md. Jamais la même DA pour 2 formats différents. Chaque choix validé → enregistré immédiatement dans DA-formats.md.
-- Tête / personnage TOUJOURS NET, jamais flou (c'est ce qu'on met en avant). Source floue (enregistrement d'écran, petit visage) → upscale + `formats/miniatures/da/facefix.py <dir> cx cy taille` (restauration visage, cheveux d'origine gardés) puis vérifier en zoom avant livraison.
+- Tête / personnage TOUJOURS NET, jamais flou (c'est ce qu'on met en avant). TOUJOURS la vraie tête de la vidéo : JAMAIS de modèle IA qui redessine le visage (facefix/GFPGAN interdit). Source floue → choisir l'image où la tête est la plus grande et nette (vue reel plein écran > vue Publications), upscale Real-ESRGAN + UnsharpMask léger, vérifier en zoom.
 - Toujours : fond flouté, détourage très propre sans halo, textes dans la zone visible du profil Insta, 3:4 ET 4:5 (titres ≥ y 340, rien sous y 1590 sur 1920 ; vérifier avec ffmpeg crop=1080:1350:0:285), visage jamais couvert.
 - Moment choisi par Claude ; ne changer de moment que si l'user le demande.
 
