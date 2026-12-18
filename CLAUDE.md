@@ -37,10 +37,25 @@ New skill needed? Use `find-skills`.
 - Série face caméra quotidienne : DA « Les stats de la vraie vie », lire `formats/stats-vraie-vie/DA.md`.
 - « Ne jamais faire / Plutôt faire » : lire `formats/ne-jamais-faire/DA.md` et partir de `formats/ne-jamais-faire/template/`. DA identique, seuls texte et temps changent.
 
+## Miniature (OBLIGATOIRE)
+- Toute vidéo livrée avec un titre (format donné par l'user ou vidéo proposée) = livrer la miniature EN MÊME TEMPS que la vidéo.
+- Image tirée du rush : user neutre, léger sourire, bouche fermée, regard caméra, pas trop zoomé (buste visible), index levé si possible, rien de flou.
+- RÈGLE : 1 FORMAT = 1 DA DE MINIATURE, toujours la même. Format déjà fait → reprendre EXACTEMENT sa DA (lire `formats/miniatures/DA-formats.md`), seuls la photo (bonne image de la vidéo) et le texte changent. Nouveau format → proposer une planche de DA, l'user choisit, puis l'ajouter à DA-formats.md. Jamais la même DA pour 2 formats différents. Chaque choix validé → enregistré immédiatement dans DA-formats.md.
+- Tête / personnage TOUJOURS NET, jamais flou (c'est ce qu'on met en avant). TOUJOURS la vraie tête de la vidéo : JAMAIS de modèle IA qui redessine le visage (facefix/GFPGAN interdit). Source floue → choisir l'image où la tête est la plus grande et nette (vue reel plein écran > vue Publications), upscale Real-ESRGAN + UnsharpMask léger, vérifier en zoom.
+- Toujours : fond flouté, détourage très propre sans halo, textes dans la zone visible du profil Insta, 3:4 ET 4:5 (titres ≥ y 340, rien sous y 1590 sur 1920 ; vérifier avec ffmpeg crop=1080:1350:0:285), visage jamais couvert.
+- Moment choisi par Claude ; ne changer de moment que si l'user le demande.
+
 ## Légendes Instagram
 - LIVRAISON FINALE de chaque vidéo « stats de la vraie vie » = 3 éléments dans le même message, toujours : vidéo + photo de couverture + légende. Couverture : DA jaune/noir `face-cam/couvertures/` (ajouter une ligne dans `C` de render.js : f, tag = domaine, kw = mot clé, size, q = question ; `node render.js` ; envoyer le PNG 1080×1920). COUVERTURES IDENTIQUES (user 16/12) : même gabarit, même encadré, même taille/zoom à chaque fois → size:158 TOUJOURS (mot clé sur 1 ligne ; seulement si trop long, 2 lignes à 122 comme séries×reps). Ne changer que tag, kw, q. Vérifier par planche côte à côte avec les précédentes.
 - À CHAQUE rendu envoyé (V1, V2, V3… même une simple correction) : remettre la légende Insta complète (avec 📚 Sources) juste sous la vidéo, dans le même message. Le user ne doit jamais la redemander.
 - Toujours écrire une légende Insta pour chaque vidéo livrée. Mot clé principal en 1er mot de la légende (SEO Insta), puis accroche, corps court, CTA, hashtags (MAX 5). COURTE : 2-3 phrases max, jamais de pavé. Si sources : 1 ligne « 📚 Sources : Auteur année (revue) · … » avant les hashtags.
+- (Règle la plus récente, 17/12, prime en cas de conflit avec ci-dessus) Toute vidéo livrée = vidéo + miniature + légende, ensemble, toujours. Miniature stats = DA de `formats/miniatures/DA-formats.md`.
+- Légende COURTE, 4 lignes max :
+  1. une phrase avec le mot-clé principal (1er mot, SEO Insta) ;
+  2. une phrase résumé ;
+  3. un call to action (ex : Commente « MOT » / Écris « MOT » en DM / Enregistre) ;
+  4. hashtags pertinents qui marchent (5-8 max).
+- Jamais de pavé de 10 phrases.
 
 ## Token rules
 - Reuse registry blocks over custom code.
