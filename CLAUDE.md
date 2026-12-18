@@ -48,7 +48,7 @@ New skill needed? Use `find-skills`.
 ## Légendes Instagram
 - LIVRAISON FINALE de chaque vidéo « stats de la vraie vie » = 3 éléments dans le même message, toujours : vidéo + photo de couverture + légende. Couverture : DA jaune/noir `face-cam/couvertures/` (ajouter une ligne dans `C` de render.js : f, tag = domaine, kw = mot clé, size, q = question ; `node render.js` ; envoyer le PNG 1080×1920). COUVERTURES IDENTIQUES (user 16/12) : même gabarit, même encadré, même taille/zoom à chaque fois → size:158 TOUJOURS (mot clé sur 1 ligne ; seulement si trop long, 2 lignes à 122 comme séries×reps). Ne changer que tag, kw, q. Vérifier par planche côte à côte avec les précédentes.
 - À CHAQUE rendu envoyé (V1, V2, V3… même une simple correction) : remettre la légende Insta complète (avec 📚 Sources) juste sous la vidéo, dans le même message. Le user ne doit jamais la redemander.
-- RÈGLE LÉGENDE (user 18/12, PRIME sur toute autre règle de légende) — chaque vidéo, toujours ce format, rien de plus :
+- RÈGLE LÉGENDE (user 18/12, PRIME sur toute autre règle de légende) — TOUTES les vidéos, TOUS les formats (face cam, Top 10, ne jamais faire, personnages…), toujours ce format, rien de plus :
   1. Résumé de la vidéo en UNE phrase de 6 à 8 mots MAX, mot-clé principal en 1er mot (SEO Insta).
   2. CTA commentaire : « 💬 Commente « <MOT-CLÉ DE LA VIDÉO> » … » ou « 💬 Commente « CHANGEMENT » … ».
   3. Un 2e CTA différent (enregistre / partage à un pote / abonne-toi…).
