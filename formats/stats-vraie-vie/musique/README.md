@@ -9,3 +9,4 @@ Morceau DIFFÉRENT à chaque vidéo, toujours dans ce style. Aucun morceau dispo
 
 ## Morceaux utilisés (track_id HeyGen)
 - 16/12 cardio : fb9c1430493d411d83f14632b9169113 (bgm_002 « subtle chill lo-fi beats hip hop », 15 s bouclé)
+- 18/12 avant-apres : réf musique reprise (HeyGen CLI non installé dans ce conteneur).

@@ -36,3 +36,9 @@ formats/models/
 kill-make/miniature/alpha*.png
 miniatures/lot2/src/
 miniatures/lot3/src/
+avant-apres/raw/
+avant-apres/.hyperframes/artifacts/
+avant-apres/assets/*.mp4
+avant-apres/assets/*.webm
+avant-apres/assets/*.wav
+avant-apres/.media/
