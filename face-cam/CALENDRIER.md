@@ -12,20 +12,22 @@
 | Dim | Mental & habitudes |
 
 ## Structure fixe de chaque vidéo
-0. Intro série fusionnée à l'accroche (≤ 3 s) : « Les stats de la vraie vie. On est <jour>, aujourd'hui : <sujet> »
-1. Accroche choc (0-5 s)
+1. Accroche FIXE : « Les stats de la vraie vie que t'as complètement oubliées à cause des réseaux sociaux. » (0-5 s)
 2. Explication simple (1 idée)
 3. Le « vrai » chiffre ou fait marquant
 4. Conseil concret
 5. CTA abonnement
 
+## Format vidéo
+Depuis le 14/12 : DA « Les stats de la vraie vie » (formats/stats-vraie-vie/DA.md). Chaque sujet = 1 stat réelle sourcée vs la fausse norme des réseaux.
+
 ## Sujets
 ### Semaine 1
 - Dim 13/12 : Les courbatures, c'est quoi ? ✅ script écrit
 - Lun 14/12 : Combien de protéines par jour ? ✅ face-cam/scripts/2026-12-14-lun-proteines.md
-- Mar 15/12 : Séries × répétitions : force ou muscle ?
-- Jeu : « Le cardio fait perdre du muscle » : vrai ou faux ?
-- Ven 18/12 : Manger avant ou après la séance ? ✅ face-cam/scripts/2026-12-18-ven-avant-apres-seance.md
+- Mar 15/12 : Séries × répétitions : force ou muscle ? ✅ face-cam/scripts/2026-12-15-mar-series-repetitions.md
+- Mer 16/12 : « Le cardio fait perdre du muscle » : vrai ou faux ? ✅ face-cam/scripts/2026-12-16-mer-cardio-muscle.md
+- Jeu 17/12 : Manger avant ou après la séance ? (teaser du 16/12)
 - Sam : Pourquoi le muscle grandit pendant le sommeil
 - Dim : Motivation ou discipline ?
 
