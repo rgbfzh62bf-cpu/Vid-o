@@ -124,29 +124,21 @@ open(D+'compositions/intro.html','w').write(f'''<template>
   </script>
 </template>
 ''')
-# MICRO-ZOOMS (user 18/12, calqué sur reference/zoom/ref-zoom.mp4, mesuré au flux optique) :
-# - chaque plan DÉZOOME lentement en continu (linéaire, RATE /s) ; à chaque coupe on repart plus serré (cadrage qui change = jump cut pro)
-# - PUNCH-IN rapides (+PUNCH en 0.4 s) sur les mots forts, puis le dézoom reprend. Origine = visage. Jamais < 1.0.
-RATE=0.017; PUNCH=0.10; ALT=[0.0,0.05,0.02,0.06]
-CUTS=sorted({round(round(round(x['start']*30)/SPEED)/30,3) for x in _P if INTRO+0.3<x['start']/SPEED<ZOOM-0.3})
-def _w(word,after):
-    try: return round(at(word,after)-0.05,2)
-    except SystemExit: return None
-PW=[t for t in [_w('23',INTRO),_w('Instagram',INTRO),_w('3',_w('repère',INTRO) or INTRO),_w('25g',INTRO),_w('foutue',INTRO),_w('19h30',INTRO),_w('job',INTRO)] if t and INTRO<t<ZOOM-0.5]
-EV=sorted([(INTRO,'cut')]+[(t,'cut') for t in CUTS]+[(t,'punch') for t in PW if all(abs(t-c)>0.6 for c in CUTS+[INTRO])])
-DL=[]; v=1.0
-for k,(t,kind) in enumerate(EV):
-    e=EV[k+1][0] if k+1<len(EV) else ZOOM
-    if kind=='cut':
-        rest=[x for x in EV[k+1:]]; nxt=next((x[0] for x in rest if x[1]=='cut'),ZOOM)
-        v0=v; v=round(1.0+RATE*(nxt-t)+ALT[k%len(ALT)]+0.01,4)
-        if k and abs(v-v0)<0.035: v=round(v+0.045,4)   # chaque coupe = changement de cadrage visible
-        DL.append(f'      tl.set("#drift",{{scale:{v}}},{t});')
-        DL.append(f'      tl.to("#drift",{{scale:{round(max(1.0,v-RATE*(e-t)),4)},duration:{round(e-t,2)},ease:"none"}},{t});'); v=max(1.0,v-RATE*(e-t))
-    else:
-        top=round(min(v+PUNCH,1.2),4)   # on monte vite puis on redescend lentement (max 1.2)
-        DL.append(f'      tl.to("#drift",{{scale:{top},duration:0.4,ease:"power2.out"}},{t});')
-        DL.append(f'      tl.to("#drift",{{scale:{round(max(1.0,top-RATE*(e-t-0.4)),4)},duration:{round(e-t-0.4,2)},ease:"none"}},{round(t+0.4,2)});'); v=max(1.0,top-RATE*(e-t-0.4))
+# MICRO-ZOOMS (user 18/12, réf reference/zoom/ref-zoom.mp4) : UN SEUL mouvement continu qui enjambe les coupes (pas de reset à chaque phrase).
+# Dézoom très lent (RATE /s) pendant 1-2 phrases, puis léger zoom avant (PUNCH en 0.5 s) sur un TEMPS FORT de l'intonation
+# (relance « Et pourtant », « Le vrai repère », mot appuyé détecté au volume), et on repart doucement en arrière. Origine = visage.
+RATE=0.012; PUNCH=0.07; TOP=1.16; START=1.11
+# À ADAPTER par vidéo : temps forts (mot, cherché après t secondes), espacés de ~6-10 s
+PK=[('pourtant',0),('vrai',0),('tu',25.5),('moins',30)]
+PT=sorted(round(at(w,t)-0.08,2) for w,t in PK)
+EV=[INTRO]+[t for t in PT if INTRO+2<t<ZOOM-1.5]
+DL=[f'      tl.set("#drift",{{scale:{START}}},{INTRO});']; v=START
+for k,t in enumerate(EV):
+    if k:
+        v=round(min(TOP,v+PUNCH),4); DL.append(f'      tl.to("#drift",{{scale:{v},duration:0.5,ease:"power2.out"}},{t});'); t0=round(t+0.5,2)
+    else: t0=t
+    e=EV[k+1] if k+1<len(EV) else ZOOM
+    nv=round(max(1.0,v-RATE*(e-t0)),4); DL.append(f'      tl.to("#drift",{{scale:{nv},duration:{round(e-t0-0.01,2)},ease:"none"}},{t0});'); v=nv
 DL.append(f'      tl.set("#drift",{{scale:1}},{ZOOM});   // zoom sec CTA = x1.55 exact (DA)')
 DRIFT=chr(10).join(DL)
 open(D+'index.html','w').write(f'''<!doctype html>
