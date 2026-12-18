@@ -25,16 +25,25 @@
     <script>
       const tl = gsap.timeline({ paused: true });
       tl.set("#camwrap", {scale:1.55}, 40.53);
-      tl.set("#drift",{scale:1.11},3.0);
-      tl.to("#drift",{scale:1.0,duration:9.73,ease:"none"},3.0);
-      tl.to("#drift",{scale:1.07,duration:0.5,ease:"power2.out"},12.74);
-      tl.to("#drift",{scale:1.0,duration:6.09,ease:"none"},13.24);
-      tl.to("#drift",{scale:1.07,duration:0.5,ease:"power2.out"},19.34);
-      tl.to("#drift",{scale:1.0011,duration:5.73,ease:"none"},19.84);
-      tl.to("#drift",{scale:1.0711,duration:0.5,ease:"power2.out"},25.58);
-      tl.to("#drift",{scale:1.0,duration:7.05,ease:"none"},26.08);
-      tl.to("#drift",{scale:1.07,duration:0.5,ease:"power2.out"},33.14);
-      tl.to("#drift",{scale:1.0,duration:6.88,ease:"none"},33.64);
+      tl.set("#drift",{scale:1.0},3.0);
+      tl.to("#drift",{scale:1.06,duration:5.8,ease:"sine.inOut"},3.0);
+      tl.to("#drift",{scale:1.13,duration:0.3,ease:"expo.out"},8.82);
+      tl.to("#drift",{scale:1.04,duration:2.89,ease:"sine.inOut"},9.72);
+      tl.set("#drift",{scale:1.0},12.633);
+      tl.to("#drift",{scale:1.07,duration:0.3,ease:"expo.out"},13.94);
+      tl.to("#drift",{scale:1.01,duration:4.94,ease:"sine.inOut"},14.24);
+      tl.set("#drift",{scale:1.12},19.2);
+      tl.to("#drift",{scale:1.07,duration:1.23,ease:"sine.inOut"},19.25);
+      tl.to("#drift",{scale:1.12,duration:0.3,ease:"expo.out"},20.5);
+      tl.to("#drift",{scale:1.04,duration:2.86,ease:"sine.inOut"},20.8);
+      tl.to("#drift",{scale:1.08,duration:4.62,ease:"sine.inOut"},23.68);
+      tl.to("#drift",{scale:1.13,duration:0.3,ease:"expo.out"},28.32);
+      tl.set("#drift",{scale:1.0},29.267);
+      tl.to("#drift",{scale:1.04,duration:4.02,ease:"sine.inOut"},29.32);
+      tl.to("#drift",{scale:1.1,duration:0.3,ease:"expo.out"},33.36);
+      tl.to("#drift",{scale:1.03,duration:4.52,ease:"sine.inOut"},33.66);
+      tl.set("#drift",{scale:1.1},38.2);
+      tl.to("#drift",{scale:1.15,duration:2.26,ease:"sine.inOut"},38.25);
       tl.set("#drift",{scale:1},40.53);   // zoom sec CTA = x1.55 exact (DA)
       window.__timelines["main"] = tl;
     </script>

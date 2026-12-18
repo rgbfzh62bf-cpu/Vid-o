@@ -124,21 +124,28 @@ open(D+'compositions/intro.html','w').write(f'''<template>
   </script>
 </template>
 ''')
-# MICRO-ZOOMS (user 18/12, réf reference/zoom/ref-zoom.mp4) : UN SEUL mouvement continu qui enjambe les coupes (pas de reset à chaque phrase).
-# Dézoom très lent (RATE /s) pendant 1-2 phrases, puis léger zoom avant (PUNCH en 0.5 s) sur un TEMPS FORT de l'intonation
-# (relance « Et pourtant », « Le vrai repère », mot appuyé détecté au volume), et on repart doucement en arrière. Origine = visage.
-RATE=0.012; PUNCH=0.07; TOP=1.16; START=1.11
-# À ADAPTER par vidéo : temps forts (mot, cherché après t secondes), espacés de ~6-10 s
-PK=[('pourtant',0),('vrai',0),('tu',25.5),('moins',30)]
-PT=sorted(round(at(w,t)-0.08,2) for w,t in PK)
-EV=[INTRO]+[t for t in PT if INTRO+2<t<ZOOM-1.5]
-DL=[f'      tl.set("#drift",{{scale:{START}}},{INTRO});']; v=START
-for k,t in enumerate(EV):
-    if k:
-        v=round(min(TOP,v+PUNCH),4); DL.append(f'      tl.to("#drift",{{scale:{v},duration:0.5,ease:"power2.out"}},{t});'); t0=round(t+0.5,2)
-    else: t0=t
-    e=EV[k+1] if k+1<len(EV) else ZOOM
-    nv=round(max(1.0,v-RATE*(e-t0)),4); DL.append(f'      tl.to("#drift",{{scale:{nv},duration:{round(e-t0-0.01,2)},ease:"none"}},{t0});'); v=nv
+# MICRO-ZOOMS « montage pro face cam » (user 18/12 ; réf reference/zoom/ref-zoom.mp4 + pratiques monteurs shorts) :
+# 3 gestes seulement, jamais à chaque phrase :
+#  - RESPIRATION : poussée/recul très lent et continu (sine.inOut), qui enjambe les coupes ;
+#  - PUNCH : zoom avant court (0.3 s, expo.out) sur un mot fort / une intonation, puis on relâche doucement ;
+#  - ANGLE : aux CHANGEMENTS DE PARTIE seulement, coupe sèche sur un autre cadrage (large <-> serré) = effet 2 caméras.
+# Événement tous les ~3-6 s. Origine = visage. Valeurs 1.00-1.15 (facecam 1296 px = net jusqu'à 1.2).
+cut=lambda x: min(CUTS_ALL,key=lambda c:abs(c-x))
+CUTS_ALL=[round(round(round(x['start']*30)/SPEED)/30,3) for x in _P]
+w=lambda word,after=0: round(at(word,after)-0.06,2)
+# À ADAPTER par vidéo (EDL) : (temps, geste, échelle)
+EDL=[(INTRO,'angle',1.00),(INTRO,'breath',1.06),(w('Mais'),'punch',1.13),(w('Ce'),'breath',1.04),
+     (cut(w('Et',12)),'angle',1.00),(w('Instagram'),'punch',1.07),(w('Instagram')+0.3,'breath',1.01),
+     (cut(w('Le',19)),'angle',1.12),(cut(w('Le',19))+0.05,'breath',1.07),(w('3',20),'punch',1.12),(w('3',20)+0.3,'breath',1.04),
+     (w('Tu',23.5),'breath',1.08),(w('19h30'),'punch',1.13),
+     (cut(w('Par',28.8)),'angle',1.00),(cut(w('Par',28.8))+0.05,'breath',1.04),(w('25g'),'punch',1.10),(w('25g')+0.3,'breath',1.03),
+     (cut(w('Ne',38)),'angle',1.10),(cut(w('Ne',38))+0.05,'breath',1.15)]
+EDL=sorted(EDL,key=lambda e:e[0]); DL=[]
+for k,(t,g,v) in enumerate(EDL):
+    nxt=next((e[0] for e in EDL[k+1:] if e[0]>t+0.01),ZOOM)
+    if g=='angle': DL.append(f'      tl.set("#drift",{{scale:{v}}},{round(t,3)});')
+    elif g=='punch': DL.append(f'      tl.to("#drift",{{scale:{v},duration:0.3,ease:"expo.out"}},{round(t,2)});')
+    else: DL.append(f'      tl.to("#drift",{{scale:{v},duration:{round(nxt-t-0.02,2)},ease:"sine.inOut"}},{round(t,2)});')
 DL.append(f'      tl.set("#drift",{{scale:1}},{ZOOM});   // zoom sec CTA = x1.55 exact (DA)')
 DRIFT=chr(10).join(DL)
 open(D+'index.html','w').write(f'''<!doctype html>

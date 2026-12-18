@@ -51,3 +51,4 @@
 - V4 : zoom continu 100↔103 % (user) → renders/avant-apres_v4.mp4.
 - V5 : zooms calqués sur réf user (Drive ScreenRecording_12-18-2026 19-21-40_1.mp4 → formats/stats-vraie-vie/reference/zoom/) : dézoom lent continu par plan + recadrage à chaque coupe + punch-ins → renders/avant-apres_v5.mp4.
 - V6 : zoom continu à travers les coupes, punch +7 % sur temps forts (pourtant 12.7, vrai repère 19.3, tu manges 25.6, au moins 33.1) → renders/avant-apres_v6.mp4.
+- V7 : zooms « monteur pro » (respiration + punch + changement d'angle aux parties), EDL manuelle → renders/avant-apres_v7.mp4.

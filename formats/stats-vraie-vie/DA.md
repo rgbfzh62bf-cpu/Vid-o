@@ -59,6 +59,10 @@ Déclencheur : chaque vidéo de `face-cam/CALENDRIER.md` se tourne et se monte d
 ## Décor variable (user 18/12)
 - Décor/lieu peut changer d'une vidéo à l'autre (ex. canapé). Ne change PAS : cadrage plan poitrine, regard caméra, téléphone vertical 4K, valeurs visage (encadré ≈162 px, plein cadre ≈495 px) → recaler le crop par détection visage. Zone lampe de rvm.py à adapter (ou retirer) selon le décor.
 
-## Micro-zooms (TEST user 18/12, avant-apres V6 — à généraliser si validé)
-- (V6, user 18/12, réf `reference/zoom/ref-zoom.mp4`) : UN SEUL mouvement continu qui enjambe les coupes (jamais de reset à chaque phrase). Départ 1.11 après l'intro, dézoom très lent linéaire (~1.1-1.2 %/s) pendant 1-2 phrases, puis léger zoom avant +7 % en 0.5 s (power2.out) sur un TEMPS FORT de l'intonation (relance « Et pourtant », « Le vrai repère », mot appuyé = pic de volume), et on repart doucement en arrière. Temps forts espacés de ~6-10 s (liste PK dans build.py, à choisir par vidéo). `#drift` (origine visage 500,640), remis à 1 au zoom sec « Écris ». Facecam 1296x2304.
+## Micro-zooms (TEST user 18/12, avant-apres V7 — à généraliser si validé)
+- (V7, user 18/12, réf `reference/zoom/ref-zoom.mp4` + pratiques monteurs shorts) : 3 gestes, jamais à chaque phrase, un événement tous les ~3-6 s :
+  1. RESPIRATION : poussée/recul très lent continu (sine.inOut), qui enjambe les coupes ;
+  2. PUNCH : zoom avant court 0.3 s (expo.out) sur un mot fort / intonation (+5 à +9 %), puis on relâche doucement ;
+  3. ANGLE : seulement aux changements de partie (« Et pourtant », « Le vrai repère », « Par contre », « Ne laisse pas »), coupe sèche sur un autre cadrage large 1.00 <-> serré 1.10-1.12 = effet 2 caméras.
+  Échelle 1.00-1.15. EDL écrite à la main par vidéo (liste EDL dans build.py). `#drift` origine visage 500,640, remis à 1 au zoom sec « Écris ». Facecam 1296x2304.
 - RÈGLE (user 18/12) : avant livraison, transcrire CHAQUE plan séparément + la vidéo finale → aucune phrase/bout de phrase en double (un whisper sur la voix entière masque les doublons). Plans < 0.2 s supprimés.
