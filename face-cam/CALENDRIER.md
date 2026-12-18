@@ -12,6 +12,7 @@
 | Dim | Mental & habitudes |
 
 ## Structure fixe de chaque vidéo
+0. Intro série fusionnée à l'accroche (≤ 3 s) : « Les stats de la vraie vie. On est <jour>, aujourd'hui : <sujet> »
 1. Accroche choc (0-5 s)
 2. Explication simple (1 idée)
 3. Le « vrai » chiffre ou fait marquant
@@ -24,7 +25,7 @@
 - Lun 14/12 : Combien de protéines par jour ? ✅ face-cam/scripts/2026-12-14-lun-proteines.md
 - Mar 15/12 : Séries × répétitions : force ou muscle ?
 - Jeu : « Le cardio fait perdre du muscle » : vrai ou faux ?
-- Ven : Manger avant ou après la séance ?
+- Ven 18/12 : Manger avant ou après la séance ? ✅ face-cam/scripts/2026-12-18-ven-avant-apres-seance.md
 - Sam : Pourquoi le muscle grandit pendant le sommeil
 - Dim : Motivation ou discipline ?
 
