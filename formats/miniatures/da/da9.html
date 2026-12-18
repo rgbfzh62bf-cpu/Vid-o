@@ -12,7 +12,7 @@ body{margin:0;width:1080px;height:1920px;overflow:hidden;position:relative;font-
 // DA format « exo comparé / % d'activation (avatar anatomie) » : big = "ÉPAULES|97%|0%", sub = "<accroche>", X = "panneauHaut.png|panneauBas.png" (option 2)
 const p=new URLSearchParams(location.search),$=i=>document.getElementById(i);
 const [B,P,Q]=p.get('big').split('|'),S=p.get('sub'),G='#22D35E',R='#E0242B',[XA,XB]=(p.get('x')||'|').split('|');
-$('bg').src=p.get('img');$('bg').style.filter='blur(18px) brightness(.55)';$('bg').style.transform='scale(1.08)';$('fgs').innerHTML=`<img class="fg" src="${p.get('fg')}" style="-webkit-mask-image:linear-gradient(180deg,#000 75%,transparent 84%)">`;
+$('bg').src=p.get('img');$('fgs').innerHTML=`<img class="fg" src="${p.get('fg')}" style="-webkit-mask-image:linear-gradient(180deg,#000 75%,transparent 84%)">`;
 const [LX,LY,ZM=2.2]=(((p.get('x')||'').split('|')[3])||'390,960').split(',').map(Number);
 const T=(c='#fff',top=350,fs=200)=>`<div class="c up st" style="top:${top}px;font:400 ${fs}px/1 Anton;color:${c}">${B}</div>`;
 const sub=(top,c='#fff')=>`<div class="c up" style="top:${top}px;font:900 56px Montserrat;color:${c};-webkit-text-stroke:8px #000;paint-order:stroke fill">${S}</div>`;
