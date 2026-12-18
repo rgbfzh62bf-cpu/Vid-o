@@ -124,6 +124,20 @@ open(D+'compositions/intro.html','w').write(f'''<template>
   </script>
 </template>
 ''')
+# MICRO-ZOOMS (test user 18/12) : mouvement lent quasi invisible sur la face cam, calé sur les phrases
+# cycle : pousse 1.00->1.05 / tient puis recule ->1.02 / pousse ->1.07 / recule ->1.00 ; continu (aucun saut), origine = visage
+SB0=[INTRO]+[round(M[i+1][0],2) for i in range(len(M)-1) if M[i][3] and INTRO+0.5<M[i+1][0]<ZOOM-0.3]
+SB=[SB0[0]]
+for t in SB0[1:]:
+    if t-SB[-1]>=3.0: SB.append(t)   # segments >= 3 s : mouvement lent (<~1.5 %/s)
+if ZOOM-SB[-1]<2.0 and len(SB)>1: SB.pop()
+SB.append(ZOOM)
+CY=[('to',1.04),('hold',None),('back',1.015),('to',1.05),('hold',None),('back',1.0)]; DL=[]
+for k in range(len(SB)-1):
+    a,b=SB[k],SB[k+1]; mode,tg=CY[k%len(CY)]; d=round(b-a,2)
+    if mode=='to': DL.append(f'      tl.to("#drift",{{scale:{tg},duration:{d},ease:"sine.inOut"}},{a});')
+    elif mode=='back': DL.append(f'      tl.to("#drift",{{scale:{tg},duration:{round(min(d,2.5),2)},ease:"sine.inOut"}},{a});')
+DRIFT=chr(10).join(DL)
 open(D+'index.html','w').write(f'''<!doctype html>
 <html lang="fr">
   <head>
@@ -135,12 +149,13 @@ open(D+'index.html','w').write(f'''<!doctype html>
       html, body {{ width:1080px; height:1920px; overflow:hidden; background:#000; }}
       #root {{ position:relative; width:100%; height:100%; overflow:hidden; }}
       #camwrap {{ position:absolute; inset:0; transform-origin:348px 14px; }}
+      #drift {{ position:absolute; inset:0; transform-origin:500px 640px; }}
       #cam {{ position:absolute; left:0; top:0; width:1080px; height:1920px; object-fit:cover; }}
     </style>
   </head>
   <body>
     <div id="root" data-composition-id="main" data-start="0" data-duration="{DUR}" data-width="1080" data-height="1920">
-      <div id="camwrap"><video id="cam" class="clip" src="assets/facecam.mp4" data-start="0" data-duration="{DUR}" data-track-index="0" muted></video></div>
+      <div id="camwrap"><div id="drift"><video id="cam" class="clip" src="assets/facecam.mp4" data-start="0" data-duration="{DUR}" data-track-index="0" muted></video></div></div>
       <div id="intro_host" data-composition-id="intro" data-composition-src="compositions/intro.html" data-start="0" data-duration="{INTRO}" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:2"></div>
       <div id="broll_host" data-composition-id="broll" data-composition-src="compositions/broll.html" data-start="0" data-duration="{DUR}" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:3"></div>
       <div id="captions_host" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="{DUR}" data-track-index="3" data-track-kind="captions" data-width="1080" data-height="1920" style="z-index:4"></div>
@@ -150,6 +165,7 @@ open(D+'index.html','w').write(f'''<!doctype html>
     <script>
       const tl = gsap.timeline({{ paused: true }});
       tl.set("#camwrap", {{scale:1.55}}, {ZOOM});
+{DRIFT}
       window.__timelines["main"] = tl;
     </script>
   </body>
