@@ -33,8 +33,8 @@ Limites : « rien de significatif » = résultat du modèle complet de la méta 
 
 ---
 **Légende Insta**
-Manger avant ou après la séance : la fenêtre de 30 min, c'est surtout sur Instagram.
-Ce qui compte : tes protéines sur la journée, et pas plus de 3-4 h entre tes repas d'avant et d'après.
-💬 Écris ton heure d'entraînement en commentaire, je te dis quand manger.
+Repas avant ou après la séance : 3-4 h max.
+💬 Commente « REPAS » et je te dis quand manger selon ton horaire.
+📌 Enregistre la vidéo pour ta prochaine séance.
 📚 Sources : Schoenfeld 2013 (JISSN, PMID 24299050) · Aragon & Schoenfeld 2013 (JISSN, PMID 23360586) · Kerksick 2017 (JISSN, PMID 28919842)
-#nutritionsportive #musculation #proteines #priseDeMuscle #fitness
+#musculation #fitness #nutrition #sport #nutritionsportive #proteines #priseDeMuscle

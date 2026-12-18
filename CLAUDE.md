@@ -48,14 +48,13 @@ New skill needed? Use `find-skills`.
 ## Légendes Instagram
 - LIVRAISON FINALE de chaque vidéo « stats de la vraie vie » = 3 éléments dans le même message, toujours : vidéo + photo de couverture + légende. Couverture : DA jaune/noir `face-cam/couvertures/` (ajouter une ligne dans `C` de render.js : f, tag = domaine, kw = mot clé, size, q = question ; `node render.js` ; envoyer le PNG 1080×1920). COUVERTURES IDENTIQUES (user 16/12) : même gabarit, même encadré, même taille/zoom à chaque fois → size:158 TOUJOURS (mot clé sur 1 ligne ; seulement si trop long, 2 lignes à 122 comme séries×reps). Ne changer que tag, kw, q. Vérifier par planche côte à côte avec les précédentes.
 - À CHAQUE rendu envoyé (V1, V2, V3… même une simple correction) : remettre la légende Insta complète (avec 📚 Sources) juste sous la vidéo, dans le même message. Le user ne doit jamais la redemander.
-- Toujours écrire une légende Insta pour chaque vidéo livrée. Mot clé principal en 1er mot de la légende (SEO Insta), puis accroche, corps court, CTA, hashtags (MAX 5). COURTE : 2-3 phrases max, jamais de pavé. Si sources : 1 ligne « 📚 Sources : Auteur année (revue) · … » avant les hashtags.
-- (Règle la plus récente, 17/12, prime en cas de conflit avec ci-dessus) Toute vidéo livrée = vidéo + miniature + légende, ensemble, toujours. Miniature stats = DA de `formats/miniatures/DA-formats.md`.
-- Légende COURTE, 4 lignes max :
-  1. une phrase avec le mot-clé principal (1er mot, SEO Insta) ;
-  2. une phrase résumé ;
-  3. un call to action (ex : Commente « MOT » / Écris « MOT » en DM / Enregistre) ;
-  4. hashtags pertinents qui marchent (5-8 max).
-- Jamais de pavé de 10 phrases.
+- RÈGLE LÉGENDE (user 18/12, PRIME sur toute autre règle de légende) — chaque vidéo, toujours ce format, rien de plus :
+  1. Résumé de la vidéo en UNE phrase de 6 à 8 mots MAX, mot-clé principal en 1er mot (SEO Insta).
+  2. CTA commentaire : « 💬 Commente « <MOT-CLÉ DE LA VIDÉO> » … » ou « 💬 Commente « CHANGEMENT » … ».
+  3. Un 2e CTA différent (enregistre / partage à un pote / abonne-toi…).
+  4. (Format stats de la vraie vie seulement) 1 ligne « 📚 Sources : Auteur année (revue, PMID) · … ».
+  5. Hashtags : 5-8, ceux qui marchent le mieux sur Instagram pour la niche fitness/nutrition FR (#musculation #fitness #nutrition #sport + 2-4 du sujet).
+- Jamais de pavé.
 
 ## Token rules
 - Reuse registry blocks over custom code.
