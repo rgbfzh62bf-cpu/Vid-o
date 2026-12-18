@@ -50,97 +50,81 @@
  {
   "id": "repere_0",
   "src": "IMG_1862.MOV",
-  "src_in": 96.96,
+  "src_in": 97.55,
   "src_out": 98.54,
   "start": 21.51,
-  "end": 23.09
+  "end": 22.5
  },
  {
   "id": "heures_0",
   "src": "IMG_1862.MOV",
-  "src_in": 117.26,
-  "src_out": 118.38,
-  "start": 23.09,
-  "end": 24.21
- },
- {
-  "id": "heures_1",
-  "src": "IMG_1862.MOV",
-  "src_in": 118.7,
+  "src_in": 118.81,
   "src_out": 123.07,
-  "start": 24.21,
-  "end": 28.58
+  "start": 22.5,
+  "end": 26.76
  },
  {
   "id": "entraine_0",
   "src": "IMG_1862.MOV",
   "src_in": 128.46,
   "src_out": 130.71,
-  "start": 28.58,
-  "end": 30.83
+  "start": 26.76,
+  "end": 29.01
  },
  {
   "id": "mange_0",
   "src": "IMG_1862.MOV",
   "src_in": 143.43,
   "src_out": 147.44,
-  "start": 30.83,
-  "end": 34.84
+  "start": 29.01,
+  "end": 33.02
  },
  {
   "id": "parcontre_0",
   "src": "IMG_1862.MOV",
   "src_in": 169.57,
   "src_out": 174.12,
-  "start": 34.84,
-  "end": 39.39
+  "start": 33.02,
+  "end": 37.57
  },
  {
   "id": "grammes_0",
   "src": "IMG_1862.MOV",
   "src_in": 191.81,
   "src_out": 194.89,
-  "start": 39.39,
-  "end": 42.47
+  "start": 37.57,
+  "end": 40.65
  },
  {
   "id": "shaker_0",
   "src": "IMG_1862.MOV",
   "src_in": 200.19,
   "src_out": 203.4,
-  "start": 42.47,
-  "end": 45.68
+  "start": 40.65,
+  "end": 43.86
  },
  {
   "id": "laisse_0",
   "src": "IMG_1862.MOV",
   "src_in": 222.89,
   "src_out": 225.47,
-  "start": 45.68,
-  "end": 48.26
+  "start": 43.86,
+  "end": 46.44
  },
  {
   "id": "cta1_0",
   "src": "IMG_1862.MOV",
-  "src_in": 230.67,
-  "src_out": 234.6,
-  "start": 48.26,
-  "end": 52.19
- },
- {
-  "id": "cta1_1",
-  "src": "IMG_1862.MOV",
-  "src_in": 238.17,
-  "src_out": 241.38,
-  "start": 52.19,
-  "end": 55.4
+  "src_in": 238.28,
+  "src_out": 241.53,
+  "start": 46.44,
+  "end": 49.69
  },
  {
   "id": "cta2_0",
   "src": "IMG_1862.MOV",
   "src_in": 248.83,
   "src_out": 253.77,
-  "start": 55.4,
-  "end": 60.34
+  "start": 49.69,
+  "end": 54.63
  }
 ]

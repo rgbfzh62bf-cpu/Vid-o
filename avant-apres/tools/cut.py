@@ -4,11 +4,11 @@ D='/home/user/Vid-o/avant-apres/'
 w=wave.open(D+'raw/a16.wav'); a=np.frombuffer(w.readframes(w.getnframes()),np.int16).astype(np.float32)/32768
 hop=160; e=np.sqrt(np.convolve(a**2,np.ones(hop)/hop,'same')[::hop]); db=20*np.log10(e+1e-9); th=np.percentile(db,10)+14
 S=[('hook',4.8,8.6),('etudes',16.2,17.9),('avaler',40.4,46.0),('rien',69.2,70.45),('compte',72.3,75.7),
-   ('reseaux',82.3,90.0),('repere',97.0,98.9),('heures',117.0,123.9),('entraine',128.3,130.8),('mange',143.35,147.5),
-   ('parcontre',169.0,175.0),('grammes',191.7,194.8),('shaker',200.2,203.5),('laisse',222.85,225.4),('cta1',230.6,241.6),('cta2',248.8,253.85)]
+   ('reseaux',82.3,90.0),('repere',97.3,98.9),('heures',118.55,123.9),('entraine',128.3,130.8),('mange',143.35,147.5),
+   ('parcontre',169.0,175.0),('grammes',191.7,194.68),('shaker',200.2,203.5),('laisse',222.85,225.4),('cta1',238.0,241.9),('cta2',248.8,253.85)]
 P0,P1,GAP,KEEP=0.04,0.07,0.6,0.3   # FORMAT FIGÉ (user 15/12) : dans une phrase, seuls les LONGS blancs (>=0.6 s) sont coupés (ramenés à 0.3 s)
 # À ADAPTER : prises dont on garde la fin de phrase posée (s de silence naturel gardé après le dernier mot), ex. après un chiffre clé (user 15/12)
-TAIL={'heures':0.3,'grammes':0.3}
+TAIL={'heures':0.3,'grammes':0.3,'cta1':0.15}
 out=[];T=0;cuts=0
 for sid,w0,w1 in S:
     i0,i1=int(w0*100),int(w1*100); v=np.where(db[i0:i1]>=th)[0]

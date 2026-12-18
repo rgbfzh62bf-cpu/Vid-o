@@ -124,19 +124,18 @@ open(D+'compositions/intro.html','w').write(f'''<template>
   </script>
 </template>
 ''')
-# MICRO-ZOOMS (test user 18/12) : mouvement lent quasi invisible sur la face cam, calé sur les phrases
-# cycle : pousse 1.00->1.05 / tient puis recule ->1.02 / pousse ->1.07 / recule ->1.00 ; continu (aucun saut), origine = visage
+# MICRO-ZOOMS (user 18/12) : style face cam / podcast pro. Chaque segment (début de phrase, >= 2.8 s) = 1 mouvement doux
+# de ~1.6 s (zoom avant OU arrière, alterné) puis plan FIXE jusqu'au segment suivant. Continu, origine = visage.
 SB0=[INTRO]+[round(M[i+1][0],2) for i in range(len(M)-1) if M[i][3] and INTRO+0.5<M[i+1][0]<ZOOM-0.3]
 SB=[SB0[0]]
 for t in SB0[1:]:
-    if t-SB[-1]>=3.0: SB.append(t)   # segments >= 3 s : mouvement lent (<~1.5 %/s)
+    if t-SB[-1]>=2.8: SB.append(t)
 if ZOOM-SB[-1]<2.0 and len(SB)>1: SB.pop()
-SB.append(ZOOM)
-CY=[('to',1.04),('hold',None),('back',1.015),('to',1.05),('hold',None),('back',1.0)]; DL=[]
-for k in range(len(SB)-1):
-    a,b=SB[k],SB[k+1]; mode,tg=CY[k%len(CY)]; d=round(b-a,2)
-    if mode=='to': DL.append(f'      tl.to("#drift",{{scale:{tg},duration:{d},ease:"sine.inOut"}},{a});')
-    elif mode=='back': DL.append(f'      tl.to("#drift",{{scale:{tg},duration:{round(min(d,2.5),2)},ease:"sine.inOut"}},{a});')
+TG=[1.09,1.03,1.11,1.0,1.08,1.02,1.10,1.0]; DL=[]
+for k in range(len(SB)):
+    a=SB[k]; e=SB[k+1] if k+1<len(SB) else ZOOM; d=round(min(1.6,(e-a)*0.6),2)
+    DL.append(f'      tl.to("#drift",{{scale:{TG[k%len(TG)]},duration:{d},ease:"power2.inOut"}},{a});')
+DL.append(f'      tl.set("#drift",{{scale:1}},{ZOOM});   // zoom sec CTA = x1.55 exact (DA)')
 DRIFT=chr(10).join(DL)
 open(D+'index.html','w').write(f'''<!doctype html>
 <html lang="fr">

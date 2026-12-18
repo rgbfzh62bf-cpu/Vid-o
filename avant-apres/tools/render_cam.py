@@ -1,7 +1,7 @@
 # Découpe + recadrage plan poitrine (crop 1440x2560 depuis 2160x3840) -> assets/facecam.mp4 + assets/voice.wav (-14 LUFS)
 import json, subprocess, os
 D='/home/user/Vid-o/avant-apres/'; R=D+'raw/'; os.makedirs(R+'seg',exist_ok=True); os.makedirs(D+'assets',exist_ok=True)
-CROP='crop=1375:2444:434:1172,scale=1080:1920:flags=lanczos,unsharp=5:5:0.4,fps=30'
+CROP='crop=1375:2444:434:1172,scale=1296:2304:flags=lanczos,unsharp=5:5:0.4,fps=30'   # 1.2x : marge de netteté pour les micro-zooms
 p=json.load(open(D+'plan.json')); L=[]
 import wave, numpy as np
 FPS=30; w=wave.open(R+'a48.wav'); A=np.frombuffer(w.readframes(w.getnframes()),np.int16); V=[]

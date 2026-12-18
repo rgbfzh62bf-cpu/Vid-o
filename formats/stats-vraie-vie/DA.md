@@ -59,5 +59,6 @@ Déclencheur : chaque vidéo de `face-cam/CALENDRIER.md` se tourne et se monte d
 ## Décor variable (user 18/12)
 - Décor/lieu peut changer d'une vidéo à l'autre (ex. canapé). Ne change PAS : cadrage plan poitrine, regard caméra, téléphone vertical 4K, valeurs visage (encadré ≈162 px, plein cadre ≈495 px) → recaler le crop par détection visage. Zone lampe de rvm.py à adapter (ou retirer) selon le décor.
 
-## Micro-zooms (TEST user 18/12, avant-apres V2 — à généraliser si validé)
-- Face cam plein cadre : mouvement lent quasi invisible, `#drift` (origine visage 500,640) dans `#camwrap`. Segments ≥ 3 s calés sur débuts de phrase, cycle : pousse →1.04 / tient / recule →1.015 / pousse →1.05 / tient / recule →1.00, sine.inOut, continu (aucun saut). S'arrête au zoom sec « Écris ». Code : avant-apres/tools/build.py (bloc MICRO-ZOOMS).
+## Micro-zooms (TEST user 18/12, avant-apres V3 — à généraliser si validé)
+- Style face cam / podcast pro : à chaque début de phrase (segments ≥ 2.8 s), 1 mouvement doux de 1.6 s (power2.inOut) puis plan FIXE. Alterné avant/arrière : 1.09, 1.03, 1.11, 1.00, 1.08, 1.02, 1.10, 1.00. `#drift` (origine visage 500,640) dans `#camwrap`, remis à 1 au zoom sec « Écris » (x1.55 exact). Facecam rendue en 1296x2304 (marge de netteté). Code : avant-apres/tools/build.py (bloc MICRO-ZOOMS).
+- RÈGLE (user 18/12) : avant livraison, transcrire CHAQUE plan séparément + la vidéo finale → aucune phrase/bout de phrase en double (un whisper sur la voix entière masque les doublons). Plans < 0.2 s supprimés.

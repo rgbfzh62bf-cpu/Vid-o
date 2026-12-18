@@ -36,7 +36,7 @@ for a,b in keep:                      # projeter chaque intervalle gardé sur le
         if x1-x0>0.005:
             si=s['src_in']+(x0-s['start']); so=si+(x1-x0)
             out.append({'id':f"{s['id']}_{len(out)}",'src':s['src'],'src_in':round(si,3),'src_out':round(so,3),'start':round(T,3)}); T+=x1-x0; out[-1]['end']=round(T,3)
-MIN=0.1   # pas de micro-plans (flash) : on retire les segments < 0.1 s
+MIN=0.2   # pas de micro-plans (flash / souffle) : on retire les segments < 0.2 s
 o2=[];T=0
 for x in out:
     d=x['src_out']-x['src_in']
