@@ -25,15 +25,16 @@
     <script>
       const tl = gsap.timeline({ paused: true });
       tl.set("#camwrap", {scale:1.55}, 40.53);
-      tl.to("#drift",{scale:1.09,duration:1.6,ease:"power2.inOut"},3.0);
-      tl.to("#drift",{scale:1.03,duration:1.6,ease:"power2.inOut"},6.46);
-      tl.to("#drift",{scale:1.11,duration:1.6,ease:"power2.inOut"},9.78);
-      tl.to("#drift",{scale:1.0,duration:1.6,ease:"power2.inOut"},12.62);
-      tl.to("#drift",{scale:1.08,duration:1.6,ease:"power2.inOut"},17.92);
-      tl.to("#drift",{scale:1.02,duration:1.6,ease:"power2.inOut"},23.74);
-      tl.to("#drift",{scale:1.1,duration:1.6,ease:"power2.inOut"},29.06);
-      tl.to("#drift",{scale:1.0,duration:1.6,ease:"power2.inOut"},32.56);
-      tl.to("#drift",{scale:1.09,duration:1.6,ease:"power2.inOut"},35.78);
+      tl.to("#drift",{scale:1.03,duration:3.46,ease:"sine.inOut"},3.0);
+      tl.to("#drift",{scale:1.0,duration:3.32,ease:"sine.inOut"},6.46);
+      tl.to("#drift",{scale:1.03,duration:2.84,ease:"sine.inOut"},9.78);
+      tl.to("#drift",{scale:1.0,duration:5.3,ease:"sine.inOut"},12.62);
+      tl.to("#drift",{scale:1.03,duration:5.82,ease:"sine.inOut"},17.92);
+      tl.to("#drift",{scale:1.0,duration:5.32,ease:"sine.inOut"},23.74);
+      tl.to("#drift",{scale:1.03,duration:3.5,ease:"sine.inOut"},29.06);
+      tl.to("#drift",{scale:1.0,duration:3.22,ease:"sine.inOut"},32.56);
+      tl.to("#drift",{scale:1.03,duration:2.5,ease:"sine.inOut"},35.78);
+      tl.to("#drift",{scale:1.0,duration:2.25,ease:"sine.inOut"},38.28);
       tl.set("#drift",{scale:1},40.53);   // zoom sec CTA = x1.55 exact (DA)
       window.__timelines["main"] = tl;
     </script>
