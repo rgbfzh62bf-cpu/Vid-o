@@ -6,7 +6,7 @@ Rendu : `node formats/miniatures/da/one.js <html> <index> <photo> <fg> <thème> 
 |---|---|---|
 | Stat de la vraie vie | gros chiffre DERRIÈRE la tête + étiquette « STAT DE LA VRAIE VIE » n°2 | da2.html 30, BS=13, B="CHIFFRE MOT|SUJET[|taille]", ty≈730, photo descendue ~150 px |
 | Top 10 (du pire au meilleur) | échelle colorée 1→10 à gauche + TOP 10 | da2.html 11, "TOP 10" "exercices <muscle>" |
-| 5 choses à faire / à ne pas faire (écran rouge \| vert, ex Déficit) | fond coupé rouge à gauche / vert à droite derrière la tête, titre jaune Anton « 5 CHOSES » en haut, étiquettes ✗ rouge / ✓ verte (1re ligne de la vidéo), sous-titre blanc en bas | da8.html 0 (fg bas fondu ~1210-1300), "5 CHOSES\|<JAMAIS>\|<PLUTÔT>" "à ne pas faire en déficit" (ex : miniatures/lot3/01-deficit-5-choses.png) |
+| 5 choses à faire / à ne pas faire (écran rouge \| vert, ex Déficit) | mini-tableau : titre jaune Anton « 5 CHOSES » en haut, « ✗ JAMAIS » + 5 barres rouges à gauche, « PLUTÔT ✓ » + 5 barres vertes à droite, dégradé noir en bas | da8.html 1, fg bas fondu (~1210-1300, fg_t2), "5 CHOSES\|<JAMAIS>\|<PLUTÔT>" "<sous>" (ex : miniatures/lot3/01-deficit-5-choses.png) |
 | Ne jamais faire / Plutôt faire | avant/après N&B ↔ couleur, ✗ / ✓ | da2.html 2, "<MOT>" "<accroche>" |
 | 3 piliers (ça fait fondre / coupe / tient…) | TITRE blanc en haut + étapes numérotées 1-2-3 (pastilles couleur + mots sur fond noir) à gauche en bas, dégradé noir bas | da4.html 3, "<TITRE>" "mot1|mot2|mot3" (ex : miniatures/lot3/03..05) |
 | 10 vérités qu'on te cache | DA « cases » : titre Anton blanc haut, rangée de N cases (1re couleur, autres ?), sous-titre bas — RÉSERVÉE à ce format | da6.html 7, "10 VÉRITÉS" "qu'on te cache" |
