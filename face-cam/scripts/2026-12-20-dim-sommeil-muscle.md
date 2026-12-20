@@ -4,11 +4,11 @@ DA + montage : `formats/stats-vraie-vie/DA.md` + `template/` (branche gallant-pt
 
 Ton (user 20/12) : professionnel, posé, zéro argot (pas de « mais genre », « foutue »…). Chaque phrase = un fait qui accroche.
 
-**1. [ACCROCHE SIGNATURE 0-5 s]**
-« Les stats de la vraie vie que t'as complètement oubliées à cause des réseaux sociaux. »
+**1. [ACCROCHE CHOC 0-4 s]** (dite face caméra ; titre écran fixe en haut = « Les stats de la vraie vie que t'as complètement oubliées à cause des réseaux sociaux », mosaïque 4 images gardée)
+« Dormir 5 h 30, c'est perdre deux fois moins de gras. Avec exactement le même régime. »
 
 **2. [LA STAT CHOC]**
-« Mêmes personnes, même régime, pendant deux semaines. Un seul changement : 8 h 30 de sommeil, ou 5 h 30. Avec 5 h 30, elles perdent deux fois moins de gras. Le poids perdu vient du reste du corps, muscles compris. »
+« Des chercheurs ont suivi les mêmes personnes au régime, pendant deux semaines. Un seul changement : 8 h 30 de sommeil, ou 5 h 30. Avec 5 h 30, le poids perdu ne vient plus surtout du gras : il vient du reste du corps, muscles compris. »
 
 **3. [« ET POURTANT » RÉSEAUX]**
 « Et pourtant, sur les réseaux, on te parle de compléments, de cardio à jeun, de brûle-graisses. Presque jamais de ton sommeil. »
