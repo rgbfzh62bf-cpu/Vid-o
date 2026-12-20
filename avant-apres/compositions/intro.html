@@ -1,0 +1,31 @@
+<template>
+  <style>
+    #intro { position:absolute; inset:0; overflow:hidden; }
+    #intro #bg { position:absolute; inset:0; background:#0d0d0d; }
+    #intro .tile { position:absolute; overflow:hidden; background:radial-gradient(circle at 50% 45%,#2a2a2a,#0d0d0d); }
+    #intro .tile img { width:100%; height:100%; object-fit:cover; }
+    /* petit encadré comme la référence : détourage 400 px de large, coupé net en bas à y=1197 */
+    #intro #pwrap { position:absolute; left:0; top:0; width:1080px; height:1197px; overflow:hidden; }
+    #intro #person { position:absolute; left:326px; top:570px; width:485px; height:862px; }
+    #intro #title { position:absolute; left:40px; width:1000px; top:275px; text-align:center; font-family:"Poppins",sans-serif; font-weight:700;
+      font-size:40px; line-height:1.2; color:#fff; text-shadow:0 3px 10px rgba(0,0,0,.7); }
+  </style>
+  <div id="intro" data-composition-id="intro" data-width="1080" data-height="1920">
+    <div id="bg"></div>
+    <div class="tile" id="t_m1" style="left:0px;top:0px;width:497px;height:1000px"><img src="assets/img/m1.webp" alt=""></div>
+    <div class="tile" id="t_m2" style="left:497px;top:0px;width:583px;height:1000px"><img src="assets/img/m2.webp" alt=""></div>
+    <div class="tile" id="t_m3" style="left:0px;top:1000px;width:520px;height:920px"><img src="assets/img/m3.webp" alt=""></div>
+    <div class="tile" id="t_m4" style="left:520px;top:1000px;width:560px;height:920px"><img src="assets/img/m4.png" alt=""></div>
+    <div id="pwrap"><video id="person" class="clip" src="assets/hook_cut.webm" data-start="0" data-duration="3.0" data-track-index="0" muted></video></div>
+    <div id="title">les stats de la vraie vie<br>que t'as oubliées à cause des réseaux</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#intro .tile img", {scale:1.08}, {scale:1.0, duration:3.0, ease:"none"}, 0);
+    // FORMAT FIGÉ (user 15/12) : passage DIRECT au plein cadre (comme protéines). Transition fluide désactivée (SMOOTH=False).
+    // (ancienne option) passage fluide vers le plein cadre. Le détourage grossit jusqu'à coïncider pile avec la face cam
+    // (810x1440 @135,560 -> 1080x1920 @0,0), puis mosaïque + titre s'effacent : la coupe finale est invisible.
+
+    window.__timelines["intro"] = tl;
+  </script>
+</template>

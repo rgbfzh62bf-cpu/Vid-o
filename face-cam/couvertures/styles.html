@@ -1,0 +1,49 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:M;font-weight:500;src:url(fonts/montserrat-latin-500-normal.woff2)}
+@font-face{font-family:M;font-weight:800;src:url(fonts/montserrat-latin-800-normal.woff2)}
+@font-face{font-family:M;font-weight:900;src:url(fonts/montserrat-latin-900-normal.woff2)}
+*{margin:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;font-family:M;position:relative}
+.safe{position:absolute;left:0;top:240px;width:1080px;height:1440px}
+.c{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.h{font-weight:800;font-size:32px;letter-spacing:.08em}
+/* A éditorial clair */
+.A{background:#F3EEE6;color:#111}
+.A .num{position:absolute;left:70px;top:300px;font-weight:900;font-size:300px;color:#E4DCCF;line-height:1}
+.A .tag{position:absolute;left:80px;top:640px;font-weight:800;font-size:34px;letter-spacing:.2em;color:#E0301E}
+.A .kw{position:absolute;left:70px;top:700px;font-weight:900;font-size:168px;letter-spacing:-.03em;line-height:.9}
+.A .q{position:absolute;left:80px;top:880px;font-weight:500;font-size:84px;line-height:1.05}
+.A .line{position:absolute;left:80px;top:1110px;width:920px;height:6px;background:#111}
+.A .h{position:absolute;left:80px;top:1140px}
+/* B bleu nuit fluo */
+.B{background:linear-gradient(160deg,#0A1630,#06101F);color:#fff}
+.B .grid{position:absolute;inset:0;background-image:linear-gradient(rgba(198,255,61,.07) 2px,transparent 2px),linear-gradient(90deg,rgba(198,255,61,.07) 2px,transparent 2px);background-size:90px 90px}
+.B .safe{gap:40px}
+.B .tag{font-weight:800;font-size:36px;letter-spacing:.2em;color:#C6FF3D;border:4px solid #C6FF3D;padding:12px 30px}
+.B .kw{font-weight:900;font-size:160px;color:#C6FF3D;letter-spacing:-.02em;line-height:.95;text-shadow:0 0 60px rgba(198,255,61,.35)}
+.B .q{font-weight:900;font-size:90px;line-height:1.05}
+/* C rouge choc */
+.C{background:#E3261A;color:#fff}
+.C .safe{gap:0}
+.C .tag{font-weight:800;font-size:38px;letter-spacing:.2em;margin-bottom:40px}
+.C .kw{font-weight:900;font-size:160px;line-height:1;background:#111;padding:30px 50px;transform:rotate(-3deg)}
+.C .q{font-weight:900;font-size:96px;line-height:1.05;margin-top:70px}
+.C .h{margin-top:60px;opacity:.9}
+/* D photo */
+.D{background:#000;color:#fff}
+.D .ph{position:absolute;left:0;top:240px;width:1080px;height:760px;background:url(photo-exemple.jpg) center 30%/cover}
+.D .fade{position:absolute;left:0;top:240px;width:1080px;height:1440px;background:linear-gradient(180deg,rgba(0,0,0,.0) 0%,rgba(0,0,0,0) 30%,#000 54%)}
+.D .txt{position:absolute;left:0;top:960px;width:1080px}
+.D .kw{font-weight:900;font-size:168px;color:#FFB200;line-height:1;letter-spacing:-.02em}
+.D .q{display:inline-block;font-weight:900;font-size:80px;line-height:1.1;margin-top:30px;background:#fff;color:#000;padding:8px 30px}
+.D .h{margin-top:46px;opacity:.85}
+</style></head><body>
+<script>
+const s=new URLSearchParams(location.search).get('s');document.body.className=s;
+const H={
+A:`<div class="num">01</div><div class="tag">NUTRITION</div><div class="kw">PROTÉINES</div><div class="q">Combien<br>par jour ?</div><div class="line"></div><div class="h">@ALEXISBLQ_COACHING</div>`,
+B:`<div class="grid"></div><div class="safe c"><div class="tag">NUTRITION</div><div class="kw">PROTÉINES</div><div class="q">COMBIEN<br>PAR JOUR ?</div><div class="h" style="opacity:.8">@ALEXISBLQ_COACHING</div></div>`,
+C:`<div class="safe c"><div class="tag">NUTRITION</div><div class="kw">PROTÉINES</div><div class="q">COMBIEN<br>PAR JOUR ?</div><div class="h">@ALEXISBLQ_COACHING</div></div>`,
+D:`<div class="ph"></div><div class="fade"></div><div class="txt c"><div class="kw">PROTÉINES</div><div class="q">COMBIEN PAR JOUR ?</div><div class="h">@ALEXISBLQ_COACHING</div></div>`};
+document.body.innerHTML+=H[s];
+</script></body></html>

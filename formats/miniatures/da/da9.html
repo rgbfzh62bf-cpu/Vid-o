@@ -1,0 +1,41 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@600;800;900&family=Black+Ops+One&display=swap" rel="stylesheet">
+<style>
+body{margin:0;width:1080px;height:1920px;overflow:hidden;position:relative;font-family:Montserrat}
+#bg,.fg{position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover}
+#deco,#t{position:absolute;inset:0}
+.c{position:absolute;left:0;right:0;text-align:center;white-space:nowrap}
+.up{text-transform:uppercase}
+.st{-webkit-text-stroke:10px #000;paint-order:stroke fill}
+</style></head><body><img id="bg"><div id="deco"></div><div id="fgs"></div><div id="t"></div>
+<script>
+// DA format « exo comparé / % d'activation (avatar anatomie) » : big = "ÉPAULES|97%|0%", sub = "<accroche>", X = "panneauHaut.png|panneauBas.png" (option 2)
+const p=new URLSearchParams(location.search),$=i=>document.getElementById(i);
+const [B,P,Q]=p.get('big').split('|'),S=p.get('sub'),G='#22D35E',R='#E0242B',[XA,XB]=(p.get('x')||'|').split('|');
+$('bg').src=p.get('img');$('fgs').innerHTML=`<img class="fg" src="${p.get('fg')}" style="-webkit-mask-image:linear-gradient(180deg,#000 75%,transparent 84%)">`;
+const [LX,LY,ZM=2.2]=(((p.get('x')||'').split('|')[3])||'390,960').split(',').map(Number);
+const T=(c='#fff',top=350,fs=200)=>`<div class="c up st" style="top:${top}px;font:400 ${fs}px/1 Anton;color:${c}">${B}</div>`;
+const sub=(top,c='#fff')=>`<div class="c up" style="top:${top}px;font:900 56px Montserrat;color:${c};-webkit-text-stroke:8px #000;paint-order:stroke fill">${S}</div>`;
+const gauge=(left,top,h,fill)=>`<div style="position:absolute;left:${left}px;top:${top}px;width:90px">${[...Array(14)].map((_,i)=>`<div style="height:${h}px;margin-bottom:8px;border-radius:4px;background:${i>=14-Math.round(14*fill)?G:'rgba(255,255,255,.18)'}"></div>`).join('')}</div>`;
+const D=[
+// 1 Jauge verte + 97 % géant
+`${T()}${gauge(50,600,40,.97)}<div class="up st" style="position:absolute;left:30px;top:1300px;font:400 170px/1 Anton;color:${G}">${P}</div>${sub(1490)}`,
+// 2 Haut / bas comme la vidéo : 0 % rouge vs 97 % vert
+`<style>#fgs{display:none}#bg{filter:none!important}</style><div style="position:absolute;inset:0;background:#000"></div><img src="${XA}" style="position:absolute;left:0;top:0;width:1080px;height:860px;object-fit:cover;filter:grayscale(.7) brightness(.7)"><img src="${XB}" style="position:absolute;left:0;top:860px;width:1080px;height:1060px;object-fit:cover;object-position:center 30%">${T('#fff',350,170)}<div class="up st" style="position:absolute;right:50px;top:600px;font:400 170px/1 Anton;color:${R}">✗ ${Q}</div><div class="up st" style="position:absolute;right:50px;top:1360px;font:400 190px/1 Anton;color:${G}">✓ ${P}</div>`,
+// 3 Badge rond 97 % sur l'épaule + titre
+`${T()}<div style="position:absolute;right:70px;top:640px;width:260px;height:260px;border-radius:50%;background:${G};border:10px solid #fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font:400 110px/1 Anton;color:#fff;box-shadow:0 12px 30px rgba(0,0,0,.6)">${P}<span style="font:900 30px Montserrat">ACTIVATION</span></div>${sub(1440)}`,
+// 4 Titre vert + barre horizontale 0 → 97 %
+`${T(G)}<div style="position:absolute;left:80px;right:80px;top:1330px;height:70px;border-radius:40px;background:rgba(255,255,255,.2);border:5px solid #fff;overflow:hidden"><div style="width:97%;height:100%;background:linear-gradient(90deg,${R},#FFD400 40%,${G})"></div></div><div class="up st" style="position:absolute;right:80px;top:1230px;font:400 100px/1 Anton;color:${G}">${P}</div>${sub(1450)}`,
+// 5 VS côte à côte : avatar 0 % (gris) vs avatar 97 %
+`<style>#fgs{display:none}#bg{filter:blur(40px) brightness(.3)!important;transform:scale(1.15)}</style><img src="${p.get('x').split('|')[2]}" style="position:absolute;left:0;top:0;width:1080px;height:1920px;transform:translate(-235px,-20px) scale(.74);-webkit-mask-image:linear-gradient(180deg,#000 72%,transparent 82%);filter:grayscale(1) brightness(.8)"><img src="${p.get('fg')}" style="position:absolute;left:0;top:0;width:1080px;height:1920px;transform:translate(250px,-10px) scale(.82);-webkit-mask-image:linear-gradient(180deg,#000 75%,transparent 84%)">${T()}<div class="c up st" style="top:1000px;font:400 150px/1 Anton;color:#fff">VS</div><div class="up st" style="position:absolute;left:90px;top:1360px;font:400 150px/1 Anton;color:${R}">${Q}</div><div class="up st" style="position:absolute;right:90px;top:1360px;font:400 150px/1 Anton;color:${G}">${P}</div>`,
+// 6 Loupe sur l'épaule verte
+`${T()}<div style="position:absolute;left:690px;top:620px;width:350px;height:350px;border-radius:50%;overflow:hidden;border:10px solid #fff;box-shadow:0 0 0 8px ${G},0 14px 40px rgba(0,0,0,.7);background:#111"><img src="${p.get('fg')}" style="position:absolute;left:-${LX*ZM-175}px;top:-${LY*ZM-175}px;width:${1080*ZM}px;height:${1920*ZM}px"></div><div class="up st" style="position:absolute;left:730px;top:1000px;font:400 120px/1 Anton;color:${G}">${P}</div>${S.includes(':')?(()=>{const [a,b]=S.split(':'),[l,r]=b.split(/ vs /i);return `<div class="c up" style="top:1380px;font:900 62px Montserrat;color:#fff;-webkit-text-stroke:8px #000;paint-order:stroke fill">${a.trim()}</div><div class="c up" style="top:1470px;font:900 70px Montserrat;-webkit-text-stroke:8px #000;paint-order:stroke fill"><span style="color:${R}">${l.trim()}</span> <span style="color:#fff">vs</span> <span style="color:${G}">${r.trim()}</span></div>`})():sub(1460)}`,
+// 7 Néon vert
+`<style>.fg{filter:drop-shadow(0 0 18px ${G}) drop-shadow(0 0 40px ${G}88)}</style><div class="c up" style="top:350px;font:400 200px/1 Anton;color:#eaffef;text-shadow:0 0 12px ${G},0 0 30px ${G},0 0 60px ${G}">${B}</div><div class="c up" style="top:1340px;font:400 150px/1 Anton;color:#eaffef;text-shadow:0 0 12px ${G},0 0 30px ${G}">${P}</div><div class="c up" style="top:1500px;font:900 46px Montserrat;color:#fff;letter-spacing:6px">${S}</div>`,
+// 8 Étiquettes haltères ✗ / poulie ✓
+`${T()}<div style="position:absolute;left:60px;top:1280px;display:flex;flex-direction:column;gap:22px" class="up"><span style="background:${R};color:#fff;font:900 62px Montserrat;padding:12px 30px;border-radius:14px;border:5px solid #fff;width:fit-content">✗ Haltères · ${Q}</span><span style="background:${G};color:#fff;font:900 62px Montserrat;padding:12px 30px;border-radius:14px;border:5px solid #fff;width:fit-content">✓ Poulie · ${P}</span></div>`,
+// 9 Scanner / HUD
+`<style>#deco{background:repeating-linear-gradient(0deg,${G}14 0 2px,transparent 2px 60px),repeating-linear-gradient(90deg,${G}14 0 2px,transparent 2px 60px)}</style>${T()}${[['left:120px;top:560px','border-left','border-top'],['right:120px;top:560px','border-right','border-top'],['left:120px;top:1220px','border-left','border-bottom'],['right:120px;top:1220px','border-right','border-bottom']].map(([pos,a,b])=>`<div style="position:absolute;${pos};width:110px;height:110px;${a}:10px solid ${G};${b}:10px solid ${G}"></div>`).join('')}<div class="c up" style="top:1370px"><span style="background:#000;border:5px solid ${G};color:${G};font:900 64px Montserrat;padding:12px 32px;letter-spacing:4px">Activation ${P}</span></div>`,
+];
+window.N=D.length;$('t').innerHTML=D[+p.get('n')];
+</script></body></html>

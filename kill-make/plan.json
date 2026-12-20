@@ -1,0 +1,161 @@
+[
+ {
+  "id": "g1_0",
+  "sent": "g1",
+  "src": "IMG_1813.MOV",
+  "src_in": 3.79,
+  "src_out": 5.49,
+  "start": 0,
+  "show": 0.43,
+  "end": 1.7
+ },
+ {
+  "id": "d1_0",
+  "sent": "d1",
+  "src": "IMG_1813.MOV",
+  "src_in": 8.29,
+  "src_out": 10.09,
+  "start": 1.7,
+  "show": 2.21,
+  "end": 3.5
+ },
+ {
+  "id": "g2_0",
+  "sent": "g2",
+  "src": "IMG_1813.MOV",
+  "src_in": 15.06,
+  "src_out": 17.327,
+  "start": 3.5,
+  "show": 3.87,
+  "end": 5.767
+ },
+ {
+  "id": "d2_0",
+  "sent": "d2",
+  "src": "IMG_1813.MOV",
+  "src_in": 20.47,
+  "src_out": 23.237,
+  "start": 5.767,
+  "show": 6.717,
+  "end": 8.533
+ },
+ {
+  "id": "g3_0",
+  "sent": "g3",
+  "src": "IMG_1813.MOV",
+  "src_in": 29.58,
+  "src_out": 32.38,
+  "start": 8.533,
+  "show": 8.913,
+  "end": 11.333
+ },
+ {
+  "id": "d3_0",
+  "sent": "d3",
+  "src": "IMG_1813.MOV",
+  "src_in": 40.2,
+  "src_out": 43.833,
+  "start": 11.333,
+  "show": 11.743,
+  "end": 14.967
+ },
+ {
+  "id": "g4_0",
+  "sent": "g4",
+  "src": "IMG_1813.MOV",
+  "src_in": 50.35,
+  "src_out": 52.55,
+  "start": 14.967,
+  "show": 15.777,
+  "end": 17.167
+ },
+ {
+  "id": "d4_0",
+  "sent": "d4",
+  "src": "IMG_1813.MOV",
+  "src_in": 54.84,
+  "src_out": 56.407,
+  "start": 17.167,
+  "show": 17.807,
+  "end": 18.733
+ },
+ {
+  "id": "g5_0",
+  "sent": "g5",
+  "src": "IMG_1813.MOV",
+  "src_in": 65.33,
+  "src_out": 67.097,
+  "start": 18.733,
+  "show": 19.403,
+  "end": 20.5
+ },
+ {
+  "id": "d5_0",
+  "sent": "d5",
+  "src": "IMG_1813.MOV",
+  "src_in": 70.84,
+  "src_out": 73.373,
+  "start": 20.5,
+  "show": 21.14,
+  "end": 23.033
+ },
+ {
+  "id": "g6_0",
+  "sent": "g6",
+  "src": "IMG_1813.MOV",
+  "src_in": 77.16,
+  "src_out": 79.46,
+  "start": 23.033,
+  "show": 24.003,
+  "end": 25.333
+ },
+ {
+  "id": "d6_0",
+  "sent": "d6",
+  "src": "IMG_1813.MOV",
+  "src_in": 96.59,
+  "src_out": 99.657,
+  "start": 25.333,
+  "show": 26.073,
+  "end": 28.4
+ },
+ {
+  "id": "g7_0",
+  "sent": "g7",
+  "src": "IMG_1813.MOV",
+  "src_in": 105.74,
+  "src_out": 108.207,
+  "start": 28.4,
+  "show": 29.04,
+  "end": 30.867,
+  "a_lead": 0.08
+ },
+ {
+  "id": "d7_0",
+  "sent": "d7",
+  "src": "IMG_1813.MOV",
+  "src_in": 111.26,
+  "src_out": 113.427,
+  "start": 30.867,
+  "show": 31.577,
+  "end": 33.034
+ },
+ {
+  "id": "e0_0",
+  "sent": "e0",
+  "src": "IMG_1813.MOV",
+  "src_in": 116.09,
+  "src_out": 117.457,
+  "start": 33.034,
+  "end": 34.401
+ },
+ {
+  "id": "e1_0",
+  "sent": "e1",
+  "src": "IMG_1813.MOV",
+  "src_in": 118.65,
+  "src_out": 120.017,
+  "start": 34.401,
+  "end": 35.767
+ }
+]

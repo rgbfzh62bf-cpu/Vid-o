@@ -1,0 +1,138 @@
+[
+ {
+  "id": "hook_0_0",
+  "src": "IMG_1862.MOV",
+  "src_in": 4.96,
+  "src_out": 8.35,
+  "start": 0,
+  "end": 3.39
+ },
+ {
+  "id": "etudes_0_1",
+  "src": "IMG_1862.MOV",
+  "src_in": 16.46,
+  "src_out": 17.81,
+  "start": 3.39,
+  "end": 4.74
+ },
+ {
+  "id": "avaler_0_2",
+  "src": "IMG_1862.MOV",
+  "src_in": 40.72,
+  "src_out": 45.82,
+  "start": 4.74,
+  "end": 9.84
+ },
+ {
+  "id": "rien_0_3",
+  "src": "IMG_1862.MOV",
+  "src_in": 69.27,
+  "src_out": 70.35,
+  "start": 9.84,
+  "end": 10.92
+ },
+ {
+  "id": "compte_0_4",
+  "src": "IMG_1862.MOV",
+  "src_in": 72.36,
+  "src_out": 75.58,
+  "start": 10.92,
+  "end": 14.14
+ },
+ {
+  "id": "reseaux_0_5",
+  "src": "IMG_1862.MOV",
+  "src_in": 82.46,
+  "src_out": 89.83,
+  "start": 14.14,
+  "end": 21.51
+ },
+ {
+  "id": "repere_0_6",
+  "src": "IMG_1862.MOV",
+  "src_in": 97.55,
+  "src_out": 98.54,
+  "start": 21.51,
+  "end": 22.5
+ },
+ {
+  "id": "heures_0_7",
+  "src": "IMG_1862.MOV",
+  "src_in": 118.81,
+  "src_out": 122.81,
+  "start": 22.5,
+  "end": 26.5
+ },
+ {
+  "id": "entraine_0_9",
+  "src": "IMG_1862.MOV",
+  "src_in": 128.46,
+  "src_out": 130.71,
+  "start": 26.5,
+  "end": 28.75
+ },
+ {
+  "id": "mange_0_10",
+  "src": "IMG_1862.MOV",
+  "src_in": 143.43,
+  "src_out": 147.44,
+  "start": 28.75,
+  "end": 32.76
+ },
+ {
+  "id": "parcontre_0_11",
+  "src": "IMG_1862.MOV",
+  "src_in": 169.57,
+  "src_out": 172.922,
+  "start": 32.76,
+  "end": 36.112
+ },
+ {
+  "id": "parcontre_0_12",
+  "src": "IMG_1862.MOV",
+  "src_in": 173.233,
+  "src_out": 174.117,
+  "start": 36.112,
+  "end": 36.996
+ },
+ {
+  "id": "grammes_0_13",
+  "src": "IMG_1862.MOV",
+  "src_in": 192.015,
+  "src_out": 194.616,
+  "start": 36.996,
+  "end": 39.597
+ },
+ {
+  "id": "shaker_0_15",
+  "src": "IMG_1862.MOV",
+  "src_in": 200.19,
+  "src_out": 203.4,
+  "start": 39.597,
+  "end": 42.807
+ },
+ {
+  "id": "laisse_0_16",
+  "src": "IMG_1862.MOV",
+  "src_in": 222.89,
+  "src_out": 225.47,
+  "start": 42.807,
+  "end": 45.387
+ },
+ {
+  "id": "cta1_0_17",
+  "src": "IMG_1862.MOV",
+  "src_in": 238.28,
+  "src_out": 241.333,
+  "start": 45.387,
+  "end": 48.44
+ },
+ {
+  "id": "cta2_0_18",
+  "src": "IMG_1862.MOV",
+  "src_in": 248.946,
+  "src_out": 253.77,
+  "start": 48.44,
+  "end": 53.264
+ }
+]

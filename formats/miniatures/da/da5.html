@@ -1,0 +1,38 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@600;800;900&family=Bangers&family=Black+Ops+One&family=Permanent+Marker&display=swap" rel="stylesheet">
+<style>
+body{margin:0;width:1080px;height:1920px;overflow:hidden;position:relative;font-family:Montserrat;background:#fff}
+#bg,.fg{position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover}
+#deco,#t{position:absolute;inset:0}
+.c{position:absolute;left:0;right:0;text-align:center;white-space:nowrap}
+.up{text-transform:uppercase}
+</style></head><body><img id="bg"><div id="deco"></div><div id="fgs"></div><div id="t"></div>
+<script>
+// DA format « personnage IA » : big = titre, sub = accroche
+const p=new URLSearchParams(location.search),$=i=>document.getElementById(i);
+const B=p.get('big'),S=p.get('sub'),R='#E0242B';
+$('bg').src=p.get('img');
+const fg=(st='')=>`<img class="fg" src="${p.get('fg')}" style="${st}">`;
+const D=[
+// 1 Édito N&B : titre géant noir derrière l'avatar
+{bg:'none',deco:`<div class="c up" style="top:300px;font:400 330px/0.9 Anton;color:#111;letter-spacing:-4px">${B}</div>`,fg:fg('filter:grayscale(1) contrast(1.1)'),t:`<div class="c" style="top:1390px"><span class="up" style="background:${R};color:#fff;font:900 64px Montserrat;padding:14px 34px">${S}</span></div>`},
+// 2 Fond rouge plein
+{bg:'none',body:R,fg:fg('filter:grayscale(1) contrast(1.15) drop-shadow(0 30px 40px rgba(0,0,0,.35))'),t:`<div class="c up" style="top:310px;font:400 230px/0.9 Anton;color:#fff">${B}</div><div class="c" style="top:1400px"><span class="up" style="background:#111;color:#fff;font:900 60px Montserrat;padding:14px 34px;border-radius:60px">${S}</span></div>`},
+// 3 Fiche anatomie
+{bg:'none',deco:`<div style="position:absolute;inset:0;background-image:linear-gradient(#0000000d 2px,transparent 2px),linear-gradient(90deg,#0000000d 2px,transparent 2px);background-size:60px 60px"></div>`,fg:fg('filter:grayscale(1)'),t:`<div style="position:absolute;left:60px;top:310px;font:400 190px/0.9 Anton;color:#111" class="up">${B}</div><div style="position:absolute;left:66px;top:490px;font:800 40px Montserrat;color:${R};letter-spacing:6px" class="up">fig. 01 — ${S}</div><svg style="position:absolute;left:0;top:0" width="1080" height="1920"><path d="M 760 1400 L 900 1300 L 1040 1300" stroke="#111" stroke-width="5" stroke-dasharray="14 10" fill="none"/><circle cx="760" cy="1400" r="14" fill="${R}"/></svg><div style="position:absolute;right:40px;top:1235px;font:900 44px Montserrat;color:#111" class="up">${S}</div>`},
+// 4 Noir + projecteur
+{bg:'none',body:'#0b0b0b',deco:`<div style="position:absolute;inset:0;background:radial-gradient(circle 520px at 540px 900px,#3a3a3a,#0b0b0b 70%)"></div>`,fg:fg('filter:grayscale(1) brightness(1.05) contrast(1.2)'),t:`<div class="c up" style="top:300px;font:400 230px/0.9 Anton;color:transparent;-webkit-text-stroke:5px #fff">${B}</div><div class="c up" style="top:1400px;font:900 66px Montserrat;color:${R}">${S}</div>`},
+// 5 Tampon ERREUR
+{bg:'blur(0)',fg:fg(),t:`<div class="c up" style="top:350px;font:400 200px/0.9 Anton;color:#111">${B}</div><div style="position:absolute;right:50px;top:1180px;transform:rotate(-10deg);border:12px solid ${R};border-radius:20px;padding:6px 26px;font:400 110px/1.05 'Black Ops One';color:${R};background:rgba(255,255,255,.75);text-align:center" class="up">${S}</div>`},
+// 6 Surligneur rouge
+{bg:'none',fg:fg('filter:grayscale(1)'),t:`<div class="c up" style="top:310px"><span style="font:400 220px/1 Anton;color:#111;background:linear-gradient(transparent 55%,${R}cc 55%,${R}cc 88%,transparent 88%);padding:0 20px">${B}</span></div><div class="c" style="top:1420px;font:400 90px 'Permanent Marker';color:#111">${S}</div>`},
+// 7 BD / bulle
+{bg:'none',deco:`<div style="position:absolute;inset:0;background:#fff;background-image:radial-gradient(#0000001f 30%,transparent 32%);background-size:22px 22px"></div>`,fg:fg('filter:grayscale(1) contrast(1.2)'),t:`<div class="c up" style="top:300px;font:400 220px/0.95 Bangers;color:${R};-webkit-text-stroke:8px #111;paint-order:stroke fill;letter-spacing:6px">${B}</div><div style="position:absolute;right:40px;top:640px;background:#fff;border:7px solid #111;border-radius:50%;padding:46px 40px;font:400 62px/1 Bangers;color:#111;max-width:300px;text-align:center;white-space:normal" class="up">${S}<div style="position:absolute;left:30px;bottom:-40px;width:0;height:0;border:30px solid transparent;border-top:50px solid #111;transform:rotate(25deg)"></div></div>`},
+// 8 Diagonale blanc / rouge
+{bg:'none',deco:`<div style="position:absolute;inset:0;background:linear-gradient(115deg,#f4f4f4 52%,${R} 52%)"></div>`,fg:fg('filter:grayscale(1) drop-shadow(0 20px 30px rgba(0,0,0,.35))'),t:`<div style="position:absolute;left:60px;top:300px;font:400 210px/0.9 Anton;color:#111" class="up">${B}</div><div style="position:absolute;right:50px;top:1420px;font:400 120px/0.95 Anton;color:#fff;text-align:right" class="up">${S.split(' ').join('<br>')}</div>`},
+];
+const d=D[+p.get('n')];window.N=D.length;
+if(d.bg==='none')$('bg').style.display='none';
+if(d.body)document.body.style.background=d.body;
+$('deco').innerHTML=d.deco||'';$('fgs').innerHTML=d.fg;$('t').innerHTML=d.t;
+</script></body></html>
