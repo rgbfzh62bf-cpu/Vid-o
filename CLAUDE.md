@@ -20,6 +20,7 @@ New skill needed? Use `find-skills`.
 - Si le script du jour n'existe pas dans `face-cam/scripts/` : l'écrire (30-60 s, structure du calendrier + légende Insta), le donner en chat, le sauvegarder, cocher ✅ dans le calendrier.
 - Chaque chiffre/fait doit être vérifié par des études (sources listées dans le script).
 - Format « Stats de la vraie vie (oubliées à cause des réseaux) » : reprendre le sujet teasé à la fin de la vidéo précédente.
+- Ton (user 20/12) : professionnel, posé, zéro argot (« mais genre », « foutue »…). Chaque phrase = un fait fort et vérifié qui donne envie de rester. Format stats = ~2 000 vues vs 25-30 k sur d'autres : viser l'accroche choc dès la 1re seconde.
 - Jamais deux sujets identiques. Ajouter de nouveaux sujets au calendrier quand il reste moins d'une semaine.
 
 ## Formats sauvegardés
