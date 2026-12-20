@@ -5,7 +5,8 @@ RAW = os.path.join(os.path.dirname(__file__), '../../raw/lifts')
 OUT = os.path.join(os.path.dirname(__file__), '../assets')
 B = 1/3
 SEG = [  # V3: real time (speed 1), no zoom. src, in, out
-  ('IMG_1869', 14.0, 16.0), ('IMG_1869', 19.5, 22.0),                            # squat belt, unrack
+  ('IMG_1869', 2.0, 4.0),                                                        # empty rack, nobody
+ ('IMG_1869', 14.0, 16.0), ('IMG_1869', 19.5, 22.0),                            # squat belt, unrack
  ('IMG_1869', 50.1, 54.1), ('IMG_1869', 57.0, 61.2),                            # squat rep 1, rep 2
  ('IMG_1874', 55.9, 57.4),                                                      # bench liftoff
  ('IMG_1874', 62.6, 67.2), ('IMG_1874', 67.5, 72.4),                            # bench rep 1, rep 2
@@ -14,7 +15,7 @@ SEG = [  # V3: real time (speed 1), no zoom. src, in, out
  ('IMG_1879', 59.9, 68.6),                                                      # rep 2, bar down, walk off (end)
 ]
 # audio fade (in, out) per segment: soft at section changes, short elsewhere (no clicks)
-FADE = {0: (0.35, 0.05), 3: (0.05, 0.3), 4: (0.35, 0.05), 6: (0.05, 0.3), 7: (0.35, 0.05), 9: (0.05, 0.6)}
+FADE = {0: (0.35, 0.05), 4: (0.05, 0.3), 5: (0.35, 0.05), 7: (0.05, 0.3), 8: (0.35, 0.05), 10: (0.05, 0.6)}
 os.makedirs(OUT, exist_ok=True)
 parts = []
 t = 0.0

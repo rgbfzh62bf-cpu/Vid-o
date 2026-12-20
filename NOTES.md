@@ -29,3 +29,4 @@
 - V17 : fins de reps allongées (squat rep1 →55.0, rep2 →61.6 ; DL rep1 →57.5, lockout visible) ; 40.4 s. renders/lifts-edit-v17.mp4.
 - V18 : cut dès le haut (squat rep1 →54.1, rep2 →61.2 ; DL rep1 →57.1 lockout) ; 38.7 s. renders/lifts-edit-v18.mp4.
 - V19 : teaser supprimé ; squat ouvre plus tôt (ceinture 14-16, unrack 19.5-22) ; 37.2 s. renders/lifts-edit-v19.mp4.
+- V20 : ouverture plan vide rack squat (IMG_1869 2-4 s) avant ceinture ; 39.2 s. renders/lifts-edit-v20.mp4.
