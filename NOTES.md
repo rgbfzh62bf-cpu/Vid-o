@@ -23,3 +23,4 @@
 - V11 : carton fin = logo SPC (détouré de l'affiche, IMG_1869 @58.6 s 4K → assets/img/spc-logo.png) + « SBD × SPC » + « 545 × 2 ». renders/lifts-edit-v11.mp4.
 - V12 : fin = « SBD × [logo SPC] » sur une ligne + « 545 × 2 » (mot SPC retiré). renders/lifts-edit-v12.mp4.
 - V13 : fin = logo SPC en titre (420 px, en haut) puis « SBD » puis « 545 × 2 ». renders/lifts-edit-v13.mp4.
+- V14 : retiré 1er plan bench (installation banc 34-36.5) et 2e plan deadlift (prise 39-41) ; 40.5 s. renders/lifts-edit-v14.mp4.
