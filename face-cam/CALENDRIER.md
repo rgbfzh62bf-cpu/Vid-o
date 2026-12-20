@@ -26,7 +26,7 @@
 - Jeu : « Le cardio fait perdre du muscle » : vrai ou faux ?
 - Ven : Manger avant ou après la séance ?
 - Sam : Pourquoi le muscle grandit pendant le sommeil
-- Dim : Motivation ou discipline ?
+- Dim 20/12 : Motivation ou discipline ? ✅ face-cam/scripts/2026-12-20-dim-motivation-discipline.md
 
 ### Semaine 2
 - Lun : Pourquoi on prend du muscle (l'hypertrophie)

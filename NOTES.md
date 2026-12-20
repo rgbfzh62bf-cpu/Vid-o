@@ -8,3 +8,5 @@
 - DA format « Ne jamais faire / Plutôt faire » sauvegardée : formats/ne-jamais-faire/ (DA.md + template/), lien dans CLAUDE.md.
 - 13/12 : série face caméra quotidienne 30-60 s, thème différent chaque jour. Plan = face-cam/CALENDRIER.md (rotation hebdo + 28 sujets). J1 courbatures : script donné en chat.
 - Scripts du jour : face-cam/scripts/AAAA-MM-JJ-jour-sujet.md (script + légende).
+- 20/12 : format top10 (DA + template) récupéré de bold-cori → formats/top10/. top10-biceps-2/ = nouveau top 10 biceps (réf Drive ScreenRecording_12-20-2026 20-06-09_1.mp4, id 1NSjogvoG6ONnUP5h1zJLPERclfLeYBT9, raw/top10ref ignoré). Différent du top10-biceps du 09/12 (n°1 pupitre). SCRIPT.md + caption.txt faits. Attente : rush face cam user sur Drive → chaîne DA (cut6 → render_cam → align → timing → render → finish.sh ×1,1 → verify). Illustrations 10 exos à générer (RunComfy).
+- 20/12 : script du jour Dim motivation/discipline écrit.
