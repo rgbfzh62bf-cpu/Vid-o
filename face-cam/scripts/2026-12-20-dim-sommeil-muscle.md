@@ -6,7 +6,7 @@ DA + montage : `formats/stats-vraie-vie/DA.md` + `template/` (branche gallant-pt
 « Les stats de la vraie vie que t'as complètement oubliées à cause des réseaux sociaux. »
 
 **2. [LA STAT + RELANCE]**
-« Des chercheurs ont mis des gens au régime deux semaines. Une fois en dormant 8 h 30, une fois 5 h 30. Avec moins de sommeil, ils ont perdu 60 % de masse maigre en plus, là où il y a ton muscle. Et presque deux fois moins de gras. Mais genre, même régime. »
+« Des chercheurs ont mis des gens au régime deux semaines. Une fois en dormant 8 h 30, une fois 5 h 30. Avec moins de sommeil, ils ont perdu presque deux fois moins de gras. Et 60 % de plus de tout le reste, muscles compris. Mais genre, même régime. »
 
 **3. [« ET POURTANT » RÉSEAUX]**
 « Et pourtant, sur Instagram, t'as l'impression que pour être sec, il faut juste manger moins et s'entraîner plus. Le sommeil, personne n'en parle. »
@@ -30,7 +30,7 @@ DA + montage : `formats/stats-vraie-vie/DA.md` + `template/` (branche gallant-pt
 | Plus gros pic d'hormone de croissance peu après l'endormissement, pendant le 1er sommeil profond | Van Cauter & Plat 1996, J Pediatr (revue) | PMID 8627466 |
 | 1 nuit sans sommeil : synthèse protéique musculaire −18 % le lendemain | Lamon et al. 2021, Physiol Rep, essai croisé randomisé, 13 adultes | PMID 33400856 |
 | Adultes : 7 h ou plus par nuit, régulièrement | Watson et al. 2015, consensus AASM/SRS, Sleep | PMID 26039963 |
-Limites : Nedeltcheva = petit effectif, 2 semaines, « masse maigre » = muscle + eau + organes (d'où « là où il y a ton muscle », pas « muscle »). « Presque deux fois moins » = 0,6 vs 1,4 kg (÷2,3, formulation prudente). Lamon = privation TOTALE, mesure l'après-midi suivant. « Minuit au plus tard » = calcul. « Personne n'en parle » / « dormir c'est pour les faibles » = opinion réseaux.
+Limites : Nedeltcheva = petit effectif, 2 semaines, « tout le reste » = masse non grasse (muscle + eau + organes), d'où « muscles compris », pas « 60 % de muscle ». « Presque deux fois moins » = 0,6 vs 1,4 kg (÷2,3, formulation prudente). Lamon = privation TOTALE, mesure l'après-midi suivant. « Minuit au plus tard » = calcul. « Personne n'en parle » / « dormir c'est pour les faibles » = opinion réseaux.
 
 ---
 **Légende Insta**
