@@ -25,13 +25,14 @@
 - Mar 15/12 : Séries × répétitions : force ou muscle ?
 - Jeu : « Le cardio fait perdre du muscle » : vrai ou faux ?
 - Ven : Manger avant ou après la séance ?
-- Sam : Pourquoi le muscle grandit pendant le sommeil
+- Sam : Pourquoi le muscle grandit pendant le sommeil → fait dim 20/12
 - Dim : Motivation ou discipline ?
 
 ### Semaine 2
-- Dim 20/12 (format « Stats de la vraie vie ») : le vrai physique des Français (47 % surpoids/obésité) ✅ face-cam/scripts/2026-12-20-dim-stats-surpoids.md — teaser : combien de Français font vraiment du sport
+- Dim 20/12 (stats vraie vie) : Pourquoi ton muscle grandit pendant que tu dors (teasé ven 18/12) ✅ face-cam/scripts/2026-12-20-dim-sommeil-muscle.md — teaser : glucides pas tes ennemis
+- Réserve (pas tourné) : le vrai physique des Français (47 % surpoids) face-cam/scripts/2026-12-20-dim-stats-surpoids.md
 - Lun : Pourquoi on prend du muscle (l'hypertrophie)
-- Mar : Glucides : ennemis ou carburant ?
+- Lun 21/12 : Glucides : ennemis ou carburant ? (teasé le 20/12)
 - Mer : La surcharge progressive
 - Jeu : « On peut perdre du gras sur le ventre seulement »
 - Ven : Créatine : c'est quoi vraiment ?
