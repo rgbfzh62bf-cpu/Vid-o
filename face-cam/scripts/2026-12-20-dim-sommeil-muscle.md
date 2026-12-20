@@ -8,7 +8,7 @@ Ton (user 20/12) : professionnel, posé, zéro argot (pas de « mais genre », �
 « Dormir 5 h 30, c'est perdre deux fois moins de gras. Avec exactement le même régime. »
 
 **2. [LA STAT CHOC]**
-« Des chercheurs ont suivi les mêmes personnes au régime, pendant deux semaines. Un seul changement : 8 h 30 de sommeil, ou 5 h 30. Avec 5 h 30, le poids perdu ne vient plus surtout du gras : il vient du reste du corps, muscles compris. »
+« Des chercheurs ont suivi les mêmes personnes au régime, pendant deux semaines. Un seul changement : 8 h 30 de sommeil, ou 5 h 30. Avec 5 h 30, 80 % du poids perdu ne vient pas du gras, mais du reste du corps, muscles compris. »
 
 **3. [« ET POURTANT » RÉSEAUX]**
 « Et pourtant, sur les réseaux, on te parle de compléments, de cardio à jeun, de brûle-graisses. Presque jamais de ton sommeil. »
@@ -32,7 +32,7 @@ Ton (user 20/12) : professionnel, posé, zéro argot (pas de « mais genre », �
 | Plus gros pic d'hormone de croissance peu après l'endormissement, pendant le 1er sommeil profond | Van Cauter & Plat 1996, J Pediatr (revue) | PMID 8627466 |
 | 1 nuit sans sommeil : synthèse protéique musculaire −18 %, testostérone −24 % le lendemain | Lamon et al. 2021, Physiol Rep, essai croisé randomisé, 13 adultes | PMID 33400856 |
 | Adultes : 7 h ou plus par nuit, régulièrement | Watson et al. 2015, consensus AASM/SRS, Sleep | PMID 26039963 |
-Limites : Nedeltcheva = petit effectif, 2 semaines, « reste du corps, muscles compris » = masse non grasse (muscle + eau + organes), +60 % perdue. « Deux fois moins de gras » = 0,6 vs 1,4 kg (÷2,3). Pas d'entraînement dans l'étude (on ne dit pas « même entraînement »). Lamon = privation TOTALE, mesure l'après-midi suivant. « Minuit au plus tard » = calcul. « Presque jamais de ton sommeil » / « traite-le comme une séance » = opinion.
+Limites : Nedeltcheva = petit effectif, 2 semaines, « reste du corps, muscles compris » = masse non grasse (muscle + eau + organes), +60 % perdue. « Deux fois moins de gras » = 0,6 vs 1,4 kg (÷2,3). « 80 % » = 2,4 kg non gras sur 3,0 kg perdus avec 5 h 30 (contre ~52 % avec 8 h 30). Pas d'entraînement dans l'étude (on ne dit pas « même entraînement »). Lamon = privation TOTALE, mesure l'après-midi suivant. « Minuit au plus tard » = calcul. « Presque jamais de ton sommeil » / « traite-le comme une séance » = opinion.
 
 ---
 **Légende Insta**
