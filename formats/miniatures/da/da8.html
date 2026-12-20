@@ -1,0 +1,41 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@600;800;900&family=Black+Ops+One&display=swap" rel="stylesheet">
+<style>
+body{margin:0;width:1080px;height:1920px;overflow:hidden;position:relative;font-family:Montserrat}
+#bg,.fg{position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover}
+#deco,#t{position:absolute;inset:0}
+.c{position:absolute;left:0;right:0;text-align:center;white-space:nowrap}
+.up{text-transform:uppercase}
+.st{-webkit-text-stroke:10px #000;paint-order:stroke fill}
+</style></head><body><img id="bg"><div id="deco"></div><div id="fgs"></div><div id="t"></div>
+<script>
+// DA format « 5 choses à faire / à ne pas faire » (écran rouge | vert) : big = "5 CHOSES|AFFAMER|RASSASIER", sub = "à ne pas faire en déficit"
+const p=new URLSearchParams(location.search),$=i=>document.getElementById(i);
+const [B,L,Rt]=p.get('big').split('|'),S=p.get('sub'),R='#E0242B',G='#1FBF4C',Y='#FFD400';
+$('bg').src=p.get('img');$('fgs').innerHTML=`<img class="fg" src="${p.get('fg')}">`;
+const T=(c=Y,top=350)=>`<div class="c up st" style="top:${top}px;font:400 190px/1 Anton;color:${c}">${B}</div>`;
+const sub=(top)=>`<div class="c up" style="top:${top}px;font:900 58px Montserrat;color:#fff;-webkit-text-stroke:8px #000;paint-order:stroke fill">${S}</div>`;
+const tag=(t,c,ic,side,top)=>`<div class="up" style="position:absolute;${side}:40px;top:${top}px;background:${c};color:#fff;font:900 54px Montserrat;padding:16px 26px;border-radius:14px;border:5px solid #fff;box-shadow:0 10px 24px rgba(0,0,0,.5)">${ic} ${t}</div>`;
+const bars=(c,side)=>`<div style="position:absolute;${side}:40px;top:1180px;width:250px">${[0,1,2,3,4].map(i=>`<div style="height:62px;margin-bottom:14px;background:${c};border:4px solid #fff;border-radius:8px;opacity:${1-i*.12}"></div>`).join('')}</div>`;
+const D=[
+// 1 Fond coupé rouge | vert derrière la tête + étiquettes
+`<style>#deco{background:linear-gradient(90deg,${R}cc 0 50%,${G}cc 50% 100%)}</style><div style="position:absolute;left:0;right:0;top:1080px;bottom:0;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.85) 230px)"></div>${T()}${tag(L,R,'✗','left',1260)}${tag(Rt,G,'✓','right',1260)}${sub(1440)}`,
+// 2 Mini-tableau comme la vidéo : colonne rouge à gauche, verte à droite
+`<div style="position:absolute;left:0;right:0;top:1000px;bottom:0;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.85) 260px)"></div>${T()}<div class="up" style="position:absolute;left:40px;top:1110px;font:900 44px Montserrat;color:${R};-webkit-text-stroke:7px #000;paint-order:stroke fill">✗ Jamais</div><div class="up" style="position:absolute;right:40px;top:1110px;font:900 44px Montserrat;color:${G};-webkit-text-stroke:7px #000;paint-order:stroke fill">Plutôt ✓</div>${bars(R,'left')}${bars(G,'right')}`,
+// 3 Coupe horizontale : haut rouge (à ne pas faire), bas vert (à faire)
+`<style>#deco{background:linear-gradient(180deg,${R}bb 0 55%,${G}bb 55% 100%)}</style>${T('#fff')}<div class="c up st" style="top:560px;font:900 60px Montserrat;color:#fff;-webkit-text-stroke:8px #000">✗ ${L}</div><div class="c up" style="top:1300px"><span style="background:${G};color:#fff;font:900 70px Montserrat;padding:14px 34px;border-radius:14px;border:5px solid #fff">✓ ${Rt}</span></div>${sub(1450)}`,
+// 4 Bordures rouge / verte de chaque côté
+`<div style="position:absolute;left:0;top:0;bottom:0;width:70px;background:${R}"></div><div style="position:absolute;right:0;top:0;bottom:0;width:70px;background:${G}"></div><div style="position:absolute;left:8px;top:700px;font:900 60px Montserrat;color:#fff">✗</div><div style="position:absolute;right:12px;top:700px;font:900 60px Montserrat;color:#fff">✓</div>${T()}${sub(1300)}<div class="c up" style="top:1390px;font:900 52px Montserrat"><span style="color:${R};-webkit-text-stroke:7px #000;paint-order:stroke fill">${L}</span> <span style="color:#fff;-webkit-text-stroke:7px #000;paint-order:stroke fill">→</span> <span style="color:${G};-webkit-text-stroke:7px #000;paint-order:stroke fill">${Rt}</span></div>`,
+// 5 Diagonale rouge / verte + VS
+`<style>#deco{background:linear-gradient(115deg,${R}cc 0 50%,${G}cc 50% 100%)}</style>${T()}<div class="c up st" style="top:1250px;font:400 120px/1 Anton"><span style="color:${R}">${L}</span> <span style="color:#fff;font-size:80px">VS</span> <span style="color:${G}">${Rt}</span></div>${sub(1420)}`,
+// 6 Tableau 2 colonnes sous le visage, 1re ligne écrite, autres floutées (comme la vidéo)
+`${T()}<div style="position:absolute;left:60px;right:60px;top:1110px;display:grid;grid-template-columns:1fr 1fr;gap:12px 24px;font:900 40px/1 Montserrat;color:#fff;text-align:center" class="up"><div style="color:${R};-webkit-text-stroke:7px #000;paint-order:stroke fill;font-size:46px">✗ Ne jamais</div><div style="color:${G};-webkit-text-stroke:7px #000;paint-order:stroke fill;font-size:46px">Plutôt ✓</div>${[0,1,2,3,4].map(i=>`<div style="background:${R};border:4px solid #fff;border-radius:10px;height:66px;line-height:66px">${i?'<span style=\"filter:blur(8px)\">██████</span>':L}</div><div style="background:${G};border:4px solid #fff;border-radius:10px;height:66px;line-height:66px">${i?'<span style=\"filter:blur(8px)\">██████</span>':Rt}</div>`).join('')}</div>`,
+// 7 Colonnes sur les côtés avec ✗ / ✓ numérotés
+`${T()}${['left','right'].map((sd,k)=>`<div style="position:absolute;${sd}:36px;top:1060px;width:270px">${[1,2,3,4,5].map(i=>`<div style="display:flex;align-items:center;gap:10px;height:72px;margin-bottom:12px;background:${k?G:R};border:4px solid #fff;border-radius:12px;padding:0 16px;font:900 42px Montserrat;color:#fff">${k?'✓':'✗'} <span style="opacity:.9">${i}</span></div>`).join('')}</div>`).join('')}`,
+// 8 Barres + 1re ligne écrite en gros
+`${T()}<div class="up" style="position:absolute;left:40px;top:1110px;font:900 44px Montserrat;color:${R};-webkit-text-stroke:7px #000;paint-order:stroke fill">✗ Jamais</div><div class="up" style="position:absolute;right:40px;top:1110px;font:900 44px Montserrat;color:${G};-webkit-text-stroke:7px #000;paint-order:stroke fill">Plutôt ✓</div>${['left','right'].map((sd,k)=>`<div style="position:absolute;${sd}:40px;top:1180px;width:300px">${[0,1,2,3,4].map(i=>`<div class="up" style="height:62px;margin-bottom:14px;background:${k?G:R};border:4px solid #fff;border-radius:8px;opacity:${1-i*.12};font:900 38px/62px Montserrat;color:#fff;text-align:center">${i?'':(k?Rt:L)}</div>`).join('')}</div>`).join('')}`,
+// 9 Barres pleine hauteur de chaque côté du visage
+`${T()}<div class="up" style="position:absolute;left:30px;top:560px;font:900 40px Montserrat;color:#fff;background:${R};padding:6px 14px;border-radius:8px">✗ Jamais</div><div class="up" style="position:absolute;right:30px;top:560px;font:900 40px Montserrat;color:#fff;background:${G};padding:6px 14px;border-radius:8px">Plutôt ✓</div>${bars(R,'left').replace('top:1180px','top:640px').replace(/height:62px;margin-bottom:14px/g,'height:150px;margin-bottom:24px').replace('width:250px','width:170px')}${bars(G,'right').replace('top:1180px','top:640px').replace(/height:62px;margin-bottom:14px/g,'height:150px;margin-bottom:24px').replace('width:250px','width:170px')}${sub(1480)}`,
+];
+window.N=D.length;$('t').innerHTML=D[+p.get('n')];
+</script></body></html>

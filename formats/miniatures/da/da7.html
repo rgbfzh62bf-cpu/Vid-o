@@ -1,0 +1,33 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@600;800;900&family=Black+Ops+One&display=swap" rel="stylesheet">
+<style>
+body{margin:0;width:1080px;height:1920px;overflow:hidden;position:relative;font-family:Montserrat}
+#bg,.fg{position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover}
+#deco,#t{position:absolute;inset:0}
+.c{position:absolute;left:0;right:0;text-align:center;white-space:nowrap}
+.up{text-transform:uppercase}
+.st{-webkit-text-stroke:10px #000;paint-order:stroke fill}
+</style></head><body><img id="bg"><div id="deco"></div><div id="fgs"></div><div id="t"></div>
+<script>
+// DA format « N choses à ne jamais faire » : big = "DÉFICIT", sub = "5 choses à ne jamais faire" ; num = 5
+const p=new URLSearchParams(location.search),$=i=>document.getElementById(i);
+const B=p.get('big'),S=p.get('sub'),A=p.get('a'),R='#E0242B',K=(S.match(/\d+/)||['5'])[0],S2=S.replace(/^\d+\s*/,'');
+$('bg').src=p.get('img');$('fgs').innerHTML=`<img class="fg" src="${p.get('fg')}">`;
+const no=(s)=>`<div style="position:relative;width:${s}px;height:${s}px;border-radius:50%;border:${s*.12}px solid ${R};background:#fff;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font:400 ${s*.62}px Anton;color:#000">${K}<div style="position:absolute;left:-4%;right:-4%;top:44%;height:${s*.12}px;background:${R};transform:rotate(-45deg)"></div></div>`;
+const tape=(t,y,r)=>`<div style="position:absolute;left:-200px;right:-200px;top:${y}px;transform:rotate(${r}deg);height:110px;background:repeating-linear-gradient(45deg,#FFD400 0 60px,#111 60px 120px);display:flex;align-items:center;justify-content:center"><span style="background:#111;color:#FFD400;font:400 80px Anton;padding:0 30px;letter-spacing:4px">${t}</span></div>`;
+const D=[
+// 1 Panneau interdit avec le chiffre
+`<div class="c up st" style="top:350px;font:400 190px/1 Anton;color:#fff">${B}</div><div style="position:absolute;left:60px;top:1200px">${no(260)}</div><div class="up" style="position:absolute;left:350px;top:1240px;font:900 70px/1.1 Montserrat;color:#fff;-webkit-text-stroke:9px #000;paint-order:stroke fill">${S2.replace(/ à /,'<br>à ')}</div>`,
+// 2 Ruban danger jaune/noir
+`<div class="c up st" style="top:350px;font:400 190px/1 Anton;color:#fff">${B}</div>${tape('⚠ '+K+' ERREURS ⚠',1250,-5)}<div class="c up" style="top:1420px;font:900 62px Montserrat;color:#fff;-webkit-text-stroke:8px #000;paint-order:stroke fill">${S2}</div>`,
+// 3 Liste barrée
+`<div class="c up st" style="top:350px;font:400 190px/1 Anton;color:#fff">${B}</div><div style="position:absolute;left:60px;top:1240px;font:900 44px/1.4 Montserrat;color:#fff;text-shadow:0 3px 8px #000">${Array.from({length:+K},(_,i)=>`<div style="position:relative">${i+1}. <span style="filter:blur(7px)">██████████</span><div style="position:absolute;left:-10px;width:440px;top:46%;height:9px;background:${R};transform:rotate(-2deg)"></div></div>`).join('')}</div><div class="up" style="position:absolute;right:50px;top:1300px;text-align:right;font:900 64px/1.1 Montserrat;color:${R};-webkit-text-stroke:8px #000;paint-order:stroke fill">à ne<br>jamais<br>faire</div>`,
+// 4 Panneau STOP
+`<div style="position:absolute;left:60px;top:360px;width:230px;height:230px;background:${R};clip-path:polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%);display:flex;align-items:center;justify-content:center;font:400 82px Anton;color:#fff;border:0">STOP</div><div class="up st" style="position:absolute;left:320px;top:380px;font:400 170px/1 Anton;color:#fff">${B}</div><div class="c up" style="top:1300px;font:400 140px/1 Anton;color:${R};-webkit-text-stroke:9px #000;paint-order:stroke fill">${K} ERREURS</div><div class="c up" style="top:1450px;font:900 58px Montserrat;color:#fff;-webkit-text-stroke:8px #000;paint-order:stroke fill">${S2}</div>`,
+// 5 Étiquette rouge + croix
+`<div class="c up st" style="top:350px;font:400 190px/1 Anton;color:#fff">${B}</div><div class="c" style="top:1280px"><span class="up" style="display:inline-block;background:${R};color:#fff;font:900 70px Montserrat;padding:18px 40px;border-radius:16px;transform:rotate(-3deg);box-shadow:0 10px 24px rgba(0,0,0,.5)">✖ ${K} choses ✖</span></div><div class="c up" style="top:1440px;font:900 64px Montserrat;color:#fff;-webkit-text-stroke:8px #000;paint-order:stroke fill">${S2}</div>`,
+// 6 Titre rouge + compteur 1-5 barré
+`<div class="c up st" style="top:350px;font:400 200px/1 Anton;color:${R}">${B}</div><div class="c" style="top:1270px">${Array.from({length:+K},(_,i)=>`<span style="display:inline-block;width:110px;height:110px;margin:0 10px;border-radius:20px;background:#111;border:6px solid ${R};font:400 80px/110px Anton;color:#fff;position:relative">${i+1}<span style="position:absolute;inset:0;font:400 110px/100px Anton;color:${R}">✕</span></span>`).join('')}</div><div class="c up" style="top:1440px;font:900 60px Montserrat;color:#fff;-webkit-text-stroke:8px #000;paint-order:stroke fill">${S2}</div>`,
+];
+window.N=D.length;$('t').innerHTML=D[+p.get('n')];
+</script></body></html>

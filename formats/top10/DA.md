@@ -87,7 +87,8 @@ Et toi, c'est quoi ton classement ? Dis-le en commentaire 👇
 ```
 LÉGENDE redonnée en entier à chaque livraison.
 
-## Couverture (identique pour toutes les vidéos du format, user 16/12 : SANS visage)
-- Même genre que les couvertures « stats de la vraie vie » (fond sombre radial, Montserrat 900, pastille, @ALEXISBLQ_COACHING), accent VERT #27F125 + mini-échelle 10→1 aux couleurs de la vidéo.
-- `python3 tools/cover_top10.py "<MUSCLE>"` → `cover.jpg` 1080×1920 (+ raw/cover_grille.jpg aperçu 3:4). Taille mot clé 140 TOUJOURS ; seulement si trop long : 2 lignes (`<br>`), plus petit.
-- Seul le muscle change. Pastille « TOP 10 » et « Du pire au meilleur » fixes. Livraison = vidéo + couverture + légende.
+## Miniature (DA ACTUELLE, choix user 17/12 = style 63 « échelle ») — l'ancienne couverture sans visage est ABANDONNÉE
+- Photo du rush (regard caméra, bouche fermée/léger sourire), visage ≈35 % de la largeur, yeux ≈ y 1000-1100/1920, centré.
+- Pipeline : ffmpeg frame (étalonnage de formats/miniatures/rush/make.sh + crop ratio 992:1832) → frame.png → `python3 -I formats/miniatures/rush/matte.py` (BiRefNet portrait formats/models/birefnet-portrait.onnx, source : github.com/danielgatis/rembg releases BiRefNet-portrait-epoch_150.onnx) → `da/fg.py <dir>` → `da/center.py <dir>` → `node formats/miniatures/da/one.js da2.html 11 <dir>/photo_c.png <dir>/fg_c.png entrainement "TOP 10" "exercices <muscle>" miniature.png`.
+- Rendu : échelle 1→10 vert→rouge à gauche, « TOP 10 » Anton blanc + « exercices <muscle> », fond flouté. Exemples : top10-biceps-2/miniature.png, miniatures/lot2/styles/06-top10-triceps.png (branche nice-ride).
+- Livraison = vidéo + miniature + légende.
