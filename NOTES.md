@@ -15,3 +15,4 @@
 - lifts-edit = vidéo PERSO (pour lui, story à la limite). Pas de légende Insta, pas de CTA, pas de conseils audience/abonnés pour ce projet.
 - V4 (user) : son d'origine des rushs gardé (pas de musique), fin sur le deadlift (rep 2 → barre posée → barre seule, total S·B·D 545 KG au-dessus à 40.7 s), pastilles REP en bas (top 1690) pour ne pas cacher les lifts. 43.2 s. renders/lifts-edit-v4.mp4 -14 LUFS.
 - V5 : texte fin = « 545 × 2 » (demande user). renders/lifts-edit-v5.mp4.
+- V6 : teasing début = 3 plans de 1 s (fin de rep squat/bench/deadlift, vitesse réelle), overlay décalé +1.8 s. 45 s. renders/lifts-edit-v6.mp4.

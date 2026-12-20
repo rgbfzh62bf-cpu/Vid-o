@@ -5,7 +5,7 @@ RAW = os.path.join(os.path.dirname(__file__), '../../raw/lifts')
 OUT = os.path.join(os.path.dirname(__file__), '../assets')
 B = 1/3
 SEG = [  # V3: real time (speed 1), no zoom. src, in, out
- ('IMG_1869', 53.4, 53.8), ('IMG_1874', 71.9, 72.3), ('IMG_1879', 61.6, 62.0),  # hook lockouts
+ ('IMG_1869', 60.0, 61.0), ('IMG_1874', 71.4, 72.4), ('IMG_1879', 61.0, 62.0),  # teaser: ~1 s per lockout
  ('IMG_1869', 15.0, 16.0), ('IMG_1869', 20.0, 22.0),                            # squat belt, unrack
  ('IMG_1869', 50.1, 53.9), ('IMG_1869', 57.0, 60.9),                            # squat rep 1, rep 2
  ('IMG_1874', 34.0, 36.5), ('IMG_1874', 55.9, 57.4),                            # bench setup, liftoff
