@@ -1,13 +1,13 @@
 <!doctype html>
-<!-- overlay: lift titles + load (pattern from registry headline-slam: 1.6→1 expo.out slam + 3-frame shake), rep counters, white beat flashes, end card. -->
+<!-- overlay: lift titles + load (pattern from registry headline-slam: 1.6→1 expo.out slam + 3-frame shake), rep counters, light section flashes, end card. -->
 <html lang="fr">
   <body>
     <template>
-      <div id="root" data-composition-id="overlay" data-duration="28" data-fps="30">
+      <div id="root" data-composition-id="overlay" data-duration="37.6" data-fps="30">
         <style>
           #root { position: absolute; inset: 0; overflow: hidden; pointer-events: none; font-family: Inter, system-ui, sans-serif; color: #fff; }
           .flash { position: absolute; inset: 0; background: #fff; opacity: 0; }
-          .title { position: absolute; left: 0; right: 0; top: 300px; display: grid; place-items: center; }
+          .title { position: absolute; left: 0; right: 0; top: 320px; display: grid; place-items: center; }
           .title span { display: block; font-weight: 900; font-size: 170px; letter-spacing: -4px; line-height: .9; text-shadow: 0 14px 50px rgba(0,0,0,.6); opacity: 0; }
           .title b { display: block; margin-top: 14px; font-weight: 900; font-size: 64px; letter-spacing: 2px; opacity: 0; color: #c9a6ff; text-shadow: 0 4px 24px rgba(0,0,0,.8); }
           .rep { position: absolute; left: 0; right: 0; top: 1080px; display: grid; place-items: center; }
@@ -20,17 +20,17 @@
           #endsub { font-weight: 900; font-size: 64px; letter-spacing: 2px; opacity: 0; text-shadow: 0 6px 28px rgba(0,0,0,.8); }
           #endsub em { font-style: normal; color: #b48cff; }
         </style>
-        <div id="fl" class="flash clip" data-start="0" data-duration="28" data-track-index="0"></div>
-        <div id="t-squat" class="title clip" data-start="1.0" data-duration="2.6" data-track-index="1"><span data-var-text="squat">SQUAT</span><b data-var-text="squat_load">200 KG × 2</b></div>
-        <div id="t-bench" class="title clip" data-start="8.667" data-duration="2.6" data-track-index="1"><span data-var-text="bench">BENCH</span><b data-var-text="bench_load">135 KG × 2</b></div>
-        <div id="t-dead" class="title clip" data-start="16.333" data-duration="2.6" data-track-index="1"><span data-var-text="deadlift" style="font-size:135px">DEADLIFT</span><b data-var-text="dead_load">210 KG × 2</b></div>
-        <div id="r1" class="rep clip" data-start="4.667" data-duration="1.0" data-track-index="2"><div>REP <em>1</em>/2</div></div>
-        <div id="r2" class="rep clip" data-start="8.0" data-duration="0.667" data-track-index="2"><div>REP <em>2</em>/2</div></div>
-        <div id="r3" class="rep clip" data-start="12.333" data-duration="1.0" data-track-index="2"><div>REP <em>1</em>/2</div></div>
-        <div id="r4" class="rep clip" data-start="15.333" data-duration="1.0" data-track-index="2"><div>REP <em>2</em>/2</div></div>
-        <div id="r5" class="rep clip" data-start="20.333" data-duration="1.0" data-track-index="2"><div>REP <em>1</em>/2</div></div>
-        <div id="r6" class="rep clip" data-start="22.667" data-duration="1.333" data-track-index="2"><div>REP <em>2</em>/2</div></div>
-        <div id="end" class="clip" data-start="25.333" data-duration="2.667" data-track-index="3">
+        <div id="fl" class="flash clip" data-start="0" data-duration="37.6" data-track-index="0"></div>
+        <div id="t-squat" class="title clip" data-start="1.2" data-duration="2.6" data-track-index="1"><span data-var-text="squat">SQUAT</span><b data-var-text="squat_load">200 KG × 2</b></div>
+        <div id="t-bench" class="title clip" data-start="11.9" data-duration="2.6" data-track-index="1"><span data-var-text="bench">BENCH</span><b data-var-text="bench_load">135 KG × 2</b></div>
+        <div id="t-dead" class="title clip" data-start="25.4" data-duration="2.6" data-track-index="1"><span data-var-text="deadlift" style="font-size:135px">DEADLIFT</span><b data-var-text="dead_load">210 KG × 2</b></div>
+        <div id="r1" class="rep clip" data-start="4.6" data-duration="3.4" data-track-index="2"><div>REP <em>1</em>/2</div></div>
+        <div id="r2" class="rep clip" data-start="8.0" data-duration="3.9" data-track-index="2"><div>REP <em>2</em>/2</div></div>
+        <div id="r3" class="rep clip" data-start="15.9" data-duration="4.6" data-track-index="2"><div>REP <em>1</em>/2</div></div>
+        <div id="r4" class="rep clip" data-start="20.5" data-duration="4.9" data-track-index="2"><div>REP <em>2</em>/2</div></div>
+        <div id="r5" class="rep clip" data-start="29.4" data-duration="2.6" data-track-index="2"><div>REP <em>1</em>/2</div></div>
+        <div id="r6" class="rep clip" data-start="32.0" data-duration="2.4" data-track-index="2"><div>REP <em>2</em>/2</div></div>
+        <div id="end" class="clip" data-start="35.0" data-duration="2.6" data-track-index="3">
           <div class="l"><span>S</span><span class="dot">·</span><span>B</span><span class="dot">·</span><span>D</span></div>
           <div id="endsub">TOTAL <em>545</em> KG</div>
         </div>
@@ -39,23 +39,23 @@
           (function () {
             const tl = gsap.timeline({ paused: true });
             const F = 1 / 30;
-            [[1.0, .9], [8.667, .75], [16.333, .75], [24.0, .6], [25.333, .5]].forEach(([t, o]) => {
+            [[1.2, .5], [11.9, .5], [25.4, .5], [34.4, .4]].forEach(([t, o]) => {
               tl.fromTo("#fl", { opacity: o }, { opacity: 0, duration: 0.25, ease: "power2.out", immediateRender: false }, t);
             });
-            [["#t-squat", 1.0], ["#t-bench", 8.667], ["#t-dead", 16.333]].forEach(([id, t]) => {
+            [["#t-squat", 1.2], ["#t-bench", 11.9], ["#t-dead", 25.4]].forEach(([id, t]) => {
               const s = id + " span", m = id + " b";
               tl.fromTo(s, { scale: 1.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "expo.out", immediateRender: false }, t);
               tl.to(id, { x: 8, y: -5, duration: F }, t + 0.3).to(id, { x: -6, y: 3, duration: F }).to(id, { x: 0, y: 0, duration: F });
               tl.fromTo(m, { opacity: 0, scale: 1.4 }, { opacity: 1, scale: 1, duration: 0.25, ease: "expo.out", immediateRender: false }, t + 0.667);
               tl.to([s, m], { opacity: 0, y: -60, duration: 0.25, ease: "power4.in" }, t + 2.3);
             });
-            [["#r1", 4.667, 1.0], ["#r2", 8.0, 0.667], ["#r3", 12.333, 1.0], ["#r4", 15.333, 1.0], ["#r5", 20.333, 1.0], ["#r6", 22.667, 1.333]].forEach(([id, t, d]) => {
+            [["#r1", 4.6, 3.4], ["#r2", 8.0, 3.9], ["#r3", 15.9, 4.6], ["#r4", 20.5, 4.9], ["#r5", 29.4, 2.6], ["#r6", 32.0, 2.4]].forEach(([id, t, d]) => {
               tl.fromTo(id + " div", { opacity: 0, scale: 1.5 }, { opacity: 1, scale: 1, duration: 0.2, ease: "expo.out", immediateRender: false }, t);
               tl.to(id + " div", { opacity: 0, duration: 0.12 }, t + d - 0.14);
             });
-            tl.fromTo("#end .l span", { opacity: 0, scale: 1.5 }, { opacity: 1, scale: 1, duration: 0.25, ease: "expo.out", stagger: 0.167, immediateRender: false }, 25.333);
-            tl.fromTo("#endsub", { opacity: 0, scale: 1.4 }, { opacity: 1, scale: 1, duration: 0.3, ease: "expo.out", immediateRender: false }, 25.833);
-            tl.set({}, {}, 28);
+            tl.fromTo("#end .l span", { opacity: 0, scale: 1.5 }, { opacity: 1, scale: 1, duration: 0.25, ease: "expo.out", stagger: 0.167, immediateRender: false }, 35.0);
+            tl.fromTo("#endsub", { opacity: 0, scale: 1.4 }, { opacity: 1, scale: 1, duration: 0.3, ease: "expo.out", immediateRender: false }, 35.4);
+            tl.set({}, {}, 37.6);
             window.__timelines = window.__timelines || {};
             window.__timelines["overlay"] = tl;
           })();
