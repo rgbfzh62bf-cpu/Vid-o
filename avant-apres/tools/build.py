@@ -141,6 +141,13 @@ EDL=[(INTRO,'angle',1.00),(INTRO,'breath',1.06),(w('Mais'),'punch',1.13),(w('Ce'
      (cut(w('Par',28.8)),'angle',1.00),(cut(w('Par',28.8))+0.05,'breath',1.04),(w('25g'),'punch',1.10),(w('25g')+0.3,'breath',1.03),
      (cut(w('Ne',38)),'angle',1.10),(cut(w('Ne',38))+0.05,'breath',1.15)]
 EDL=sorted(EDL,key=lambda e:e[0]); DL=[]
+# RÈGLE (user 20/12, tous formats) : JAMAIS de zoom avant puis arrière (punch qui relâche). Entre deux changements d'angle,
+# l'échelle ne fait que monter ou rester : une respiration plus basse que l'échelle courante est tenue (pas de dézoom).
+_cur=1.0; _E=[]
+for t,g,v in EDL:
+    if g in ('breath','punch') and v<_cur: v=_cur   # punch plus bas = dézoom : interdit
+    _cur=v; _E.append((t,g,v))
+EDL=_E
 for k,(t,g,v) in enumerate(EDL):
     nxt=next((e[0] for e in EDL[k+1:] if e[0]>t+0.01),ZOOM)
     if g=='angle': DL.append(f'      tl.set("#drift",{{scale:{v}}},{round(t,3)});')

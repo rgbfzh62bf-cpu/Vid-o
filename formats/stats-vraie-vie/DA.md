@@ -66,3 +66,6 @@ Déclencheur : chaque vidéo de `face-cam/CALENDRIER.md` se tourne et se monte d
   3. ANGLE : seulement aux changements de partie (« Et pourtant », « Le vrai repère », « Par contre », « Ne laisse pas »), coupe sèche sur un autre cadrage large 1.00 <-> serré 1.10-1.12 = effet 2 caméras.
   Échelle 1.00-1.15. EDL écrite à la main par vidéo (liste EDL dans build.py). `#drift` origine visage 500,640, remis à 1 au zoom sec « Écris ». Facecam 1296x2304.
 - RÈGLE (user 18/12) : avant livraison, transcrire CHAQUE plan séparément + la vidéo finale → aucune phrase/bout de phrase en double (un whisper sur la voix entière masque les doublons). Plans < 0.2 s supprimés.
+
+## Zooms (user 20/12)
+- JAMAIS zoom avant puis arrière. Punch = on monte et on reste ; respiration jamais plus basse que l'échelle courante ; on ne redescend que par une coupe sèche d'angle. Outils : sommeil/tools/build.py (base à copier pour les prochaines vidéos).

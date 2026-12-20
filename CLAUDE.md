@@ -32,6 +32,9 @@ New skill needed? Use `find-skills`.
 - Légende Insta de chaque vidéo de la série : TOUJOURS une section « 📚 Sources » listant chaque étude citée (auteurs, année, revue, PMID ou lien) → le public voit que ça sort d'une étude, pas de l'avis du user.
 - Jamais deux sujets identiques. Ajouter de nouveaux sujets au calendrier quand il reste moins d'une semaine.
 
+## Zooms (user 20/12, TOUS formats, toutes vidéos)
+- JAMAIS de zoom avant puis arrière (punch qui relâche, respiration qui redescend). Entre deux changements d'angle (coupe sèche), l'échelle ne fait que monter ou rester. Logique dans `avant-apres/tools/build.py` et `sommeil/tools/build.py` (bloc RÈGLE 20/12).
+
 ## Outils : 100 % GRATUIT (règle user 14/12)
 - Jamais d'outil ou d'API payant. Chercher et installer librement tout outil/skill/modèle gratuit (find-skills, pip, modèles open source) pour le meilleur résultat.
 - Détourage vidéo : `proteines/tools/rvm.py` (RobustVideoMatting ResNet50 onnx, local, ~1 s/image CPU, sans liseré). BiRefNet (`tools/cutout.py`) = secours pour image fixe.
