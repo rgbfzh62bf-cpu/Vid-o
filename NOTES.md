@@ -8,3 +8,4 @@
 - DA format « Ne jamais faire / Plutôt faire » sauvegardée : formats/ne-jamais-faire/ (DA.md + template/), lien dans CLAUDE.md.
 - 13/12 : série face caméra quotidienne 30-60 s, thème différent chaque jour. Plan = face-cam/CALENDRIER.md (rotation hebdo + 28 sujets). J1 courbatures : script donné en chat.
 - Scripts du jour : face-cam/scripts/AAAA-MM-JJ-jour-sujet.md (script + légende).
+- 20/12 : script Dim stats vraie vie (surpoids 47 %) écrit. Teaser vidéo précédente introuvable dans le dépôt → sujet choisi. Prochain : « combien de Français font vraiment du sport ». Top 10 biceps : rush écran à venir (autre discussion).

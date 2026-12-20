@@ -29,6 +29,7 @@
 - Dim : Motivation ou discipline ?
 
 ### Semaine 2
+- Dim 20/12 (format « Stats de la vraie vie ») : le vrai physique des Français (47 % surpoids/obésité) ✅ face-cam/scripts/2026-12-20-dim-stats-surpoids.md — teaser : combien de Français font vraiment du sport
 - Lun : Pourquoi on prend du muscle (l'hypertrophie)
 - Mar : Glucides : ennemis ou carburant ?
 - Mer : La surcharge progressive
