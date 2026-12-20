@@ -23,6 +23,10 @@ New skill needed? Use `find-skills`.
 ## Formats sauvegardés
 - « Ne jamais faire / Plutôt faire » : lire `formats/ne-jamais-faire/DA.md` et partir de `formats/ne-jamais-faire/template/`. DA identique, seuls texte et temps changent.
 
+## Règles permanentes montage (user, NON négociables)
+- Face cam : retirer TOUS les moments où l'user regarde hors caméra (en bas, sur le côté, lecture du script). Détection regard image par image (mediapipe) sur chaque plan gardé + contrôle visuel de la 1re seconde de chaque plan AVANT envoi. Jamais d'image figée pour masquer. Regard en début/fin de plan ou dans un blanc : toujours coupé (ou prise alternative). Micro-regard <0,3 s au milieu d'un mot : impossible à couper sans casser la phrase → chercher une autre prise, sinon le signaler à l'user.
+- Chaque vidéo livrée = sa miniature livrée avec (format miniatures sauvegardé, cadre couleur, voir formats/miniatures/ sur les branches).
+
 ## Légendes Instagram
 - Toujours écrire une légende Insta pour chaque vidéo livrée. Mot clé principal en 1er mot de la légende (SEO Insta), puis accroche, corps court, CTA, hashtags.
 

@@ -1,37 +1,93 @@
-# Format « Top 10 du pire au meilleur » — DA + script type
-Réf : Drive ScreenRecording_12-10-2026 12-06-34_1.mp4 (créateur ibraheem.fit). Projet 1 : `top10-triceps/`. Gabarit : `template/`.
-Déclencheur : user demande un top 10 / classement → copier `template/` dans `<sujet>/`, réécrire le script sur la structure ci-dessous, générer 10 illustrations, ne changer que texte, images et temps.
+# Format « Top 10 exercices du pire au meilleur » — COPIE CONFORME (DA verrouillée)
 
-## Écran (1080×1920, 30 i/s)
-- MARGES : tout entre x 120 et 960 (plein écran IG rogne ~100 px/côté). Jamais coller au bord.
-- Face cam plein cadre, cadrage = réf : yeux à x≈660 y≈1000, largeur visage ≈350 px (mesure mediapipe : tools/face_takes.py puis crop dans render_cam.py ; IMG_1629 → crop=1558:2770:0:127 ; yeux à x≈700 car échelle décalée de 120).
-- Titre « Top 10 exercices <muscle> 📈 » Montserrat 700, 64 px, blanc ombré, top 296 (centre ≈338 comme réf).
-- Échelle : 10 cases n° (x 120, 222×90, pas 98, top 468) vert #2FF23A (1) → rouge #E8240F (10), chiffre italique 900 noir 58 px ; case vide grise 62 % à côté (x 348, 200×90).
-- Au nom de l'exo : carte illustration blanche 400×225 (x 560→960, top 1312) pop back.out 0,28 s ; à la fin de l'explication elle vole dans sa case (0,45 s, vignette 130×73).
-- « appuie ici pour mettre / la vidéo en x2 ⏩ » (réf « hold here for 2x speed ») : 2 lignes, 30 px, 500, aligné droite à x 960, top 478, tout le long.
-- Sous-titres : MAJ, Montserrat 900 italique 70 px (réduit si >15 car.), contour noir, UNE ligne ≤18 caractères, top 1543 (centre ≈1580 comme réf).
-- Illustrations : flux-2/pro/edit (RunComfy 0,1 $/img) à partir des photos free-exercise-db (tools/gen_ex3.py + compose_ex.py) ; chaque image = EXACTEMENT l'exo nommé, vérifiée en grand.
-- Fin : carton noir 82 % + @alexisblq_coaching pendant/après le CTA.
+RÉF UNIQUE : Drive `ScreenRecording_12-16-2026 10-53-43_1.mp4` (id 1xUGt9Y3dB5tpEoGrj4H5DnVkJEFG58GG, top 10 épaules ibraheem.fit, 97 s ; 0-1,2 s = navigation IG, à ignorer).
+RÈGLE USER : tout à l'identique de la réf (polices, tailles, couleurs, contours, positions, zoom tête, timing des apparitions, structure du script). Seuls changent : texte du titre, sous-titres, illustrations, photo d'intro, temps. Toute autre valeur = interdit sans accord user. Anciennes DA (triceps / biceps / dos) = abandonnées.
+Gabarit : `template/` (copier dans `top10-<muscle>/`). Toutes les valeurs ci-dessous sont dans `template/compositions/overlay.html` et ont été vérifiées le 16/12 au pixel (rendu superposé à une image de la réf, écart ≤ 3 px).
 
-## Script (structure fixe, ~1 min 40)
+## Repère
+Réf = enregistrement d'écran 888×1920. Reel 1080×1920 = écran ×1,111 + 47 px en x (+0 en y).
+
+## Textes
+| Élément | Police | Taille / position (1080×1920) | Style |
+|---|---|---|---|
+| Titre « Top 10 Exercices <Muscle> 📈 » | Inter 600 (≈ SF Pro réf) | 58 px max (réduit auto si > 792 px), centré x540, centre y369 | blanc, contour noir 4 px + halo noir |
+| 📈 | SVG `assets/ui/chart.svg` (copie Apple) | 50×62, 23 px après le texte | — |
+| « appuie ici pour / la vitesse x2 ⏩ » (= « hold here for 2x speed ») | Inter 500 | 28 px, interligne 37, aligné à droite x1030, top 506 | blanc, ombre légère ; ⏩ = `assets/ui/ff.svg` 29×29 |
+| Sous-titres | Barlow Bold Italic (91 % de correspondance pixel) | 60 px, MAJUSCULES, centrés, top 1548 (capitales y1561-1601) | blanc, contour noir 7 px + ombre noire ; 2-3 mots, ponctuation gardée, nom d'exo jamais coupé (liste « noms » de top10.json) ; « Numéro 10 » écrit « N°10 » ; entrée fondu 0,1 s, sortie sèche |
+| Chiffres de l'échelle | Barlow Bold Italic | 50 px | noir, contour blanc 3 px |
+
+## Échelle (tout le long, dès la 1re image)
+- 10 cases x54→258 (204×87, rayon 12), top 587, pas 91, pas de décalage par ligne.
+- Couleurs (pixel réf) : 1 rgb(39,241,37) · 2 (85,239,35) · 3 (133,241,36) · 4 (176,240,36) · 5 (222,240,34) · 6 (244,218,38) · 7 (243,171,35) · 8 (244,124,36) · 9 (245,80,36) · 10 (245,34,37).
+- Cases grises vides x260→470 (210×87), gris translucide + liseré clair fin.
+
+## Images (coupes sèches, aucune animation)
+- INTRO : photo physique (torse, bras croisés) dans la grande case dès 0 s → coupée au « Numéro 10 ».
+- Grande illustration fond blanc, taille selon la forme de l'image (réf : 453×371 haute, 486×322 large, 380×350) → max 490×365, bord gauche x520, bas y1545 : apparaît sur le NOM de l'exo, disparaît au « Numéro » suivant. Les sous-titres passent par-dessus.
+- Vignette (max 118×60, forme de l'image) centrée dans la case grise : apparaît au « Numéro » SUIVANT (au moment où la grande image disparaît), puis reste.
+- N°1 : grande image jusqu'à la fin ; sa vignette n'apparaît jamais (case 1 vide).
+- ILLUSTRATIONS (règle user 16/12, remplace l'ancien style 3D) : PHOTOS GRATUITES d'UNE SEULE SOURCE pour toutes les vidéos du format = free-exercise-db (domaine public, même studio, ~870 exos ; github yuhonas/free-exercise-db). Photo départ | photo arrivée côte à côte, recadrées sur la personne, séparateur blanc 8 px : `tools/ex_fdb.py` (table CROP).
+  Autre source gratuite SEULEMENT si l'exo n'existe pas dans free-exercise-db (ex. chaise contre le mur) — le signaler au user. JAMAIS de génération payante (RunComfy etc.) sans accord explicite.
+- COHÉRENCE (exigence user 16/12) : l'image doit montrer SANS AMBIGUÏTÉ l'exercice nommé. Aucun personnage parasite (ex. bonhomme debout derrière le mur de la chaise → recadré), position clé reconnaissable (sissy squat = sur la pointe des pieds, genoux loin devant, ligne droite genoux-tête penchée en arrière).
+  Vérifier les 10 sur une planche avant rendu (exo reconnaissable, aucun personnage parasite).
+
+## Caméra
+- Face cam plein cadre, sans miroir, coupes sèches entre phrases.
+- Visage (détecteur haar, 186 images mesurées) : centre x690 y979, largeur 462 px ; zoom alterné ×0,97 / ×1,03 d'une phrase à l'autre (réf 430-491 px).
+- Cadre FIXE par plan (pas de suivi caméra, refusé par le user 16/12) : position = médiane du visage dans le plan (`tools/track_faces.py`, YuNet). `FOLLOW=False` dans render_cam.
+- Réglages dans `tools/render_cam_top10.py` (TX=690, TY=987, REFW=462/1.189 en unités YuNet, ALT=[0.97,1.03]).
+
+## Son
+- Voix seule au premier plan, musique beat discrète vol .10 DÈS LA 1re SECONDE (silence de tête de bed.mp3 retiré, boucle sans trou), final -14 LUFS.
+
+## Script (structure réf, ~95 s, AUCUN CTA à la fin)
 1. Accroche : « Voici mon classement des 10 meilleurs exercices pour <muscle>, du pire au meilleur. »
-2. N°10 → 8 : « Numéro X : <exo>. » + 1-2 phrases (avantage, puis le défaut).
-3. Transition : « Si l'un de ces trois-là est ton exo principal, c'est peut-être pour ça que <muscle> ne progresse pas. Mais à partir de maintenant, ça ne fait que monter. »
-4. N°7, 6 (même schéma ; le 6 = exo populaire mais mal fait).
-5. CTA milieu : « si cette vidéo t'aide, abonne-toi et enregistre-la. Chaque semaine, je classe un nouveau muscle. »
-6. N°5, 4.
-7. « Le top 3, c'est là que <muscle> prend vraiment du volume. »
-8. N°3 (+ petite astuce), N°2.
-9. N°1 en suspense : « c'est celui que la plupart des mecs zappent » + 2-3 raisons, puis « Le numéro 1, c'est <exo>. »
-10. CTA final.
-- Jamais reprendre les phrases d'une autre vidéo. Exos et justifications crédibles (vrais principes : étirement, tension, charge, progression).
+2. N°10, N°9 : défaut + « oublie / passe ». N°8 : gros exo de force, mais autre chose lâche avant le muscle.
+3. « Si tu fais surtout ces trois-là, tu gâches la moitié… mais à partir de maintenant, ça monte. »
+4. N°7 (exo impressionnant mais inutile), N°6 (bien mais dur à charger lourd).
+5. CTA 1 avant le top 5 : enregistre + abonne, un muscle classé chaque semaine.
+6. N°5 (classique avec un défaut), N°4 (lourd, mais mieux dans le top 3).
+7. « Les 3 suivants, mets-les tous, 2×/semaine. » + CTA 2 : programme / coaching, lien en bio (jamais « commente X »).
+8. N°3, N°2 (machine guidée, échec en sécurité), « Pour le numéro 1, le réglage change tout… » puis « Le numéro 1, c'est <exo>. » → FIN (la vidéo boucle).
+- Même nombre de phrases, longueurs proches de la réf ; jamais une phrase recopiée ; justifs appuyées sur des études (sources dans SCRIPT.md).
 
-## CTA (règle)
-- Ce format (exos, classements, astuces) : enregistre + abonne + mention coach douce + lien bio. Ex. : « Enregistre cette vidéo pour ta prochaine séance <muscle>, et abonne-toi : je suis coach, et chaque semaine je t'aide à construire ton physique. Et si tu veux que je m'occupe de ton programme, le lien est dans ma bio. »
-- Formats alimentation, transformation, erreurs clients, histoire : CTA vente directe (« prends ton suivi, lien en bio »).
-- Pas de « commente X et je t'envoie ».
+## Montage (pipeline)
+1. `tools/cut_top10.py <rush>` → plan.json (1 îlot par phrase, dernière bonne prise).
+   FLUIDITÉ (exigence user 16/12, VERROUILLÉE) : blancs trop longs coupés MAIS parole fluide et naturelle.
+   - aucune coupe dans une phrase si pause < 0,6 s ; pause ≥ 0,6 s → raccourcie à 0,3 s ;
+   - ENTRE PHRASES (règle user 16/12, toutes les vidéos) : AUCUN grand blanc ni respiration entre la fin d'une phrase et le début de la suivante (ex. fin du n°6 → « Numéro 7 »).
+     Bornes = voix nette (> -30 dB) prolongée sur les attaques/fins douces (> -60 dB, creux ≤ 40-60 ms tolérés), puis 0,08 s avant / 0,12 s après → blanc ~0,16 s une fois accéléré.
+     Contrôle : blanc début+fin de chaque plan ≈ 0,18 s ; plan seul transcrit sans mot rogné (« cuisses », « Et »…) sinon FORCE/FIX.
+   - fragments < 0,25 s (clic, souffle) supprimés ; FIX = bornes forcées au cas par cas.
+1b. `tools/track_faces.py` → raw/track.json. Puis planche 1re/dernière image de CHAQUE plan : regard caméra, pas de clignement, pas de flou de mouvement → sinon décaler la borne (FIX).
+2. `tools/render_cam_top10.py` → assets/facecam.mp4 (segments = nb entier d'images, son ET image, sinon décalage).
+3. whisper mots sur facecam → raw/fcwords.json.
+4. `tools/data_top10.py .` (lit top10.json) → remplit INTRO / E / S + durée.
+5. Rendu hyperframes → -14 LUFS → contrôle planche d'images vs réf.
+Règles : pas de mot répété, jamais d'image figée, pas de regard hors caméra, aucun saut dans une phrase, aucun bug.
+Contrôle final OBLIGATOIRE avant livraison (prendre le temps, ne JAMAIS livrer avec un défaut) :
+- `tools/qa_alone.py` : chaque plan transcrit SEUL = ce qu'on entend (aucun bout de mot au début/à la fin).
+- bornes dans un silence (< -55 dB), blanc de début ≤ 0,12 s ; sinon FIX.
+- planche regard 1re/dernière image de chaque plan (pas de clignement, pas de flou).
+- `tools/qa_words.py` : texte entendu du montage relu phrase par phrase.
+- `tools/qa_frames.py <vidéo> plan.json 1.15` : 0 image figée, sauts uniquement aux raccords / images.
+- `tools/qa_cuts.py <vidéo> planche.jpg` : planche avant|après de chaque raccord.
+- Vitesse : SPEED=1.15 dans render_cam (débit ~3,35 mots/s ; user parle lentement). Export -14 LUFS 2 passes, couper les images figées de fin.
 
-## Montage
-- Pipeline vérifiée (top10-triceps/tools) : cut4.py (durées en images entières) → render_cam.py (-frames:v exact) → align.py (mots par prise) → timing.py (sous-titres calés sur attaques) → hyperframes render → finish.sh (×1,1, -14 LUFS) → verify.py + planche d'images. Rien n'est envoyé avant que tout soit OK.
-- Accélérer le rendu final ×1,1 (setpts=PTS/1.1 + atempo=1.1), validé user.
-Mêmes règles que `formats/ne-jamais-faire/DA.md` § Montage (blancs coupés, pas de répétition, jamais d'image figée). overlay.html : tableau E [rang, t pop, t rangement] et C [texte, début] calés sur la transcription.
+## Légende Insta (même modèle pour toutes les vidéos du format)
+```
+<Muscle> : mon top 10 des exercices, du pire au meilleur 📈
+
+Et toi, c'est quoi ton classement ? Dis-le en commentaire 👇
+
+📌 Enregistre pour ta prochaine séance <jambes/haut du corps…>
+➕ Abonne-toi : un nouveau muscle classé chaque semaine
+
+#<muscle> + 6-7 hashtags fitness FR actuels
+```
+LÉGENDE redonnée en entier à chaque livraison.
+
+## Couverture (identique pour toutes les vidéos du format, user 16/12 : SANS visage)
+- Même genre que les couvertures « stats de la vraie vie » (fond sombre radial, Montserrat 900, pastille, @ALEXISBLQ_COACHING), accent VERT #27F125 + mini-échelle 10→1 aux couleurs de la vidéo.
+- `python3 tools/cover_top10.py "<MUSCLE>"` → `cover.jpg` 1080×1920 (+ raw/cover_grille.jpg aperçu 3:4). Taille mot clé 140 TOUJOURS ; seulement si trop long : 2 lignes (`<br>`), plus petit.
+- Seul le muscle change. Pastille « TOP 10 » et « Du pire au meilleur » fixes. Livraison = vidéo + couverture + légende.
