@@ -14,6 +14,9 @@ SEG = [  # V3: real time (speed 1), no zoom. src, in, out
  ('IMG_1879', 54.3, 56.9),                                                      # deadlift rep 1
  ('IMG_1879', 59.9, 71.1),                                                      # rep 2, bar down, walk off, bar alone (end)
 ]
+# audio fade (in, out) per segment: soft at section changes, short elsewhere (no clicks)
+FADE = {0: (0.3, 0.05), 2: (0.05, 0.3), 3: (0.35, 0.05), 6: (0.05, 0.3), 7: (0.35, 0.05),
+        10: (0.05, 0.3), 11: (0.35, 0.05), 14: (0.05, 0.6)}
 os.makedirs(OUT, exist_ok=True)
 parts = []
 t = 0.0
@@ -22,7 +25,7 @@ for i, (src, a, b) in enumerate(SEG):
     p = f'/tmp/claude-0/s/244681693390/scratchpad/seg{i:02d}.mp4'
     cmd = ['ffmpeg', '-v', 'error', '-y', '-ss', f'{a:.3f}', '-i', f'{RAW}/{src}.MOV', '-t', f'{n/30:.4f}',
            '-vf', 'fps=30,scale=1080:1920:flags=lanczos', '-frames:v', str(n),
-           '-af', f'aresample=48000,afade=t=in:d=0.02,afade=t=out:st={n/30-0.03:.4f}:d=0.03,apad', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-ac', '2',
+           '-af', f'aresample=48000,afade=t=in:d={FADE.get(i,(0.05,0.05))[0]},afade=t=out:st={n/30-FADE.get(i,(0.05,0.05))[1]:.4f}:d={FADE.get(i,(0.05,0.05))[1]},apad', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-ac', '2',
            '-c:v', 'libx264', '-crf', '16', '-preset', 'fast', '-pix_fmt', 'yuv420p', p]
     subprocess.run(cmd, check=True)
     parts.append(p)

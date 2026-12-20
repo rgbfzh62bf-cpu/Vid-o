@@ -19,3 +19,4 @@
 - V7 : pastilles « REP 1 » / « REP 2 » (plus de /2). renders/lifts-edit-v7.mp4.
 - V8 : pastilles = chiffre seul (1 / 2) dans un rond. renders/lifts-edit-v8.mp4.
 - V9 : reps = chiffre italique violet #b48cff 220px + trait blanc dessous (style E choisi), bas de l'image. Titre inchangé (user l'aime). renders/lifts-edit-v9.mp4.
+- V10 (user : rendu pro) : 4 <video> (teaser/squat/bench/deadlift, data-media-start sur edit.mp4) étalonnés night-lift .75 + vignette .3 + grain .12 ; fondu d'ouverture, fondus au noir entre lifts (0.25 in / 0.4 out), fondu final 0.5 s ; flashs blancs retirés ; son : fondus 0.3-0.35 s aux changements de lift, 0.05 s aux coupes. renders/lifts-edit-v10.mp4.
