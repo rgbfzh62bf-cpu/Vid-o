@@ -3,7 +3,7 @@
 <html lang="fr">
   <body>
     <template>
-      <div id="root" data-composition-id="overlay" data-duration="38.7" data-fps="30">
+      <div id="root" data-composition-id="overlay" data-duration="36.2" data-fps="30">
         <style>
           #root { position: absolute; inset: 0; overflow: hidden; pointer-events: none; font-family: Inter, system-ui, sans-serif; color: #fff; }
           .flash { position: absolute; inset: 0; background: #fff; opacity: 0; }
@@ -22,7 +22,7 @@
           #endsub { font-weight: 900; font-size: 64px; letter-spacing: 2px; opacity: 0; text-shadow: 0 6px 28px rgba(0,0,0,.8); }
           #endsub em { font-style: normal; color: #b48cff; }
         </style>
-        <div id="fl" class="flash clip" data-start="0" data-duration="38.7" data-track-index="0"></div>
+        <div id="fl" class="flash clip" data-start="0" data-duration="36.2" data-track-index="0"></div>
         <div id="t-squat" class="title clip" data-start="1.2" data-duration="2.6" data-track-index="1"><span data-var-text="squat">SQUAT</span><b data-var-text="squat_load">200 KG × 2</b></div>
         <div id="t-bench" class="title clip" data-start="11.9" data-duration="2.6" data-track-index="1"><span data-var-text="bench">BENCH</span><b data-var-text="bench_load">135 KG × 2</b></div>
         <div id="t-dead" class="title clip" data-start="22.9" data-duration="2.6" data-track-index="1"><span data-var-text="deadlift" style="font-size:135px">DEADLIFT</span><b data-var-text="dead_load">210 KG × 2</b></div>
@@ -32,7 +32,7 @@
         <div id="r4" class="rep clip" data-start="18.0" data-duration="4.9" data-track-index="2"><div><span class="n">2</span><i class="ln"></i></div></div>
         <div id="r5" class="rep clip" data-start="24.9" data-duration="2.6" data-track-index="2"><div><span class="n">1</span><i class="ln"></i></div></div>
         <div id="r6" class="rep clip" data-start="27.5" data-duration="5.4" data-track-index="2"><div><span class="n">2</span><i class="ln"></i></div></div>
-        <div id="end" class="clip" data-start="36.2" data-duration="2.5" data-track-index="3">
+        <div id="end" class="clip" data-start="33.7" data-duration="2.5" data-track-index="3">
           <img id="spc" src="assets/img/spc-logo.png" alt="SPC" />
           <div class="l"><span>SBD</span></div>
           <div id="endsub"><em>545</em> × 2</div>
@@ -56,10 +56,10 @@
               tl.fromTo(id + " div", { opacity: 0, scale: 1.5 }, { opacity: 1, scale: 1, duration: 0.2, ease: "expo.out", immediateRender: false }, t);
               tl.to(id + " div", { opacity: 0, duration: 0.12 }, t + d - 0.14);
             });
-            tl.fromTo("#spc", { opacity: 0, scale: 1.12, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.6, ease: "power3.out", immediateRender: false }, 36.2);
-            tl.fromTo("#end .l span", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out", stagger: 0.1, immediateRender: false }, 36.55);
-            tl.fromTo("#endsub", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out", immediateRender: false }, 36.85);
-            tl.set({}, {}, 38.7);
+            tl.fromTo("#spc", { opacity: 0, scale: 1.12, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.6, ease: "power3.out", immediateRender: false }, 33.7);
+            tl.fromTo("#end .l span", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out", stagger: 0.1, immediateRender: false }, 34.05);
+            tl.fromTo("#endsub", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out", immediateRender: false }, 34.35);
+            tl.set({}, {}, 36.2);
             window.__timelines = window.__timelines || {};
             window.__timelines["overlay"] = tl;
           })();

@@ -12,7 +12,7 @@ SEG = [  # V3: real time (speed 1), no zoom. src, in, out
  ('IMG_1874', 62.6, 67.2), ('IMG_1874', 67.5, 72.4),                            # bench rep 1, rep 2
  ('IMG_1879', 32.7, 34.7),                                                      # deadlift chalk
  ('IMG_1879', 54.3, 56.9),                                                      # deadlift rep 1
- ('IMG_1879', 59.9, 71.1),                                                      # rep 2, bar down, walk off, bar alone (end)
+ ('IMG_1879', 59.9, 68.6),                                                      # rep 2, bar down, walk off (end)
 ]
 # audio fade (in, out) per segment: soft at section changes, short elsewhere (no clicks)
 FADE = {0: (0.3, 0.05), 2: (0.05, 0.3), 3: (0.35, 0.05), 6: (0.05, 0.3), 7: (0.35, 0.05),
