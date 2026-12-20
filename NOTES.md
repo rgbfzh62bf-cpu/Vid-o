@@ -12,3 +12,4 @@
 - V2 (user : reps 200 squat, 135 bench, 210 deadlift, 2 reps chacun) : 28 s, 2 reps par lift, zooms zoompan ease-out baked dans cut.py (focus visage sur grind/lockout), titres + charge, pastilles REP 1/2, carton S·B·D TOTAL 545 KG. renders/lifts-edit-v2.mp4 -14 LUFS.
 - 20/12 : script du jour Dim motivation/discipline écrit.
 - V3 (user) : RÈGLES edit lifts = pas de son, pas de zoom, pas d'accéléré, jamais le mot « powerlifting ». Tout en vitesse réelle (cut.py V3), muet, titres + charges, pastilles REP x/2 pendant chaque rep, carton S·B·D TOTAL 545 KG. 37.6 s. renders/lifts-edit-v3.mp4.
+- lifts-edit = vidéo PERSO (pour lui, story à la limite). Pas de légende Insta, pas de CTA, pas de conseils audience/abonnés pour ce projet.
