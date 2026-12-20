@@ -7,11 +7,11 @@ B = 1/3
 SEG = [  # V3: real time (speed 1), no zoom. src, in, out
  ('IMG_1869', 60.0, 61.0), ('IMG_1874', 71.4, 72.4), ('IMG_1879', 61.0, 62.0),  # teaser: ~1 s per lockout
  ('IMG_1869', 15.0, 16.0), ('IMG_1869', 20.0, 22.0),                            # squat belt, unrack
- ('IMG_1869', 50.1, 53.9), ('IMG_1869', 57.0, 60.9),                            # squat rep 1, rep 2
+ ('IMG_1869', 50.1, 55.0), ('IMG_1869', 57.0, 61.6),                            # squat rep 1, rep 2
  ('IMG_1874', 55.9, 57.4),                                                      # bench liftoff
  ('IMG_1874', 62.6, 67.2), ('IMG_1874', 67.5, 72.4),                            # bench rep 1, rep 2
  ('IMG_1879', 32.7, 34.7),                                                      # deadlift chalk
- ('IMG_1879', 54.3, 56.9),                                                      # deadlift rep 1
+ ('IMG_1879', 54.3, 57.5),                                                      # deadlift rep 1
  ('IMG_1879', 59.9, 68.6),                                                      # rep 2, bar down, walk off (end)
 ]
 # audio fade (in, out) per segment: soft at section changes, short elsewhere (no clicks)

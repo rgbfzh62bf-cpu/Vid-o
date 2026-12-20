@@ -26,3 +26,4 @@
 - V14 : retiré 1er plan bench (installation banc 34-36.5) et 2e plan deadlift (prise 39-41) ; 40.5 s. renders/lifts-edit-v14.mp4.
 - V15 : fin coupée à 68.6 (sortie du cadre, sans bras qui revient) ; 38 s. renders/lifts-edit-v15.mp4.
 - V16 : push-in très léger (1→1.06, linéaire) sur squat reps 6-13.7 et deadlift 26.7-38 ; bench sans zoom. renders/lifts-edit-v16.mp4.
+- V17 : fins de reps allongées (squat rep1 →55.0, rep2 →61.6 ; DL rep1 →57.5, lockout visible) ; 40.4 s. renders/lifts-edit-v17.mp4.
