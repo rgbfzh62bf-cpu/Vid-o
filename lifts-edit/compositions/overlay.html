@@ -1,0 +1,56 @@
+<!doctype html>
+<!-- overlay: lift titles (pattern from registry headline-slam: 1.6→1 expo.out slam + 3-frame shake), white beat flashes, end card. -->
+<html lang="fr">
+  <body>
+    <template>
+      <div id="root" data-composition-id="overlay" data-duration="21" data-fps="30">
+        <style>
+          #root { position: absolute; inset: 0; overflow: hidden; pointer-events: none; font-family: Inter, system-ui, sans-serif; color: #fff; }
+          .flash { position: absolute; inset: 0; background: #fff; opacity: 0; }
+          .title { position: absolute; left: 0; right: 0; top: 292px; display: grid; place-items: center; }
+          .title span { display: block; font-weight: 900; font-size: 170px; letter-spacing: -4px; line-height: .9; text-transform: uppercase;
+            text-shadow: 0 14px 50px rgba(0,0,0,.6); opacity: 0; }
+          .title small { display: block; margin-top: 18px; font-weight: 800; font-size: 40px; letter-spacing: 14px; opacity: 0; color: #c9a6ff; text-shadow: 0 4px 20px rgba(0,0,0,.7); }
+          #end { position: absolute; left: 0; right: 0; top: 520px; display: grid; place-items: center; gap: 10px; }
+          #end .l { font-weight: 900; font-size: 120px; letter-spacing: 6px; text-shadow: 0 14px 50px rgba(0,0,0,.7); }
+          #end .dot { color: #b48cff; }
+          #end .l span { display: inline-block; opacity: 0; }
+          #endsub { font-weight: 800; font-size: 38px; letter-spacing: 16px; opacity: 0; text-shadow: 0 4px 20px rgba(0,0,0,.7); }
+        </style>
+        <div id="fl" class="flash clip" data-start="0" data-duration="21" data-track-index="0"></div>
+        <div id="t-squat" class="title clip" data-start="1.0" data-duration="2.2" data-track-index="1"><span data-var-text="squat">SQUAT</span><small>01</small></div>
+        <div id="t-bench" class="title clip" data-start="6.0" data-duration="2.2" data-track-index="1"><span data-var-text="bench">BENCH</span><small>02</small></div>
+        <div id="t-dead" class="title clip" data-start="11.667" data-duration="2.2" data-track-index="1"><span data-var-text="deadlift" style="font-size:135px">DEADLIFT</span><small>03</small></div>
+        <div id="end" class="clip" data-start="18.333" data-duration="2.667" data-track-index="2">
+          <div class="l"><span>S</span><span class="dot">·</span><span>B</span><span class="dot">·</span><span>D</span></div>
+          <div id="endsub">POWERLIFTING</div>
+        </div>
+        <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+        <script>
+          (function () {
+            const tl = gsap.timeline({ paused: true });
+            const F = 1 / 30;
+            // White flashes on section hits
+            [[1.0, .9], [6.0, .75], [11.667, .75], [17.0, .6], [18.333, .5]].forEach(([t, o]) => {
+              tl.fromTo("#fl", { opacity: o }, { opacity: 0, duration: 0.25, ease: "power2.out", immediateRender: false }, t);
+            });
+            // Title slams
+            [["#t-squat", 1.0], ["#t-bench", 6.0], ["#t-dead", 11.667]].forEach(([id, t]) => {
+              const s = id + " span", m = id + " small";
+              tl.fromTo(s, { scale: 1.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "expo.out", immediateRender: false }, t);
+              tl.to(id, { x: 8, y: -5, duration: F }, t + 0.3).to(id, { x: -6, y: 3, duration: F }).to(id, { x: 0, y: 0, duration: F });
+              tl.fromTo(m, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.25, ease: "power3.out", immediateRender: false }, t + 0.333);
+              tl.to([s, m], { opacity: 0, y: -60, duration: 0.25, ease: "power4.in" }, t + 1.9);
+            });
+            // End card: letters on beats
+            tl.fromTo("#end .l span", { opacity: 0, scale: 1.5 }, { opacity: 1, scale: 1, duration: 0.25, ease: "expo.out", stagger: 0.333, immediateRender: false }, 18.333);
+            tl.fromTo("#endsub", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out", immediateRender: false }, 18.9);
+            tl.set({}, {}, 21);
+            window.__timelines = window.__timelines || {};
+            window.__timelines["overlay"] = tl;
+          })();
+        </script>
+      </div>
+    </template>
+  </body>
+</html>
