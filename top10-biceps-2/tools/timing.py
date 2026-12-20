@@ -1,6 +1,6 @@
 # plan.json + raw/fwords.json (mots horodatés sur facecam) -> E, C, Q, END dans overlay.html ; durée dans index.html
 import json, re
-B='/home/user/Vid-o/top10-triceps/'
+B='/home/user/Vid-o/top10-biceps-2/'
 P=json.load(open(B+'plan.json')); FW=json.load(open(B+'raw/fwords.json'))
 def take_start(k): return min(p['start'] for p in P if p['take']==k)
 def word_at(k,i): return [w for w in FW if w[3]==k][i][0]
@@ -12,8 +12,7 @@ for r in range(10,0,-1):
     # pop = premier mot du nom de l'exo (après "Numéro X," / "c'est")
     i=next(j for j,w in enumerate(ws) if j>0 and re.sub(r'\W','',w[2].lower()) not in ('numéro','numero','c','est',"'est",'le') and not re.match(r'^\d',w[2]))
     E.append([r,round(ws[i][0]-0.05,2),round(take_start(NEXT[r])-0.35,2)])
-FIX={"l'altère,":"l'haltère,","altère,":"haltère,","'altère,":"'haltère,","pris":"prise","serré,":"serrée,","serré.":"serrée.","diamants,":"diamant,","diamants.":"diamant.",
-     "bancs,":"banc,","bancs.":"banc.","dépend":"dépanne","dépane":"dépanne","là.":"-la.","développer":"développé","kick":"kickback","back":"","Coach":"coach","dont":"donc","prix":"prise","étirements":"étirement","l'halter.":"l'haltère.","'halter.":"'haltère."}
+FIX={"cœur":"curl","coeur":"curl","Curl":"curl","Drag":"drag","Spider":"spider","plafones":"plafonnes","science":"séance","science-bra":"séance bras","étier":"étiré","sous-côté.":"sous-coté.","sous":"sous","côté.":"côté.","descend":"descends","curlopupitre.":"curl au pupitre.","l'inversé.":"inversé.","cœur-marteau.":"curl marteau.","Coach":"coach"}
 TE={}
 for p in P: TE.setdefault(p['take'],[p['start'],p['end']]); TE[p['take']][1]=p['end']
 FW=[w for w in FW if w[0]<TE[w[3]][1]-0.04 and w[1]>TE[w[3]][0]+0.04]  # mots débordant sur la prise voisine

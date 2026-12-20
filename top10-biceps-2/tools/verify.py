@@ -2,7 +2,7 @@
 # - durées vidéo/audio, loudness ; - transcription du rendu ; - chaque sous-titre et chaque carte vs mot réellement dit ; - doublons
 import json, re, sys, subprocess, wave, numpy as np, difflib
 from faster_whisper import WhisperModel
-B='/home/user/Vid-o/top10-triceps/'; F=sys.argv[1]; SP=float(sys.argv[2]) if len(sys.argv)>2 else 1.0
+B='/home/user/Vid-o/top10-biceps-2/'; F=sys.argv[1]; SP=float(sys.argv[2]) if len(sys.argv)>2 else 1.0
 pr=lambda *a: subprocess.run(a,capture_output=True,text=True)
 print(pr('ffprobe','-v','error','-show_entries','stream=codec_type,duration','-of','csv=p=0',F).stdout.strip().replace('\n',' | '))
 ln=pr('ffmpeg','-i',F,'-af','ebur128','-f','null','-').stderr; print('LUFS', re.findall(r'I:\s+(-?[\d.]+) LUFS',ln)[-1])
