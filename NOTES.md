@@ -9,4 +9,5 @@
 - 13/12 : série face caméra quotidienne 30-60 s, thème différent chaque jour. Plan = face-cam/CALENDRIER.md (rotation hebdo + 28 sujets). J1 courbatures : script donné en chat.
 - Scripts du jour : face-cam/scripts/AAAA-MM-JJ-jour-sujet.md (script + légende).
 - 20/12 : lifts-edit/ = edit powerlifting SBD 21 s (rushs Drive IMG_1869 squat 4K30, IMG_1874 bench 4K60, IMG_1879 deadlift 4K30 ; raw/lifts/ ignoré). tools/cut.py (segments calés beat 0.333 s, ralentis minterpolate) → assets/edit.mp4 (ignoré git, regénérer). Musique = beat.mp3 de 19.65 s (drop à t=1.0). Overlay : titres SQUAT/BENCH/DEADLIFT (slam), flashs blancs, carton S·B·D. Grade deep-contrast .7. V1 RENDU renders/lifts-edit-v1.mp4 -14 LUFS. caption.txt fait. Attente retours user.
+- V2 (user : reps 200 squat, 135 bench, 210 deadlift, 2 reps chacun) : 28 s, 2 reps par lift, zooms zoompan ease-out baked dans cut.py (focus visage sur grind/lockout), titres + charge, pastilles REP 1/2, carton S·B·D TOTAL 545 KG. renders/lifts-edit-v2.mp4 -14 LUFS.
 - 20/12 : script du jour Dim motivation/discipline écrit.
