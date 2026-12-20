@@ -22,3 +22,4 @@
 - V10 (user : rendu pro) : 4 <video> (teaser/squat/bench/deadlift, data-media-start sur edit.mp4) étalonnés night-lift .75 + vignette .3 + grain .12 ; fondu d'ouverture, fondus au noir entre lifts (0.25 in / 0.4 out), fondu final 0.5 s ; flashs blancs retirés ; son : fondus 0.3-0.35 s aux changements de lift, 0.05 s aux coupes. renders/lifts-edit-v10.mp4.
 - V11 : carton fin = logo SPC (détouré de l'affiche, IMG_1869 @58.6 s 4K → assets/img/spc-logo.png) + « SBD × SPC » + « 545 × 2 ». renders/lifts-edit-v11.mp4.
 - V12 : fin = « SBD × [logo SPC] » sur une ligne + « 545 × 2 » (mot SPC retiré). renders/lifts-edit-v12.mp4.
+- V13 : fin = logo SPC en titre (420 px, en haut) puis « SBD » puis « 545 × 2 ». renders/lifts-edit-v13.mp4.
