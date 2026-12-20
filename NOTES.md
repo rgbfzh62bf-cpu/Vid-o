@@ -17,3 +17,4 @@
 - V5 : texte fin = « 545 × 2 » (demande user). renders/lifts-edit-v5.mp4.
 - V6 : teasing début = 3 plans de 1 s (fin de rep squat/bench/deadlift, vitesse réelle), overlay décalé +1.8 s. 45 s. renders/lifts-edit-v6.mp4.
 - V7 : pastilles « REP 1 » / « REP 2 » (plus de /2). renders/lifts-edit-v7.mp4.
+- V8 : pastilles = chiffre seul (1 / 2) dans un rond. renders/lifts-edit-v8.mp4.
