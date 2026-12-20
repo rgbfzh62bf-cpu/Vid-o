@@ -42,3 +42,10 @@ avant-apres/assets/*.mp4
 avant-apres/assets/*.webm
 avant-apres/assets/*.wav
 avant-apres/.media/
+sommeil/raw/
+sommeil/assets/facecam.mp4
+sommeil/assets/hook_cut.webm
+sommeil/assets/voice.wav
+sommeil/assets/bgm.wav
+sommeil/.hyperframes/
+miniatures/lot4/sommeil/

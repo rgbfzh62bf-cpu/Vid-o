@@ -1,0 +1,106 @@
+[
+ {
+  "id": "hook_0_0",
+  "src": "IMG_1894.MOV",
+  "src_in": 6.52,
+  "src_out": 10.4,
+  "start": 0,
+  "end": 3.88
+ },
+ {
+  "id": "meme_0_1",
+  "src": "IMG_1894.MOV",
+  "src_in": 15.48,
+  "src_out": 16.95,
+  "start": 3.88,
+  "end": 5.35
+ },
+ {
+  "id": "changement_0_2",
+  "src": "IMG_1894.MOV",
+  "src_in": 37.5,
+  "src_out": 41.0,
+  "start": 5.35,
+  "end": 8.85
+ },
+ {
+  "id": "avec_0_3",
+  "src": "IMG_1894.MOV",
+  "src_in": 48.98,
+  "src_out": 51.397,
+  "start": 8.85,
+  "end": 11.267
+ },
+ {
+  "id": "poids_0_4",
+  "src": "IMG_1894.MOV",
+  "src_in": 60.745,
+  "src_out": 64.08,
+  "start": 11.267,
+  "end": 14.602
+ },
+ {
+  "id": "reseaux_0_5",
+  "src": "IMG_1894.MOV",
+  "src_in": 83.67,
+  "src_out": 91.57,
+  "start": 14.602,
+  "end": 22.502
+ },
+ {
+  "id": "debut_0_6",
+  "src": "IMG_1894.MOV",
+  "src_in": 146.86,
+  "src_out": 152.62,
+  "start": 22.502,
+  "end": 28.262
+ },
+ {
+  "id": "nuit_0_7",
+  "src": "IMG_1894.MOV",
+  "src_in": 181.59,
+  "src_out": 183.12,
+  "start": 28.262,
+  "end": 29.792
+ },
+ {
+  "id": "lendemain_1_8",
+  "src": "IMG_1894.MOV",
+  "src_in": 202.107,
+  "src_out": 208.067,
+  "start": 29.792,
+  "end": 35.752
+ },
+ {
+  "id": "seuil_0_10",
+  "src": "IMG_1894.MOV",
+  "src_in": 226.37,
+  "src_out": 230.398,
+  "start": 35.752,
+  "end": 39.78
+ },
+ {
+  "id": "sommeil_0_12",
+  "src": "IMG_1894.MOV",
+  "src_in": 240.37,
+  "src_out": 243.629,
+  "start": 39.78,
+  "end": 43.039
+ },
+ {
+  "id": "cta1_0_13",
+  "src": "IMG_1894.MOV",
+  "src_in": 255.543,
+  "src_out": 259.459,
+  "start": 43.039,
+  "end": 46.955
+ },
+ {
+  "id": "cta2_0_15",
+  "src": "IMG_1894.MOV",
+  "src_in": 266.41,
+  "src_out": 270.64,
+  "start": 46.955,
+  "end": 51.185
+ }
+]

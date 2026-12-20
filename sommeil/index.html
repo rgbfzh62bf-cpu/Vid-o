@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin:0; padding:0; box-sizing:border-box; }
+      html, body { width:1080px; height:1920px; overflow:hidden; background:#000; }
+      #root { position:relative; width:100%; height:100%; overflow:hidden; }
+      #camwrap { position:absolute; inset:0; transform-origin:348px 14px; }
+      #drift { position:absolute; inset:0; transform-origin:500px 640px; }
+      #cam { position:absolute; left:0; top:0; width:1080px; height:1920px; object-fit:cover; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="46.05" data-width="1080" data-height="1920">
+      <div id="camwrap"><div id="drift"><video id="cam" class="clip" src="assets/facecam.mp4" data-start="0" data-duration="46.05" data-track-index="0" muted></video></div></div>
+      <div id="intro_host" data-composition-id="intro" data-composition-src="compositions/intro.html" data-start="0" data-duration="3.467" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:2"></div>
+      <div id="broll_host" data-composition-id="broll" data-composition-src="compositions/broll.html" data-start="0" data-duration="46.05" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:3"></div>
+      <div id="captions_host" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="46.05" data-track-index="3" data-track-kind="captions" data-width="1080" data-height="1920" style="z-index:4"></div>
+      <audio id="voice" class="clip" src="assets/voice.wav" data-start="0" data-duration="46.05" data-track-index="4" data-volume="1"></audio>
+      <audio id="bgm" class="clip" src="assets/bgm.wav" data-start="0" data-duration="46.05" data-track-index="5" data-volume="1"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      tl.set("#camwrap", {scale:1.55}, 38.63);
+      tl.set("#drift",{scale:1.0},3.467);
+      tl.to("#drift",{scale:1.06,duration:5.67,ease:"sine.inOut"},3.47);
+      tl.to("#drift",{scale:1.13,duration:0.3,ease:"expo.out"},9.16);
+      tl.to("#drift",{scale:1.04,duration:0.59,ease:"sine.inOut"},9.46);
+      tl.set("#drift",{scale:1.1},10.067);
+      tl.to("#drift",{scale:1.05,duration:2.9,ease:"sine.inOut"},10.12);
+      tl.set("#drift",{scale:1.0},13.033);
+      tl.to("#drift",{scale:1.08,duration:0.3,ease:"expo.out"},19.0);
+      tl.to("#drift",{scale:1.02,duration:0.78,ease:"sine.inOut"},19.3);
+      tl.set("#drift",{scale:1.12},20.1);
+      tl.to("#drift",{scale:1.07,duration:4.59,ease:"sine.inOut"},20.15);
+      tl.to("#drift",{scale:1.13,duration:0.3,ease:"expo.out"},24.76);
+      tl.to("#drift",{scale:1.04,duration:3.76,ease:"sine.inOut"},25.06);
+      tl.to("#drift",{scale:1.1,duration:0.3,ease:"expo.out"},28.84);
+      tl.to("#drift",{scale:1.05,duration:2.08,ease:"sine.inOut"},29.14);
+      tl.to("#drift",{scale:1.13,duration:0.3,ease:"expo.out"},31.24);
+      tl.to("#drift",{scale:1.04,duration:0.37,ease:"sine.inOut"},31.54);
+      tl.set("#drift",{scale:1.0},31.933);
+      tl.to("#drift",{scale:1.04,duration:2.08,ease:"sine.inOut"},31.98);
+      tl.to("#drift",{scale:1.1,duration:0.3,ease:"expo.out"},34.08);
+      tl.to("#drift",{scale:1.03,duration:1.1,ease:"sine.inOut"},34.38);
+      tl.set("#drift",{scale:1.1},35.5);
+      tl.to("#drift",{scale:1.15,duration:3.06,ease:"sine.inOut"},35.55);
+      tl.set("#drift",{scale:1},38.63);   // zoom sec CTA = x1.55 exact (DA)
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

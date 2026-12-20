@@ -1,0 +1,31 @@
+<template>
+  <style>
+    #broll { position:absolute; inset:0; }
+    #broll .vig { position:absolute; left:345px; top:1237px; width:392px; height:525px; overflow:hidden; background:#141414; }
+    #broll .vig img { width:100%; height:100%; object-fit:cover; }
+  </style>
+  <div id="broll" data-composition-id="broll" data-width="1080" data-height="1920">
+    <div id="b_regime" class="clip vig" data-start="3.467" data-duration="1.36" data-track-index="0"><img src="assets/img/regime.webp" alt=""></div>
+    <div id="b_lit" class="clip vig" data-start="4.83" data-duration="3.08" data-track-index="0"><img src="assets/img/lit.webp" alt=""></div>
+    <div id="b_muscu" class="clip vig" data-start="7.91" data-duration="2.28" data-track-index="0"><img src="assets/img/muscu.webp" alt=""></div>
+    <div id="b_labo" class="clip vig" data-start="10.19" data-duration="3.02" data-track-index="0"><img src="assets/img/labo.webp" alt=""></div>
+    <div id="b_phone" class="clip vig" data-start="13.21" data-duration="2.26" data-track-index="0"><img src="assets/img/phone.webp" alt=""></div>
+    <div id="b_complements" class="clip vig" data-start="15.47" data-duration="4.62" data-track-index="0"><img src="assets/img/complements.webp" alt=""></div>
+    <div id="b_nuit" class="clip vig" data-start="20.09" data-duration="6.76" data-track-index="0"><img src="assets/img/nuit.webp" alt=""></div>
+    <div id="b_labo" class="clip vig" data-start="26.85" data-duration="5.26" data-track-index="0"><img src="assets/img/labo.webp" alt=""></div>
+    <div id="b_lit" class="clip vig" data-start="32.11" data-duration="3.44" data-track-index="0"><img src="assets/img/lit.webp" alt=""></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#b_regime img", {scale:1.0}, {scale:1.06, duration:1.36, ease:"none"}, 3.467);
+    tl.fromTo("#b_lit img", {scale:1.0}, {scale:1.06, duration:3.08, ease:"none"}, 4.83);
+    tl.fromTo("#b_muscu img", {scale:1.0}, {scale:1.06, duration:2.28, ease:"none"}, 7.91);
+    tl.fromTo("#b_labo img", {scale:1.0}, {scale:1.06, duration:3.02, ease:"none"}, 10.19);
+    tl.fromTo("#b_phone img", {scale:1.0}, {scale:1.06, duration:2.26, ease:"none"}, 13.21);
+    tl.fromTo("#b_complements img", {scale:1.0}, {scale:1.06, duration:4.62, ease:"none"}, 15.47);
+    tl.fromTo("#b_nuit img", {scale:1.0}, {scale:1.06, duration:6.76, ease:"none"}, 20.09);
+    tl.fromTo("#b_labo img", {scale:1.0}, {scale:1.06, duration:5.26, ease:"none"}, 26.85);
+    tl.fromTo("#b_lit img", {scale:1.0}, {scale:1.06, duration:3.44, ease:"none"}, 32.11);
+    window.__timelines["broll"] = tl;
+  </script>
+</template>
