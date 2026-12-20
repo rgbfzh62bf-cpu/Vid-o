@@ -13,3 +13,4 @@
 - 20/12 : script du jour Dim motivation/discipline écrit.
 - V3 (user) : RÈGLES edit lifts = pas de son, pas de zoom, pas d'accéléré, jamais le mot « powerlifting ». Tout en vitesse réelle (cut.py V3), muet, titres + charges, pastilles REP x/2 pendant chaque rep, carton S·B·D TOTAL 545 KG. 37.6 s. renders/lifts-edit-v3.mp4.
 - lifts-edit = vidéo PERSO (pour lui, story à la limite). Pas de légende Insta, pas de CTA, pas de conseils audience/abonnés pour ce projet.
+- V4 (user) : son d'origine des rushs gardé (pas de musique), fin sur le deadlift (rep 2 → barre posée → barre seule, total S·B·D 545 KG au-dessus à 40.7 s), pastilles REP en bas (top 1690) pour ne pas cacher les lifts. 43.2 s. renders/lifts-edit-v4.mp4 -14 LUFS.
