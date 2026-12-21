@@ -1,7 +1,7 @@
 {
   "version": 1,
   "historyId": "a024b640-16e6-479d-b701-537667d735ec",
-  "currentRevision": "3f527ac9-bb41-4973-b54e-a091448b441a",
+  "currentRevision": "f199db97-2859-4d22-b550-7ec256748881",
   "pendingChanges": false,
   "files": {
     "SCRIPT.md": {
@@ -285,8 +285,8 @@
       "content": "/root/.cache/hyperframes/history/a024b640-16e6-479d-b701-537667d735ec/blobs/71/71f33f9a6f5ba763eb7925bb2f9a0fa1e0b60c6f7934a7a98d3b3eac4b162c7f"
     },
     "tools/render_cam.py": {
-      "hash": "17164fb84bed0014ef048dbfe4225c8dbf73ba2d6e30001a775708a1407fcb48",
-      "content": "/root/.cache/hyperframes/history/a024b640-16e6-479d-b701-537667d735ec/blobs/17/17164fb84bed0014ef048dbfe4225c8dbf73ba2d6e30001a775708a1407fcb48"
+      "hash": "5c59e59164d4ad6a6d836e89bf83d488ccab0bfcbe21c27b6327647c3e54e87e",
+      "content": "/root/.cache/hyperframes/history/a024b640-16e6-479d-b701-537667d735ec/blobs/5c/5c59e59164d4ad6a6d836e89bf83d488ccab0bfcbe21c27b6327647c3e54e87e"
     },
     "tools/timing.py": {
       "hash": "5d9075ce6cea63eb563b8e64eba53409359290f36bbe4fd4111726cedf18442e",
@@ -301,8 +301,8 @@
       "content": "/root/.cache/hyperframes/history/a024b640-16e6-479d-b701-537667d735ec/blobs/00/009dc453f5bab4b94cd5010f73bbda874e5ad7fc761d83bcc7bc48659a9ed8e5"
     },
     "assets/facecam.mp4": {
-      "hash": "3b8696a33c07df01eb54de522781dfa8201a37442a851a403916f1c0d42afc6e",
-      "content": "/root/.cache/hyperframes/history/a024b640-16e6-479d-b701-537667d735ec/blobs/3b/3b8696a33c07df01eb54de522781dfa8201a37442a851a403916f1c0d42afc6e"
+      "hash": "97713adb744d8ac54226ef99739bdbc079e19b413a53244a9a3b936455b19769",
+      "content": "/root/.cache/hyperframes/history/a024b640-16e6-479d-b701-537667d735ec/blobs/97/97713adb744d8ac54226ef99739bdbc079e19b413a53244a9a3b936455b19769"
     },
     "assets/music/bed_top10.mp3": {
       "hash": "10b109aa4fe2f70faee7622479bfd402d18468d065b6a3548420fa0133f68173",
@@ -357,8 +357,8 @@
       "content": "/root/.cache/hyperframes/history/a024b640-16e6-479d-b701-537667d735ec/blobs/79/799bee957f43a8663139d11b39e1f458b04addb1fdb971a15bb43da72f150be9"
     },
     "raw/vf_words.json": {
-      "hash": "e9d239a56902bc0c14e587b1f4580415ad31c5d27e3cc654ac1e87d3406b6fe9",
-      "content": "/root/.cache/hyperframes/history/a024b640-16e6-479d-b701-537667d735ec/blobs/e9/e9d239a56902bc0c14e587b1f4580415ad31c5d27e3cc654ac1e87d3406b6fe9"
+      "hash": "34ec5bf5cd73814f34a5b6a96a35bc07e9032c890e6a60f8999f89ef41dd4c3c",
+      "content": "/root/.cache/hyperframes/history/a024b640-16e6-479d-b701-537667d735ec/blobs/34/34ec5bf5cd73814f34a5b6a96a35bc07e9032c890e6a60f8999f89ef41dd4c3c"
     },
     "tools/cover_top10.py": {
       "hash": "1ef53215a43df66130a302e6921bb337b6dd3b11b68aeaa058249f26d663ea8c",
@@ -436,13 +436,13 @@
       "hash": "13c69ebc6a4e82a961d3c5b65b8b6b392573fb00da21b4ab24ce44718ab6d8be",
       "content": "/root/.cache/hyperframes/history/a024b640-16e6-479d-b701-537667d735ec/blobs/13/13c69ebc6a4e82a961d3c5b65b8b6b392573fb00da21b4ab24ce44718ab6d8be"
     },
+    "raw/chain.log": {
+      "hash": "dc51b8c96c2d745df3bd5590d990230a482fd247123599548e0632fdbf97fc22",
+      "content": "/root/.cache/hyperframes/history/a024b640-16e6-479d-b701-537667d735ec/blobs/dc/dc51b8c96c2d745df3bd5590d990230a482fd247123599548e0632fdbf97fc22"
+    },
     "tools/stutter.py": {
       "hash": "05cb2d9b3dc2598cad6c7e1389429bd470f7aef8f4933720379734366d68f51e",
       "content": "/root/.cache/hyperframes/history/a024b640-16e6-479d-b701-537667d735ec/blobs/05/05cb2d9b3dc2598cad6c7e1389429bd470f7aef8f4933720379734366d68f51e"
-    },
-    "raw/chain.log": {
-      "hash": "25ef53a91689ec1ed7a3000fc84e951710dffe1f4a085f6590f96397b6ea5f4d",
-      "content": "/root/.cache/hyperframes/history/a024b640-16e6-479d-b701-537667d735ec/blobs/25/25ef53a91689ec1ed7a3000fc84e951710dffe1f4a085f6590f96397b6ea5f4d"
     }
   },
   "revisions": {
@@ -717,6 +717,33 @@
           "after": "/root/.cache/hyperframes/history/a024b640-16e6-479d-b701-537667d735ec/blobs/05/05cb2d9b3dc2598cad6c7e1389429bd470f7aef8f4933720379734366d68f51e"
         }
       }
+    },
+    "f199db97-2859-4d22-b550-7ec256748881": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1797837277697,
+      "endedAt": 1797837278320,
+      "files": {
+        "assets/facecam.mp4": {
+          "before": "/root/.cache/hyperframes/history/a024b640-16e6-479d-b701-537667d735ec/blobs/3b/3b8696a33c07df01eb54de522781dfa8201a37442a851a403916f1c0d42afc6e",
+          "after": "/root/.cache/hyperframes/history/a024b640-16e6-479d-b701-537667d735ec/blobs/97/97713adb744d8ac54226ef99739bdbc079e19b413a53244a9a3b936455b19769"
+        },
+        "raw/chain.log": {
+          "before": "/root/.cache/hyperframes/history/a024b640-16e6-479d-b701-537667d735ec/blobs/25/25ef53a91689ec1ed7a3000fc84e951710dffe1f4a085f6590f96397b6ea5f4d",
+          "after": "/root/.cache/hyperframes/history/a024b640-16e6-479d-b701-537667d735ec/blobs/dc/dc51b8c96c2d745df3bd5590d990230a482fd247123599548e0632fdbf97fc22"
+        },
+        "raw/vf_words.json": {
+          "before": "/root/.cache/hyperframes/history/a024b640-16e6-479d-b701-537667d735ec/blobs/e9/e9d239a56902bc0c14e587b1f4580415ad31c5d27e3cc654ac1e87d3406b6fe9",
+          "after": "/root/.cache/hyperframes/history/a024b640-16e6-479d-b701-537667d735ec/blobs/34/34ec5bf5cd73814f34a5b6a96a35bc07e9032c890e6a60f8999f89ef41dd4c3c"
+        },
+        "tools/render_cam.py": {
+          "before": "/root/.cache/hyperframes/history/a024b640-16e6-479d-b701-537667d735ec/blobs/17/17164fb84bed0014ef048dbfe4225c8dbf73ba2d6e30001a775708a1407fcb48",
+          "after": "/root/.cache/hyperframes/history/a024b640-16e6-479d-b701-537667d735ec/blobs/5c/5c59e59164d4ad6a6d836e89bf83d488ccab0bfcbe21c27b6327647c3e54e87e"
+        }
+      }
     }
   },
   "checks": {
@@ -920,11 +947,11 @@
   },
   "renders": {
     "latest": {
-      "id": "1c6703fd-6329-4f37-8cc2-eb444eb2595b",
-      "completedAt": 1797811305566,
+      "id": "c8ded01c-66bb-4079-a06e-15f782acfd4d",
+      "completedAt": 1797837858388,
       "output": "/home/user/Vid-o/top10-biceps-2/renders/master.mp4",
       "status": "completed",
-      "revision": "3f527ac9-bb41-4973-b54e-a091448b441a"
+      "revision": null
     },
     "retainedRevisions": [
       "3f527ac9-bb41-4973-b54e-a091448b441a",
