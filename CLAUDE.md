@@ -25,7 +25,7 @@ New skill needed? Use `find-skills`.
 
 ## Règles permanentes montage (user, NON négociables)
 - Face cam : retirer TOUS les moments où l'user regarde hors caméra (en bas, sur le côté, lecture du script). Détection regard image par image (mediapipe) sur chaque plan gardé + contrôle visuel de la 1re seconde de chaque plan AVANT envoi. Jamais d'image figée pour masquer. Regard en début/fin de plan ou dans un blanc : toujours coupé (ou prise alternative). Micro-regard <0,3 s au milieu d'un mot : impossible à couper sans casser la phrase → chercher une autre prise, sinon le signaler à l'user.
-- Plusieurs prises d'une même phrase : TOUJOURS la DERNIÈRE prise. Jamais deux fois la même phrase/le même mot (contrôle : transcription de CHAQUE plan séparément + comparaison avec le plan voisin, avant envoi).
+- Plusieurs prises d'une même phrase : TOUJOURS la DERNIÈRE prise (la version que l'user préfère). Jamais deux fois la même phrase/le même mot. Contrôle OBLIGATOIRE avant chaque envoi : transcription de CHAQUE plan séparément, comparaison phrase entière avec les 3 plans précédents (outil top10-biceps-2/tools/audit.py, flag REDIT/DOUBLON) → zéro alerte avant envoi. Ne jamais se fier à la transcription d'une prise entière (whisper efface les répétitions).
 - Aucun blanc : début/fin de plan et pauses internes > 0,25 s coupés. Détection voix à -58 dB (le bruit de pièce ≈ -75 dB ne compte PAS comme parole). Contrôle des blancs de chaque plan avant envoi.
 - Aucun saut/bug : pas de plan minuscule (<0,4 s), pas de coupe en plein mot, pas de micro-coupe qui fait sauter la tête ; contrôle visuel de chaque raccord avant envoi.
 - Chaque vidéo livrée = sa miniature livrée avec (format miniatures sauvegardé, cadre couleur, voir formats/miniatures/ sur les branches).

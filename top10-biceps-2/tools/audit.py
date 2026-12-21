@@ -22,6 +22,13 @@ for i,p in enumerate(P):
         # doublon : fin du plan précédent == début du plan courant (1-4 mots)
         for k in range(4,0,-1):
             if len(x)>=k and len(y)>=k and x[-k:]==y[:k] and (k>1 or len(x[-1])>3): flag.append('DOUBLON:'+' '.join(y[:k])); break
+    import difflib
+    for j in range(max(0,i-3),i):  # phrase entière redite (prise ratée gardée) : comparaison aux 3 plans précédents
+        x,y=norm(T[j]),norm(T[i])
+        if len(x)>=2 and len(y)>=2:
+            r=difflib.SequenceMatcher(None,x,y).ratio(); sm=difflib.SequenceMatcher(None,x,y).find_longest_match(0,len(x),0,len(y)).size
+            if r>0.5 or sm>=3: flag.append(f'REDIT({P[j]["id"]} {r:.2f})')
+    if i>0:
         d=np.abs(fr(P[i-1]['src_out']-1/30)-fr(p['src_in'])).mean()
         if d>9: flag.append(f'SAUT {d:.0f}')
     print(f"{p['id']:9s} {p['frames']:4d} {'/'.join(flag):22s} | {T[i]}")
