@@ -31,9 +31,9 @@ New skill needed? Use `find-skills`.
 - Chaque vidéo livrée = sa miniature livrée avec (format miniatures sauvegardé, cadre couleur, voir formats/miniatures/ sur les branches).
 
 ## Légendes Instagram (règle unique, TOUTES les vidéos, TOUS les formats — reprend les règles user 09/12, 18/12, 21/12)
-- EXACTEMENT 3 phrases, rien de plus, jamais de pavé :
-  1. Résumé de la vidéo en 6 à 8 mots max, mot-clé principal en 1er mot (SEO Insta).
-  2. CTA commentaire : « Commente « <MOT-CLÉ> » … » (jamais promettre d'envoyer quelque chose : l'user n'envoie rien).
+- EXACTEMENT 3 phrases, rien de plus, jamais de pavé, TOUJOURS dans cet ordre :
+  1. TOUJOURS EN PREMIER : CTA commentaire avec le mot-clé de la vidéo : « Commente « <MOT-CLÉ> » … » (jamais promettre d'envoyer quelque chose : l'user n'envoie rien).
+  2. Résumé de la vidéo en 6 à 8 mots max, mot-clé principal en 1er mot (SEO Insta).
   3. 2e CTA différent (enregistre / partage à un pote / abonne-toi / lien en bio).
 - Puis 5 hashtags EXACTEMENT (limite IG), les plus performants pour le sujet : mot-clé exact + 2 niche + 2 larges du domaine.
 - Format stats de la vraie vie seulement : + 1 ligne « Sources : Auteur année (revue, PMID) ».
