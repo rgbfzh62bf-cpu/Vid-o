@@ -2,7 +2,7 @@
 import json, wave, numpy as np
 B='/home/user/Vid-o/top10-biceps-2/'; R=B+'raw/'; SRC='IMG_1896.MOV'
 w=wave.open(R+'b16.wav'); a=np.frombuffer(w.readframes(w.getnframes()),np.int16).astype(np.float32)/32768
-e=np.sqrt(np.convolve(a**2,np.ones(160)/160,'same')[::160]); db=20*np.log10(e+1e-9); th=np.percentile(db,10)+14
+e=np.sqrt(np.convolve(a**2,np.ones(160)/160,'same')[::160]); db=20*np.log10(e+1e-9); th=-58  # voix réelle (bruit de pièce ≈ -75/-85 dB, ne compte pas comme parole)
 W=json.load(open(R+'words.json'))
 G=np.concatenate([np.load(R+'gaze_plan.npy'),np.load(R+'gaze_alt.npy')]); G=G[np.argsort(G[:,0])]
 def OFF(t):
@@ -13,7 +13,7 @@ TK=[('intro',[(7.6,8.3),(11.45,15)]),('n10',[(20,23),(38.1,43.5)]),('n9',[(49,51
  ('n5',[(230.8,234),(240.4,244.5)]),('n4',[(258,260),(264.8,268),(287.5,292.5)]),('top3',[(299.3,304)]),
  ('n3',[(313.9,316),(347.4,351.5),(363.8,367)]),('n2',[(373.3,377),(391.1,396.5)]),('n1a',[(408.9,413.5),(421.7,426.5),(457.4,461.6)]),
  ('n1f',[(470.9,473.5)]),('end1',[(483,486.5),(492.8,496),(501.9,505)])]
-P0,P1,GAP,KEEP=0.04,0.07,0.35,0.10
+P0,P1,GAP,KEEP=0.04,0.07,0.25,0.10
 out=[];T=0;txt=[]
 for sid,wins in TK:
   m=0

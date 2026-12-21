@@ -53,6 +53,7 @@ Réf = enregistrement d'écran 888×1920. Reel 1080×1920 = écran ×1,111 + 47 
 
 ## Montage (pipeline)
 - Punch-in alterné à chaque coupe (×1,06-1,09, yeux immobiles) : masque les sauts entre prises (comme dos, biceps 09/12, épaules).
+- Blancs : seuil voix -58 dB, pauses > 0,25 s coupées (garder 0,10 s), marges 0,04/0,07 s.
 1. `tools/cut_top10.py <rush>` → plan.json (1 îlot par phrase, dernière bonne prise).
    FLUIDITÉ (exigence user 16/12, VERROUILLÉE) : blancs trop longs coupés MAIS parole fluide et naturelle.
    - aucune coupe dans une phrase si pause < 0,6 s ; pause ≥ 0,6 s → raccourcie à 0,3 s ;

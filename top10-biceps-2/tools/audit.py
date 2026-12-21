@@ -10,7 +10,7 @@ def fr(t):
     return np.frombuffer(r,np.uint8).astype(np.float32)
 T=[]
 for p in P:
-    seg=a[int((p['src_in']-0.15)*16000):int((p['src_out']+0.15)*16000)]
+    seg=a[int(p['src_in']*16000):int(p['src_out']*16000)]
     r,_=m.transcribe(seg,language='fr',condition_on_previous_text=False,initial_prompt="Exercices biceps.")
     T.append(' '.join(x.text.strip() for x in r))
 norm=lambda s: re.sub(r"[^a-zà-ÿ0-9 ]","",s.lower()).split()
