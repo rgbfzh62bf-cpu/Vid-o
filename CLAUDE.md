@@ -32,6 +32,7 @@ New skill needed? Use `find-skills`.
 
 ## Légendes Instagram
 - Toujours écrire une légende Insta pour chaque vidéo livrée. Mot clé principal en 1er mot de la légende (SEO Insta), puis accroche, corps court, CTA, hashtags.
+- Hashtags : EXACTEMENT 5, les plus performants sur Insta pour le sujet (1 mot-clé exact du sujet + 2 niche moyens + 2 larges du domaine). Jamais plus de 5.
 
 ## Token rules
 - Reuse registry blocks over custom code.
