@@ -29,7 +29,8 @@
 - Dim : Motivation ou discipline ?
 
 ### Semaine 2
-- Lun : Pourquoi on prend du muscle (l'hypertrophie)
+- Lun 21/12 : Glucides : ennemis ou carburant ? ✅ face-cam/scripts/2026-12-21-lun-glucides.md
+- Mar 22/12 : Pourquoi on prend du muscle (l'hypertrophie) (teasé 21/12)
 - Mar : Glucides : ennemis ou carburant ?
 - Mer : La surcharge progressive
 - Jeu : « On peut perdre du gras sur le ventre seulement »
