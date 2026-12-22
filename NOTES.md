@@ -13,3 +13,4 @@
 - 22/12 : miniature glucides V2 = miniatures/lot4/glucides_v2.png (« 7X PLUS | RASSASIANT | qu'un croissant ? »). User n'avait pas compris « 7 FOIS » seul : le titre d'une miniature doit se lire comme une phrase complète.
 - 22/12 : miniature glucides V3 = glucides_v3.png (« 61 ÉTUDES | GLUCIDES | faut-il les supprimer ? »), V2 refusée (sujet pas clair). RÈGLE miniature : le SUJET de la vidéo doit être écrit en gros, jamais un détail de l'accroche.
 - 22/12 : miniature glucides V4 = glucides_v4.png (« GLUCIDES | ENNEMIS | ou alliés ? »), V3 refusée (user n'aime pas « 61 études » en titre). Attente validation.
+- 22/12 soir : kill-make-nutrition/SCRIPT.md écrit (format kill-make, gras/sec), sources vérifiées. Attente rush. Montage : reprendre kill-make/ de gallant-ptolemy (tools/cut.py, render_cam.py, compositions/overlay.html, photos).
