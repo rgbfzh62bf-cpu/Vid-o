@@ -1,62 +1,57 @@
-# « Même repas : reste gras ❌ / devient sec ✅ » (format kill-make, NUTRITION, ~32 s), V2 du 22/12
-Angle : ce n'est pas CE QUE tu manges, c'est COMMENT tu manges. V1 abandonnée : protéines, féculents et boissons sucrées déjà traités (voir SUJETS.md).
+# « Mange et reste gras ❌ / Mange et devient sec ✅ » (format kill-make, NUTRITION, ~32 s), V3 du 22/12
+Angle : le tout ou rien (il craque, il recommence lundi) contre celui qui tient. V1 = doublons. V2 (« comment tu manges ») refusée par user : pas impactante, et il mange du RIZ, pas des pâtes.
 Format, DA, photos, outils = `kill-make/` (branche `claude/gallant-ptolemy-44xo3l`). Mêmes 2 photos. Seuls titres et lignes changent.
 
-## Titres écran
-Gauche (rouge #DD3E42) : « Mange et reste gras ❌ ». Droite (vert #7BBF61) : « Mange et devient sec ✅ ».
-
 ## Texte à dire (16 phrases, 1 prise par phrase)
-1. « Mange un plat de pâtes le soir. »
-2. « Mange exactement le même plat de pâtes. »
-3. « Finit son assiette en cinq minutes. »
-4. « Prend son temps, et pose sa fourchette entre les bouchées. »
-5. « Mange les yeux sur son téléphone. »
-6. « Mange sans écran, concentré sur son assiette. »
-7. « Pose le plat sur la table, et se ressert deux fois. »
-8. « Se sert une portion, et range le reste au frigo. »
-9. « Mange ses chips directement dans le paquet. »
-10. « Verse une poignée de chips dans un bol, et ferme le paquet. »
-11. « Laisse les gâteaux en vue dans la cuisine. »
-12. « Range les gâteaux loin, au fond du placard. »
-13. « Prend deux verres à l'apéro avant de manger. »
-14. « Passe directement à table. »
+1. « Mange riz-poulet toute la semaine, et explose tout le week-end. »
+2. « Mange riz-poulet la semaine, et son burger le samedi. »
+3. « Craque sur un cookie, et finit la boîte. »
+4. « Mange un cookie, et referme la boîte. »
+5. « Commence un nouveau régime tous les lundis. »
+6. « N'a plus besoin d'attendre lundi. »
+7. « Supprime tout ce qu'il aime, et tient dix jours. »
+8. « Garde ce qu'il aime, et tient toute l'année. »
+9. « Jure qu'il ne mange presque rien. »
+10. « Sait exactement ce qu'il mange. »
+11. « Dit que c'est la faute de sa génétique. »
+12. « Regarde d'abord ce qu'il y a dans son assiette. »
+13. « Mange une salade devant ses potes, et vide le frigo à minuit. »
+14. « Mange un vrai repas, et dort le ventre plein. »
 15. « Ne suit pas cette page. »
 16. « Suit cette page. »
 
 ## Lignes écran
+Titres : gauche rouge #DD3E42 « Mange et reste gras ❌ », droite vert #7BBF61 « Mange et devient sec ✅ ».
 | ❌ | ✅ |
 |---|---|
-| pâtes le soir | mêmes pâtes le soir |
-| mange en 5 min | prend son temps |
-| yeux sur le tél | sans écran |
-| se ressert 2 fois | 1 portion, c'est tout |
-| chips au paquet | chips dans un bol |
-| gâteaux en vue | gâteaux rangés loin |
-| 2 verres à l'apéro | direct à table |
+| explose le week-end | un burger le samedi |
+| 1 cookie = la boîte | 1 cookie, c'est tout |
+| régime chaque lundi | n'attend pas lundi |
+| supprime tout, 10 jours | garde tout, 1 an |
+| « je mange rien » | sait ce qu'il mange |
+| « c'est ma génétique » | regarde son assiette |
+| salade puis frigo à minuit | un vrai repas |
 Fin : « ne suit pas @alexisblq_coaching » / « suit @alexisblq_coaching ».
 
 ## Sources (résumés lus via Europe PMC le 22/12)
 | Lignes | Source | PMID |
 |---|---|---|
-| 3-4 | Robinson 2014, méta-analyse, 22 études : manger plus lentement = moins de calories | 24847856 |
-| 5-6 | Robinson 2013, méta-analyse, 24 études : manger distrait = on mange plus, surtout ensuite | 23446890 |
-| 7-10 | Hollands 2015, Cochrane, 72 études : portions et paquets plus grands = on mange plus | 26368271 |
-| 11-12 | Hollands 2019, Cochrane, 12 études : aliment plus loin = on en mange moins (certitude faible) | 31482606 |
-| 13-14 | Étude 2019, Br J Nutr, méta-analyse, 12 études : l'alcool augmente ce qu'on mange, +343 kJ (~80 kcal) de nourriture, +1 072 kJ (~256 kcal) au total | 30630543 |
-Limites : ces études mesurent la quantité mangée, pas la perte de gras. Effets modestes un par un. « Reste gras / devient sec » = raccourci du format. « Poser la fourchette », « cinq minutes » = exemples. Études alcool : 18-37 ans.
-Écarté : l'assiette plus petite, effet non confirmé (PMID 25040672, 38485059) et déjà utilisée dans mon-montage.
+| 1-8, 13-14 | Westenhoefer 1999, programme minceur, 54 517 personnes : contrôle rigide lié à plus de craquages et un IMC plus haut, contrôle souple lié à plus de réussite sur 1 an | 10349584 |
+| 1-8 | Smith 1999, 223 adultes : régime souple lié à moins d'excès et un poids plus bas | 10336790 |
+| 9-12 | Lichtman 1992, NEJM : personnes « résistantes au régime », dépense normale, mangeaient bien plus que déclaré (sous-estimation moyenne 47 %) et pensaient à une cause génétique | 1454084 |
+Limites : Westenhoefer et Smith = associations, pas une preuve de cause. Contradiction : essai 2021 (PMID 34187492, 23 pratiquants de muscu), souple et rigide font perdre autant sur 10 semaines. Lichtman : 10 personnes en obésité dans le groupe concerné. La génétique joue sur le poids : ne jamais dire qu'elle ne compte pas. « Dix jours », « toute l'année », « minuit » = images du format.
 
 ## Miniature
-DA du format kill-make (avant/après, da2 index 2) : « MÊME REPAS » + « pourquoi lui reste gras ? ».
+DA kill-make (avant/après, da2 index 2) : « RÉGIME » + « pourquoi lui craque toujours ? ».
 
 ---
 **Légende Insta**
 ```
-Commente « REPAS » et dis-moi dans quelle colonne tu es.
+Commente « LUNDI » si tu as déjà recommencé un régime un lundi.
 
-Nutrition : même repas, deux physiques très différents.
+Régime : tenir compte plus que la perfection.
 
-Enregistre la vidéo avant ton prochain dîner.
+Envoie la vidéo à celui qui finit toujours la boîte de cookies.
 
-#nutrition #pertedegras #seche #musculation #fitness
+#regime #pertedegras #seche #nutrition #musculation
 ```

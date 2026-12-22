@@ -33,6 +33,7 @@ New skill needed? Use `find-skills`.
 - But du compte : vues et abonnés. Un thème peut revenir (nutrition, sport, méthode), un SUJET jamais.
 - AVANT de proposer un sujet ou un script : lire `SUJETS.md`, puis vérifier via `gh api` les branches plus récentes que sa date. Au plus 1 conseil déjà donné ailleurs.
 - APRÈS chaque script : ajouter le sujet dans `SUJETS.md`.
+- Phrases impactantes (user 22/12) : scènes vécues où on se reconnaît, contraste violent. Jamais de petit conseil mou (« pose ta fourchette », « mange sans écran »). Le user mange du riz, pas des pâtes.
 
 ## Formats sauvegardés
 - « Ne jamais faire / Plutôt faire » : lire `formats/ne-jamais-faire/DA.md` et partir de `formats/ne-jamais-faire/template/`. DA identique, seuls texte et temps changent.

@@ -13,7 +13,7 @@ Doublon = même sujet, même angle, ou plus de 1 conseil déjà donné ailleurs,
 - Protéines : combien par jour
 - Manger avant ou après la séance
 - Glucides : pomme de terre contre croissant, régimes pauvres en glucides, eau
-- COMMENT tu manges, pas ce que tu manges (vitesse, écran, portions, paquet, tentations en vue, apéro) : kill-make-nutrition
+- Régime tout ou rien : craquer, recommencer lundi, contre tenir : kill-make-nutrition V3
 
 ## Muscle / entraînement
 - Ne jamais faire / plutôt faire, prise de muscle
