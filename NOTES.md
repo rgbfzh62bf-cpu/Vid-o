@@ -14,3 +14,4 @@
 - 22/12 : miniature glucides V3 = glucides_v3.png (« 61 ÉTUDES | GLUCIDES | faut-il les supprimer ? »), V2 refusée (sujet pas clair). RÈGLE miniature : le SUJET de la vidéo doit être écrit en gros, jamais un détail de l'accroche.
 - 22/12 : miniature glucides V4 = glucides_v4.png (« GLUCIDES | ENNEMIS | ou alliés ? »), V3 refusée (user n'aime pas « 61 études » en titre). Attente validation.
 - 22/12 soir : kill-make-nutrition/SCRIPT.md écrit (format kill-make, gras/sec), sources vérifiées. Attente rush. Montage : reprendre kill-make/ de gallant-ptolemy (tools/cut.py, render_cam.py, compositions/overlay.html, photos).
+- 22/12 : SUJETS.md = registre de tous les sujets (61 branches). kill-make-nutrition V2 = « même repas, comment tu manges » (V1 abandonnée, doublons).

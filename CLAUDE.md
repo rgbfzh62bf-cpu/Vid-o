@@ -29,6 +29,11 @@ New skill needed? Use `find-skills`.
   7. Rush déposé = montage direct, puis livrer dans le même message : vidéo + miniature + légende.
 - Jamais deux sujets identiques. Ajouter de nouveaux sujets au calendrier quand il reste moins d'une semaine.
 
+## Sujets jamais répétés (user 22/12, TOUS formats, toutes vidéos)
+- But du compte : vues et abonnés. Un thème peut revenir (nutrition, sport, méthode), un SUJET jamais.
+- AVANT de proposer un sujet ou un script : lire `SUJETS.md`, puis vérifier via `gh api` les branches plus récentes que sa date. Au plus 1 conseil déjà donné ailleurs.
+- APRÈS chaque script : ajouter le sujet dans `SUJETS.md`.
+
 ## Formats sauvegardés
 - « Ne jamais faire / Plutôt faire » : lire `formats/ne-jamais-faire/DA.md` et partir de `formats/ne-jamais-faire/template/`. DA identique, seuls texte et temps changent.
 
