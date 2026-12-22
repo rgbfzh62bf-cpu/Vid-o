@@ -35,6 +35,11 @@ New skill needed? Use `find-skills`.
 - APRÈS chaque script : ajouter le sujet dans `SUJETS.md`.
 - Phrases impactantes (user 22/12) : scènes vécues où on se reconnaît, contraste violent. Jamais de petit conseil mou (« pose ta fourchette », « mange sans écran »). Le user mange du riz, pas des pâtes.
 
+## Montage face caméra : règles obligatoires (user 22/12, TOUS formats)
+- Phrase dite plusieurs fois, même ratée ou coupée au milieu : garder SEULEMENT la dernière prise complète. Un début de phrase suivi d'un blanc = prise ratée, jamais une « pause » à recoller.
+- Avant livraison : retranscrire CHAQUE plan monté séparément (`kill-make-nutrition/tools/check_takes.py`). La transcription de la vidéo entière efface les doublons.
+- Son : zéro bruit de fond (hotte, frigo, rue), seulement la voix. Toujours passer `kill-make-nutrition/tools/denoise.sh` (DeepFilterNet3) sur le rush AVANT compression.
+
 ## Formats sauvegardés
 - « Ne jamais faire / Plutôt faire » : lire `formats/ne-jamais-faire/DA.md` et partir de `formats/ne-jamais-faire/template/`. DA identique, seuls texte et temps changent.
 
