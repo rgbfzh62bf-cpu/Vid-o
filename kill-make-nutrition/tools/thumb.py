@@ -2,7 +2,7 @@
 import subprocess,sys,numpy as np,onnxruntime as ort
 from PIL import Image,ImageFilter
 D='/home/user/Vid-o/kill-make-nutrition/raw/'; t,x,y=float(sys.argv[1]),int(sys.argv[2]),int(sys.argv[3]); SH=200
-subprocess.run(['ffmpeg','-v','error','-y','-ss',str(t),'-i',D+'IMG_1911.MOV','-frames:v','1','-vf',f'crop=1250:1990:{x}:{y},scale=1080:1720:flags=lanczos,unsharp=5:5:0.4',D+'th.png'],check=True)
+subprocess.run(['ffmpeg','-v','error','-y','-ss',str(t),'-i',D+'IMG_1912.MOV','-frames:v','1','-vf',f'crop=1250:1990:{x}:{y},scale=1080:1720:flags=lanczos,unsharp=5:5:0.4',D+'th.png'],check=True)
 im=np.array(Image.open(D+'th.png').convert('RGB')); X=im.astype(np.float32)/255
 s=ort.InferenceSession('/root/.u2net/rvm_resnet50_fp32.onnx',providers=['CPUExecutionProvider'])
 r=[np.zeros([1,1,1,1],np.float32)]*4

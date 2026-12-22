@@ -38,7 +38,8 @@ New skill needed? Use `find-skills`.
 ## Montage face caméra : règles obligatoires (user 22/12, TOUS formats)
 - Phrase dite plusieurs fois, même ratée ou coupée au milieu : garder SEULEMENT la dernière prise complète. Un début de phrase suivi d'un blanc = prise ratée, jamais une « pause » à recoller.
 - Avant livraison : retranscrire CHAQUE plan monté séparément (`kill-make-nutrition/tools/check_takes.py`). La transcription de la vidéo entière efface les doublons.
-- Son : zéro bruit de fond (hotte, frigo, rue), seulement la voix. Toujours passer `kill-make-nutrition/tools/denoise.sh` (DeepFilterNet3) sur le rush AVANT compression.
+- Son : même qualité que les vidéos précédentes. Rush propre = ne pas toucher à la voix, seulement stéréo + volume -14 LUFS (chaîne de `kill-make-nutrition/tools/render_cam.py`), jamais de compresseur qui durcit. Bruit de fond audible (hotte, frigo) = `kill-make-nutrition/tools/denoise.sh` d'abord, puis comparer le timbre à une vidéo validée.
+- Repérer les prises : `kill-make-nutrition/tools/rush_islands.py` (chaque morceau de voix transcrit seul).
 
 ## Formats sauvegardés
 - « Ne jamais faire / Plutôt faire » : lire `formats/ne-jamais-faire/DA.md` et partir de `formats/ne-jamais-faire/template/`. DA identique, seuls texte et temps changent.

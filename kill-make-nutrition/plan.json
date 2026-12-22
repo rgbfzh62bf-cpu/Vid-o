@@ -2,159 +2,159 @@
  {
   "id": "g1_0",
   "sent": "g1",
-  "src": "IMG_1911.MOV",
-  "src_in": 4.71,
-  "src_out": 7.777,
+  "src": "IMG_1912.MOV",
+  "src_in": 30.24,
+  "src_out": 33.173,
   "start": 0,
-  "show": 1.85,
-  "end": 3.067
+  "show": 1.72,
+  "end": 2.933
  },
  {
   "id": "d1_0",
   "sent": "d1",
-  "src": "IMG_1911.MOV",
-  "src_in": 18.19,
-  "src_out": 20.89,
-  "start": 3.067,
-  "show": 4.917,
-  "end": 5.767
+  "src": "IMG_1912.MOV",
+  "src_in": 36.33,
+  "src_out": 38.863,
+  "start": 2.933,
+  "show": 4.583,
+  "end": 5.467
  },
  {
   "id": "g2_0",
   "sent": "g2",
-  "src": "IMG_1911.MOV",
-  "src_in": 33.03,
-  "src_out": 35.163,
-  "start": 5.767,
-  "show": 6.357,
-  "end": 7.9
+  "src": "IMG_1912.MOV",
+  "src_in": 41.91,
+  "src_out": 44.143,
+  "start": 5.467,
+  "show": 6.767,
+  "end": 7.7
  },
  {
   "id": "d2_0",
   "sent": "d2",
-  "src": "IMG_1911.MOV",
-  "src_in": 38.59,
-  "src_out": 40.623,
-  "start": 7.9,
-  "show": 8.35,
-  "end": 9.933
+  "src": "IMG_1912.MOV",
+  "src_in": 46.19,
+  "src_out": 48.457,
+  "start": 7.7,
+  "show": 9.05,
+  "end": 9.967
  },
  {
   "id": "g3_0",
   "sent": "g3",
-  "src": "IMG_1911.MOV",
-  "src_in": 44.9,
-  "src_out": 46.9,
-  "start": 9.933,
-  "show": 10.793,
-  "end": 11.933
+  "src": "IMG_1912.MOV",
+  "src_in": 51.48,
+  "src_out": 53.713,
+  "start": 9.967,
+  "show": 10.647,
+  "end": 12.2
  },
  {
   "id": "d3_0",
   "sent": "d3",
-  "src": "IMG_1911.MOV",
-  "src_in": 49.24,
-  "src_out": 51.04,
-  "start": 11.933,
-  "show": 12.833,
-  "end": 13.733
+  "src": "IMG_1912.MOV",
+  "src_in": 58.05,
+  "src_out": 59.783,
+  "start": 12.2,
+  "show": 13.12,
+  "end": 13.933
  },
  {
   "id": "g4_0",
   "sent": "g4",
-  "src": "IMG_1911.MOV",
-  "src_in": 58.31,
-  "src_out": 60.643,
-  "start": 13.733,
-  "show": 14.303,
-  "end": 16.067
+  "src": "IMG_1912.MOV",
+  "src_in": 62.98,
+  "src_out": 65.713,
+  "start": 13.933,
+  "show": 14.493,
+  "end": 16.667
  },
  {
   "id": "d4_0",
   "sent": "d4",
-  "src": "IMG_1911.MOV",
-  "src_in": 64.06,
-  "src_out": 66.193,
-  "start": 16.067,
-  "show": 16.767,
-  "end": 18.2
+  "src": "IMG_1912.MOV",
+  "src_in": 71.06,
+  "src_out": 73.527,
+  "start": 16.667,
+  "show": 16.977,
+  "end": 19.133
  },
  {
   "id": "g5_0",
   "sent": "g5",
-  "src": "IMG_1911.MOV",
-  "src_in": 71.55,
-  "src_out": 73.483,
-  "start": 18.2,
-  "show": 19.1,
-  "end": 20.133
+  "src": "IMG_1912.MOV",
+  "src_in": 76.88,
+  "src_out": 78.88,
+  "start": 19.133,
+  "show": 19.903,
+  "end": 21.133
  },
  {
   "id": "d5_0",
   "sent": "d5",
-  "src": "IMG_1911.MOV",
-  "src_in": 77.46,
-  "src_out": 79.193,
-  "start": 20.133,
-  "show": 20.613,
-  "end": 21.867
+  "src": "IMG_1912.MOV",
+  "src_in": 81.58,
+  "src_out": 83.447,
+  "start": 21.133,
+  "show": 21.723,
+  "end": 23.0
  },
  {
   "id": "g6_0",
   "sent": "g6",
-  "src": "IMG_1911.MOV",
-  "src_in": 91.22,
-  "src_out": 93.22,
-  "start": 21.867,
-  "show": 23.207,
-  "end": 23.867
+  "src": "IMG_1912.MOV",
+  "src_in": 96.18,
+  "src_out": 98.247,
+  "start": 23.0,
+  "show": 24.35,
+  "end": 25.067
  },
  {
   "id": "d6_0",
   "sent": "d6",
-  "src": "IMG_1911.MOV",
-  "src_in": 96.11,
-  "src_out": 98.177,
-  "start": 23.867,
-  "show": 24.717,
-  "end": 25.933
+  "src": "IMG_1912.MOV",
+  "src_in": 101.68,
+  "src_out": 103.647,
+  "start": 25.067,
+  "show": 25.517,
+  "end": 27.033
  },
  {
   "id": "g7_0",
   "sent": "g7",
-  "src": "IMG_1911.MOV",
-  "src_in": 105.43,
-  "src_out": 108.597,
-  "start": 25.933,
-  "show": 27.883,
-  "end": 29.1
+  "src": "IMG_1912.MOV",
+  "src_in": 107.21,
+  "src_out": 110.377,
+  "start": 27.033,
+  "show": 28.963,
+  "end": 30.2
  },
  {
   "id": "d7_0",
   "sent": "d7",
-  "src": "IMG_1911.MOV",
-  "src_in": 112.03,
-  "src_out": 114.43,
-  "start": 29.1,
-  "show": 29.61,
-  "end": 31.5
+  "src": "IMG_1912.MOV",
+  "src_in": 112.87,
+  "src_out": 115.237,
+  "start": 30.2,
+  "show": 30.73,
+  "end": 32.567
  },
  {
   "id": "e0_0",
   "sent": "e0",
-  "src": "IMG_1911.MOV",
-  "src_in": 115.62,
-  "src_out": 116.887,
-  "start": 31.5,
-  "end": 32.767
+  "src": "IMG_1912.MOV",
+  "src_in": 118.36,
+  "src_out": 119.66,
+  "start": 32.567,
+  "end": 33.867
  },
  {
   "id": "e1_0",
   "sent": "e1",
-  "src": "IMG_1911.MOV",
-  "src_in": 117.43,
-  "src_out": 118.73,
-  "start": 32.767,
-  "end": 34.067
+  "src": "IMG_1912.MOV",
+  "src_in": 120.43,
+  "src_out": 121.763,
+  "start": 33.867,
+  "end": 35.2
  }
 ]
