@@ -39,6 +39,7 @@ New skill needed? Use `find-skills`.
 - Phrase dite plusieurs fois, même ratée ou coupée au milieu : garder SEULEMENT la dernière prise complète. Un début de phrase suivi d'un blanc = prise ratée, jamais une « pause » à recoller.
 - Avant livraison : retranscrire CHAQUE plan monté séparément (`kill-make-nutrition/tools/check_takes.py`). La transcription de la vidéo entière efface les doublons.
 - Son : même qualité que les vidéos précédentes. Rush propre = ne pas toucher à la voix, seulement stéréo + volume -14 LUFS (chaîne de `kill-make-nutrition/tools/render_cam.py`), jamais de compresseur qui durcit. Bruit de fond audible (hotte, frigo) = `kill-make-nutrition/tools/denoise.sh` d'abord, puis comparer le timbre à une vidéo validée.
+- Avant livraison, mesurer le fond entre les phrases dans la vidéo FINALE : la montée du volume (~+15 dB) rend audible un souffle invisible dans le rush. Fond au-dessus de -70 dB = `kill-make-nutrition/tools/hiss_gate.py` (empreinte du souffle) puis `clean_same_tone.py` (voix inchangée, à 0,5 dB près).
 - Repérer les prises : `kill-make-nutrition/tools/rush_islands.py` (chaque morceau de voix transcrit seul).
 
 ## Formats sauvegardés
