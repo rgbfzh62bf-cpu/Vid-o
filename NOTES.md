@@ -9,4 +9,4 @@
 - 13/12 : série face caméra quotidienne 30-60 s, thème différent chaque jour. Plan = face-cam/CALENDRIER.md (rotation hebdo + 28 sujets). J1 courbatures : script donné en chat.
 - Scripts du jour : face-cam/scripts/AAAA-MM-JJ-jour-sujet.md (script + légende).
 - 22/12 : script glucides (stats vraie vie) écrit et vérifié : face-cam/scripts/2026-12-22-mar-glucides.md. Attente rush. Dernière vidéo du format = sommeil 20/12 (branche determined-dirac-hfk3y5). Teaser du 23/12 = hypertrophie. Règles script ajoutées à CLAUDE.md.
-- 22/12 : glucides V2 (pomme de terre contre croissant) proposée dans le même fichier, choix user en attente.
+- 22/12 : glucides V2 (pomme de terre contre croissant) TOURNÉE → glucides/ (rush Drive IMG_1907.MOV id 1yKDEjYIBSQyjMkISEFhsRjMoK6_M_X26, 4K60). Outils = sommeil/tools. Crop plein 1404x2496:395:1131, large 1978x3516:171:647, lampe RVM 960,0,1080,300. rvm.py : ne remplit plus les trous de décor (bras/buste). Miniature miniatures/lot4/glucides.png (tools/thumb.py 247.66 497 993, da2 30 BS=13 nutrition, ty 730). V1 renders/glucides_v1.mp4 48 s. Prochaine vidéo stats : copier glucides/tools.

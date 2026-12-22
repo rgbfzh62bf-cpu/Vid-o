@@ -1,0 +1,122 @@
+[
+ {
+  "id": "hook_0_0",
+  "src": "IMG_1907.MOV",
+  "src_in": 22.37,
+  "src_out": 25.95,
+  "start": 0,
+  "end": 3.58
+ },
+ {
+  "id": "feculent_0_1",
+  "src": "IMG_1907.MOV",
+  "src_in": 30.17,
+  "src_out": 33.66,
+  "start": 3.58,
+  "end": 7.07
+ },
+ {
+  "id": "chercheurs_0_2",
+  "src": "IMG_1907.MOV",
+  "src_in": 48.83,
+  "src_out": 54.04,
+  "start": 7.07,
+  "end": 12.28
+ },
+ {
+  "id": "classement_0_3",
+  "src": "IMG_1907.MOV",
+  "src_in": 67.77,
+  "src_out": 69.645,
+  "start": 12.28,
+  "end": 14.155
+ },
+ {
+  "id": "classement_0_4",
+  "src": "IMG_1907.MOV",
+  "src_in": 69.961,
+  "src_out": 72.258,
+  "start": 14.155,
+  "end": 16.452
+ },
+ {
+  "id": "reseaux_0_6",
+  "src": "IMG_1907.MOV",
+  "src_in": 93.78,
+  "src_out": 98.76,
+  "start": 16.452,
+  "end": 21.432
+ },
+ {
+  "id": "etudes_0_7",
+  "src": "IMG_1907.MOV",
+  "src_in": 138.68,
+  "src_out": 142.9,
+  "start": 21.432,
+  "end": 25.652
+ },
+ {
+  "id": "jusqua_0_8",
+  "src": "IMG_1907.MOV",
+  "src_in": 168.71,
+  "src_out": 173.17,
+  "start": 25.652,
+  "end": 30.112
+ },
+ {
+  "id": "debut_0_9",
+  "src": "IMG_1907.MOV",
+  "src_in": 179.6,
+  "src_out": 181.77,
+  "start": 30.112,
+  "end": 32.282
+ },
+ {
+  "id": "gramme_0_10",
+  "src": "IMG_1907.MOV",
+  "src_in": 201.44,
+  "src_out": 205.84,
+  "start": 32.282,
+  "end": 36.682
+ },
+ {
+  "id": "reserve_0_11",
+  "src": "IMG_1907.MOV",
+  "src_in": 217.7,
+  "src_out": 219.96,
+  "start": 36.682,
+  "end": 38.942
+ },
+ {
+  "id": "balance_0_12",
+  "src": "IMG_1907.MOV",
+  "src_in": 233.5,
+  "src_out": 236.94,
+  "start": 38.942,
+  "end": 42.382
+ },
+ {
+  "id": "probleme_0_13",
+  "src": "IMG_1907.MOV",
+  "src_in": 244.29,
+  "src_out": 247.55,
+  "start": 42.382,
+  "end": 45.642
+ },
+ {
+  "id": "cta1_0_14",
+  "src": "IMG_1907.MOV",
+  "src_in": 254.11,
+  "src_out": 258.468,
+  "start": 45.642,
+  "end": 50.0
+ },
+ {
+  "id": "cta2_0_15",
+  "src": "IMG_1907.MOV",
+  "src_in": 266.074,
+  "src_out": 270.21,
+  "start": 50.0,
+  "end": 54.136
+ }
+]

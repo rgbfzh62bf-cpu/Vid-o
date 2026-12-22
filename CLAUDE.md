@@ -25,7 +25,8 @@ New skill needed? Use `find-skills`.
   4. Accroche choc parlée dès la 1re seconde, puis chaque phrase donne envie d'écouter la suivante. Phrase signature = titre écran seulement. Ton posé, tutoiement, zéro argot.
   5. Fin = question en commentaire + teaser du lendemain, noté dans le calendrier.
   6. Légende : 3 phrases (Commente « MOT-CLÉ », résumé 6-8 mots avec mot-clé en 1er, 2e CTA), ligne Sources, 5 hashtags, aucun emoji.
-  - DA et gabarit : `formats/stats-vraie-vie/` sur la branche `claude/determined-dirac-hfk3y5`.
+  - DA et gabarit : `formats/stats-vraie-vie/` (dernier montage de référence = `glucides/`, copier `glucides/tools`).
+  7. Rush déposé = montage direct, puis livrer dans le même message : vidéo + miniature + légende.
 - Jamais deux sujets identiques. Ajouter de nouveaux sujets au calendrier quand il reste moins d'une semaine.
 
 ## Formats sauvegardés
