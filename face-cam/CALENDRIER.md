@@ -23,15 +23,16 @@
 - Dim 13/12 : Les courbatures, c'est quoi ? ✅ script écrit
 - Lun 14/12 : Combien de protéines par jour ? ✅ face-cam/scripts/2026-12-14-lun-proteines.md
 - Mar 15/12 : Séries × répétitions : force ou muscle ?
-- Jeu : « Le cardio fait perdre du muscle » : vrai ou faux ?
-- Ven : Manger avant ou après la séance ?
-- Sam : Pourquoi le muscle grandit pendant le sommeil
+- Jeu 17/12 : « Le cardio fait perdre du muscle » : vrai ou faux ? ✅
+- Ven 18/12 : Manger avant ou après la séance ? ✅
+- Dim 20/12 : Pourquoi le muscle grandit pendant le sommeil ✅ (teaser : glucides)
 - Dim : Motivation ou discipline ?
 
 ### Semaine 2
-- Lun : Pourquoi on prend du muscle (l'hypertrophie)
-- Mar : Glucides : ennemis ou carburant ?
-- Mer : La surcharge progressive
+- Lun 21/12 : pas de vidéo
+- Mar 22/12 : Glucides : pas tes ennemis ✅ face-cam/scripts/2026-12-22-mar-glucides.md
+- Mer 23/12 : Comment ton muscle grossit vraiment (l'hypertrophie) (teasé le 22/12)
+- À placer : La surcharge progressive
 - Jeu : « On peut perdre du gras sur le ventre seulement »
 - Ven : Créatine : c'est quoi vraiment ?
 - Sam : S'étirer avant la séance : utile ou pas ?

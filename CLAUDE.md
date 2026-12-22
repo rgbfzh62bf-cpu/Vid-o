@@ -18,6 +18,14 @@ New skill needed? Use `find-skills`.
 ## Série face caméra quotidienne (PRIORITÉ à chaque ouverture)
 - 1re réponse de chaque session : vérifier la date du jour (`date`), lire `face-cam/CALENDRIER.md`, et annoncer « Aujourd'hui on est <jour> : vidéo du jour = <sujet> ».
 - Si le script du jour n'existe pas dans `face-cam/scripts/` : l'écrire (30-60 s, structure du calendrier + légende Insta), le donner en chat, le sauvegarder, cocher ✅ dans le calendrier.
+- RÈGLES SCRIPT « Les stats de la vraie vie » (user 20/12 et 22/12, à appliquer d'office, sans qu'il le redemande) :
+  1. Sujet = celui teasé à la fin de la dernière vidéo du format. Le chercher sur TOUTES les branches via `gh api` (pas de `git fetch` complet : dépôt trop lourd). Jour sauté = le teaser reste dû.
+  2. Tout fait dit à l'oral est vérifié À LA SOURCE avant livraison : Cochrane, méta-analyses, grandes revues (JAMA, Lancet), organismes officiels. API Europe PMC. Jamais de mémoire. Pas de source = on ne le dit pas. Chercher aussi les études qui contredisent.
+  3. Le user doit passer pour un professionnel, jamais être pris en défaut : pas d'extrapolation (durée, population, poids ≠ gras, association ≠ cause). Tableau Sources + Limites en bas du script.
+  4. Accroche choc parlée dès la 1re seconde, puis chaque phrase donne envie d'écouter la suivante. Phrase signature = titre écran seulement. Ton posé, tutoiement, zéro argot.
+  5. Fin = question en commentaire + teaser du lendemain, noté dans le calendrier.
+  6. Légende : 3 phrases (Commente « MOT-CLÉ », résumé 6-8 mots avec mot-clé en 1er, 2e CTA), ligne Sources, 5 hashtags, aucun emoji.
+  - DA et gabarit : `formats/stats-vraie-vie/` sur la branche `claude/determined-dirac-hfk3y5`.
 - Jamais deux sujets identiques. Ajouter de nouveaux sujets au calendrier quand il reste moins d'une semaine.
 
 ## Formats sauvegardés
@@ -25,6 +33,7 @@ New skill needed? Use `find-skills`.
 
 ## Légendes Instagram
 - Toujours écrire une légende Insta pour chaque vidéo livrée. Mot clé principal en 1er mot de la légende (SEO Insta), puis accroche, corps court, CTA, hashtags.
+- Format « stats de la vraie vie » : la règle 6 ci-dessus prime.
 
 ## Token rules
 - Reuse registry blocks over custom code.
