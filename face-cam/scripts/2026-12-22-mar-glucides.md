@@ -59,3 +59,30 @@ Sources : Naude 2022 (Cochrane, PMID 35088407), Fernández-Elías 2015 (Eur J Ap
 
 #glucides #pertedepoids #nutritionsportive #musculation #fitness
 ```
+
+---
+# VERSION 2 (proposée le 22/12, recommandée, ~45 s) : pomme de terre contre croissant
+**1.** « À calories égales, cet aliment rassasie sept fois plus qu'un croissant. Et c'est un féculent que tu évites sûrement : la pomme de terre. »
+**2.** « Des chercheurs ont comparé 38 aliments, avec exactement le même nombre de calories. Tout en bas du classement : le croissant. Tout en haut : la pomme de terre à l'eau. »
+**3.** « Et pourtant, sur les réseaux, on te répète que pour maigrir, il faut supprimer les féculents. »
+**4.** « 61 études ont comparé les régimes pauvres en glucides aux régimes équilibrés. Jusqu'à deux ans plus tard, la différence de poids est faible, voire nulle. »
+**4b.** « Mais alors, pourquoi tu perds si vite au début ? Parce que chaque gramme de glucides stocké dans tes muscles retient au moins 3 grammes d'eau. Quand la réserve se vide, l'eau part avec. La balance descend, mais une partie de ce poids, c'est de l'eau. »
+**5.** « Le problème, ce n'est pas les glucides. C'est lesquels tu choisis. »
+**6.** « Écris-moi en commentaire le féculent que tu évites, je te dis comment le remettre dans ton assiette. Et abonne-toi : demain, je te montre comment ton muscle grossit vraiment. »
+
+Source ajoutée : Holt et al. 1995, Eur J Clin Nutr, PMID 7498104 (résumé lu). Portions de 240 kcal, 38 aliments, satiété sur 2 h. Pomme de terre à l'eau 323 %, croissant 47 % (pain blanc = 100 %). Autres sources : Naude 2022, Fernández-Elías 2015, Kreitzman 1992 (tableau plus haut).
+Limites : 11 à 13 personnes par aliment, étude de 1995, pomme de terre À L'EAU (pas les frites). Rassasier ne veut pas dire faire maigrir. Cochrane : personnes en surpoids, « probablement ».
+Écarté : « 50-55 % de glucides = mortalité la plus basse » (Seidelmann 2018, PMID 30122560), nuancé par une méta-analyse de 2026 (PMID 42731843, 18 cohortes). « Les pâtes font perdre du poids » (Chiavaroli 2018, PMID 29615407) : aucune étude sur les pâtes seules.
+
+Légende V2 :
+```
+Commente « GLUCIDES » avec le féculent que tu évites.
+
+Glucides : le problème, c'est lesquels tu choisis.
+
+Partage la vidéo à quelqu'un qui a supprimé les féculents.
+
+Sources : Holt 1995 (Eur J Clin Nutr, PMID 7498104), Naude 2022 (Cochrane, PMID 35088407), Fernández-Elías 2015 (Eur J Appl Physiol, PMID 25911631), Kreitzman 1992 (Am J Clin Nutr, PMID 1615908)
+
+#glucides #pertedepoids #nutritionsportive #musculation #fitness
+```
