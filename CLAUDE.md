@@ -26,7 +26,7 @@ New skill needed? Use `find-skills`.
 - MUSIQUE DE FOND (user 16/12) : chaque vidéo du format = petite musique chill très basse sous la voix. Style FIXE lo-fi hip hop chill, morceau DIFFÉRENT à chaque vidéo, très proche de la réf : suivre `formats/stats-vraie-vie/musique/README.md` (réf + liste des morceaux déjà utilisés). Catalogue HeyGen gratuit (`media-use resolve --type bgm`, connecté), morceau ≥ durée vidéo, puis `tools/music.py <track>` (-30 LUFS, fondus) → assets/bgm.wav, <audio id="bgm"> dans build.py.
 - Décor face cam habituel = même angle + LAMPE au-dessus : tout détourage retire la lampe avec `template/tools/rvm.py` (zone lampe par défaut). Garder et améliorer ces outils, jamais les perdre.
 - RÈGLE ABSOLUE « stats de la vraie vie » (user 15/12) : TOUT ce que le user dit doit être vrai et vérifié. Chaque affirmation de fait (chiffre, conseil, « les études montrent ») = source sûre LUE à la source (méta-analyse, étude PubMed, organisme officiel), notée dans le tableau Sources du script. Jamais extrapoler au-delà de ce que dit l'étude (bornes, population). Pas de source = on ne le dit pas. Seules la phrase « réseaux » et la clôture peuvent être une opinion. Avant de livrer : relire phrase par phrase, signaler les limites (petit échantillon…), et viser le plus pertinent/utile pour le spectateur. Études : API Europe PMC (www.ebi.ac.uk/europepmc/webservices/rest), PubMed/PMC = captcha.
-- Légende Insta de chaque vidéo de la série : TOUJOURS une section « 📚 Sources » listant chaque étude citée (auteurs, année, revue, PMID ou lien) → le public voit que ça sort d'une étude, pas de l'avis du user.
+- Légende Insta de chaque vidéo de la série : 1 ligne « Sources : Auteur année (revue, PMID) » avant les hashtags (voir règle Légendes Instagram).
 - Jamais deux sujets identiques. Ajouter de nouveaux sujets au calendrier quand il reste moins d'une semaine.
 
 ## Outils : 100 % GRATUIT (règle user 14/12)
@@ -37,10 +37,16 @@ New skill needed? Use `find-skills`.
 - Série face caméra quotidienne : DA « Les stats de la vraie vie », lire `formats/stats-vraie-vie/DA.md`.
 - « Ne jamais faire / Plutôt faire » : lire `formats/ne-jamais-faire/DA.md` et partir de `formats/ne-jamais-faire/template/`. DA identique, seuls texte et temps changent.
 
-## Légendes Instagram
+## Légendes Instagram (règle unique user 21/12, TOUTES les vidéos, TOUS les formats — PRIME sur toute autre règle de légende : NOTES.md, DA, skills)
+- EXACTEMENT 3 phrases, jamais de pavé, toujours dans cet ordre :
+  1. « Commente « <MOT-CLÉ> » … » (jamais promettre d'envoyer quelque chose).
+  2. Résumé de la vidéo en 6 à 8 mots max, mot-clé principal en 1er mot (SEO Insta).
+  3. 2e CTA différent (enregistre / partage à un pote / abonne-toi / lien en bio).
+- Puis 5 hashtags EXACTEMENT (limite Insta) : mot-clé exact + 2 niche + 2 larges.
+- Format « stats de la vraie vie » seulement : + 1 ligne « Sources : Auteur année (revue, PMID) ».
+- AUCUN emoji. Une ligne vide entre chaque phrase et avant les hashtags. Donnée dans un bloc de code, sauvegardée dans `caption.txt` du projet.
+- LIVRAISON : à CHAQUE rendu (même une correction) = vidéo + miniature + légende dans le même message.
 - LIVRAISON FINALE de chaque vidéo « stats de la vraie vie » = 3 éléments dans le même message, toujours : vidéo + photo de couverture + légende. Couverture : DA jaune/noir `face-cam/couvertures/` (ajouter une ligne dans `C` de render.js : f, tag = domaine, kw = mot clé, size, q = question ; `node render.js` ; envoyer le PNG 1080×1920). COUVERTURES IDENTIQUES (user 16/12) : même gabarit, même encadré, même taille/zoom à chaque fois → size:158 TOUJOURS (mot clé sur 1 ligne ; seulement si trop long, 2 lignes à 122 comme séries×reps). Ne changer que tag, kw, q. Vérifier par planche côte à côte avec les précédentes.
-- À CHAQUE rendu envoyé (V1, V2, V3… même une simple correction) : remettre la légende Insta complète (avec 📚 Sources) juste sous la vidéo, dans le même message. Le user ne doit jamais la redemander.
-- Toujours écrire une légende Insta pour chaque vidéo livrée. Mot clé principal en 1er mot de la légende (SEO Insta), puis accroche, corps court, CTA, hashtags (MAX 5). COURTE : 2-3 phrases max, jamais de pavé. Si sources : 1 ligne « 📚 Sources : Auteur année (revue) · … » avant les hashtags.
 
 ## Token rules
 - Reuse registry blocks over custom code.
