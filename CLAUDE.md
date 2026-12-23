@@ -28,9 +28,15 @@ New skill needed? Use `find-skills`.
 - Regard ailleurs en bord de plan : retirer l'IMAGE seulement (L/J-cut, `tools/vplan.py`), le son garde tous les mots ; combler avec l'image du plan voisin ou d'un silence face caméra proche. Jamais de mot coupé, jamais d'image figée.
 - Prendre une autre prise si le regard part au milieu d'une phrase.
 
-## Légende Insta (TOUJOURS)
-- Format unique : 1 phrase d'accroche COURTE + 1 call to action COURT avec un MOT-CLÉ à commenter (ex. « Commente GRAS si… ») + 5 hashtags MAX, toujours performants. Rien d'autre.
-- Le CTA ne promet jamais d'envoi (pas de plan, guide, programme : l'user n'envoie rien).
+## Légendes Instagram (règle unique user 21/12, TOUTES les vidéos, TOUS les formats — PRIME sur toute autre règle de légende : NOTES.md, DA, skills)
+- EXACTEMENT 3 phrases, jamais de pavé, toujours dans cet ordre :
+  1. « Commente « <MOT-CLÉ> » … » (jamais promettre d'envoyer quelque chose).
+  2. Résumé de la vidéo en 6 à 8 mots max, mot-clé principal en 1er mot (SEO Insta).
+  3. 2e CTA différent (enregistre / partage à un pote / abonne-toi / lien en bio).
+- Puis 5 hashtags EXACTEMENT (limite Insta) : mot-clé exact + 2 niche + 2 larges.
+- Format « stats de la vraie vie » seulement : + 1 ligne « Sources : Auteur année (revue, PMID) ».
+- AUCUN emoji. Une ligne vide entre chaque phrase et avant les hashtags. Donnée dans un bloc de code, sauvegardée dans `caption.txt` du projet.
+- LIVRAISON : à CHAQUE rendu (même une correction) = vidéo + miniature + légende dans le même message.
 
 ## Contrôle qualité (TOUJOURS, toute demande, pour toujours)
 - Avant d'envoyer quoi que ce soit : tout revérifier soi-même contre TOUTES les demandes de l'user (passées + actuelles). Un seul défaut = corriger, re-rendre, re-vérifier, en boucle jusqu'à nickel. Jamais envoyer « presque bon ».
