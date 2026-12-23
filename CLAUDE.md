@@ -26,7 +26,7 @@ New skill needed? Use `find-skills`.
 ## Vidéos de référence envoyées par le user
 - Refaire À L'IDENTIQUE : passer toute la réf au peigne fin (textes mot pour mot, polices, tailles, couleurs, positions, décor, rythme, photos). Seule la personne change : c'est le user.
 - Toujours superposer/comparer au rendu original avant de livrer.
-- Format « pompes + texte » : `formats/pompes-texte/DA.md`.
+- Format « pompes + texte » (vidéo + miniature) : `formats/pompes-texte/DA.md`.
 
 ## Légendes Instagram
 - Toujours écrire une légende Insta pour chaque vidéo livrée. Mot clé principal en 1er mot de la légende (SEO Insta), puis accroche, corps court, CTA, hashtags.

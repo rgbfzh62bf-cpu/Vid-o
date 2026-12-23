@@ -22,3 +22,8 @@ Copie à l'identique demandée : mêmes phrases, même typo, même mise en page.
 - `fonds/fond1-3.png` : décor vide 1080x1920 reconstruit depuis chaque réf (`fond.py N`, à lancer dans le dossier des v1-3.mp4, scipy requis).
 - Montage : user détouré (`hyperframes remove-background`, testé OK sur une image fixe seulement), posé sur le fond, corps à la même hauteur et largeur que la réf, étalonné, ombre au sol refaite, puis calque texte.
 - Aucune photo d'aliment dans ces 3 réfs. Les photos vues au début sont d'autres vidéos de sa grille.
+
+## Miniatures (DA du format)
+- `node miniature.js` : `miniatures/v1-3.png`, 1080x1920, lisible en grille 3:4.
+- Décor de la vidéo + titre seul, 2 lignes : ligne 1 en EB Garamond blanc (rouge pour V2), ligne 2 = mot clé noir sur bandeau blanc.
+- User détouré à ajouter sur le sol : `miniatures/perso.png` (transparent), puis relancer.
