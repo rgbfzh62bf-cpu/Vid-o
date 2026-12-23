@@ -19,5 +19,6 @@ Copie à l'identique demandée : mêmes phrases, même typo, même mise en page.
 
 ## Outils
 - `node overlay.js v1|v2|v3 en|fr sortie.png` : calque transparent 1080x1920, calé sur les réfs (polices proches : TikTok Sans pour R1, EB Garamond 500 pour R2 et R3).
-- Montage : rush recadré 1080x1920 (corps à la même hauteur que la réf), étalonnage sombre, calque par-dessus.
+- `fonds/fond1-3.png` : décor vide 1080x1920 reconstruit depuis chaque réf (`fond.py N`, à lancer dans le dossier des v1-3.mp4, scipy requis).
+- Montage : user détouré (`hyperframes remove-background`, testé OK sur une image fixe seulement), posé sur le fond, corps à la même hauteur et largeur que la réf, étalonné, ombre au sol refaite, puis calque texte.
 - Aucune photo d'aliment dans ces 3 réfs. Les photos vues au début sont d'autres vidéos de sa grille.
