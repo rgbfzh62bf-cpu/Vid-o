@@ -25,10 +25,15 @@ New skill needed? Use `find-skills`.
 - Jamais rien de payant (RunComfy, crédits HF, API payantes…). Ne jamais demander de recharge : l'user refusera toujours. Se débrouiller avec le gratuit (dessins existants, génération locale CPU, montage/retouche, SVG/emojis).
 - SEULE EXCEPTION (user 07/12) : RunComfy nano-banana edit pour les dessins du perso exact (`perso/rc.py` + perso_ref.png). Le gratuit local (SD + IP-Adapter) a été jugé moche : ne plus le proposer. Si solde insuffisant : dire que la vidéo attend le crédit, sans insister.
 
-## Règle permanente : légende de publication
-- À chaque vidéo livrée, envoyer aussi : un call to action, le résumé de la vidéo en une phrase très courte (quelques mots), et les hashtags les plus pertinents + qui marchent le mieux sur Instagram (vérifier par recherche web : tendances, comptes et réels qui performent).
-- Légende COURTE (user 09/12) : 3 lignes max, phrases brèves.
-- Instagram limite à 5 hashtags par réel (depuis 12/2025) : donner les 5 meilleurs (mix 1-2 larges + spécifiques au sujet + 1 FR).
+## Légendes Instagram (règle unique user 21/12, TOUTES les vidéos, TOUS les formats — PRIME sur toute autre règle de légende : NOTES.md, DA, skills)
+- EXACTEMENT 3 phrases, jamais de pavé, toujours dans cet ordre :
+  1. « Commente « <MOT-CLÉ> » … » (jamais promettre d'envoyer quelque chose).
+  2. Résumé de la vidéo en 6 à 8 mots max, mot-clé principal en 1er mot (SEO Insta).
+  3. 2e CTA différent (enregistre / partage à un pote / abonne-toi / lien en bio).
+- Puis 5 hashtags EXACTEMENT (limite Insta) : mot-clé exact + 2 niche + 2 larges.
+- Format « stats de la vraie vie » seulement : + 1 ligne « Sources : Auteur année (revue, PMID) ».
+- AUCUN emoji. Une ligne vide entre chaque phrase et avant les hashtags. Donnée dans un bloc de code, sauvegardée dans `caption.txt` du projet.
+- LIVRAISON : à CHAQUE rendu (même une correction) = vidéo + miniature + légende dans le même message.
 
 ## Formats sauvegardés
 - « Ne jamais faire / Plutôt faire » : lire `formats/ne-jamais-faire/DA.md` et partir de `formats/ne-jamais-faire/template/`. DA identique, seuls texte et temps changent.
