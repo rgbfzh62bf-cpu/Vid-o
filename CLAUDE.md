@@ -35,9 +35,15 @@ New skill needed? Use `find-skills`.
 - Garder la source + licence de chaque média dans `CREDITS.md` du projet.
 - Contenu IA réaliste : activer l'étiquette "contenu IA" à la publication. Pas de promesses santé trompeuses.
 
-## Légendes Instagram (tous les reels)
-- Toujours fournir une légende avec le mot-clé **CHANGEMENT** (ex. « Commente CHANGEMENT … »).
-- Courte : 1-2 lignes max + 5 hashtags ciblés sur le sujet de la vidéo (mix large + niche FR, ex. #legday #musculationfrance).
+## Légendes Instagram (règle unique user 21/12, TOUTES les vidéos, TOUS les formats — PRIME sur toute autre règle de légende : NOTES.md, DA, skills)
+- EXACTEMENT 3 phrases, jamais de pavé, toujours dans cet ordre :
+  1. « Commente « <MOT-CLÉ> » … » (jamais promettre d'envoyer quelque chose).
+  2. Résumé de la vidéo en 6 à 8 mots max, mot-clé principal en 1er mot (SEO Insta).
+  3. 2e CTA différent (enregistre / partage à un pote / abonne-toi / lien en bio).
+- Puis 5 hashtags EXACTEMENT (limite Insta) : mot-clé exact + 2 niche + 2 larges.
+- Format « stats de la vraie vie » seulement : + 1 ligne « Sources : Auteur année (revue, PMID) ».
+- AUCUN emoji. Une ligne vide entre chaque phrase et avant les hashtags. Donnée dans un bloc de code, sauvegardée dans `caption.txt` du projet.
+- LIVRAISON : à CHAQUE rendu (même une correction) = vidéo + miniature + légende dans le même message.
 
 ## DA (2 identités distinctes)
 - Vidéos faites par Claude sans footage du coach (silhouettes, série « 5 X ») : DA vert #c8ff2e, Archivo Black, dings/taps, beat CC0.
