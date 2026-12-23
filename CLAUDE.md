@@ -31,14 +31,15 @@ New skill needed? Use `find-skills`.
 - Toujours : fond flouté, détourage très propre sans halo, textes dans la zone visible du profil Insta, 3:4 ET 4:5 (titres ≥ y 340, rien sous y 1590 sur 1920 ; vérifier avec ffmpeg crop=1080:1350:0:285), visage jamais couvert.
 - Moment choisi par Claude ; ne changer de moment que si l'user le demande.
 
-## Légendes Instagram
-- Toute vidéo livrée = vidéo + miniature + légende, ensemble, toujours.
-- Légende COURTE, 4 lignes max :
-  1. une phrase avec le mot-clé principal (1er mot, SEO Insta) ;
-  2. une phrase résumé ;
-  3. un call to action (ex : Commente « MOT » / Écris « MOT » en DM / Enregistre) ;
-  4. hashtags pertinents qui marchent (5-8 max).
-- Jamais de pavé de 10 phrases.
+## Légendes Instagram (règle unique user 21/12, TOUTES les vidéos, TOUS les formats — PRIME sur toute autre règle de légende : NOTES.md, DA, skills)
+- EXACTEMENT 3 phrases, jamais de pavé, toujours dans cet ordre :
+  1. « Commente « <MOT-CLÉ> » … » (jamais promettre d'envoyer quelque chose).
+  2. Résumé de la vidéo en 6 à 8 mots max, mot-clé principal en 1er mot (SEO Insta).
+  3. 2e CTA différent (enregistre / partage à un pote / abonne-toi / lien en bio).
+- Puis 5 hashtags EXACTEMENT (limite Insta) : mot-clé exact + 2 niche + 2 larges.
+- Format « stats de la vraie vie » seulement : + 1 ligne « Sources : Auteur année (revue, PMID) ».
+- AUCUN emoji. Une ligne vide entre chaque phrase et avant les hashtags. Donnée dans un bloc de code, sauvegardée dans `caption.txt` du projet.
+- LIVRAISON : à CHAQUE rendu (même une correction) = vidéo + miniature + légende dans le même message.
 
 ## Token rules
 - Reuse registry blocks over custom code.
