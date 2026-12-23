@@ -8,7 +8,6 @@ Goal: professional video editing, minimum tokens.
 
 ## Video work
 - RÈGLE user : toute vidéo livrée = format Reel Instagram. 1080x1920 (9:16), 30 fps, H.264 High yuv420p, AAC 48 kHz, ~-14/-13 LUFS. Render : `render --quality delivery --video-bitrate 12M --max-bitrate 16M --fps 30`, puis `ffmpeg -c copy -movflags +faststart`. Textes dans zones sûres IG.
-- RÈGLE user : légende IG = courte, 3 lignes. 1) question accroche + 👀 ; 2) « Enregistre la vidéo pour ta prochaine séance 💪 » ; 3) 3 hashtags. Sauver dans `<projet>/caption.txt`.
 Any video task (make, edit, cut, animate, caption, render, convert): load skills before acting.
 1. `hyperframes` first — render contract + work loop.
 2. `hyperframes-cli` for scaffold, preview, timeline edits, render.
@@ -20,6 +19,16 @@ New skill needed? Use `find-skills`.
 ## Formats sauvegardés
 - « Ne jamais faire / Plutôt faire » : lire `formats/ne-jamais-faire/DA.md` et partir de `formats/ne-jamais-faire/template/`. DA identique, seuls texte et temps changent.
 - « Bonhomme dessiné » (perso dessiné = user, 3 exos, CTA abonnement) : lire `formats/bonhomme-dessine/DA.md` et partir de `formats/bonhomme-dessine/template/`. DA identique ; script, dessins d'exos et scènes changent.
+
+## Légendes Instagram (règle unique user 21/12, TOUTES les vidéos, TOUS les formats — PRIME sur toute autre règle de légende : NOTES.md, DA, skills)
+- EXACTEMENT 3 phrases, jamais de pavé, toujours dans cet ordre :
+  1. « Commente « <MOT-CLÉ> » … » (jamais promettre d'envoyer quelque chose).
+  2. Résumé de la vidéo en 6 à 8 mots max, mot-clé principal en 1er mot (SEO Insta).
+  3. 2e CTA différent (enregistre / partage à un pote / abonne-toi / lien en bio).
+- Puis 5 hashtags EXACTEMENT (limite Insta) : mot-clé exact + 2 niche + 2 larges.
+- Format « stats de la vraie vie » seulement : + 1 ligne « Sources : Auteur année (revue, PMID) ».
+- AUCUN emoji. Une ligne vide entre chaque phrase et avant les hashtags. Donnée dans un bloc de code, sauvegardée dans `caption.txt` du projet.
+- LIVRAISON : à CHAQUE rendu (même une correction) = vidéo + miniature + légende dans le même message.
 
 ## Token rules
 - Reuse registry blocks over custom code.
