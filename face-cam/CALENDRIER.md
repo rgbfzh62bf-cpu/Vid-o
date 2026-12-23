@@ -31,7 +31,7 @@
 ### Semaine 2
 - Lun : Pourquoi on prend du muscle (l'hypertrophie)
 - Mar : Glucides : ennemis ou carburant ?
-- Mer : La surcharge progressive
+- Mer 23/12 : La surcharge progressive ✅ face-cam/scripts/2026-12-23-mer-surcharge-progressive.md
 - Jeu : « On peut perdre du gras sur le ventre seulement »
 - Ven : Créatine : c'est quoi vraiment ?
 - Sam : S'étirer avant la séance : utile ou pas ?
