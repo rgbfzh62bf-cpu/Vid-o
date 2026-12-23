@@ -2,7 +2,7 @@
 // Personnage optionnel : miniatures/perso.png (1080x1920 transparent, user détouré en pompe haute).
 const {chromium}=require('playwright'),fs=require('fs'),path=require('path');
 const D=__dirname,u=(p,m)=>`data:${m};base64,`+fs.readFileSync(path.join(D,p)).toString('base64');
-const T=[["90 % de ton","assiette","#fff"],["Stressé ?","Cours.","#FB2C4C"],["Donne-toi","6 mois","#fff"]];
+const T=[["Mange ça","à 90 %","#fff"],["Ça va pas ?","Bouge.","#FB2C4C"],["Disparais","6 mois","#fff"]];
 (async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:1080,height:1920}});
 const perso=fs.existsSync(path.join(D,'miniatures/perso.png'))?`<img src="${u('miniatures/perso.png','image/png')}">`:'';
 for(let i=0;i<3;i++){const [a,k,c]=T[i];

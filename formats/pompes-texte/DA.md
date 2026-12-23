@@ -27,3 +27,4 @@ Copie à l'identique demandée : mêmes phrases, même typo, même mise en page.
 - `node miniature.js` : `miniatures/v1-3.png`, 1080x1920, lisible en grille 3:4.
 - Décor de la vidéo + titre seul, 2 lignes : ligne 1 en EB Garamond blanc (rouge pour V2), ligne 2 = mot clé noir sur bandeau blanc.
 - User détouré à ajouter sur le sol : `miniatures/perso.png` (transparent), puis relancer.
+- Titres (23/12, proposés) : 2 à 4 mots, un ordre ou une question + mot clé en bandeau, sans donner la réponse. V1 « Mange ça / à 90 % », V2 « Ça va pas ? / Bouge. », V3 « Disparais / 6 mois ».
