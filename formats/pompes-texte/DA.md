@@ -14,7 +14,10 @@ Réfs (Drive, dossier VIDÉOS, enregistrements d'écran avec UI Instagram, compt
 - R2 : serif type Garamond. Mot rouge aligné à droite, réponse verte alignée à gauche, 5 lignes. Conclusion blanche. Tout au-dessus du corps.
 - R3 : même serif. Titre noir sur bandeau blanc, pavé blanc aligné à gauche, mots clés rouges.
 
-## Textes proposés (à valider par le user)
-**V1** Si tu mangeais surtout : Skyr, Œufs, Poulet, Sardines, Lentilles, Riz, Patates douces, Brocolis, Pommes, Noix, Eau / Tu aurais plus d'énergie et de meilleures séances.
-**V2** Fatigué ? Dors plus. Tendu ? Étire-toi. Énervé ? Va t'entraîner. Démotivé ? Bouge 10 minutes. Dispersé ? Marche dehors. / Ta tête va mieux quand ton corps bouge.
-**V3** Titre : Jusqu'à cet été. Trois séances par semaine, pas sept. Dors avant minuit. Cuisine le dimanche. Pose ton téléphone. Note tes charges. Rate un jour, jamais deux. Tu n'as pas besoin d'être motivé, tu as besoin de revenir. Dans six mois, tu seras content d'avoir commencé aujourd'hui.
+## Décision user (23/12)
+Copie à l'identique demandée : mêmes phrases, même typo, même mise en page. Seul le rush change. Ses textes = `textes.json` (en = original mot pour mot, fr = traduction). Les anciens textes originaux proposés sont abandonnés.
+
+## Outils
+- `node overlay.js v1|v2|v3 en|fr sortie.png` : calque transparent 1080x1920, calé sur les réfs (polices proches : TikTok Sans pour R1, EB Garamond 500 pour R2 et R3).
+- Montage : rush recadré 1080x1920 (corps à la même hauteur que la réf), étalonnage sombre, calque par-dessus.
+- Aucune photo d'aliment dans ces 3 réfs. Les photos vues au début sont d'autres vidéos de sa grille.

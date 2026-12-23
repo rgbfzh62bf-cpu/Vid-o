@@ -1,0 +1,14 @@
+{
+ "v1": {
+  "en": {"titre": "If 90% of your diet was:", "liste": ["Greek Yogurt","Avocados","Potatoes","Chicken","Veggies","Berries","Water","Steak","Eggs","Fruit","Fish"], "fin": ["You would lose fat, gain","muscle & have 10x more","energy."]},
+  "fr": {"titre": "Si 90 % de ton assiette était :", "liste": ["Yaourt grec","Avocats","Patates","Poulet","Légumes","Baies","Eau","Steak","Œufs","Fruits","Poisson"], "fin": ["Tu perdrais du gras, prendrais","du muscle & aurais 10x plus","d'énergie."]}
+ },
+ "v2": {
+  "en": {"paires": [["Stressed?","Run"],["Moody?","Take a nap"],["Angry?","Lift weights"],["Sad?","Get sunlight"],["Anxious?","Walk"]], "fin": ["Your mental health can be","improved by physical things."]},
+  "fr": {"paires": [["Stressé ?","Cours"],["Grognon ?","Fais une sieste"],["Énervé ?","Soulève lourd"],["Triste ?","Prends le soleil"],["Anxieux ?","Marche"]], "fin": ["Ta santé mentale s'améliore","grâce à des choses physiques."]}
+ },
+ "v3": {
+  "en": {"titre": "Give Yourself 6 Months", "corps": ["Take care of *your body,*","mind, and soul. *Give yourself*","*6 months* to cultivate the","habits of radical self-care and","*self-love*. *Delete* the apps,","*block* the numbers, *wake up*","earlier, *dress up* even if","you're not going anywhere,","*eat healthier, journal*, have","spa days, and exercise.","*This is your one and only*","*life.* Do what you can to love","and enjoy every aspect of it.","","*No more waiting.* Be the","person you've always wanted","to be. This time will be","different. *You will change*,","stick to your new habits, and","see results.","","*I believe in you.*"]},
+  "fr": {"titre": "Donne-toi 6 mois", "corps": ["Prends soin de *ton corps,*","de ta tête et de ton âme.","*Donne-toi 6 mois* pour","apprendre à *t'aimer* vraiment.","*Supprime* les applis, *bloque*","les numéros, *lève-toi* plus tôt,","*habille-toi* bien même si tu ne","vas nulle part, *mange mieux,*","*écris*, fais des journées spa","et du sport.","*C'est ta seule et unique vie.*","Fais tout pour l'aimer et","profiter de chaque instant.","","*N'attends plus.* Deviens","la personne que tu as toujours","voulu être. Cette fois, ce sera","différent. *Tu vas changer*,","tenir tes nouvelles habitudes","et voir des résultats.","","*Je crois en toi.*"]}
+ }
+}
