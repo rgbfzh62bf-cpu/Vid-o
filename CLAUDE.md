@@ -29,7 +29,7 @@ New skill needed? Use `find-skills`.
 - MUSIQUE DE FOND (user 16/12) : chaque vidéo du format = petite musique chill très basse sous la voix. Style FIXE lo-fi hip hop chill, morceau DIFFÉRENT à chaque vidéo, très proche de la réf : suivre `formats/stats-vraie-vie/musique/README.md` (réf + liste des morceaux déjà utilisés). Catalogue HeyGen gratuit (`media-use resolve --type bgm`, connecté), morceau ≥ durée vidéo, puis `tools/music.py <track>` (-30 LUFS, fondus) → assets/bgm.wav, <audio id="bgm"> dans build.py.
 - Décor face cam habituel = même angle + LAMPE au-dessus : tout détourage retire la lampe avec `template/tools/rvm.py` (zone lampe par défaut). Garder et améliorer ces outils, jamais les perdre.
 - RÈGLE ABSOLUE « stats de la vraie vie » (user 15/12) : TOUT ce que le user dit doit être vrai et vérifié. Chaque affirmation de fait (chiffre, conseil, « les études montrent ») = source sûre LUE à la source (méta-analyse, étude PubMed, organisme officiel), notée dans le tableau Sources du script. Jamais extrapoler au-delà de ce que dit l'étude (bornes, population). Pas de source = on ne le dit pas. Seules la phrase « réseaux » et la clôture peuvent être une opinion. Avant de livrer : relire phrase par phrase, signaler les limites (petit échantillon…), et viser le plus pertinent/utile pour le spectateur. Études : API Europe PMC (www.ebi.ac.uk/europepmc/webservices/rest), PubMed/PMC = captcha.
-- Légende Insta de chaque vidéo de la série : TOUJOURS une section « 📚 Sources » listant chaque étude citée (auteurs, année, revue, PMID ou lien) → le public voit que ça sort d'une étude, pas de l'avis du user.
+- Légende Insta de chaque vidéo de la série : 1 ligne « Sources : Auteur année (revue, PMID) » avant les hashtags (voir règle Légendes Instagram).
 - Jamais deux sujets identiques. Ajouter de nouveaux sujets au calendrier quand il reste moins d'une semaine.
 
 ## Zooms (user 20/12, TOUS formats, toutes vidéos)
@@ -51,16 +51,16 @@ New skill needed? Use `find-skills`.
 - Toujours : fond flouté, détourage très propre sans halo, textes dans la zone visible du profil Insta, 3:4 ET 4:5 (titres ≥ y 340, rien sous y 1590 sur 1920 ; vérifier avec ffmpeg crop=1080:1350:0:285), visage jamais couvert.
 - Moment choisi par Claude ; ne changer de moment que si l'user le demande.
 
-## Légendes Instagram
+## Légendes Instagram (règle unique user 21/12, TOUTES les vidéos, TOUS les formats — PRIME sur toute autre règle de légende : NOTES.md, DA, skills)
+- EXACTEMENT 3 phrases, jamais de pavé, toujours dans cet ordre :
+  1. « Commente « <MOT-CLÉ> » … » (jamais promettre d'envoyer quelque chose).
+  2. Résumé de la vidéo en 6 à 8 mots max, mot-clé principal en 1er mot (SEO Insta).
+  3. 2e CTA différent (enregistre / partage à un pote / abonne-toi / lien en bio).
+- Puis 5 hashtags EXACTEMENT (limite Insta) : mot-clé exact + 2 niche + 2 larges.
+- Format « stats de la vraie vie » seulement : + 1 ligne « Sources : Auteur année (revue, PMID) ».
+- AUCUN emoji. Une ligne vide entre chaque phrase et avant les hashtags. Donnée dans un bloc de code, sauvegardée dans `caption.txt` du projet.
+- LIVRAISON : à CHAQUE rendu (même une correction) = vidéo + miniature + légende dans le même message.
 - LIVRAISON FINALE de chaque vidéo « stats de la vraie vie » = 3 éléments dans le même message, toujours : vidéo + photo de couverture + légende. Couverture : DA jaune/noir `face-cam/couvertures/` (ajouter une ligne dans `C` de render.js : f, tag = domaine, kw = mot clé, size, q = question ; `node render.js` ; envoyer le PNG 1080×1920). COUVERTURES IDENTIQUES (user 16/12) : même gabarit, même encadré, même taille/zoom à chaque fois → size:158 TOUJOURS (mot clé sur 1 ligne ; seulement si trop long, 2 lignes à 122 comme séries×reps). Ne changer que tag, kw, q. Vérifier par planche côte à côte avec les précédentes.
-- RÈGLE LIVRAISON (user 18/12, TOUTES les vidéos, TOUS les formats) : À CHAQUE rendu envoyé (V1, V2, V3… même une simple correction) = TOUJOURS 3 éléments dans le même message : vidéo + MINIATURE (fichier envoyé à nouveau à chaque rendu) + légende Insta complète. Le user ne doit jamais les redemander.
-- RÈGLE LÉGENDE (user 18/12, PRIME sur toute autre règle de légende) — TOUTES les vidéos, TOUS les formats (face cam, Top 10, ne jamais faire, personnages…), toujours ce format, rien de plus :
-  1. Résumé de la vidéo en UNE phrase de 6 à 8 mots MAX, mot-clé principal en 1er mot (SEO Insta).
-  2. CTA commentaire : « 💬 Commente « <MOT-CLÉ DE LA VIDÉO> » … » ou « 💬 Commente « CHANGEMENT » … ».
-  3. Un 2e CTA différent (enregistre / partage à un pote / abonne-toi…).
-  4. (Format stats de la vraie vie seulement) 1 ligne « 📚 Sources : Auteur année (revue, PMID) · … ».
-  5. Hashtags : 5-8, ceux qui marchent le mieux sur Instagram pour la niche fitness/nutrition FR (#musculation #fitness #nutrition #sport + 2-4 du sujet).
-- Jamais de pavé.
 
 ## Token rules
 - Reuse registry blocks over custom code.
