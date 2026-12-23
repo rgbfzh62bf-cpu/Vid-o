@@ -32,6 +32,12 @@ New skill needed? Use `find-skills`.
 - L'aperçu de la grille du profil recadre en 3:4 au centre (y≈240–1680) : le sujet doit y rester lisible.
 - Vérifier chaque rendu avec une image de contrôle où les zones sûres sont tracées.
 
-## Légende Instagram (toutes les vidéos)
-- But = aider, rien à vendre ni à envoyer : jamais « je t'envoie ma méthode / mon plan ».
-- Structure : phrase 1 = question liée au sujet ; phrase 2 = « Commente « CHANGEMENT » si tu t'y mets dès aujourd'hui. » (ou variante sans promesse). 20 mots max hors hashtags. Écrire dans `caption.txt` du projet.
+## Légendes Instagram (règle unique user 21/12, TOUTES les vidéos, TOUS les formats — PRIME sur toute autre règle de légende : NOTES.md, DA, skills)
+- EXACTEMENT 3 phrases, jamais de pavé, toujours dans cet ordre :
+  1. « Commente « <MOT-CLÉ> » … » (jamais promettre d'envoyer quelque chose).
+  2. Résumé de la vidéo en 6 à 8 mots max, mot-clé principal en 1er mot (SEO Insta).
+  3. 2e CTA différent (enregistre / partage à un pote / abonne-toi / lien en bio).
+- Puis 5 hashtags EXACTEMENT (limite Insta) : mot-clé exact + 2 niche + 2 larges.
+- Format « stats de la vraie vie » seulement : + 1 ligne « Sources : Auteur année (revue, PMID) ».
+- AUCUN emoji. Une ligne vide entre chaque phrase et avant les hashtags. Donnée dans un bloc de code, sauvegardée dans `caption.txt` du projet.
+- LIVRAISON : à CHAQUE rendu (même une correction) = vidéo + miniature + légende dans le même message.
