@@ -30,15 +30,15 @@ New skill needed? Use `find-skills`.
 - Aucun saut/bug : pas de plan minuscule (<0,4 s), pas de coupe en plein mot, pas de micro-coupe qui fait sauter la tête ; contrôle visuel de chaque raccord avant envoi.
 - Chaque vidéo livrée = sa miniature livrée avec (format miniatures sauvegardé, cadre couleur, voir formats/miniatures/ sur les branches).
 
-## Légendes Instagram (règle unique, TOUTES les vidéos, TOUS les formats — reprend les règles user 09/12, 18/12, 21/12)
-- EXACTEMENT 3 phrases, rien de plus, jamais de pavé, TOUJOURS dans cet ordre :
-  1. TOUJOURS EN PREMIER : CTA commentaire avec le mot-clé de la vidéo : « Commente « <MOT-CLÉ> » … » (jamais promettre d'envoyer quelque chose : l'user n'envoie rien).
+## Légendes Instagram (règle unique user 21/12, TOUTES les vidéos, TOUS les formats — PRIME sur toute autre règle de légende : NOTES.md, DA, skills)
+- EXACTEMENT 3 phrases, jamais de pavé, toujours dans cet ordre :
+  1. « Commente « <MOT-CLÉ> » … » (jamais promettre d'envoyer quelque chose).
   2. Résumé de la vidéo en 6 à 8 mots max, mot-clé principal en 1er mot (SEO Insta).
   3. 2e CTA différent (enregistre / partage à un pote / abonne-toi / lien en bio).
-- Puis 5 hashtags EXACTEMENT (limite IG), les plus performants pour le sujet : mot-clé exact + 2 niche + 2 larges du domaine.
-- Format stats de la vraie vie seulement : + 1 ligne « Sources : Auteur année (revue, PMID) ».
-- AUCUN emoji. Une ligne vide entre chaque phrase et avant les hashtags. Donnée dans un bloc de code (copier-coller direct). Sauvegardée dans caption.txt du projet.
-- LIVRAISON : à CHAQUE rendu envoyé (V1, V2… même une correction) = vidéo + miniature + légende dans le même message. L'user ne doit jamais les redemander.
+- Puis 5 hashtags EXACTEMENT (limite Insta) : mot-clé exact + 2 niche + 2 larges.
+- Format « stats de la vraie vie » seulement : + 1 ligne « Sources : Auteur année (revue, PMID) ».
+- AUCUN emoji. Une ligne vide entre chaque phrase et avant les hashtags. Donnée dans un bloc de code, sauvegardée dans `caption.txt` du projet.
+- LIVRAISON : à CHAQUE rendu (même une correction) = vidéo + miniature + légende dans le même message.
 
 ## Token rules
 - Reuse registry blocks over custom code.
