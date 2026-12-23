@@ -20,7 +20,7 @@ Copie à l'identique demandée : mêmes phrases, même typo, même mise en page.
 ## Outils
 - `node overlay.js v1|v2|v3 en|fr sortie.png` : calque transparent 1080x1920, calé sur les réfs (polices proches : TikTok Sans pour R1, EB Garamond 500 pour R2 et R3).
 - `fonds/fond1-3.png` : décor vide 1080x1920 reconstruit depuis chaque réf (`fond.py N`, à lancer dans le dossier des v1-3.mp4, scipy requis).
-- Intégration du user (`tools/`, chemin de travail D à adapter), ordre : `denoise.py` (image nette, 5 images 60 i/s recalées) ; `sam.py small 0 180 L.npy 3` (suivi vidéo SAM 2.1 via transformers, licence Apache, ~4 s/image ; invite = masque BiRefNet de la 1re image, voir `prep/mat/run/pre.py`) ; `stab.py` (contour stable) ; `jambe.py` (bord de la jambe du fond par la couleur) ; `look.py` planche de contrôle OBLIGATOIRE ; `rend.py N` (en+fr) ; `mini.py` + `node miniature.js`.
+- Intégration du user (`tools/`, chemin de travail D à adapter), ordre : `denoise.py` (image nette, 5 images 60 i/s recalées) ; `sam.py small 0 180 L.npy 3` (suivi vidéo SAM 2.1 via transformers, licence Apache, ~4 s/image ; invite = masque BiRefNet de la 1re image, voir `prep/mat/run/pre.py`) ; `stab.py` (contour stable) ; `jambe.py` (bord de la jambe du fond par la couleur) ; `fixe.py` (main au sol verrouillée, dessous de cuisse stable) ; `flick.py` mesure le clignotement ; `look.py` planche de contrôle OBLIGATOIRE ; `rend.py N` (en+fr) ; `mini.py` + `node miniature.js`.
 - JAMAIS de détourage image par image seul ni d'éclairage calculé sur le contour : ça clignote (retour user du 23/12).
 - `jambe.py` est réglé pour IMG_1920 (canapé vert, tenue noire) : à revoir pour un autre rush.
 - Rythme : 6 pompes en 6 s (rush accéléré x1,37).

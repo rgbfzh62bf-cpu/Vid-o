@@ -4,13 +4,13 @@ from comp3 import *
 cv2.setNumThreads(1);v=int(sys.argv[1])
 def rd(k,p):return cv2.imread(D+f'mt/{p}{k:03d}.png',1 if p=='f' else 0)
 def pipe(o,loops):return subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s','1080x1920','-r','30','-i','-','-vf','scale=out_color_matrix=bt709:out_range=tv','-c:v','libx264','-crf','15','-preset','fast','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-movflags','+faststart',o],stdin=subprocess.PIPE)
-A=np.load(D+'A.npy',mmap_mode='r');assert len(A)==180
+A=np.load(D+'B.npy',mmap_mode='r');assert len(A)==180
 T={l:cv2.imread(D+f'../refs/{l}{v}.png',-1).astype(np.float32)/255 for l in('en','fr')}
 P={l:pipe(D+f'out/v{v}_{l}.mp4',1) for l in T}
 TP=np.array([np.flatnonzero((m[:,250:420]>.5).mean(1)>.3).min() for m in((A[k]>0) for k in range(180))],float);TP=np.convolve(np.pad(TP,2,'edge'),np.ones(5)/5,'valid');LF=1-(TP-TP.min())/np.ptp(TP);print('haut',int(LF.argmax()),'depart',LF[0],'fin',LF[-1])
 rng=np.random.default_rng(3);N=[rng.normal(0,1.6,(1920,1080,1)).astype(np.float32) for _ in range(6)]
 for k in range(180):
-    base=comp3(cv2.imread(D+f'mt/d{k:03d}.png'),jambe(np.array(A[k],np.float32),k),v,LF[k]).astype(np.float32)+N[k%6]
+    base=comp3(cv2.imread(D+f'mt/d{k:03d}.png'),np.array(A[k],np.float32),v,LF[k]).astype(np.float32)+N[k%6]
     for l,t in T.items():
         P[l].stdin.write(np.clip(base*(1-t[...,3:])+255*t[...,:3]*t[...,3:],0,255).astype(np.uint8).tobytes())
 for p in P.values():p.stdin.close();p.wait()
