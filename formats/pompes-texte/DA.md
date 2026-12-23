@@ -20,11 +20,13 @@ Copie à l'identique demandée : mêmes phrases, même typo, même mise en page.
 ## Outils
 - `node overlay.js v1|v2|v3 en|fr sortie.png` : calque transparent 1080x1920, calé sur les réfs (polices proches : TikTok Sans pour R1, EB Garamond 500 pour R2 et R3).
 - `fonds/fond1-3.png` : décor vide 1080x1920 reconstruit depuis chaque réf (`fond.py N`, à lancer dans le dossier des v1-3.mp4, scipy requis).
-- Montage : user détouré (`hyperframes remove-background`, testé OK sur une image fixe seulement), posé sur le fond, corps à la même hauteur et largeur que la réf, étalonné, ombre au sol refaite, puis calque texte.
+- Intégration du user (`tools/`, chemins de travail D à adapter) : `prep.py` soustrait la pièce vide (1re image du rush) ; `mat.py`+`run.py` détourage BiRefNet_lite (Hugging Face onnx-community, 6 s/image, UN seul processus sinon mémoire pleine) ; `comp2.py` nettoyage, cheveux, mains, lumière du haut, ombre tracée sur la réf ; `sheet.py` planche de contrôle sur fond vert (OBLIGATOIRE avant rendu) ; `rend.py N` rendu en+fr ; `mini.py` scènes des miniatures.
+- `comp2.desofa` est réglé pour le rush IMG_1920 (canapé vert, tenue noire) : à revoir pour un autre rush.
+- Rythme : 6 pompes en 6 s (rush accéléré x1,37).
 - Aucune photo d'aliment dans ces 3 réfs. Les photos vues au début sont d'autres vidéos de sa grille.
 
 ## Miniatures (DA du format)
 - `node miniature.js` : `miniatures/v1-3.png`, 1080x1920, lisible en grille 3:4.
 - Décor de la vidéo + titre seul, 2 lignes : ligne 1 en EB Garamond blanc (rouge pour V2), ligne 2 = mot clé noir sur bandeau blanc.
-- User détouré à ajouter sur le sol : `miniatures/perso.png` (transparent), puis relancer.
+- User dans le décor : `tools/mini.py` crée `miniatures/sceneN.png`, puis `node miniature.js`.
 - Titres (23/12, proposés) : 2 à 4 mots, un ordre ou une question + mot clé en bandeau, sans donner la réponse. V1 « Mange ça / à 90 % », V2 « Ça va pas ? / Bouge. », V3 « Disparais / 6 mois ».
