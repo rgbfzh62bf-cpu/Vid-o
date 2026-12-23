@@ -29,9 +29,15 @@ New skill needed? Use `find-skills`.
 - Tout GRATUIT : aucune dépense (génération IA payante, banques payantes) sans accord explicite du user.
 - Ne rien ajouter qui n'est pas dans la vidéo de référence sans demander.
 
-## Légendes Instagram
-- Légende COURTE (≈4-6 lignes) : mot clé 1er mot + titre, 1 accroche, CTA (enregistre / abonne-toi), 6-8 hashtags actuels pertinents. Pas de sources, pas de long corps de texte.
-- Toujours écrire une légende Insta pour chaque vidéo livrée, ET la redonner en entier dans le chat à CHAQUE livraison (chaque version V1, V2…), même si elle n'a pas changé. Mot clé principal en 1er mot de la légende (SEO Insta), puis accroche, corps court, CTA, hashtags.
+## Légendes Instagram (règle unique user 21/12, TOUTES les vidéos, TOUS les formats — PRIME sur toute autre règle de légende : NOTES.md, DA, skills)
+- EXACTEMENT 3 phrases, jamais de pavé, toujours dans cet ordre :
+  1. « Commente « <MOT-CLÉ> » … » (jamais promettre d'envoyer quelque chose).
+  2. Résumé de la vidéo en 6 à 8 mots max, mot-clé principal en 1er mot (SEO Insta).
+  3. 2e CTA différent (enregistre / partage à un pote / abonne-toi / lien en bio).
+- Puis 5 hashtags EXACTEMENT (limite Insta) : mot-clé exact + 2 niche + 2 larges.
+- Format « stats de la vraie vie » seulement : + 1 ligne « Sources : Auteur année (revue, PMID) ».
+- AUCUN emoji. Une ligne vide entre chaque phrase et avant les hashtags. Donnée dans un bloc de code, sauvegardée dans `caption.txt` du projet.
+- LIVRAISON : à CHAQUE rendu (même une correction) = vidéo + miniature + légende dans le même message.
 
 ## Token rules
 - Reuse registry blocks over custom code.
