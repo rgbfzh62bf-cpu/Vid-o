@@ -20,7 +20,7 @@ Copie à l'identique demandée : mêmes phrases, même typo, même mise en page.
 ## Outils
 - `node overlay.js v1|v2|v3 en|fr sortie.png` : calque transparent 1080x1920, calé sur les réfs (polices proches : TikTok Sans pour R1, EB Garamond 500 pour R2 et R3).
 - `fonds/fond1-3.png` : décor vide 1080x1920 reconstruit depuis chaque réf (`fond.py N`, à lancer dans le dossier des v1-3.mp4, scipy requis).
-- Intégration du user (`tools/`, chemins de travail D à adapter) : `prep.py` soustrait la pièce vide (1re image du rush) ; `mat.py`+`run.py` détourage BiRefNet_lite (Hugging Face onnx-community, 6 s/image, UN seul processus sinon mémoire pleine) ; `comp2.py` nettoyage, cheveux, mains, lumière du haut, ombre tracée sur la réf ; `sheet.py` planche de contrôle sur fond vert (OBLIGATOIRE avant rendu) ; `rend.py N` rendu en+fr ; `mini.py` scènes des miniatures.
+- Intégration du user (`tools/`, chemins de travail D à adapter) : `prep.py` soustrait la pièce vide (1re image du rush) ; `mat.py`+`run.py` détourage BiRefNet_lite (Hugging Face onnx-community, 6 s/image, UN seul processus sinon mémoire pleine) ; `comp2.py` nettoyage, cheveux, mains, lumière du haut, ombre tracée sur la réf ; `sheet.py` planche de contrôle sur fond vert (OBLIGATOIRE avant rendu) ; `pre.py` (contour bas stabilisé dans le temps) puis `rend.py N` rendu en+fr ; `mini.py` scènes des miniatures.
 - `comp2.desofa` est réglé pour le rush IMG_1920 (canapé vert, tenue noire) : à revoir pour un autre rush.
 - Rythme : 6 pompes en 6 s (rush accéléré x1,37).
 - Aucune photo d'aliment dans ces 3 réfs. Les photos vues au début sont d'autres vidéos de sa grille.

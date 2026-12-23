@@ -100,8 +100,26 @@ def shadow(v,lift):
     x=np.arange(1080)[None];fade=.5+.5*ss(60,230,x)
     im=bl(im,1.6)*.6+bl(im,4)*.4;return im*fade*.74
 Y2,X2=np.mgrid[0:1920,0:1080].astype(np.float32)
-def comp(f,m,v,lift=1.):
-    F,a=key(f,clean(desofa(f,m)));hy,fy=G[v]
+X0,X1=412,885
+def lower(c):
+    # bas du corps, colonne par colonne
+    h=c[:470,X0:X1]>.5;y=470-np.argmax(h[::-1],0).astype(np.float32);y[~h.any(0)]=np.nan
+    i=np.arange(len(y));ok=~np.isnan(y);return np.interp(i,i[ok],y[ok])
+def stabil(L):
+    # L (images, colonnes) : mediane + lissage dans le temps, lissage le long du corps
+    L=np.array(L);n=len(L);p=np.pad(L,((3,3),(0,0)),'edge')
+    M=np.median(np.stack([p[i:i+n] for i in range(7)]),0)
+    M=np.stack([np.median(np.pad(M,((0,0),(12,12)),'edge')[:,i:i+M.shape[1]],1) for i in range(0)]) if 0 else M
+    return cv2.GaussianBlur(M.astype(np.float32),(0,0),sigmaX=11,sigmaY=1.1,borderType=cv2.BORDER_REPLICATE)
+def comp(f,m,v,lift=1.,pre=None):
+    if pre is None:F,a=key(f,clean(desofa(f,m)))
+    else:
+        c,yo,yn=pre;F,a=key(f,c);yy=YY[:,X0:X1];w=ss(0,14,XX[:,X0:X1]-X0)*ss(0,14,X1-XX[:,X0:X1])
+        src=np.minimum(yy,np.minimum(yo,yn)[None]-9).astype(np.float32);xs=XX[:,X0:X1]
+        low=yy>(np.minimum(yo,yn)[None]-9);R=cv2.remap(F,xs,src,cv2.INTER_LINEAR);R=bl(R,1.5)
+        S=F[:,X0:X1];ww=(low*w)[...,None];F[:,X0:X1]=S*(1-ww)+R*ww
+        na=np.where(low,np.clip(yn[None]-yy+.5,0,1),a[:,X0:X1]);na=bl(na.astype(np.float32),.8)
+        lw=low*w;a[:,X0:X1]=a[:,X0:X1]*(1-lw)+na*lw;hy,fy=G[v]
     A0,A1=np.float32([140,476]),np.float32([1005,499]);c,d=np.float32([163,hy]),np.float32([1003,fy]);u,w=A1-A0,d-c
     s=np.hypot(*w)/np.hypot(*u);r=np.arctan2(w[1],w[0])-np.arctan2(u[1],u[0]);R=s*np.array([[np.cos(r),-np.sin(r)],[np.sin(r),np.cos(r)]]);M=np.float32(np.c_[R,c-R@A0])
     al=np.clip(cv2.warpAffine(a,M,(1080,1920),flags=cv2.INTER_CUBIC),0,1);fg=cv2.warpAffine(grade(F,a),M,(1080,1920),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE)
