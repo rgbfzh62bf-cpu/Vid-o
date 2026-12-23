@@ -25,7 +25,7 @@ New skill needed? Use `find-skills`.
 - FORMAT FIGÉ (user 15/12) = la série est « la même vidéo, seul le sujet change » : on ne change QUE le sujet et les 4 images de la mosaïque, tout le reste identique (outils du template, aucun réglage à refaire). Coupes : entre phrases = blancs coupés (~0.25 s) ; dans une phrase = seulement les longs blancs (≥0.6 s → 0.3 s), sinon phrase intacte ; accélération globale x1.08 (atempo) ; coupes brutes.
 - Décor face cam habituel = même angle + LAMPE au-dessus : tout détourage retire la lampe avec `template/tools/rvm.py` (zone lampe par défaut). Garder et améliorer ces outils, jamais les perdre.
 - RÈGLE ABSOLUE « stats de la vraie vie » (user 15/12) : TOUT ce que le user dit doit être vrai et vérifié. Chaque affirmation de fait (chiffre, conseil, « les études montrent ») = source sûre LUE à la source (méta-analyse, étude PubMed, organisme officiel), notée dans le tableau Sources du script. Jamais extrapoler au-delà de ce que dit l'étude (bornes, population). Pas de source = on ne le dit pas. Seules la phrase « réseaux » et la clôture peuvent être une opinion. Avant de livrer : relire phrase par phrase, signaler les limites (petit échantillon…), et viser le plus pertinent/utile pour le spectateur. Études : API Europe PMC (www.ebi.ac.uk/europepmc/webservices/rest), PubMed/PMC = captcha.
-- Légende Insta de chaque vidéo de la série : TOUJOURS une section « 📚 Sources » listant chaque étude citée (auteurs, année, revue, PMID ou lien) → le public voit que ça sort d'une étude, pas de l'avis du user.
+- Légende Insta de chaque vidéo de la série : 1 ligne « Sources : Auteur année (revue, PMID) » avant les hashtags (voir règle Légendes Instagram).
 - Jamais deux sujets identiques. Ajouter de nouveaux sujets au calendrier quand il reste moins d'une semaine.
 
 ## Outils : 100 % GRATUIT (règle user 14/12)
@@ -36,9 +36,15 @@ New skill needed? Use `find-skills`.
 - Série face caméra quotidienne : DA « Les stats de la vraie vie », lire `formats/stats-vraie-vie/DA.md`.
 - « Ne jamais faire / Plutôt faire » : lire `formats/ne-jamais-faire/DA.md` et partir de `formats/ne-jamais-faire/template/`. DA identique, seuls texte et temps changent.
 
-## Légendes Instagram
-- À CHAQUE rendu envoyé (V1, V2, V3… même une simple correction) : remettre la légende Insta complète (avec 📚 Sources) juste sous la vidéo, dans le même message. Le user ne doit jamais la redemander.
-- Toujours écrire une légende Insta pour chaque vidéo livrée. Mot clé principal en 1er mot de la légende (SEO Insta), puis accroche, corps court, CTA, hashtags.
+## Légendes Instagram (règle unique user 21/12, TOUTES les vidéos, TOUS les formats — PRIME sur toute autre règle de légende : NOTES.md, DA, skills)
+- EXACTEMENT 3 phrases, jamais de pavé, toujours dans cet ordre :
+  1. « Commente « <MOT-CLÉ> » … » (jamais promettre d'envoyer quelque chose).
+  2. Résumé de la vidéo en 6 à 8 mots max, mot-clé principal en 1er mot (SEO Insta).
+  3. 2e CTA différent (enregistre / partage à un pote / abonne-toi / lien en bio).
+- Puis 5 hashtags EXACTEMENT (limite Insta) : mot-clé exact + 2 niche + 2 larges.
+- Format « stats de la vraie vie » seulement : + 1 ligne « Sources : Auteur année (revue, PMID) ».
+- AUCUN emoji. Une ligne vide entre chaque phrase et avant les hashtags. Donnée dans un bloc de code, sauvegardée dans `caption.txt` du projet.
+- LIVRAISON : à CHAQUE rendu (même une correction) = vidéo + miniature + légende dans le même message.
 
 ## Token rules
 - Reuse registry blocks over custom code.
