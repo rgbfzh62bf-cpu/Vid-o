@@ -34,8 +34,15 @@ New skill needed? Use `find-skills`.
 ## Hook (toutes les vidéos)
 - Dès la 1re image : mot-clé fort en grand (sujet, couleur d'accent) + promesse concrète/curiosité (« le chiffre exact », « l'erreur que tout le monde fait »…), lisible sans le son. Le titre écran complète la phrase dite, ne la répète pas. Proposer 2-3 hooks, appliquer le meilleur. Mots-clés parlants mis en accent dans les sous-titres pour garder l'attention.
 
-## Légendes Instagram
-- Toujours écrire une légende Insta pour chaque vidéo livrée : TRÈS COURTE (2 lignes max + 4 hashtags), simple et efficace. Mot clé principal en 1er mot (SEO Insta), info clé, CTA commentaire + teaser du lendemain. Sources en chat seulement.
+## Légendes Instagram (règle unique user 21/12, TOUTES les vidéos, TOUS les formats — PRIME sur toute autre règle de légende : NOTES.md, DA, skills)
+- EXACTEMENT 3 phrases, jamais de pavé, toujours dans cet ordre :
+  1. « Commente « <MOT-CLÉ> » … » (jamais promettre d'envoyer quelque chose).
+  2. Résumé de la vidéo en 6 à 8 mots max, mot-clé principal en 1er mot (SEO Insta).
+  3. 2e CTA différent (enregistre / partage à un pote / abonne-toi / lien en bio).
+- Puis 5 hashtags EXACTEMENT (limite Insta) : mot-clé exact + 2 niche + 2 larges.
+- Format « stats de la vraie vie » seulement : + 1 ligne « Sources : Auteur année (revue, PMID) ».
+- AUCUN emoji. Une ligne vide entre chaque phrase et avant les hashtags. Donnée dans un bloc de code, sauvegardée dans `caption.txt` du projet.
+- LIVRAISON : à CHAQUE rendu (même une correction) = vidéo + miniature + légende dans le même message.
 
 ## Token rules
 - Reuse registry blocks over custom code.
