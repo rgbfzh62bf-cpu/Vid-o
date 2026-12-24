@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Big Shoulders Display"; src: url("assets/fonts/big-shoulders-display.woff2") format("woff2"); font-weight: 100 900; }
+      @font-face { font-family: "Manrope"; src: url("assets/fonts/manrope.woff2") format("woff2"); font-weight: 200 800; }
+      :root { --bg: #0b1628; --accent: #5b9bef; --muted: #a9b6c9; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); color: #fff; font-family: "Manrope", sans-serif; }
+      #head { position: absolute; top: 270px; left: 65px; width: 950px; text-align: center; font-family: "Big Shoulders Display", sans-serif; font-weight: 900; font-size: 104px; line-height: 1.05; text-transform: uppercase; }
+      #head b { color: var(--accent); }
+      #card { position: absolute; top: 420px; left: 65px; width: 950px; height: 1100px; background: #13233c; border: 6px solid var(--accent); border-radius: 36px; padding: 56px 58px; }
+      #quote { width: 96px; height: 96px; color: var(--accent); display: block; margin-bottom: 26px; }
+      .s { font-weight: 700; font-size: 49px; line-height: 1.36; margin-bottom: 20px; }
+      #s1 { font-family: "Big Shoulders Display", sans-serif; font-weight: 900; font-size: 116px; line-height: 1; margin-bottom: 30px; }
+      .s b { color: var(--accent); font-weight: 800; }
+      #sign { position: absolute; left: 58px; right: 58px; bottom: 48px; border-top: 3px solid rgba(255, 255, 255, .18); padding-top: 28px; }
+      #name { font-family: "Big Shoulders Display", sans-serif; font-weight: 900; font-size: 76px; line-height: 1; text-transform: uppercase; }
+      #type { font-weight: 700; font-size: 33px; color: var(--muted); margin-top: 10px; white-space: nowrap; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="12" data-width="1080" data-height="1920">
+      <p id="head">L'avis de <b>Romain</b></p>
+      <div id="card">
+        <svg id="quote" viewBox="0 0 24 24"><path fill="currentColor" d="M3 21v-7.5C3 8.6 5.4 5.3 10.2 3.6l1 1.9C8.4 6.7 7 8.6 6.8 11H10v10H3zm11 0v-7.5c0-4.9 2.4-8.2 7.2-9.9l1 1.9c-2.8 1.2-4.2 3.1-4.4 5.5H21v10h-7z" /></svg>
+        <!-- Avis mot pour mot : ne pas modifier -->
+        <p id="s1" class="s">Super coach !</p>
+        <p id="s2" class="s" style="opacity:0">Je fais du renfo avec lui depuis septembre et j'ai <b>déjà bien progressé</b>.</p>
+        <p id="s3" class="s" style="opacity:0">Il est <b>pédagogue</b>, <b>motivant</b>, et il sait <b>adapter les séances à mes besoins</b>.</p>
+        <p id="s4" class="s" style="opacity:0">Je le recommande vivement.</p>
+        <div id="sign">
+          <p id="name">Romain</p>
+          <p id="type">Renforcement musculaire · depuis septembre 2026</p>
+        </div>
+      </div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const E = "power3.out";
+      tl.fromTo("#s2", { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: 0.45, ease: E }, 0.9);
+      tl.fromTo("#s3", { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: 0.45, ease: E }, 3.2);
+      tl.fromTo("#s4", { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: 0.45, ease: E }, 6);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
