@@ -95,23 +95,35 @@ def ytlogo(start,end,x,y,z=6):
 
 # ---------------- scènes ----------------
 RED='#e01b24'
-def rig(name,start,end,x,y,w,keys,z=3,flip=False,enter='pop'):
-    """keys = [(temps, position 0-15)] ; interpolation douce entre les clés"""
-    fr=''.join(f'<img class="rg" id="RID{k}" src="assets/rig/{name}_{k:02d}.webp" style="{"position:absolute;left:0;top:0;" if k else ""}width:100%;display:block;opacity:{1 if k==int(keys[0][1]) else 0}">' for k in range(16))
-    i=clip(fr+'',start,end,z,f"left:{x-w/2}px;top:{y}px;width:{w}px;"+("transform:scaleX(-1);" if flip else ""))
-    EL[-1]=EL[-1].replace('RID',i+'f')
-    if enter: anim(i,start,enter,0.22)
-    cur=int(keys[0][1]); t=start
-    while t<end:
-        p=keys[-1][1]
-        for (t0,p0),(t1,p1) in zip(keys,keys[1:]):
-            if t<t0: p=p0; break
-            if t<t1: u=(t-t0)/(t1-t0); u=u*u*(3-2*u); p=p0+(p1-p0)*u; break
-        p=int(round(p))
-        if p!=cur:
-            TW.append(f'tl.set("#{i}f{cur}",{{opacity:0}},{t:.3f});tl.set("#{i}f{p}",{{opacity:1}},{t:.3f});'); cur=p
-        t+=1/30
+def pose(keys,t):
+    """keys = [(temps, position, ease)] ; ease 'up' = effort (part vite, se pose), 'down' = descente retenue"""
+    if t<=keys[0][0]: return keys[0][1]
+    for a,b in zip(keys,keys[1:]):
+        if t<b[0]:
+            u=(t-a[0])/(b[0]-a[0]); e=b[2] if len(b)>2 else 'down'
+            u=u*u*u*(u*(6*u-15)+10) if e=='down' else 1-(1-u*u*(3-2*u))**1.35
+            return a[1]+(b[1]-a[1])*u
+    return keys[-1][1]
+def rig(name,start,end,x,y,w,keys,z=3,enter='pop',breath=1.3,shake=None):
+    """poses 0-39 (knees : -39 à 39). breath = respiration, jamais figé ; shake = (début, amplitude) tremblement musculaire"""
+    import math
+    seq=[]; f0=math.ceil(start*30-1e-6); lo=-39 if name=='knees' else 0
+    for f in range(f0,math.ceil(end*30)):
+        t=f/30; p=pose(keys,t)
+        p+=(0 if name=='knees' else breath)*(math.sin(2*math.pi*t/2.6) if name!='plank' else 1-math.cos(2*math.pi*t/2.6))
+        if shake and t>shake[0]: p+=shake[1]*(math.sin(t*57)+.6*math.sin(t*83))*min(1,(t-shake[0])*3)
+        seq.append((t,max(lo,min(39,int(round(p))))))
+    used=sorted({p for _,p in seq}); fn=lambda p:(f"kneesR_{p:02d}" if p>=0 else f"kneesL_{-p:02d}") if name=='knees' else f"{name}_{p:02d}"
+    ix={p:n for n,p in enumerate(used)}
+    fr=''.join(f'<img id="RID{n}" src="assets/rig/{fn(p)}.webp" style="{"position:absolute;left:0;top:0;" if n else ""}width:100%;display:block;opacity:{int(p==seq[0][1])}">' for p,n in ix.items())
+    i=clip(fr,start,end,z,f"left:{x-w/2}px;top:{y}px;width:{w}px;"); EL[-1]=EL[-1].replace('RID',i+'f')
+    if enter: anim(i,start,enter,0.35 if enter=='up' else .22)
+    if name=='knees': TW.append(f'tl.fromTo("#{i} img",{{scaleY:1,transformOrigin:"50% 10%"}},{{scaleY:1.007,duration:1.2,ease:"sine.inOut",yoyo:true,repeat:{int((end-start)/1.2)}}},{start:.3f});')
+    cur=seq[0][1]
+    for t,p in seq:
+        if p!=cur: TW.append(f'tl.set("#{i}f{ix[cur]}",{{opacity:0}},{t-.004:.4f});tl.set("#{i}f{ix[p]}",{{opacity:1}},{t-.004:.4f});'); cur=p
     return i
+def still(src,s,e,x,y,w,z,d=.3): i=clip(f'<img src="assets/rig/{src}.webp" style="width:100%;display:block">',s,e,z,f"left:{x-w/2}px;top:{y}px;width:{w}px;"); anim(i,s,'fade',d); return i
 def zoom(i,s,e,a,b): TW.append(f'tl.fromTo("#{i}i",{{scale:{a}}},{{scale:{b},duration:{e-s:.3f},ease:"none"}},{s:.3f});')
 def lab2(t,s,e,x,y,size=50): i=clip(f'<div class="lab" style="font-size:{size}px;line-height:1.12">{t}</div>',s,e,7,f"left:{x}px;top:{y}px;"); anim(i,s,'pop'); return i
 def num(k,s,e,x,y): i=clip(f'<div class="num">{k}</div>',s,e,8,f"left:{x-55}px;top:{y-55}px;"); anim(i,s,'pop')
@@ -133,14 +145,14 @@ s,e=R('front'); bg(s,e,'#fff'); i=img('03_front_hands_head',s,e,540,220,1420,2,N
 se=T(3,'serree'); ab=T(3,'abdos'); chevrons(se,ab,1130,'#2ecc40')
 i=img('04_front_red_obliques',ab,e,540,220,1420,3,None); zoom(i,ab,e,1.12,1.18); sfx('pop',ab,.3)
 s,e=R('side'); bg(s,e,'#fff'); img('06_torso_side',s,e,600,520,1190,2,'up',extra="-webkit-mask-image:linear-gradient(#0000 0,#000 22%)")
-i=text('<span style="font-size:230px;vertical-align:-24px">3</span> ZONES',T(3,'trois'),e,260,130,5,'pop'); glow(T(3,'zones'),e,700,1210,300,440)
+i=text('<span style="font-size:230px;vertical-align:-24px">3</span> ZONES',T(3,'trois'),e,260,130,5,'pop'); still('torso_red',T(3,'zones'),e,600,520,1190,4)
 # 3 — les trois muscles
 s,e=R('zones'); bg(s,e,'#fff')
 for k,(src,t0,fx,fy,tx) in enumerate((('05_front_red_serratus',s,72,42,'DENTELÉ<br>ANTÉRIEUR'),('04_front_red_obliques',T(4,'loblique'),75,72,'OBLIQUE<br>EXTERNE'),('04_front_red_obliques',T(4,'linterne'),28,72,'OBLIQUE<br>INTERNE'))):
     cy=420+370*k; circ(src,t0,e,300,cy,330,fx,fy,2.4); num(k+1,t0,e,165,cy-120); lab2(tx,t0+.08,e,500,cy-80,56)
 # 4 — 3 exercices
 s,e=R('hand'); bg(s,e,'#fff'); text('3 EXERCICES',s,e,270,120,5,'pop')
-for k,(src,cy,zx,zy,zm) in enumerate((('../rig/plank_00',600,50,82,1.15),('../rig/scap_05',910,50,50,1.15),('../rig/knees_10',1220,50,40,1.05))):
+for k,(src,cy,zx,zy,zm) in enumerate((('../rig/plank_00',600,50,82,1.15),('../rig/scap_13',910,50,50,1.15),('../rig/kneesR_32',1220,50,40,1.05))):
     t0=s+.12+.2*k; st=f"left:400px;top:{cy-140}px;width:280px;height:280px;"
     webp=src.replace('../rig/','assets/rig/')+'.webp'
     i=clip(f'<div class="circ" style="width:280px;height:280px;background:#fff url({webp}) {zx}% {zy}% / {zm*100}% auto no-repeat"></div>',t0,e,4,st); anim(i,t0,'pop'); num(k+1,t0,e,390 if k%2==0 else 690,cy)
@@ -148,35 +160,33 @@ def title(n,a,b,s,e): text('#'+str(n),s,e,240,190,5,'pop'); text(a,s+.18,e,440,7
 # 5 — planche
 s,e=R('t1'); bg(s,e,'#fff'); title(1,'PLANCHE LATÉRALE','AVEC DESCENTE',s,e); rig('plank',s,e,540,430,960,[(s,0)],enter='up')
 s,e=R('plank'); bg(s,e,'#fff'); la=T(8,'laissez'); so=T(8,'sol'); pu=T(8,'puis'); ha=T(8,'haut'); st=T(8,'serrant')
-rig('plank',s,e,540,430,960,[(s,0),(la+.15,0),(so+.25,15),(pu+.1,15),(ha+.15,0)],enter=None)
+rig('plank',s,e,540,430,960,[(s,0),(la+.1,0),(so+.35,39,'down'),(pu+.05,39),(st-.05,0,'up')],enter=None)
 text('PIEDS EMPILÉS',T(8,'pieds'),la,300,100,5,'pop')
-text('DESCENDS',la,pu,300,120,5,'type'); tri(la,pu,420,800,110,'down',RED); text('REMONTE',pu,st,300,120,5,'type'); tri(pu,st,420,800,110,'up','#2ecc40'); text('SERRE FORT',st,e,300,120,5,'pop',color=RED); glow(st,e,555,1010,330,230,5)
+text('DESCENDS',la,pu,300,120,5,'type'); tri(la,pu,420,800,110,'down',RED); text('REMONTE',pu,st,300,120,5,'type'); tri(pu,st,420,800,110,'up','#2ecc40'); text('SERRE FORT',st,e,300,120,5,'pop',color=RED); still('plank_red',st,e,540,430,960,4,.25)
 # 6 — brûlure
 s,e=R('burn'); bg(s,e,'#fff'); br=T(9,'brule'); ma=T(9,'maudire')
-img('obj_fire',br,e,540,480,820,2,'pop'); d=(e-s)/4; ks=[]
-for k in range(4): ks+=[(s+d*k,0),(s+d*(k+.5),15)]
-i=rig('plank',s,e,540,430,960,ks+[(e,0)],enter=None)
+img('obj_fire',br,e,540,480,820,2,'pop'); 
+ks=[(s,0),(s+.85,39,'down'),(s+1.5,0,'up'),(s+2.35,39,'down'),(e-.05,6,'up')]
+rig('plank',s,e,540,430,960,ks,enter=None,shake=(br,.9))
 text('10 REPS',s,br,290,150,5,'pop'); text('ÇA BRÛLE',br,e,290,150,5,'pop',color=RED)
-for k in range(8): TW.append(f'tl.to("#{i}i",{{x:{7 if k%2 else -7},duration:.05}},{ma+.05*k:.3f});')
 # 7 — pompes d'omoplates
-s,e=R('t2'); bg(s,e,'#fff'); title(2,'POMPES','D’OMOPLATES',s,e); rig('scap',s,e,540,570,820,[(s,5)],enter='up')
+s,e=R('t2'); bg(s,e,'#fff'); title(2,'POMPES','D’OMOPLATES',s,e); rig('scap',s,e,540,570,820,[(s,13)],enter='up')
 s,e=R('scap'); bg(s,e,'#fff'); cf=T(11,'confond'); circ('05_front_red_serratus',s,cf,540,860,680,72,42,2.6); text('DENTELÉS',s+.1,cf,290,140,5,'pop',color=RED)
 bg(cf,e,'#fff'); img('06_torso_side',cf,e,540,420,1240,4,None); text('PAS LES CÔTES',cf,e,270,105,8,'pop'); xmark(T(11,'cotes')-.15,e,660,1000,400,8)
 s,e=R('push'); bg(s,e,'#fff'); la=T(12,'laissez'); om=T(12,'omoplates'); rp=T(12,'repoussez'); ar=T(12,'arrondir')
-rig('scap',s,e,540,520,860,[(s,5),(la,5),(om,15),(rp,15),(ar+.35,0)],enter=None)
+rig('scap',s,e,540,520,860,[(s,13),(la,13),(om+.1,39,'down'),(rp+.05,39),(ar+.25,0,'up')],enter=None)
 text('BRAS TENDUS',T(12,'sans'),la,290,120,5,'pop',color='#1fa834'); text('DESCENDS',la,T(12,'pincant'),290,120,5,'type'); text('PINCE',T(12,'pincant'),rp,290,150,5,'pop',color=RED); text('REPOUSSE',rp,e,290,130,5,'type')
 for x in (150,930): tri(la,rp,x,720,100,'down',RED); tri(rp,e,x,720,100,'up','#2ecc40')
 # 8 — relevé de genoux
 s,e=R('t3'); bg(s,e,'#fff'); title(3,'RELEVÉ DE GENOUX','EN DIAGONALE',s,e); rig('knees',s,e,540,650,540,[(s,0)],enter='up')
 s,e=R('hang'); bg(s,e,'#fff'); m=T(14,'montez'); l=T(14,'laissezles'); sa=T(14,'sans'); c=T(15,'changez')
 text('CORPS GAINÉ',s,m,240,110,5,'pop'); text('MONTE',m,l,240,120,5,'type'); text('SANS ÉLAN',l,c,240,110,5,'type'); text('CHANGE DE CÔTÉ',c,e,240,92,5,'pop',color=RED)
-rig('knees',s,c,540,370,770,[(s,0),(m,0),(m+1.0,15),(l,15),(sa+.2,0)],enter=None); glow(m+.5,l+.3,680,830,180,230,5)
-rig('knees',c,e,540,370,770,[(c,0),(c+.65,15),(c+.95,15),(e,0)],flip=True,enter=None); glow(c+.35,e-.3,400,830,180,230,5)
+rig('knees',s,e,540,370,770,[(s,0),(m,0),(m+.95,39,'up'),(l,39),(sa+.35,0,'down'),(c+.05,0),(c+.85,-39,'up'),(c+1.05,-39),(e,-5,'down')],enter=None)
 # 9 — CTA + récap à enregistrer
 def subbtn(s,e,y,size): i=clip(f'<div class="sub" style="font-size:{size}px">S\'ABONNER</div>',s,e,8,f"left:0;width:1080px;top:{y}px;text-align:center;"); anim(i,s,'pop'); return i
 s,e=R('abo'); bg(s,e,'#fff'); img('perso_ref',s,e,540,430,1300,3,None); subbtn(s,e,250,84); sfx('whoosh-short',s,.35)
 s,e=R('recap'); bg(s,e,'#fff'); text('TA SÉANCE ABDOS',s,e,250,92,5,'pop')
-for k,(src,zx,zy,zm,tx) in enumerate((('plank_00',50,82,1.12,'PLANCHE<br>LATÉRALE'),('scap_05',50,50,1.1,'POMPES<br>D’OMOPLATES'),('knees_12',50,40,1.0,'GENOUX EN<br>DIAGONALE'))):
+for k,(src,zx,zy,zm,tx) in enumerate((('plank_00',50,82,1.12,'PLANCHE<br>LATÉRALE'),('scap_13',50,50,1.1,'POMPES<br>D’OMOPLATES'),('kneesR_32',50,40,1.0,'GENOUX EN<br>DIAGONALE'))):
     t0=s+.12+.18*k; cy=510+265*k
     i=clip(f'<div class="circ" style="width:235px;height:235px;background:#fff url(assets/rig/{src}.webp) {zx}% {zy}% / {zm*100}% auto no-repeat"></div>',t0,e,4,f"left:170px;top:{cy-118}px;"); anim(i,t0,'pop'); num(k+1,t0,e,175,cy-80)
     i=clip(f'<div class="t" style="font-size:62px;line-height:1.1;text-align:left">{tx}</div>',t0,e,5,f"left:450px;top:{cy-68}px;"); anim(i,t0,'fade')

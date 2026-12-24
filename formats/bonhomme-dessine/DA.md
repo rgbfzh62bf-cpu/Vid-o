@@ -34,3 +34,8 @@ Déclencheur : user demande une vidéo « bonhomme dessiné » / « format dessi
 4. `check --json` (0 erreur, craft sans « line_unread »), snapshots sur chaque scène, `tools/compare.py` vs réf.
 5. QA obligatoire : rien ne cache un visage, texte jamais sur fond même couleur, pas de chevauchement perso/titre, pas de point parasite, fin tenue ≥ 2 s.
 6. Rendu IG (règle CLAUDE.md) puis légende courte 3 lignes.
+
+## Mouvements (retour user 24/12)
+- Un exercice = un vrai mouvement articulé, jamais 2 images alternées. Partir de `tools/rig_exemple.py` (40 poses) : membres rigides, pivots aux articulations, mains/pieds/ombre fixes, muscle teinté dans la peau.
+- Rythme : effort vif puis posé, descente lente, respiration en pause. Côté gauche et droit calculés, jamais le perso retourné.
+- Vérifier les poses en gros plan (surtout les 8 premières) avant le rendu.
