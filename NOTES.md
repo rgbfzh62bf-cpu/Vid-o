@@ -16,3 +16,4 @@
 - 24/12 : story-alexis-avant-apres.mp4 (9 s, 52 → 73 kg, même gabarit que Valentin, source stories-une/alexis-story/).
 - 24/12 : story avis Romain = stories-une/avis/story-avis-romain.mp4 (12 s, sans musique, avis mot pour mot ; gabarit réutilisable stories-une/romain-story/).
 - RÈGLE FORMAT (user 24/12) : source vidéo = livrer une vidéo ; source photo ou texte (avis) = livrer une PHOTO (PNG), jamais une vidéo. Stories photo : node stories-une/photos.js.
+- 24/12 : couvertures à la une avec titre : stories-une/couvertures/couverture-{resultats,avis}-titre.png (logo + mot ; node shot.js).
