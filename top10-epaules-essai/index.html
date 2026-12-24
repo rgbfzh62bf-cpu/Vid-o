@@ -1,0 +1,38 @@
+<!doctype html><html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=1080, height=1920">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>*{margin:0;padding:0;box-sizing:border-box}html,body{width:1080px;height:1920px;overflow:hidden;background:#000}#root{position:relative;width:1080px;height:1920px;overflow:hidden}#zw{position:absolute;inset:0;transform-origin:698px 900px}#cam{position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover}</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="74.533" data-width="1080" data-height="1920" data-fps="30">
+<div id="zw" data-layout-allow-overflow><video id="cam" class="clip" src="assets/facecam.mp4" data-start="0" data-duration="74.533" data-track-index="0" data-has-audio="true" data-volume="1"></video></div>
+<div id="ov" data-composition-id="overlay" data-composition-src="compositions/overlay.html" data-start="0" data-duration="74.533" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:2"></div>
+<audio id="music" class="clip" src="assets/music/beat.mp3" data-start="0" data-duration="74.533" data-track-index="2" data-volume="0.09"></audio>
+<audio id="fx0" class="clip" src="assets/sfx/hit.wav" data-start="1.080" data-duration="0.3" data-track-index="80" data-volume="0.35"></audio>
+<audio id="fx1" class="clip" src="assets/sfx/hit.wav" data-start="1.280" data-duration="0.3" data-track-index="81" data-volume="0.35"></audio>
+<audio id="fx2" class="clip" src="assets/sfx/hit.wav" data-start="1.480" data-duration="0.3" data-track-index="82" data-volume="0.35"></audio>
+<audio id="fx3" class="clip" src="assets/sfx/pop.wav" data-start="4.800" data-duration="0.3" data-track-index="80" data-volume="0.22"></audio>
+<audio id="fx4" class="clip" src="assets/sfx/hit.wav" data-start="8.467" data-duration="0.3" data-track-index="81" data-volume="0.35"></audio>
+<audio id="fx5" class="clip" src="assets/sfx/pop.wav" data-start="9.636" data-duration="0.3" data-track-index="82" data-volume="0.22"></audio>
+<audio id="fx6" class="clip" src="assets/sfx/hit.wav" data-start="14.080" data-duration="0.3" data-track-index="80" data-volume="0.35"></audio>
+<audio id="fx7" class="clip" src="assets/sfx/pop.wav" data-start="15.200" data-duration="0.3" data-track-index="81" data-volume="0.22"></audio>
+<audio id="fx8" class="clip" src="assets/sfx/pop.wav" data-start="21.467" data-duration="0.3" data-track-index="82" data-volume="0.22"></audio>
+<audio id="fx9" class="clip" src="assets/sfx/pop.wav" data-start="28.067" data-duration="0.3" data-track-index="80" data-volume="0.22"></audio>
+<audio id="fx10" class="clip" src="assets/sfx/pop.wav" data-start="34.440" data-duration="0.3" data-track-index="81" data-volume="0.22"></audio>
+<audio id="fx11" class="clip" src="assets/sfx/pop.wav" data-start="42.743" data-duration="0.3" data-track-index="82" data-volume="0.22"></audio>
+<audio id="fx12" class="clip" src="assets/sfx/pop.wav" data-start="49.557" data-duration="0.3" data-track-index="80" data-volume="0.22"></audio>
+<audio id="fx13" class="clip" src="assets/sfx/pop.wav" data-start="56.207" data-duration="0.3" data-track-index="81" data-volume="0.22"></audio>
+<audio id="fx14" class="clip" src="assets/sfx/pop.wav" data-start="73.113" data-duration="0.3" data-track-index="82" data-volume="0.22"></audio>
+</div>
+<script>window.__timelines=window.__timelines||{};var tl=gsap.timeline({paused:true});
+tl.fromTo("#zw",{scale:1.13,x:34,y:-84},{scale:1.175,x:34,y:-84,duration:3.766,ease:"none",immediateRender:true},0.000);
+tl.fromTo("#zw",{scale:1.115,x:34,y:-84},{scale:1.160,x:34,y:-84,duration:5.033,ease:"none",immediateRender:false},3.800);
+tl.fromTo("#zw",{scale:1.095,x:34,y:-84},{scale:1.140,x:34,y:-84,duration:5.433,ease:"none",immediateRender:false},8.867);
+tl.fromTo("#zw",{scale:1.115,x:34,y:-84},{scale:1.160,x:34,y:-84,duration:5.699,ease:"none",immediateRender:false},14.333);
+tl.fromTo("#zw",{scale:1.095,x:34,y:-84},{scale:1.140,x:34,y:-84,duration:1.366,ease:"none",immediateRender:false},20.067);
+tl.fromTo("#zw",{scale:1.115,x:34,y:-84},{scale:1.160,x:34,y:-84,duration:5.599,ease:"none",immediateRender:false},21.467);
+tl.fromTo("#zw",{scale:1.095,x:34,y:-84},{scale:1.140,x:34,y:-84,duration:6.499,ease:"none",immediateRender:false},27.100);
+tl.fromTo("#zw",{scale:1.115,x:34,y:-84},{scale:1.160,x:34,y:-84,duration:8.199,ease:"none",immediateRender:false},33.633);
+tl.fromTo("#zw",{scale:1.095,x:34,y:-84},{scale:1.140,x:34,y:-84,duration:6.866,ease:"none",immediateRender:false},41.867);
+tl.fromTo("#zw",{scale:1.115,x:34,y:-84},{scale:1.160,x:34,y:-84,duration:6.533,ease:"none",immediateRender:false},48.767);
+tl.fromTo("#zw",{scale:1.095,x:34,y:-84},{scale:1.140,x:34,y:-84,duration:7.899,ease:"none",immediateRender:false},55.333);
+tl.fromTo("#zw",{scale:1.115,x:34,y:-84},{scale:1.160,x:34,y:-84,duration:8.866,ease:"none",immediateRender:false},63.267);
+tl.fromTo("#zw",{scale:1.095,x:34,y:-84},{scale:1.140,x:34,y:-84,duration:2.333,ease:"none",immediateRender:false},72.167);
+window.__timelines["main"]=tl;</script></body></html>

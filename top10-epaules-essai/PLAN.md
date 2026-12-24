@@ -1,6 +1,7 @@
 # Top 10 épaules : version réel d'essai
 Base : top10-epaules v2 (branche claude/loving-brahmagupta-y3jgl0, 99,1 s, plus de 25 000 vues selon user). Durée visée : ~75 s.
-BLOQUÉ : rush IMG_1612.MOV absent du Drive (404) et aucun rendu dans git. À redemander au user ; à défaut, la vidéo postée sans légende incrustée est inutilisable proprement (textes et images déjà collés).
+ÉTAT 24/12 : habillage prêt et testé sur image fixe. Il manque seulement facecam_clean.mp4 (80 Mo, prêt dans la session session_01DcWyGTacadbMzNtv8sjskt, push en attente de l'accord user là-bas).
+Reprise : python3 tools/recut.py <facecam_clean.mp4> (lit raw/plan_tight.json et raw/old_overlay.html, copiés de la branche loving-brahmagupta) puis tools/build.py, check, rendu, -14 LUFS, miniature.
 
 ## Changements
 1. Accroche : ouverture directe sur « Si tu fais l'un de ces trois-là, tu passes à côté de la moitié de tes épaules » + 3 photos (tirage menton, élévations frontales, développé militaire) barrées en rouge. « Voici mon classement… » supprimé.
