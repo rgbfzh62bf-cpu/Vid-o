@@ -18,8 +18,15 @@ New skill needed? Use `find-skills`.
 
 ## Série face caméra quotidienne (PRIORITÉ à chaque ouverture)
 - 1re réponse de chaque session : vérifier la date du jour (`date`), lire `face-cam/CALENDRIER.md`, et annoncer « Aujourd'hui on est <jour> : vidéo du jour = <sujet> ».
-- Si le script du jour n'existe pas dans `face-cam/scripts/` : l'écrire (30-60 s, structure du calendrier + légende Insta), le donner en chat, le sauvegarder, cocher ✅ dans le calendrier.
+- Si le script du jour n'existe pas dans `face-cam/scripts/` : l'écrire (30-60 s, structure débat du calendrier + légende Insta), le donner en chat, le sauvegarder, cocher ✅ dans le calendrier.
 - Jamais deux sujets identiques. Ajouter de nouveaux sujets au calendrier quand il reste moins d'une semaine.
+
+## Sujets à débat (règle user 24/12, TOUTES les prochaines vidéos, tous formats)
+- But : vues, débats en commentaires, abonnés. Chaque sujet oppose deux camps : « A ou B ? ».
+- Accroche = position tranchée ; fin = question à deux camps + abonnement en annonçant le sujet suivant.
+- Position vraie et sourcée, jamais de faux chiffre. On attaque une idée, jamais une personne ni un corps.
+- Légende : la phrase 1 fait choisir un camp (« Commente « A » ou « B » … »). Reste de la règle légende inchangé.
+- Lire `SUJETS.md` avant de proposer (sujets déjà faits), le compléter après chaque script.
 
 ## Formats sauvegardés
 - « Ne jamais faire / Plutôt faire » : lire `formats/ne-jamais-faire/DA.md` et partir de `formats/ne-jamais-faire/template/`. DA identique, seuls texte et temps changent.
