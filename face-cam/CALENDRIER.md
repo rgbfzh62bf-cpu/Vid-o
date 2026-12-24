@@ -32,7 +32,7 @@
 - Lun : Pourquoi on prend du muscle (l'hypertrophie)
 - Mar : Glucides : ennemis ou carburant ?
 - Mer : La surcharge progressive
-- Jeu : « On peut perdre du gras sur le ventre seulement »
+- Jeu 24/12 : « On peut perdre du gras sur le ventre seulement » ✅ face-cam/scripts/2026-12-24-jeu-gras-ventre.md
 - Ven : Créatine : c'est quoi vraiment ?
 - Sam : S'étirer avant la séance : utile ou pas ?
 - Dim : Pourquoi tu abandonnes en février
