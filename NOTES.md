@@ -15,3 +15,4 @@
 - RÈGLE stories à la une (user 24/12) : pas de « Commente X », pas de musique, pas de carton de fin ni légende ; juste avant/après. Version retenue : stories-une/resultats/story-valentin-deadlift.mp4 (9 s, source valentin-reel/index.html).
 - 24/12 : story-alexis-avant-apres.mp4 (9 s, 52 → 73 kg, même gabarit que Valentin, source stories-une/alexis-story/).
 - 24/12 : story avis Romain = stories-une/avis/story-avis-romain.mp4 (12 s, sans musique, avis mot pour mot ; gabarit réutilisable stories-une/romain-story/).
+- RÈGLE FORMAT (user 24/12) : source vidéo = livrer une vidéo ; source photo ou texte (avis) = livrer une PHOTO (PNG), jamais une vidéo. Stories photo : node stories-une/photos.js.
