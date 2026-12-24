@@ -36,6 +36,5 @@ Déclencheur : user demande une vidéo « bonhomme dessiné » / « format dessi
 6. Rendu IG (règle CLAUDE.md) puis légende courte 3 lignes.
 
 ## Mouvements (retour user 24/12)
-- Un exercice = un vrai mouvement articulé, jamais 2 images alternées. Partir de `tools/rig_exemple.py` (40 poses) : membres rigides, pivots aux articulations, mains/pieds/ombre fixes, muscle teinté dans la peau.
-- Rythme : effort vif puis posé, descente lente, respiration en pause. Côté gauche et droit calculés, jamais le perso retourné.
-- Vérifier les poses en gros plan (surtout les 8 premières) avant le rendu.
+- INTERDIT : étirer/déformer un seul dessin (testé abdos-essai V3, REFUSÉ par le user : « pas propre »).
+- Méthode = vraie vidéo IA à partir du dessin (Wan 2.2 gratuit, Hugging Face), ou de vraies poses redessinées début/fin. Montrer un essai avant de tout monter.
