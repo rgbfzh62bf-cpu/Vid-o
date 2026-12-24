@@ -12,3 +12,4 @@
 - 24/12 : stories 1080x1920 faites : stories-une/alexis-avant-apres/ (index.html + shot.js) et stories-une/valentin-story/ (textes refaits nets, images reprises du montage 540x960, rushs d'origine absents).
 - RÈGLE stories (1080x1920) : tout le texte entre y 250 et 1580, x 65 à 1015. Couvertures à la une : motif dans les 600 px du centre (stories-une/couvertures/).
 - 24/12 : stories-une/valentin-reel/ = Reel 12,6 s écran partagé 160/200 kg (sync, beat 90 bpm drop à 6 s, CTA « Commente FORCE »).
+- RÈGLE stories à la une (user 24/12) : pas de « Commente X », pas de musique, pas de carton de fin ni légende ; juste avant/après. Version retenue : stories-une/resultats/story-valentin-deadlift.mp4 (9 s, source valentin-reel/index.html).

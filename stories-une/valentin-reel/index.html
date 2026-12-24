@@ -26,41 +26,19 @@
       #lb .tag { background: var(--accent); }
       .kg { font-weight: 900; font-size: 190px; line-height: 1; }
       .kg small { font-size: 88px; margin-left: 8px; }
-      #end { position: absolute; inset: 0; background: var(--bg); }
-      #end > div { position: absolute; left: 65px; width: 950px; }
-      #e1 { top: 400px; font-weight: 800; font-size: 64px; letter-spacing: .1em; text-transform: uppercase; }
-      #e2 { top: 480px; font-weight: 900; font-size: 300px; line-height: 1; color: var(--accent); }
-      #e3 { top: 830px; font-weight: 900; font-size: 130px; line-height: 1; text-transform: uppercase; }
-      #e4 { top: 1060px; font-weight: 800; font-size: 72px; line-height: 1.2; }
-      #e4 span { display: inline-block; background: var(--accent); color: var(--bg); border-radius: 24px; padding: 18px 44px 24px; }
-      #e5 { top: 1290px; font-weight: 800; font-size: 60px; letter-spacing: .1em; text-transform: uppercase; }
-      #e6 { top: 1375px; font: 700 40px "Manrope", sans-serif; color: var(--muted); }
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="12.6" data-width="1080" data-height="1920">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="9" data-width="1080" data-height="1920">
       <div id="h1" class="head clip" data-start="0" data-duration="3" data-track-index="1"><p id="h1i">Valentin, <b>160 kg</b></p></div>
       <div id="h2" class="head clip" data-start="3" data-duration="3" data-track-index="1"><p id="h2i">7 mois <b>plus tard</b></p></div>
-      <div id="h3" class="head clip" data-start="6" data-duration="3" data-track-index="1"><p id="h3i"><b>+40 kg</b> sur la barre</p></div>
+      <div id="h3" class="head clip" data-start="6" data-duration="3" data-track-index="1"><p id="h3i"><b>+40 kg</b> en 7 mois</p></div>
 
       <div id="pa" class="pan"><video id="va" class="clip" src="assets/avant.mp4" data-start="0" data-duration="9" data-track-index="2" muted playsinline></video><div id="da" class="dim" style="opacity:0"></div><div class="edge"></div></div>
       <div id="pb" class="pan"><video id="vb" class="clip" src="assets/apres.mp4" data-start="0" data-duration="9" data-track-index="3" muted playsinline></video><div id="db" class="dim" style="opacity:.72"></div><div id="q">?</div><div class="edge"></div></div>
 
       <div id="la" class="lab"><span class="tag">Avant</span><p class="kg">160<small>kg</small></p></div>
       <div id="lb" class="lab" style="opacity:0"><span class="tag">Après</span><p class="kg"><span id="n">200</span><small>kg</small></p></div>
-
-      <div id="end" class="clip" data-start="9" data-duration="3.6" data-track-index="4" style="z-index:9">
-        <div id="e1">Valentin · soulevé de terre</div>
-        <div id="e2">+40 kg</div>
-        <div id="e3">en 7 mois</div>
-        <div id="e4"><span>Commente « FORCE »</span></div>
-        <div id="e5">Alexis <span class="blue">Coaching</span></div>
-        <div id="e6">@alexisblq_coaching</div>
-      </div>
-
-      <audio id="music" class="clip" src="assets/beat.mp3" data-start="0" data-duration="12.6" data-media-start="15.337" data-volume="0.5" data-fade-out="1.2" data-track-index="5"></audio>
-      <audio id="w1" class="clip" src="assets/whoosh.mp3" data-start="2.97" data-duration="0.49" data-volume="0.5" data-track-index="6"></audio>
-      <audio id="w2" class="clip" src="assets/whoosh.mp3" data-start="8.97" data-duration="0.49" data-volume="0.5" data-track-index="6"></audio>
     </div>
     <script>
       const tl = gsap.timeline({ paused: true });
@@ -74,12 +52,6 @@
       tl.fromTo(n, { v: 160 }, { v: 200, duration: 1.6, ease: "power2.inOut", onUpdate: () => { document.getElementById("n").textContent = Math.round(n.v); } }, 3.3);
       tl.to("#da", { opacity: 0, duration: 0.2 }, 6);
       tl.fromTo("#h3i", { scale: 0.7, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.4, ease: "back.out(1.7)" }, 6);
-      tl.set(["#la", "#lb"], { opacity: 0 }, 9);
-      tl.fromTo("#e1", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.3, ease: E }, 9);
-      tl.fromTo("#e2", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.7)" }, 9);
-      tl.fromTo("#e3", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.4, ease: E }, 9.3);
-      tl.fromTo("#e4", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.4, ease: E }, 9.95);
-      tl.fromTo(["#e5", "#e6"], { opacity: 0 }, { opacity: 1, duration: 0.4 }, 10.3);
       window.__timelines = window.__timelines || {};
       window.__timelines["main"] = tl;
     </script>
