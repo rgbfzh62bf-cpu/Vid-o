@@ -8,3 +8,4 @@
 - DA format « Ne jamais faire / Plutôt faire » sauvegardée : formats/ne-jamais-faire/ (DA.md + template/), lien dans CLAUDE.md.
 - 13/12 : série face caméra quotidienne 30-60 s, thème différent chaque jour. Plan = face-cam/CALENDRIER.md (rotation hebdo + 28 sujets). J1 courbatures : script donné en chat.
 - Scripts du jour : face-cam/scripts/AAAA-MM-JJ-jour-sujet.md (script + légende).
+- 24/12 : top10-epaules-essai/ = variante « réel d'essai » du top 10 épaules (PLAN.md, plan_essai.json, caption.txt prêts). BLOQUÉ : rush IMG_1612.MOV supprimé du Drive, à redemander.
