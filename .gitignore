@@ -1,4 +1,9 @@
-ne-pas-faire-muscle/raw/
-ne-pas-faire-muscle/snaps/
+.hyperframes/
 ne-pas-faire-muscle/.hyperframes/artifacts/
 ne-pas-faire-muscle/assets/facecam.mp4
+ne-pas-faire-muscle/raw/
+ne-pas-faire-muscle/snaps/
+node_modules/
+obliques-bonhomme/ana/snap/
+raw/
+renders/
