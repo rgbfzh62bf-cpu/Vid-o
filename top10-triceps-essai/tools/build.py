@@ -1,6 +1,6 @@
 import json,re,html
 J=json.load(open('raw/recut.json')); R=J['r']; SP=J['speed']; G={r['base']:r for r in R}; END=R[-1]['end']
-old=[(t,x.upper()) for x,t in json.loads(re.search(r'var C = (\[\[.*?\]\]);',open('src/old_overlay.html').read()).group(1))]
+old=[(t,x.upper().replace("L'A FAIT",'LA FAIT')) for x,t in json.loads(re.search(r'var C = (\[\[.*?\]\]);',open('src/old_overlay.html').read()).group(1))]
 TK={}
 for p in json.load(open('src/plan.json')): TK.setdefault(p['take'],p['start'])
 own=lambda t: max((s,k) for k,s in TK.items() if s-.12<=t)[1]
