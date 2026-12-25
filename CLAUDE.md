@@ -23,13 +23,15 @@ New skill needed? Use `find-skills`.
 - Illustrations : chaque image doit montrer EXACTEMENT l'exercice nommé (matériel, position, prise). Vérifier chaque image en grand vs le nom avant montage.
 - Doute ou point non vérifiable → corriger ou le signaler, ne pas envoyer.
 
-## Légende (RÈGLE ABSOLUE, chaque vidéo)
-- Chaque vidéo livrée = légende livrée avec, sans attendre qu'on la demande. Sauver dans `<projet>/caption.txt`.
-- Structure fixe, 4 blocs :
-  1. 1re phrase avec le mot-clé principal (SEO, ex. « exercices triceps »).
-  2. 1 phrase qui résume la vidéo.
-  3. 1 phrase d'appel : abonne-toi / enregistre / lien en bio (selon règle CTA).
-  4. Hashtags (4-6).
+## Légendes Instagram (règle unique user 21/12, TOUTES les vidéos, TOUS les formats — PRIME sur toute autre règle de légende : NOTES.md, DA, skills)
+- EXACTEMENT 3 phrases, jamais de pavé, toujours dans cet ordre :
+  1. « Commente « <MOT-CLÉ> » … » (jamais promettre d'envoyer quelque chose).
+  2. Résumé de la vidéo en 6 à 8 mots max, mot-clé principal en 1er mot (SEO Insta).
+  3. 2e CTA différent (enregistre / partage à un pote / abonne-toi / lien en bio).
+- Puis 5 hashtags EXACTEMENT (limite Insta) : mot-clé exact + 2 niche + 2 larges.
+- Format « stats de la vraie vie » seulement : + 1 ligne « Sources : Auteur année (revue, PMID) ».
+- AUCUN emoji. Une ligne vide entre chaque phrase et avant les hashtags. Donnée dans un bloc de code, sauvegardée dans `caption.txt` du projet.
+- LIVRAISON : à CHAQUE rendu (même une correction) = vidéo + miniature + légende dans le même message.
 
 ## Formats sauvegardés
 - « Ne jamais faire / Plutôt faire » : lire `formats/ne-jamais-faire/DA.md` et partir de `formats/ne-jamais-faire/template/`. DA identique, seuls texte et temps changent.
