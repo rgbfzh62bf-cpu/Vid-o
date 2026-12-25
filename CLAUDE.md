@@ -5,6 +5,7 @@ Goal: professional video editing, minimum tokens.
 ## Always
 - Caveman mode ON from first reply, every session. Follow the `caveman` skill. Off only if user says "stop caveman" / "normal mode".
 - Answer user in French.
+- RÈGLE USER (25/12) : quand tu ne sais pas de quoi le user parle (« réel d'essai », « comme l'autre fois », un format, une vidéo déjà faite…), TOUJOURS chercher dans toutes ses discussions AVANT de lui demander. Outils : `list_sessions` puis `list_events` (kinds user + result), et NOTES.md / DA.md / PLAN.md de toutes les branches `origin/claude/*` (`git fetch --filter=blob:none --depth=1` dans un clone bare à part ; un fetch complet dépasse 3 Go). Fichier absent du Drive : demander à la session qui a fait la vidéo.
 
 ## Video work
 Any video task (make, edit, cut, animate, caption, render, convert): load skills before acting.
@@ -22,6 +23,8 @@ New skill needed? Use `find-skills`.
 
 ## Formats sauvegardés
 - « Ne jamais faire / Plutôt faire » : lire `formats/ne-jamais-faire/DA.md` et partir de `formats/ne-jamais-faire/template/`. DA identique, seuls texte et temps changent.
+
+- « Réel d'essai » (option Essai d'Instagram, montré d'abord aux non-abonnés) = version améliorée d'un réel DÉJÀ posté : garder SA vidéo et SON montage, changer 2-3 choses au montage (accroche 3 exos barrés, rythme plus court sans CTA, « ? » suspense n°1, photos en mouvement). Jamais lui demander de renvoyer ou refilmer. Modèle : `top10-triceps-essai/PLAN.md`.
 
 ## Légendes Instagram (règle unique user 21/12, TOUTES les vidéos, TOUS les formats — PRIME sur toute autre règle de légende : NOTES.md, DA, skills)
 - EXACTEMENT 3 phrases, jamais de pavé, toujours dans cet ordre :

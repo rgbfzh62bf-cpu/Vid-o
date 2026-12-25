@@ -1,0 +1,8 @@
+// raw/mini.png (image de la face cam) -> renders/miniature.jpg 1080x1920, textes dans la zone 3:4
+const {chromium}=require('playwright');const D=process.cwd();
+const c=[['10','Dips banc'],['9','Kickback'],['8','Pompes diamant']].map(([n,t],i)=>`<div class=k style="left:${50+i*330}px"><img src="file://${D}/assets/ex/e${n}_b.jpg"><span>${t}</span><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M8 8L92 92M92 8L8 92"/></svg></div>`).join('');
+const h=`<style>@font-face{font-family:IN;src:url(file://${D}/assets/fonts/inter-600.woff2)}*{margin:0;box-sizing:border-box}body{width:1080px;height:1920px;background:url(file://${D}/raw/mini.png);background-size:cover;overflow:hidden}
+h1{position:absolute;top:290px;width:1080px;text-align:center;font:600 96px/1.1 IN;color:#fff;-webkit-text-stroke:9px #000;paint-order:stroke fill}h1 i{font-style:normal;color:#ff4d4d}
+.k{position:absolute;top:1262px;width:320px;height:300px;border:6px solid #fff;border-radius:18px;overflow:hidden;background:#111}.k img{width:100%;height:230px;object-fit:cover;display:block}.k span{position:absolute;bottom:0;width:100%;height:60px;display:flex;align-items:center;justify-content:center;color:#fff;font:600 36px IN}
+svg{position:absolute;inset:0;width:100%;height:230px}path{stroke:#ff2a2a;stroke-width:9;stroke-linecap:round;fill:none}</style><h1>3 exos triceps<br>à <i>oublier</i></h1>${c}`;
+(async()=>{require('fs').writeFileSync('raw/mini.html',h);const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:1920}});await p.goto('file://'+D+'/raw/mini.html');await p.evaluate(()=>document.fonts.ready);await p.screenshot({path:'renders/miniature.jpg',type:'jpeg',quality:92});await b.close()})();
