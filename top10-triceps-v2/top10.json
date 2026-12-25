@@ -1,0 +1,9 @@
+{
+ "title": "Top 10 Exercices Triceps",
+ "exos": {"10": ["10", "dips"], "9": ["09", "kickback"], "8": ["08", "pompes"], "7": ["07", "développé"], "6": ["06", "l'extension"],
+          "5": ["05", "l'extension"], "4": ["04", "l'extension"], "3": ["03", "barre"], "2": ["02", "l'extension"], "1": ["01", "l'extension"]},
+ "noms": ["dips sur banc", "kickback à l'haltère", "pompes diamant", "développé couché", "prise serrée", "poulie avec la corde", "barre droite", "à un bras", "barre au front", "barre en V", "au-dessus de la tête"],
+ "corr": {"bancs": "banc", "alter": "haltère", "l'alter": "l'haltère", "l'altère": "l'haltère", "altère": "haltère", "diamants": "diamant", "prix": "prise", "serré": "serrée",
+          "dépend": "dépanne", "tpec": "tes pecs", "récupère": "récupèrent", "étiégée": "étirée", "verrouillé": "verrouiller", "ajoutez": "ajouter", "étirements": "étirement",
+          "enregistre là": "enregistre-la", "dépend de": "dépanne"}
+}

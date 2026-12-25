@@ -1,0 +1,97 @@
+<template>
+  <style>
+    /* COPIE CONFORME réf Drive ScreenRecording_12-16-2026 10-53-43_1 (top 10 épaules ibraheem.fit).
+       Mesures en 1080x1920 (réf écran 888x1920 : reel = écran x1,111 + 47 en x). NE RIEN CHANGER sauf DONNÉES. */
+    @font-face { font-family: "T10Inter"; src: url("assets/fonts/inter-500.woff2") format("woff2"); font-weight: 500; }
+    @font-face { font-family: "T10Inter"; src: url("assets/fonts/inter-600.woff2") format("woff2"); font-weight: 600; }
+    @font-face { font-family: "T10Barlow"; src: url("assets/fonts/barlow-700i.woff2") format("woff2"); font-weight: 700; font-style: italic; }
+    #overlay { position: absolute; inset: 0; overflow: hidden; color: #fff; }
+    #overlay .abs { position: absolute; }
+    /* Titre : Inter 500 (≈ SF Pro réf), blanc, contour sombre fin + ombre douce */
+    #title { left: 0; width: 1080px; top: 369px; transform: translateY(-50%); text-align: center; white-space: nowrap; line-height: 1; }
+    #tt { font-family: "T10Inter"; font-weight: 600; font-size: 58px; letter-spacing: -0.015em;
+          -webkit-text-stroke: 4px rgba(0,0,0,.8); paint-order: stroke fill;
+          text-shadow: 0 0 3px rgba(0,0,0,.95), 0 0 6px rgba(0,0,0,.8), 0 0 12px rgba(0,0,0,.45); }
+    #tt img { width: 50px; height: 62px; vertical-align: -9px; margin-left: 23px; }
+    /* « hold here for / 2x speed ⏩ » */
+    #x2 { right: 50px; top: 506px; text-align: right; font-family: "T10Inter"; font-weight: 500; font-size: 28px; line-height: 37px;
+          text-shadow: 0 1px 3px rgba(0,0,0,.55); white-space: nowrap; }
+    #x2 img { width: 29px; height: 29px; vertical-align: -6px; margin-left: 4px; }
+    /* Échelle */
+    .cell { width: 204px; height: 87px; border-radius: 12px; display: flex; align-items: center; justify-content: center;
+            font-family: "T10Barlow"; font-weight: 700; font-style: italic; font-size: 50px; color: #111;
+            -webkit-text-stroke: 3px #fff; paint-order: stroke fill; }
+    .slot { width: 210px; height: 87px; border-radius: 12px; background: rgba(90,90,90,.42); border: 1.5px solid rgba(255,255,255,.28); box-sizing: border-box; }
+    .thumb { background: #fff; opacity: 0; }
+    .thumb img, .pop img { width: 100%; height: 100%; display: block; object-fit: contain; }
+    .pop { background: #fff; opacity: 0; }
+    /* Sous-titres : Barlow Bold Italic MAJ, blanc, ombre noire portée */
+    .cap { left: 0; width: 1080px; top: 1548px; text-align: center; font-family: "T10Barlow"; font-weight: 700; font-style: italic;
+           font-size: 60px; line-height: 1; text-transform: uppercase; white-space: nowrap; opacity: 0;
+           -webkit-text-stroke: 7px rgba(0,0,0,.92); paint-order: stroke fill;
+           text-shadow: 0 2px 3px rgba(0,0,0,.95), 0 0 8px rgba(0,0,0,.6); z-index: 5; }
+  </style>
+  <div id="overlay" data-composition-id="overlay" data-width="1080" data-height="1920">
+    <div id="title" class="abs"><span id="tt">Top 10 Exercices Quadriceps<img src="assets/ui/chart.svg"></span></div>
+    <div id="x2" class="abs">appuie ici pour<br>la vitesse x2<img src="assets/ui/ff.svg"></div>
+    <div id="ladder"></div>
+    <div id="caps"></div>
+  </div>
+  <script>
+    (function () {
+      // ===== DONNÉES (seule partie à modifier) =====
+      window.T10_AR = {};
+      // INTRO : photo physique affichée dans la grande case dès 0 s, coupée au « N°10 »
+      var INTRO = ["intro", 0, 4.5];
+      // [rang, fichier assets/ex/<f>.jpg, t nom de l'exo (grande image ON), t « N° » suivant (grande image OFF + vignette ON dans l'échelle) ; n°1 : null = reste jusqu'à la fin, vignette jamais]
+      var E = [
+        [10, "10", 4.8, 9.7], [9, "09", 10.2, 13.6], [8, "08", 14.0, 23.5], [7, "07", 24.0, 29.7], [6, "06", 30.2, 49.7],
+        [5, "05", 50.2, 52.6], [4, "04", 53.0, 70.0], [3, "03", 70.5, 76.4], [2, "02", 76.9, 93.6], [1, "01", 94.6, null]
+      ];
+      // [texte (2-3 mots, ponctuation gardée), début, fin]
+      var S = [["Voici mon classement", 0.0, 1.0], ["des 10 meilleurs", 1.0, 2.0], ["exercices quadriceps,", 2.0, 3.0], ["du pire au meilleur.", 3.0, 4.5]];
+      // =============================================
+      var COL = { 1:"rgb(39,241,37)", 2:"rgb(85,239,35)", 3:"rgb(133,241,36)", 4:"rgb(176,240,36)", 5:"rgb(222,240,34)",
+                  6:"rgb(244,218,38)", 7:"rgb(243,171,35)", 8:"rgb(244,124,36)", 9:"rgb(245,80,36)", 10:"rgb(245,34,37)" };
+      var TOP = 587, PITCH = 91, X0 = 54, SLOT = 206;           // cases x54-258, cases grises x260-470
+      // Grande image : taille selon la forme de l'illustration (réf : 453x371 haute, 486x322 large), bord gauche x520, bas y1545
+      var POP = { l: 520, b: 1545, maxW: 490, maxH: 365 };
+      var TH = { maxW: 118, maxH: 60 };                         // vignette centrée dans la case grise
+      var AR = window.T10_AR || {};                             // largeur/hauteur de chaque image (rempli par data_top10.py)
+      function fit(ar, mw, mh) { ar = ar || 1.3; var w = Math.min(mw, mh * ar); return { w: w, h: w / ar }; }
+      var h = "";
+      for (var r = 1; r <= 10; r++) {
+        var y = TOP + (r - 1) * PITCH;
+        h += '<div class="abs cell" style="left:' + X0 + 'px;top:' + y + 'px;background:' + COL[r] + '">' + r + '</div>' +
+             '<div class="abs slot" style="left:' + (X0 + SLOT) + 'px;top:' + y + 'px"></div>';
+      }
+      function pop(id, f) {
+        var z = fit(AR[f], POP.maxW, POP.maxH);
+        return '<div id="' + id + '" class="abs pop" style="left:' + POP.l + 'px;top:' + (POP.b - z.h) + 'px;width:' + z.w + 'px;height:' + z.h + 'px"><img src="assets/ex/' + f + '.jpg"></div>';
+      }
+      if (INTRO[2] > 0) h += pop("pi", INTRO[0]);
+      E.forEach(function (e) {
+        var y = TOP + (e[0] - 1) * PITCH, z = fit(AR[e[1]], TH.maxW, TH.maxH), x = X0 + SLOT + 105 - z.w / 2;
+        h += '<div id="t' + e[0] + '" class="abs thumb" style="left:' + x + 'px;top:' + (y + 43.5 - z.h / 2) + 'px;width:' + z.w + 'px;height:' + z.h + 'px"><img src="assets/ex/' + e[1] + '.jpg"></div>' + pop("p" + e[0], e[1]);
+      });
+      document.getElementById("ladder").innerHTML = h;
+      var TT = document.getElementById("tt"), fs = 58;           // titre : 58 px max, réduit pour tenir dans 792 px
+      while (TT.offsetWidth > 792 && fs > 40) { fs--; TT.style.fontSize = fs + "px"; }
+      var ch = "";
+      S.forEach(function (c, i) { ch += '<div id="k' + i + '" class="abs cap">' + c[0] + '</div>'; });
+      document.getElementById("caps").innerHTML = ch;
+
+      var tl = gsap.timeline({ paused: true });
+      if (INTRO[2] > 0) tl.set("#pi", { opacity: 1 }, INTRO[1]).set("#pi", { opacity: 0 }, INTRO[2]);
+      E.forEach(function (e) {                                  // coupes sèches, comme la réf
+        tl.set("#p" + e[0], { opacity: 1 }, e[2]);
+        if (e[3] != null) { tl.set("#p" + e[0], { opacity: 0 }, e[3]); tl.set("#t" + e[0], { opacity: 1 }, e[3]); }
+      });
+      S.forEach(function (c, i) {                               // fondu d'entrée 0,1 s, sortie sèche
+        tl.fromTo("#k" + i, { opacity: 0 }, { opacity: 1, duration: 0.1, ease: "none" }, c[1]);
+        tl.set("#k" + i, { opacity: 0 }, c[2]);
+      });
+      window.__timelines["overlay"] = tl;
+    })();
+  </script>
+</template>

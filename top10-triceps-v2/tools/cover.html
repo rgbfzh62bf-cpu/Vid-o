@@ -1,0 +1,24 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+/* Couverture Top 10 : même genre que « stats de la vraie vie » (fond sombre, sans visage), accent = dégradé rouge→vert de l'échelle */
+@font-face{font-family:M;font-weight:800;src:url(fonts/montserrat-latin-800-normal.woff2)}
+@font-face{font-family:M;font-weight:900;src:url(fonts/montserrat-latin-900-normal.woff2)}
+*{margin:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;font-family:M;color:#fff;
+ background:radial-gradient(900px 700px at 50% 46%,#0f2a10 0%,#061006 55%,#000 100%)}
+#safe{position:absolute;left:0;top:240px;width:1080px;height:1440px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:34px}
+#ghost{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:760px;color:#27F125;opacity:.06;line-height:1;letter-spacing:-.04em}
+#tag{font-weight:800;font-size:40px;letter-spacing:.18em;color:#000;background:#27F125;padding:14px 34px;border-radius:60px}
+#kw{font-weight:900;color:#27F125;line-height:.95;letter-spacing:-.02em;text-shadow:0 10px 40px rgba(0,0,0,.6)}
+#lad{display:flex;gap:10px}
+#lad div{width:74px;height:74px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:34px;color:#111}
+#q{font-weight:900;font-size:92px;line-height:1.05;text-transform:uppercase}
+#handle{font-weight:800;font-size:34px;letter-spacing:.06em;opacity:.85;margin-top:30px}
+</style></head><body>
+<div id="ghost">10</div>
+<div id="safe"><div id="tag">TOP 10</div><div id="kw"></div><div id="lad"></div><div id="q">Du pire<br>au meilleur</div><div id="handle">@ALEXISBLQ_COACHING</div></div>
+<script>
+const p=new URLSearchParams(location.search);
+kw.innerHTML=p.get('kw');kw.style.fontSize=(p.get('size')||140)+'px';
+const C=["rgb(245,34,37)","rgb(245,80,36)","rgb(244,124,36)","rgb(243,171,35)","rgb(244,218,38)","rgb(222,240,34)","rgb(176,240,36)","rgb(133,241,36)","rgb(85,239,35)","rgb(39,241,37)"];
+lad.innerHTML=C.map((c,i)=>'<div style="background:'+c+'">'+(10-i)+'</div>').join('');
+</script></body></html>

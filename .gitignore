@@ -7,3 +7,10 @@ top10-triceps/snaps/
 top10-triceps/.hyperframes/artifacts/
 top10-triceps/assets/facecam.mp4
 top10-triceps/renders/
+top10-triceps-v2/raw/
+top10-triceps-v2/.hyperframes/artifacts/
+top10-triceps-v2/assets/facecam.mp4
+top10-triceps-v2/renders/
+top10-triceps-v2/assets/music/bed_*
+*.mp4
+*.MOV
