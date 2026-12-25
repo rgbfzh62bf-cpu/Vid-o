@@ -1,7 +1,7 @@
 # facecam propre v1 (montage du 08/12, 99,1 s) -> assets/facecam.mp4 dans l'ordre de la version essai
 import json,subprocess,sys
 SRC=sys.argv[1]; P=json.load(open('src/plan_tight.json'))
-O="l11a n10 l3 l4 n9 l6 l7 n8 l10 l11b n7 l13a l13b n6 l15a l15b n5 l19 l20 n4 l22a l22b n3 l27 l28 n2 l30 l31a l31b n1pre l33 l34 n1".split()
+O="l11a n10 l3 l4 n9 l6 l7 n8 l10 n7 l13a l13b n6 l15a l15b n5 l19 n4 l22a n3 l27 l28 n2 l31a n1pre l33 l34 n1".split()
 R=[];T=0
 for b in O:
     s=[p for p in P if p['parent'].rsplit('_',1)[0]==b]; f0=round(s[0]['start']*30); f1=round(s[-1]['end']*30)

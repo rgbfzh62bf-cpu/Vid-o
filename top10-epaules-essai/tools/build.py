@@ -10,20 +10,26 @@ at=lambda base,txt: next(c[0] for c in caps if c[2]==base and txt in c[1])
 COL=['#27F127','#55EF25','#85F124','#B0F024','#DEF022','#F4DA28','#F4AA23','#F47C24','#F55024','#F62225']
 NAME={10:'Tirage menton',9:'Élévations frontales',8:'Développé militaire',7:'Développé Arnold',6:'Face pull',5:'Latérales haltères',4:'Développé haltères',3:'Oiseau',2:'Développé machine',1:'Latérales poulie'}
 HN={10:'Tirage menton',9:'Frontales',8:'Militaire'}
-NXT={10:'n9',9:'n8',8:'l11b',7:'n6',6:'n5',5:'n4',4:'n3',3:'n2',2:'n1pre',1:None}
+NXT={10:'n9',9:'n8',8:'n7',7:'n6',6:'n5',5:'n4',4:'n3',3:'n2',2:'n1pre',1:None}
 Y=lambda n:[582.7,673.7,765.8,857.9,948.9,1041,1132,1224.1,1315.1,1407.3][n-1]
 f=lambda x:f'{x:.3f}'
 el=[];tw=[];sfx=[]
 HK=G['n10']['start']
 # accroche : 3 cartes barrées
-hits=[.12,.42,.72]; x0=[60,390,720]; tx=[at('l11a','TROIS-LÀ')+.0+i*.2 for i in range(3)]
+hits=[.12,.42,.72]; x0=[60,390,720]; tx=[at('l11a',"L'UN")+i*.22 for i in range(3)]
 for i,n in enumerate((10,9,8)):
     el.append(f'<div id="h{n}" class="clip hk" data-start="0" data-duration="{f(HK)}" data-track-index="{60+i}" style="left:{x0[i]}px"><div class="in"><img src="assets/ex/e{n}_b.jpg"><span>{HN[n]}</span><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M8 8L92 92M92 8L8 92"/></svg></div></div>')
-    if i: tw.append(f'tl.fromTo("#h{n} .in",{{y:60,opacity:0}},{{y:0,opacity:1,duration:.18,ease:"back.out(1.8)"}},{hits[i]-.12:.3f});')
     tw.append(f'tl.fromTo("#h{n} svg",{{scale:1.9,opacity:0}},{{scale:1,opacity:1,duration:.13,ease:"power3.in"}},{tx[i]:.3f});')
     sfx.append(('hit',tx[i]+.1))
 el.append(f'<div id="t0" class="clip ttl big0" data-start="0" data-duration="{f(HK)}" data-track-index="50"><b>Tu fais encore<br>ces <i>3 exos</i> épaules ?</b></div>')
-el.append(f'<div id="t1" class="clip ttl" data-start="{f(HK)}" data-duration="{f(END-HK)}" data-track-index="50"><b>Top 10 exercices épaules</b></div>')
+A,B=G['n5']['start'],G['n3']['start']
+T1=G['n1']['start']
+for i,(a,b,t) in enumerate([(HK,A,'Top 10 exercices épaules'),(A,B,'Tu devines le <i style="color:#39ff39">n°1</i> ?'),(B,END,'Top 10 exercices épaules')]):
+    el.append(f'<div id="t{i+1}" class="clip ttl{" q" if i==1 else ""}" data-start="{f(a)}" data-duration="{f(b-a)}" data-track-index="50"><b>{t}</b></div>')
+tw.append(f'tl.fromTo("#t2 b",{{scale:.7}},{{scale:1,duration:.22,ease:"back.out(2)"}},{A:.3f});')
+# suspense : « ? » dans la case 1 jusqu'à l'annonce du n°1
+el.append(f'<div id="q1" class="clip qm" data-start="{f(HK)}" data-duration="{f(T1-HK)}" data-track-index="49" style="top:{Y(1)}px"><b>?</b></div>')
+n_=int((T1-HK-.6)/1.2); tw.append(f'tl.fromTo("#q1 b",{{scale:.85}},{{scale:1.2,duration:.6,ease:"sine.inOut",yoyo:true,repeat:{2*n_-1}}},{HK+.35:.3f});')
 lad=''.join(f'<div class="cell" style="top:{Y(i+1)}px;background:{COL[i]}">{i+1}</div><div class="slot" style="top:{Y(i+1)}px"></div>' for i in range(10))
 el.append(f'<div id="lad" class="clip full" data-start="{f(HK)}" data-duration="{f(END-HK)}" data-track-index="51"><div class="lin">{lad}</div></div>')
 tw.append(f'tl.fromTo("#lad .lin",{{x:-480}},{{x:0,duration:.3,ease:"power3.out"}},{HK:.3f});')
@@ -52,6 +58,8 @@ open('compositions/overlay.html','w').write('''<template><style>
 .ttl{position:absolute;left:0;top:330px;width:1080px;text-align:center;font-family:IN;font-size:62px;line-height:1.15;color:#fff;white-space:nowrap}
 .ttl b{font-weight:600;-webkit-text-stroke:7px rgba(0,0,0,.8);paint-order:stroke fill;text-shadow:0 2px 10px rgba(0,0,0,.6)}.ttl i{font-style:normal;color:#ff4d4d}
 .big0{top:285px;font-size:84px}
+.ttl b{display:inline-block}.q{top:318px;font-size:80px}
+.qm{position:absolute;left:264.7px;width:204px;height:86.6px;display:flex;align-items:center;justify-content:center;font-family:IN;font-size:66px;color:#39ff39}.qm b{font-weight:600;display:inline-block;-webkit-text-stroke:7px rgba(0,0,0,.8);paint-order:stroke fill}
 .cell{position:absolute;left:51.6px;width:206px;height:86.6px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-family:"Inter",sans-serif;font-weight:900;font-style:italic;font-size:46px;color:#161616}
 .slot{position:absolute;left:264.7px;width:204px;height:86.6px;border-radius:11px;background:rgba(95,95,95,.42);box-shadow:inset 0 0 0 2px rgba(255,255,255,.12)}
 .th{position:absolute;left:314px;width:105px;height:86.6px;display:flex;align-items:center}
