@@ -8,4 +8,4 @@
 - DA format « Ne jamais faire / Plutôt faire » sauvegardée : formats/ne-jamais-faire/ (DA.md + template/), lien dans CLAUDE.md.
 - 13/12 : série face caméra quotidienne 30-60 s, thème différent chaque jour. Plan = face-cam/CALENDRIER.md (rotation hebdo + 28 sujets). J1 courbatures : script donné en chat.
 - Scripts du jour : face-cam/scripts/AAAA-MM-JJ-jour-sujet.md (script + légende).
-- 24/12 : top10-epaules-essai/ = variante « réel d'essai » du top 10 épaules (PLAN.md, plan_essai.json, caption.txt prêts). Habillage prêt (tools/recut.py, build.py) ; attend facecam_clean.mp4 de la session du 08/12, voir PLAN.md.
+- 25/12 : top10-epaules-essai/ = réel d'essai du top 10 épaules (74,5 s), LIVRÉ dans la session du 08/12 (« Script montage exercices épaule », seule à avoir la face cam). 3 changements : accroche 3 exos barrés, coupes, photos free-exercise-db. Voir PLAN.md. RÈGLE user : pour un réel d'essai, garder sa vidéo et son montage, changer 2-3 choses, jamais lui demander de renvoyer ou refilmer. Dépôt GitHub PUBLIC : ne pas y pousser ses rushs sans accord.
