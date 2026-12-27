@@ -8,4 +8,4 @@
 - DA format « Ne jamais faire / Plutôt faire » sauvegardée : formats/ne-jamais-faire/ (DA.md + template/), lien dans CLAUDE.md.
 - 13/12 : série face caméra quotidienne 30-60 s, thème différent chaque jour. Plan = face-cam/CALENDRIER.md (rotation hebdo + 28 sujets). J1 courbatures : script donné en chat.
 - Scripts du jour : face-cam/scripts/AAAA-MM-JJ-jour-sujet.md (script + légende).
-- 27/12 : avis Sacha ajouté au site (artifact « Alexis Coaching » c93b889b-c499-4fbf-91ef-694d0d0d586a, section #avis : dupliquer une <figure class="avis">). Story « AVIS ! » = avis/sacha/ (story.html modèle réutilisable + PNG 1080x1920, DA du site).
+- 27/12 : avis Sacha ajouté au site (artifact « Alexis Coaching » c93b889b-c499-4fbf-91ef-694d0d0d586a, section #avis : dupliquer une <figure class="avis">). RÈGLE (user) : toute story avis = MÊME modèle que Romain (« L’avis de X », carte bordée bleue, mots-clés courts en bleu, jamais une phrase entière). Copier stories-une/avis-gabarit/sacha.html puis node stories-une/avis.js <prenom>. Origine : branche claude/youthful-mayer-9aveq7 (stories-une/).
