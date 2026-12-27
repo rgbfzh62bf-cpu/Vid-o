@@ -35,7 +35,7 @@
 - Jeu : « On peut perdre du gras sur le ventre seulement »
 - Ven : Créatine : c'est quoi vraiment ?
 - Sam : S'étirer avant la séance : utile ou pas ?
-- Dim : Pourquoi tu abandonnes en février
+- Dim 27/12 : Pourquoi tu abandonnes en février ✅ face-cam/scripts/2026-12-27-dim-abandon-fevrier.md
 
 ### Semaine 3
 - Lun : Fibres rapides vs lentes
