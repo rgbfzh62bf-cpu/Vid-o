@@ -88,3 +88,4 @@ Netlify déploie le dossier `site-en-ligne/` depuis la branche `claude/exciting-
 - Garder la même DA partout : toute nouvelle rubrique reprend les styles existants (mêmes titres, même gras, mêmes signatures que les avis, mêmes cartes).
 - Alexis ne doit pas avoir à dire « recorrige » pour une erreur qui vient de moi : ça lui coûte des tokens.
 - 05/12 : GO n°2 d'Alexis : mise en ligne de la rubrique Résultats (Valentin, images animées) + Avis. Toujours PAS la page Programmes Fondations.
+- 27/12 : AVIS de Sacha ajouté (force athlétique · depuis janvier 2025), GO d'Alexis. DA avis (site ET stories « AVIS ! ») : texte mot pour mot, 3-4 mots forts en bleu (<em>), MÊME taille de police partout.
