@@ -1,18 +1,42 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="UTF-8">
-<style>
-/* Carte avis du site (#avis, version mobile 358px) recopiée telle quelle, agrandie x2.65 */
-@font-face{font-family:Manrope;src:url(assets/fonts/manrope.woff2) format("woff2");font-weight:200 800}
-:root{--bg:#0B1628;--surface:#12223A;--ink:#fff;--muted:#A9B6C9;--line:#22385A;--accent:#5B9BEF}
-*{box-sizing:border-box}
-body{margin:0;width:1080px;height:1920px;background:var(--bg);color:var(--ink);font-family:Manrope,sans-serif;line-height:1.6;display:grid;place-items:center;overflow:hidden}
-.avis{zoom:2.65;width:358px;margin:0;display:grid;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px}
-.avis .q{width:24px;height:24px;color:var(--accent)}
-.avis blockquote{margin:0;font-weight:700;font-size:15.68px;line-height:1.55}
-.avis figcaption{display:grid;gap:2px;padding-top:14px;border-top:1px solid var(--line)}
-.avis figcaption b{font-size:16px}.avis figcaption span{font-size:13.12px;color:var(--muted)}
-.avis em{font-style:normal;color:var(--accent)}
-</style></head><body>
-<!-- Avis mot pour mot : ne pas modifier -->
-<figure class="avis"><svg class="q" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 21v-7.5C3 8.6 5.4 5.3 10.2 3.6l1 1.9C8.4 6.7 7 8.6 6.8 11H10v10H3zm11 0v-7.5c0-4.9 2.4-8.2 7.2-9.9l1 1.9c-2.8 1.2-4.2 3.1-4.4 5.5H21v10h-7z"/></svg><blockquote>Un coach passionné, <em>ultra compétent</em>, toujours disponible, réactif et à l’écoute, avec un <em>suivi vraiment personnalisé</em>. J’hésitais à prendre un coach ayant déjà de bonnes connaissances dans le sport, mais c’est clairement l’une des <em>meilleures décisions</em> que j’ai prises. On passe immédiatement à un <em>autre niveau</em> avec un vrai accompagnement !</blockquote><figcaption><b>Sacha</b><span>Force athlétique · depuis janvier 2025</span></figcaption></figure>
-</body></html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <style>
+      @font-face { font-family: "Big Shoulders Display"; src: url("assets/fonts/big-shoulders-display.woff2") format("woff2"); font-weight: 100 900; }
+      @font-face { font-family: "Manrope"; src: url("assets/fonts/manrope.woff2") format("woff2"); font-weight: 200 800; }
+      :root { --bg: #0b1628; --accent: #5b9bef; --muted: #a9b6c9; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); color: #fff; font-family: "Manrope", sans-serif; }
+      #head { position: absolute; top: 270px; left: 65px; width: 950px; text-align: center; font-family: "Big Shoulders Display", sans-serif; font-weight: 900; font-size: 104px; line-height: 1.05; text-transform: uppercase; }
+      #head b { color: var(--accent); }
+      #card { position: absolute; top: 420px; left: 65px; width: 950px; height: 1130px; background: #13233c; border: 6px solid var(--accent); border-radius: 36px; padding: 56px 58px; }
+      #quote { width: 96px; height: 96px; color: var(--accent); display: block; margin-bottom: 26px; }
+      .s { font-weight: 700; font-size: 43px; line-height: 1.36; margin-bottom: 20px; }
+      #s1 { font-family: "Big Shoulders Display", sans-serif; font-weight: 900; font-size: 100px; line-height: 1; white-space: nowrap; margin-bottom: 30px; }
+      .s b { color: var(--accent); font-weight: 800; }
+      #sign { position: absolute; left: 58px; right: 58px; bottom: 48px; border-top: 3px solid rgba(255, 255, 255, .18); padding-top: 28px; }
+      #name { font-family: "Big Shoulders Display", sans-serif; font-weight: 900; font-size: 76px; line-height: 1; text-transform: uppercase; }
+      #type { font-weight: 700; font-size: 33px; color: var(--muted); margin-top: 10px; white-space: nowrap; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="12" data-width="1080" data-height="1920">
+      <p id="head">L'avis de <b>Sacha</b></p>
+      <div id="card">
+        <svg id="quote" viewBox="0 0 24 24"><path fill="currentColor" d="M3 21v-7.5C3 8.6 5.4 5.3 10.2 3.6l1 1.9C8.4 6.7 7 8.6 6.8 11H10v10H3zm11 0v-7.5c0-4.9 2.4-8.2 7.2-9.9l1 1.9c-2.8 1.2-4.2 3.1-4.4 5.5H21v10h-7z" /></svg>
+        <!-- Avis mot pour mot : ne pas modifier -->
+        <p id="s1" class="s">Un coach passionné,</p>
+        <p class="s"><b>ultra compétent</b>, toujours disponible, réactif et à l’écoute, avec un <b>suivi vraiment personnalisé</b>.</p>
+        <p class="s">J’hésitais à prendre un coach ayant déjà de bonnes connaissances dans le sport, mais c’est clairement l’une des <b>meilleures décisions</b> que j’ai prises.</p>
+        <p class="s">On passe immédiatement à un <b>autre niveau</b> avec un vrai accompagnement !</p>
+        <div id="sign">
+          <p id="name">Sacha</p>
+          <p id="type">Force athlétique · depuis janvier 2025</p>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
