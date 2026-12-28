@@ -10,3 +10,17 @@ Construit comme la 1re vidéo du format (~10 000 vues) : une vraie stat sur les 
 
 Source : Bennie & Wiesner 2022, J Phys Act Health, PMID 34706342 (résumé lu). 280 605 adultes, 28 pays européens, 15,0 % atteignent ≥ 150 min/semaine d'activité ET ≥ 2 séances de renforcement.
 Limites : données déclarées de 2013-2014, à dire en légende. Europe, pas France. Phrases 3 et 5 = opinion.
+
+---
+**Légende Insta**
+```
+Commente « ASSEZ » ou « PAS ASSEZ » pour deux séances par semaine.
+
+Musculation : deux séances par semaine, ça suffit ?
+
+Partage à un pote qui croit ne pas en faire assez.
+
+Sources : Bennie 2022 (J Phys Act Health, PMID 34706342), 28 pays européens, données 2013-2014
+
+#musculation #seancedesport #motivationsport #fitness #sport
+```

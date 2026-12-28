@@ -18,7 +18,8 @@ Décision user 24/12 : objectif = vues, débats en commentaires, abonnés. L'anc
 - Ven 25/12 : Lendemain de Noël : compenser ou rien changer ? → rien changer ✅ face-cam/scripts/2026-12-25-ven-noel-compenser.md
 - Sam 26/12 : S'entraîner avec des courbatures : courage ou erreur ? → oui si légères
 - Dim 27/12 : « J'ai pas le temps » : vraie raison ou excuse ? → souvent une priorité, pas toujours
-- Lun 28/12 : Si tu cherches les courbatures, tu t'entraînes mal : séance sans courbatures, réussie ou ratée ? (stats de la vraie vie, teasé le 22/12) ✅ face-cam/scripts/2026-12-28-lun-hypertrophie.md (teaser : whey)
+- Lun 28/12 : 2 séances par semaine, assez ou pas ? (stats de la vraie vie) ✅ face-cam/scripts/2026-12-28-lun-deux-seances.md (teaser : whey)
+- En réserve : Si tu cherches les courbatures, tu t'entraînes mal, face-cam/scripts/2026-12-28-lun-hypertrophie.md
 - À replacer : Génétique ou travail ? → la génétique fixe le plafond, presque personne ne l'atteint
 - Mar 29/12 : La whey : utile ou arnaque ? → pratique, jamais indispensable (ACTU : lactosérum +63 % depuis janvier 2026 selon agro-media.fr, à vérifier à la source)
 - Mer 30/12 : Injections pour maigrir : triche ou vrai traitement ? → traitement médical, pas une triche, mais ne remplace pas le sport (ACTU : Wegovy et Mounjaro remboursés sous conditions depuis le 15/06/2026 ; jamais de conseil médical, à vérifier à la source)
