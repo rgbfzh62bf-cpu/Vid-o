@@ -11,3 +11,4 @@
 - 28/12 : script stats vraie vie = face-cam/scripts/2026-12-28-lun-hypertrophie.md (teaser du 22/12). Attente rush. Montage : copier glucides/ (tools + formats/stats-vraie-vie) de origin/claude/zen-mccarthy-iowrjt et lire son CLAUDE.md (règles montage face caméra). Teaser annoncé = whey (29/12). CALENDRIER.md et SUJETS.md repris de elegant-turing-2cp1dr.
 - 28/12 : accroche signature stats vraie vie = toujours DITE en premier (règle dans CLAUDE.md, le user l'a redemandée).
 - 28/12 : script du jour refait en VERSION DÉBAT (courbatures, d'accord / pas d'accord). Sujets d'actu ajoutés au calendrier : 29/12, 30/12, 02/01.
+- 28/12 : user confirme : DA stats vraie vie IDENTIQUE à chaque vidéo. Titre écran = phrase signature (ne pas la remplacer par la question du débat). La question du débat va sur la miniature, dans sa DA habituelle (« COURBATURES », séance réussie ou ratée ?).
