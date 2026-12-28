@@ -20,6 +20,14 @@ New skill needed? Use `find-skills`.
 - Si le script du jour n'existe pas dans `face-cam/scripts/` : l'écrire (30-60 s, structure du calendrier + légende Insta), le donner en chat, le sauvegarder, cocher ✅ dans le calendrier.
 - Jamais deux sujets identiques. Ajouter de nouveaux sujets au calendrier quand il reste moins d'une semaine.
 
+## Sujets à débat (règle user 24/12, redite 28/12, TOUTES les prochaines vidéos, tous formats)
+- But : maximum de vues et de commentaires « d'accord / pas d'accord ». Chaque sujet oppose deux camps, toujours lié à l'activité du user (coach sportif : muscu, sport, nutrition). Jamais deux fois le même sujet.
+- Chercher aussi l'ACTUALITÉ (WebSearch) : au moins 1 sujet d'actu par semaine, info datée et vérifiée le jour du script.
+- Structure : position tranchée, camp d'en face, preuve sourcée, conseil, question à deux camps, teaser. Format stats : la phrase signature passe avant tout.
+- Position vraie et sourcée. On attaque une idée, jamais une personne ni un corps.
+- Légende : la phrase 1 fait choisir un camp. Reste de la règle légende inchangé.
+- Lire `SUJETS.md` avant de proposer, le compléter après chaque script.
+
 ## Formats sauvegardés
 - « Les stats de la vraie vie » (RÈGLE user 28/12, PRIME sur toute règle contraire, dont « phrase signature = titre écran seulement » d'autres branches) : la vidéo commence TOUJOURS par cette phrase, DITE à l'oral, mot pour mot, en tout premier : « Les stats de la vraie vie que t'as complètement oubliées à cause des réseaux sociaux. » La stat choc vient juste après. Script sans cette phrase = pas livrable. Au montage : vérifier dans la transcription que la vidéo finale commence par elle ; si elle manque dans le rush, prévenir le user avant de monter.
 - « Ne jamais faire / Plutôt faire » : lire `formats/ne-jamais-faire/DA.md` et partir de `formats/ne-jamais-faire/template/`. DA identique, seuls texte et temps changent.

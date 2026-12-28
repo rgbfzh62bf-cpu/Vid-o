@@ -38,7 +38,7 @@ Doublon = même sujet, même angle, ou plus de 1 conseil déjà donné ailleurs,
 - Vrai physique des Français, 47 % en surpoids (script en réserve)
 
 ## Annoncé
-- Comment ton muscle grossit vraiment, sans le casser (stats de la vraie vie, script 28/12)
+- Courbatures = preuve de progrès ? et comment le muscle grossit (stats de la vraie vie, script 28/12)
 - Réel abdos « sans ces 3 muscles » : version d'essai 49 s (24/12, abdos-essai-v2)
 - Gras du ventre seulement (24/12, script)
 - 25/12 au 21/01 : 28 sujets à débat réservés, voir face-cam/CALENDRIER.md

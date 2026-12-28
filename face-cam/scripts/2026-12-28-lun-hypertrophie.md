@@ -1,55 +1,54 @@
-# Lun 28/12 : Comment ton muscle grossit vraiment (~60 s, format « Les stats de la vraie vie »)
-Sujet teasé à la fin de la vidéo glucides (mar 22/12, branche claude/zen-mccarthy-iowrjt) : « demain, je te montre comment ton muscle grossit vraiment ». Jamais tourné depuis.
-DA + montage : `formats/stats-vraie-vie/` et `glucides/tools` (branche zen-mccarthy-iowrjt).
+# Lun 28/12 : Tes courbatures ne prouvent pas que tu prends du muscle (~60 s, format « Les stats de la vraie vie », VERSION DÉBAT)
+Répond au teaser du 22/12 : « demain, je te montre comment ton muscle grossit vraiment ». Remplace la version « cours » (historique git).
+DA + montage : `formats/stats-vraie-vie/` et `glucides/tools` (branche claude/zen-mccarthy-iowrjt).
 
 **1. [ACCROCHE SIGNATURE, DITE À L'ORAL]** (+ même phrase en titre écran, mosaïque 4 images jusqu'à « sociaux »)
 « Les stats de la vraie vie que t'as complètement oubliées à cause des réseaux sociaux. »
 
-**1b. [LE CHOC]** (plein cadre)
-« Tu n'as pas besoin de casser ton muscle pour qu'il grossisse. »
+**2. [POSITION TRANCHÉE]** (plein cadre)
+« Tes courbatures ne prouvent pas que tu prends du muscle. »
 
-**2. [LA STAT CHOC]**
-« Des chercheurs ont comparé deux groupes, pendant huit semaines. Le premier commence fort, avec des muscles abîmés et douloureux. Le second a d'abord été préparé en douceur. À la fin : même gain de muscle, même gain de force. »
+**3. [LE CAMP D'EN FACE]**
+« Je sais, tu vas me dire : si j'ai mal le lendemain, c'est que j'ai bien travaillé. »
 
-**3. [« ET POURTANT » RÉSEAUX]**
-« Et pourtant, sur les réseaux, on te répète : pas de douleur, pas de résultat. »
+**4. [LA STAT CHOC]**
+« Des chercheurs ont testé 110 hommes, au biceps. Certains ont fait 12 répétitions très dures, d'autres 60. Cinq fois plus. Avec 60, le muscle était bien plus abîmé. Et pourtant, au toucher, aucune vraie différence de douleur. »
 
-**4. [L'EXPLICATION]**
-« Alors, qu'est-ce qui le fait grossir ? Après ta séance, ton muscle fabrique plus de protéines, jusqu'à 48 heures. Au tout début, ça sert sans doute surtout à réparer. C'est en répétant les séances que tu construis du muscle. »
+**5. [LA PREUVE SUR LE MUSCLE]**
+« Dans une autre étude, un groupe a commencé avec les muscles douloureux. L'autre a été préparé en douceur. Après huit semaines d'entraînement : même gain de muscle. »
 
-**4b. [LE REPÈRE]**
-« D'autres chercheurs ont prélevé un petit morceau de muscle à des débutants. À trois semaines, pas de croissance nette des fibres. À dix semaines, oui. »
+**6. [LA RÉPONSE + CONSEIL]**
+« Ce qui construit ton muscle, c'est de répéter tes séances, semaine après semaine. Alors si t'as plus mal, ne change pas tout ton programme. Regarde si tu progresses. »
 
-**5. [CLÔTURE]**
-« Ton muscle ne grossit pas parce que tu as mal. Il grossit parce que tu reviens. »
+**7. [CLÔTURE]**
+« Ton muscle ne grossit pas parce que t'as mal. Il grossit parce que tu reviens. »
 
-**6. [CTA + TEASER]** (zoom sec x1.55 sur « Alors »)
-« Alors, t'es team douleur ou team régularité ? Dis-le-moi en commentaire. Et abonne-toi : demain, on parle de la whey, utile ou arnaque. »
+**8. [DÉBAT + TEASER]** (zoom sec x1.55 sur « D'accord »)
+« D'accord ou pas d'accord ? Dis-le-moi en commentaire. Et abonne-toi : demain, on parle de la whey, utile ou arnaque. »
 
 ## Sources (résumés lus via Europe PMC le 28/12)
 | Phrase | Source | PMID |
 |---|---|---|
-| 8 semaines, même travail total. Groupe non préparé : signes de dégâts musculaires et douleurs au départ. Groupe préparé 3 semaines : pas de signes de dégâts. Gains de taille et de force identiques | Flann et al. 2011, J Exp Biol | 21270317 |
-| Synthèse de protéines musculaires au-dessus du repos à 3 h, 24 h et 48 h (+112 %, +65 %, +34 %) | Phillips et al. 1997, Am J Physiol | 9252485 |
-| Biopsies au début, à 3 et à 10 semaines : fibres plus grosses seulement à 10 semaines. La hausse de synthèse du début n'est pas liée au gain de muscle, celle de 3 et 10 semaines l'est | Damas et al. 2016, J Physiol | 27219125 |
-| Revue : les dégâts musculaires ne sont pas ce qui déclenche ou augmente la prise de muscle | Damas et al. 2018, Eur J Appl Physiol (appui) | 29282529 |
+| 110 étudiants, 12, 24 ou 60 contractions excentriques maximales des fléchisseurs du coude. Marqueurs de dégâts nettement plus élevés à 24 et 60 qu'à 12. Douleur au toucher et en pliant : pas de différence significative entre 12 et 60 | Nosaka et al. 2002, Scand J Med Sci Sports | 12453160 |
+| 8 semaines, même travail total, gains de taille et de force identiques avec ou sans dégâts et douleurs au départ | Flann et al. 2011, J Exp Biol | 21270317 |
+| La prise de muscle vient de l'accumulation des hausses de synthèse après les séances (10 semaines) | Damas et al. 2016, J Physiol | 27219125 |
 
 Limites :
-- Petites études : 10 jeunes hommes (Damas 2016), 8 personnes (Phillips 1997). Flann : vélo excentrique, pas de la musculation classique.
-- Avis contraire : Schoenfeld 2012 (PMID 22344059) présente le rôle des dégâts comme une hypothèse discutée. Dire « pas besoin », jamais « les courbatures empêchent de progresser ».
-- 48 h = dernière mesure de l'étude. « Sans doute » à garder pour la réparation : c'est l'interprétation des auteurs.
-- Phrases 3 et 5 = opinion.
+- Nosaka : la douleur À L'ÉTIREMENT était plus faible avec 12 répétitions. Garder « au toucher ». L'étude mesure les dégâts, pas la prise de muscle.
+- Flann : vélo excentrique, pas de la musculation classique, petite étude.
+- Rôle des dégâts encore discuté (Schoenfeld 2012, PMID 22344059). Ne jamais dire « les courbatures empêchent de progresser » ni « ne servent à rien ».
+- Phrases 3 et 7 = opinion.
 
 ---
 **Légende Insta**
 ```
-Commente « DOULEUR » ou « RÉGULARITÉ » pour choisir ton camp.
+Commente « D'ACCORD » ou « PAS D'ACCORD » pour choisir ton camp.
 
-Hypertrophie : ton muscle grossit sans être cassé.
+Courbatures : elles ne prouvent pas ta progression.
 
-Partage à un pote qui veut des courbatures partout.
+Partage à un pote qui veut toujours avoir mal.
 
-Sources : Flann 2011 (J Exp Biol, PMID 21270317), Phillips 1997 (Am J Physiol, PMID 9252485), Damas 2016 (J Physiol, PMID 27219125)
+Sources : Nosaka 2002 (Scand J Med Sci Sports, PMID 12453160), Flann 2011 (J Exp Biol, PMID 21270317), Damas 2016 (J Physiol, PMID 27219125)
 
-#hypertrophie #prisedemuscle #courbatures #musculation #fitness
+#courbatures #prisedemuscle #hypertrophie #musculation #fitness
 ```

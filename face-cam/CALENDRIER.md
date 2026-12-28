@@ -18,15 +18,17 @@ Décision user 24/12 : objectif = vues, débats en commentaires, abonnés. L'anc
 - Ven 25/12 : Lendemain de Noël : compenser ou rien changer ? → rien changer ✅ face-cam/scripts/2026-12-25-ven-noel-compenser.md
 - Sam 26/12 : S'entraîner avec des courbatures : courage ou erreur ? → oui si légères
 - Dim 27/12 : « J'ai pas le temps » : vraie raison ou excuse ? → souvent une priorité, pas toujours
-- Lun 28/12 : Comment ton muscle grossit vraiment (stats de la vraie vie, teasé le 22/12) ✅ face-cam/scripts/2026-12-28-lun-hypertrophie.md (teaser : whey)
+- Lun 28/12 : Tes courbatures ne prouvent pas que tu prends du muscle, d'accord ou pas ? (stats de la vraie vie, teasé le 22/12) ✅ face-cam/scripts/2026-12-28-lun-hypertrophie.md (teaser : whey)
 - À replacer : Génétique ou travail ? → la génétique fixe le plafond, presque personne ne l'atteint
-- Mar 29/12 : La whey : utile ou arnaque ? → pratique, jamais indispensable
-- Mer 30/12 : Full body ou split ? → full body si 3 séances ou moins
+- Mar 29/12 : La whey : utile ou arnaque ? → pratique, jamais indispensable (ACTU : lactosérum +63 % depuis janvier 2026 selon agro-media.fr, à vérifier à la source)
+- Mer 30/12 : Injections pour maigrir : triche ou vrai traitement ? → traitement médical, pas une triche, mais ne remplace pas le sport (ACTU : Wegovy et Mounjaro remboursés sous conditions depuis le 15/06/2026 ; jamais de conseil médical, à vérifier à la source)
+- À replacer : Full body ou split ? → full body si 3 séances ou moins
 - Jeu 31/12 : Résolutions du 1er janvier : utile ou ridicule ? → utile avec un plan précis
 
 ### 01/01 au 07/01
 - Ven 01/01 : Une soirée alcool ruine tes progrès ? → une non, chaque semaine oui
-- Sam 02/01 : Jour de repos : obligatoire ou excuse ? → obligatoire
+- Sam 02/01 : Salle de sport sans personnel : liberté ou danger ? → liberté si tu connais les gestes, risqué quand on débute (ACTU : accès libre autorisé depuis le 01/05/2026, à vérifier à la source)
+- À replacer : Jour de repos : obligatoire ou excuse ? → obligatoire
 - Dim 03/01 : Les débutants de janvier : tu les aides ou ils te gênent ? → on les aide
 - Lun 04/01 : Gros physique naturel : possible ou mensonge ? → possible, en années, impossible à prouver à l'œil
 - Mar 05/01 : Créatine : tout le monde devrait en prendre ? → utile, pas obligatoire
