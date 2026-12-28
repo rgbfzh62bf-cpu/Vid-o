@@ -12,3 +12,4 @@
 - 28/12 : accroche signature stats vraie vie = toujours DITE en premier (règle dans CLAUDE.md, le user l'a redemandée).
 - 28/12 : script du jour refait en VERSION DÉBAT (courbatures, d'accord / pas d'accord). Sujets d'actu ajoutés au calendrier : 29/12, 30/12, 02/01.
 - 28/12 : user confirme : DA stats vraie vie IDENTIQUE à chaque vidéo. Titre écran = phrase signature (ne pas la remplacer par la question du débat). La question du débat va sur la miniature, dans sa DA habituelle (« COURBATURES », séance réussie ou ratée ?).
+- 28/12 : TEST accroche validé par le user (stats vraie vie, courbatures). Version B = phrase du sujet, puis phrase signature ENCHAÎNÉE sans blanc. Version A = phrase signature en premier (règle habituelle). Même DA, même rush, ouverture tournée deux fois. À publier en réels d'essai et comparer. La règle CLAUDE.md « signature en premier » reste valable hors test. Repère user : ce format fait 2 000 à 6 000 vues, d'autres vidéos 25 000.

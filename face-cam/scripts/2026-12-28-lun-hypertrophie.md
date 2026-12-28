@@ -2,6 +2,8 @@
 Répond au teaser du 22/12 : « demain, je te montre comment ton muscle grossit vraiment ». Remplace la version « cours » (historique git).
 DA + montage : `formats/stats-vraie-vie/` et `glucides/tools` (branche claude/zen-mccarthy-iowrjt).
 
+**TEST D'OUVERTURE** : tourner le début deux fois. Version B : phrase 2 puis phrase 1, enchaînées sans blanc. Version A : phrase 1 puis phrase 2 (ci-dessous). La suite est identique.
+
 **1. [ACCROCHE SIGNATURE, DITE À L'ORAL]** (+ même phrase en titre écran, mosaïque 4 images jusqu'à « sociaux »)
 « Les stats de la vraie vie que t'as complètement oubliées à cause des réseaux sociaux. »
 
