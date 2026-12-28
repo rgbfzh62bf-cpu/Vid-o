@@ -1,4 +1,4 @@
-# PROPOSITION Lun 28/12 : 2 séances par semaine, assez ou pas ? (~35 s, format « Les stats de la vraie vie »)
+# ÉCARTÉ le 28/12 (message trop proche de la 1re vidéo « Sport : t'en fais déjà plus que tu crois ») : 2 séances par semaine, assez ou pas ?
 Construit comme la 1re vidéo du format (~10 000 vues) : une vraie stat sur les gens, où le spectateur se situe. À valider par le user, à la place du script courbatures.
 
 **1.** « Les stats de la vraie vie que t'as complètement oubliées à cause des réseaux sociaux. »

@@ -35,10 +35,11 @@ Doublon = même sujet, même angle, ou plus de 1 conseil déjà donné ailleurs,
 - Sommeil : 5 h 30 contre 8 h 30
 - Motivation ou discipline (script)
 - Sport : tu en fais plus que tu crois
-- Vrai physique des Français, 47 % en surpoids (script en réserve)
+- Vrai physique des Français, 47 % : repris le 28/12, voir plus bas
 
 ## Annoncé
-- 2 séances par semaine, assez ou pas (stats de la vraie vie, 28/12)
+- Physiques parfaits sur Insta, 47 % en surpoids : motivant ou démoralisant (stats de la vraie vie, 28/12)
+- Écarté, trop proche de « Sport : tu en fais plus que tu crois » : 2 séances par semaine, assez ou pas
 - En réserve, pas tourné : courbatures = preuve de progrès ?
 - Réel abdos « sans ces 3 muscles » : version d'essai 49 s (24/12, abdos-essai-v2)
 - Gras du ventre seulement (24/12, script)

@@ -27,6 +27,7 @@ New skill needed? Use `find-skills`.
 - Position vraie et sourcée. On attaque une idée, jamais une personne ni un corps.
 - Légende : la phrase 1 fait choisir un camp. Reste de la règle légende inchangé.
 - Lire `SUJETS.md` avant de proposer, le compléter après chaque script.
+- AVANT de donner un script : vérifier sur TOUTES les branches (git grep scripts, légendes, SUJETS.md) que ni le sujet NI LE MESSAGE n'ont déjà été tournés, et le dire au user (règle user 28/12).
 
 ## Formats sauvegardés
 - « Les stats de la vraie vie » (RÈGLE user 28/12, PRIME sur toute règle contraire, dont « phrase signature = titre écran seulement » d'autres branches) : la vidéo commence TOUJOURS par cette phrase, DITE à l'oral, mot pour mot, en tout premier : « Les stats de la vraie vie que t'as complètement oubliées à cause des réseaux sociaux. » La stat choc vient juste après. Script sans cette phrase = pas livrable. Au montage : vérifier dans la transcription que la vidéo finale commence par elle ; si elle manque dans le rush, prévenir le user avant de monter.
