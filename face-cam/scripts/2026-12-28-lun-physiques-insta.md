@@ -7,7 +7,7 @@ DA + montage : `formats/stats-vraie-vie/` et `glucides/tools` (branche claude/ze
 **3.** « Et pourtant, sur Instagram, t'as l'impression que tout le monde a des abdos, toute l'année. »
 **4.** « Sauf qu'avoir des abdos, ça veut pas dire être en meilleure santé que toi. »
 **5.** « Si tu bouges et que tu t'entraînes, ne laisse pas les réseaux te faire croire que t'es en retard. »
-**6.** « Les physiques parfaits sur Insta : ça te motive ou ça te démoralise ? Dis-le-moi en commentaire. Et abonne-toi : demain, la whey, utile ou arnaque. »
+**6.** « Les physiques parfaits sur Insta : ça te motive ou ça te démoralise ? Dis-le-moi en commentaire. Et abonne-toi : demain, on parle de la whey : utile ou arnaque ? »
 
 Raccourci le 28/12 : phrase sur les 26 études retirée (la 1re vidéo à ~10 000 vues = une seule stat, ~23-30 s).
 
