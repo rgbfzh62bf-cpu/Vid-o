@@ -24,7 +24,7 @@ Limites : phrase 4 = « ça veut pas dire » (pas de lien automatique), ne jamai
 ---
 **Légende Insta**
 ```
-Commente « MOTIVE » ou « DÉMORALISE » devant les physiques parfaits.
+Commente « MOTIVE » ou « DÉMORALISE » : les abdos sur Insta, ça te fait quoi ?
 
 Physique : les réseaux te cachent la vraie moyenne.
 
