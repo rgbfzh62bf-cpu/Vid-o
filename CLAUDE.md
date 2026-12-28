@@ -24,6 +24,11 @@ New skill needed? Use `find-skills`.
 - But : maximum de vues et de commentaires « d'accord / pas d'accord ». Chaque sujet oppose deux camps, toujours lié à l'activité du user (coach sportif : muscu, sport, nutrition). Jamais deux fois le même sujet.
 - Chercher aussi l'ACTUALITÉ (WebSearch) : au moins 1 sujet d'actu par semaine, info datée et vérifiée le jour du script.
 - Structure : position tranchée, camp d'en face, preuve sourcée, conseil, question à deux camps, teaser. Format stats : la phrase signature passe avant tout.
+- TEST avant de donner un script (user 28/12, demandé plusieurs fois). Un « non » = réécrire, ne pas livrer :
+  1. Quelqu'un peut-il répondre « pas d'accord » à la phrase forte ? Si tout le monde est d'accord, changer l'angle.
+  2. Le spectateur se reconnaît-il (sa vie, son corps, sa salle, son assiette) ? Une stat sur les GENS plutôt qu'une étude de labo.
+  3. Chaque phrase donne-t-elle envie d'entendre la suivante ? Phrases courtes, images concrètes, zéro ton de cours, une seule étude ou presque.
+  4. La question finale se répond-elle en un mot, avec deux camps qui existent vraiment ?
 - Position vraie et sourcée. On attaque une idée, jamais une personne ni un corps.
 - Légende : la phrase 1 fait choisir un camp. Reste de la règle légende inchangé.
 - Lire `SUJETS.md` avant de proposer, le compléter après chaque script.

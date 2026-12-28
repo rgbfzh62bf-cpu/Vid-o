@@ -22,13 +22,18 @@ Décision user 24/12 : objectif = vues, débats en commentaires, abonnés. L'anc
 - En réserve : Si tu cherches les courbatures, tu t'entraînes mal, face-cam/scripts/2026-12-28-lun-hypertrophie.md
 - À replacer : Génétique ou travail ? → la génétique fixe le plafond, presque personne ne l'atteint
 - Mar 29/12 : La whey : utile ou arnaque ? → pratique, jamais indispensable (ACTU : lactosérum +63 % depuis janvier 2026 selon agro-media.fr, à vérifier à la source)
+  - Phrase forte + question (faits à vérifier le jour du script) : « Ta whey, c'est un reste de fromage vendu au prix fort. » / Tu en prends ou tu t'en passes ?
 - Mer 30/12 : Injections pour maigrir : triche ou vrai traitement ? → traitement médical, pas une triche, mais ne remplace pas le sport (ACTU : Wegovy et Mounjaro remboursés sous conditions depuis le 15/06/2026 ; jamais de conseil médical, à vérifier à la source)
+  - Phrase forte + question (faits à vérifier le jour du script) : « Maigrir avec une piqûre, c'est pas de la triche. » / Triche ou traitement ?
 - À replacer : Full body ou split ? → full body si 3 séances ou moins
 - Jeu 31/12 : Résolutions du 1er janvier : utile ou ridicule ? → utile avec un plan précis
+  - Phrase forte + question (faits à vérifier le jour du script) : « Ta résolution du 1er janvier, c'est la même que l'an dernier. » / Utile ou ridicule ?
 
 ### 01/01 au 07/01
 - Ven 01/01 : Une soirée alcool ruine tes progrès ? → une non, chaque semaine oui
+  - Phrase forte + question (faits à vérifier le jour du script) : « Ta soirée d'hier n'a pas ruiné tes progrès. Tes week-ends, peut-être. » / Alcool et muscu : compatible ou pas ?
 - Sam 02/01 : Salle de sport sans personnel : liberté ou danger ? → liberté si tu connais les gestes, risqué quand on débute (ACTU : accès libre autorisé depuis le 01/05/2026, à vérifier à la source)
+  - Phrase forte + question (faits à vérifier le jour du script) : « Une salle sans personne pour te surveiller, c'est le rêve. Jusqu'au jour où tu restes coincé sous la barre. » / Liberté ou danger ?
 - À replacer : Jour de repos : obligatoire ou excuse ? → obligatoire
 - Dim 03/01 : Les débutants de janvier : tu les aides ou ils te gênent ? → on les aide
 - Lun 04/01 : Gros physique naturel : possible ou mensonge ? → possible, en années, impossible à prouver à l'œil
