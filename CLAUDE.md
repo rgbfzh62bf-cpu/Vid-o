@@ -21,6 +21,7 @@ New skill needed? Use `find-skills`.
 - Jamais deux sujets identiques. Ajouter de nouveaux sujets au calendrier quand il reste moins d'une semaine.
 
 ## Formats sauvegardés
+- « Les stats de la vraie vie » (RÈGLE user 28/12, PRIME sur toute règle contraire, dont « phrase signature = titre écran seulement » d'autres branches) : la vidéo commence TOUJOURS par cette phrase, DITE à l'oral, mot pour mot, en tout premier : « Les stats de la vraie vie que t'as complètement oubliées à cause des réseaux sociaux. » La stat choc vient juste après. Script sans cette phrase = pas livrable. Au montage : vérifier dans la transcription que la vidéo finale commence par elle ; si elle manque dans le rush, prévenir le user avant de monter.
 - « Ne jamais faire / Plutôt faire » : lire `formats/ne-jamais-faire/DA.md` et partir de `formats/ne-jamais-faire/template/`. DA identique, seuls texte et temps changent.
 
 ## Légendes Instagram (règle unique user 21/12, TOUTES les vidéos, TOUS les formats — PRIME sur toute autre règle de légende : NOTES.md, DA, skills)

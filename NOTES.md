@@ -9,3 +9,4 @@
 - 13/12 : série face caméra quotidienne 30-60 s, thème différent chaque jour. Plan = face-cam/CALENDRIER.md (rotation hebdo + 28 sujets). J1 courbatures : script donné en chat.
 - Scripts du jour : face-cam/scripts/AAAA-MM-JJ-jour-sujet.md (script + légende).
 - 28/12 : script stats vraie vie = face-cam/scripts/2026-12-28-lun-hypertrophie.md (teaser du 22/12). Attente rush. Montage : copier glucides/ (tools + formats/stats-vraie-vie) de origin/claude/zen-mccarthy-iowrjt et lire son CLAUDE.md (règles montage face caméra). Teaser annoncé = whey (29/12). CALENDRIER.md et SUJETS.md repris de elegant-turing-2cp1dr.
+- 28/12 : accroche signature stats vraie vie = toujours DITE en premier (règle dans CLAUDE.md, le user l'a redemandée).

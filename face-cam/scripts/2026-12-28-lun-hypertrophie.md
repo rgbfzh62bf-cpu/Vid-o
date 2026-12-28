@@ -1,8 +1,11 @@
-# Lun 28/12 : Comment ton muscle grossit vraiment (~55 s, format « Les stats de la vraie vie »)
+# Lun 28/12 : Comment ton muscle grossit vraiment (~60 s, format « Les stats de la vraie vie »)
 Sujet teasé à la fin de la vidéo glucides (mar 22/12, branche claude/zen-mccarthy-iowrjt) : « demain, je te montre comment ton muscle grossit vraiment ». Jamais tourné depuis.
 DA + montage : `formats/stats-vraie-vie/` et `glucides/tools` (branche zen-mccarthy-iowrjt).
 
-**1. [ACCROCHE CHOC]** (titre écran fixe = « Les stats de la vraie vie que t'as complètement oubliées à cause des réseaux sociaux », mosaïque 4 images)
+**1. [ACCROCHE SIGNATURE, DITE À L'ORAL]** (+ même phrase en titre écran, mosaïque 4 images jusqu'à « sociaux »)
+« Les stats de la vraie vie que t'as complètement oubliées à cause des réseaux sociaux. »
+
+**1b. [LE CHOC]** (plein cadre)
 « Tu n'as pas besoin de casser ton muscle pour qu'il grossisse. »
 
 **2. [LA STAT CHOC]**
