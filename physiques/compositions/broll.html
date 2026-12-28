@@ -1,0 +1,27 @@
+<template>
+  <style>
+    #broll { position:absolute; inset:0; }
+    #broll .vig { position:absolute; left:345px; top:1237px; width:392px; height:525px; overflow:hidden; background:#141414; }
+    #broll .vig img { width:100%; height:100%; object-fit:cover; }
+  </style>
+  <div id="broll" data-composition-id="broll" data-width="1080" data-height="1920">
+    <div id="b_rue_0" class="clip vig" data-start="3.4" data-duration="2.27" data-track-index="0"><img src="assets/img/rue.webp" alt=""></div>
+    <div id="b_balance_1" class="clip vig" data-start="5.67" data-duration="2.22" data-track-index="0"><img src="assets/img/balance.webp" alt=""></div>
+    <div id="b_phone_2" class="clip vig" data-start="7.89" data-duration="2.62" data-track-index="0"><img src="assets/img/phone.webp" alt=""></div>
+    <div id="b_abdos_3" class="clip vig" data-start="10.51" data-duration="3.04" data-track-index="0"><img src="assets/img/abdos.webp" alt=""></div>
+    <div id="b_repas_4" class="clip vig" data-start="13.55" data-duration="2.18" data-track-index="0"><img src="assets/img/repas.webp" alt=""></div>
+    <div id="b_marche_5" class="clip vig" data-start="15.73" data-duration="0.9" data-track-index="0"><img src="assets/img/marche.webp" alt=""></div>
+    <div id="b_muscu_6" class="clip vig" data-start="16.63" data-duration="0.76" data-track-index="0"><img src="assets/img/muscu.webp" alt=""></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#b_rue_0 img", {scale:1.0}, {scale:1.06, duration:2.27, ease:"none"}, 3.4);
+    tl.fromTo("#b_balance_1 img", {scale:1.0}, {scale:1.06, duration:2.22, ease:"none"}, 5.67);
+    tl.fromTo("#b_phone_2 img", {scale:1.0}, {scale:1.06, duration:2.62, ease:"none"}, 7.89);
+    tl.fromTo("#b_abdos_3 img", {scale:1.0}, {scale:1.06, duration:3.04, ease:"none"}, 10.51);
+    tl.fromTo("#b_repas_4 img", {scale:1.0}, {scale:1.06, duration:2.18, ease:"none"}, 13.55);
+    tl.fromTo("#b_marche_5 img", {scale:1.0}, {scale:1.06, duration:0.9, ease:"none"}, 15.73);
+    tl.fromTo("#b_muscu_6 img", {scale:1.0}, {scale:1.06, duration:0.76, ease:"none"}, 16.63);
+    window.__timelines["broll"] = tl;
+  </script>
+</template>

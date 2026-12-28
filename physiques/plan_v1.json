@@ -1,0 +1,58 @@
+[
+ {
+  "id": "hook_0",
+  "src": "IMG_1946.MOV",
+  "src_in": 7.16,
+  "src_out": 11.05,
+  "start": 0,
+  "end": 3.89
+ },
+ {
+  "id": "france_0",
+  "src": "IMG_1946.MOV",
+  "src_in": 29.4,
+  "src_out": 34.68,
+  "start": 3.89,
+  "end": 9.17
+ },
+ {
+  "id": "reseaux_0",
+  "src": "IMG_1946.MOV",
+  "src_in": 58.22,
+  "src_out": 62.66,
+  "start": 9.17,
+  "end": 13.61
+ },
+ {
+  "id": "sauf_0",
+  "src": "IMG_1946.MOV",
+  "src_in": 70.3,
+  "src_out": 74.58,
+  "start": 13.61,
+  "end": 17.89
+ },
+ {
+  "id": "bouges_0",
+  "src": "IMG_1946.MOV",
+  "src_in": 96.42,
+  "src_out": 100.71,
+  "start": 17.89,
+  "end": 22.18
+ },
+ {
+  "id": "cta1_0",
+  "src": "IMG_1946.MOV",
+  "src_in": 108.21,
+  "src_out": 111.89,
+  "start": 22.18,
+  "end": 25.86
+ },
+ {
+  "id": "cta2_0",
+  "src": "IMG_1946.MOV",
+  "src_in": 115.47,
+  "src_out": 121.31,
+  "start": 25.86,
+  "end": 31.7
+ }
+]

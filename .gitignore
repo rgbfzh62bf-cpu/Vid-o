@@ -2,3 +2,16 @@ ne-pas-faire-muscle/raw/
 ne-pas-faire-muscle/snaps/
 ne-pas-faire-muscle/.hyperframes/artifacts/
 ne-pas-faire-muscle/assets/facecam.mp4
+glucides/raw/
+glucides/.hyperframes/
+glucides/assets/facecam.mp4
+glucides/assets/hook_cut.webm
+glucides/assets/*.wav
+physiques/raw/
+physiques/snapshots/
+physiques/.hyperframes/artifacts/
+physiques/assets/facecam.mp4
+physiques/.hyperframes/
+physiques/assets/hook_cut.webm
+physiques/assets/*.wav
+**/__pycache__/

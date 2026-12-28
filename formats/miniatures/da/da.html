@@ -1,0 +1,39 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Anton&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;position:relative;font-family:Montserrat,sans-serif;background:#111}
+img{position:absolute;left:0;width:1080px;height:auto}
+#big,#sub,#back{position:absolute;left:0;right:0;white-space:nowrap;text-align:center;text-transform:uppercase}
+/* B impact : gros blanc contour noir, 2e mot couleur */
+.impact #big{bottom:300px;font:900 165px/1 Montserrat;color:#fff;-webkit-text-stroke:10px #000;paint-order:stroke fill;text-shadow:0 10px 0 #000;letter-spacing:-2px}
+.impact #sub{bottom:190px;font:900 72px/1 Montserrat;color:var(--a);-webkit-text-stroke:8px #000;paint-order:stroke fill;text-shadow:0 7px 0 #000}
+/* C bandeau : dégradé sombre bas, titre Anton */
+.bandeau #grad{position:absolute;left:0;right:0;bottom:0;height:760px;background:linear-gradient(transparent,rgba(0,0,0,.88) 55%)}
+.bandeau #big{bottom:250px;font:400 210px/0.95 Anton;color:#fff;letter-spacing:1px}
+.bandeau #sub{bottom:160px;font:800 58px/1 Montserrat;color:var(--a);text-transform:none}
+.bandeau #bar{position:absolute;left:390px;width:300px;height:12px;bottom:120px;background:var(--a);border-radius:6px}
+/* D derriere : texte géant derrière la tête */
+.derriere #back{top:180px;font:400 400px/0.9 Anton;padding:0 30px;color:var(--a);opacity:.96}
+.derriere #sub{bottom:220px;font:900 66px/1 Montserrat;color:#fff;-webkit-text-stroke:8px #000;paint-order:stroke fill;text-transform:none}
+/* E surligne : texte noir sur surligneur, coin haut gauche */
+.surligne #big{top:250px;left:60px;right:auto;text-align:left;font:900 150px/1.15 Montserrat;color:#111}
+.surligne #big span{background:var(--a);padding:4px 22px;box-decoration-break:clone;-webkit-box-decoration-break:clone;border-radius:10px}
+.surligne #sub{top:450px;left:60px;right:auto;text-align:left;font:800 66px/1.3 Montserrat;color:#111;text-transform:none}
+.surligne #sub span{background:#fff;padding:2px 16px;border-radius:8px;-webkit-box-decoration-break:clone}
+</style></head><body>
+<img id="bg"><div id="back"></div><img id="fg"><div id="grad"></div><div id="big"></div><div id="sub"></div><div id="bar"></div>
+<script>
+const p=new URLSearchParams(location.search),$=i=>document.getElementById(i),m=p.get('mode');document.body.className=m;
+document.body.style.setProperty('--a',p.get('a'));const dy=(+p.get('dy')||0)+'px';
+$('bg').src=p.get('img');$('bg').style.top=dy;
+if(m==='derriere'){$('fg').src=p.get('fg');$('fg').style.top=dy;$('back').textContent=p.get('big');}
+else $('fg').remove();
+const b=p.get('big'),s=p.get('sub');
+if(m==='surligne'){$('big').innerHTML='<span>'+b+'</span>';$('sub').innerHTML='<span>'+s+'</span>';}
+else if(m==='impact'){const w=b.split(' ');$('big').innerHTML=w.length>1?w[0]+' <span style="color:var(--a)">'+w.slice(1).join(' ')+'</span>':b;$('sub').textContent=s;}
+else if(m!=='derriere')$('big').textContent=b;
+if(m!=='surligne'&&m!=='impact')$('sub').textContent=s;
+if(p.get("ty"))$("back").style.top=p.get("ty")+"px";
+for(const e of [$("back"),$("big")]){if(!e)continue;let f=parseFloat(getComputedStyle(e).fontSize);while(e.scrollWidth>1080&&f>40){f-=4;e.style.fontSize=f+"px";}}
+</script></body></html>
