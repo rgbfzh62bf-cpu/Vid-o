@@ -21,12 +21,12 @@ Décision user 24/12 : objectif = vues, débats en commentaires, abonnés. L'anc
 - Lun 28/12 : Physiques parfaits sur Insta : motivant ou démoralisant ? (stats de la vraie vie) ✅ face-cam/scripts/2026-12-28-lun-physiques-insta.md (teaser : whey)
 - En réserve : Si tu cherches les courbatures, tu t'entraînes mal, face-cam/scripts/2026-12-28-lun-hypertrophie.md
 - À replacer : Génétique ou travail ? → la génétique fixe le plafond, presque personne ne l'atteint
-- Mar 29/12 : 5 compléments, du pire au meilleur (format classement) ✅ face-cam/scripts/2026-12-29-mar-classement-complements.md (teaser : piqûres pour maigrir)
-- Mer 30/12 : Injections pour maigrir : triche ou vrai traitement ? → traitement médical, pas une triche, mais ne remplace pas le sport (ACTU : Wegovy et Mounjaro remboursés sous conditions depuis le 15/06/2026 ; jamais de conseil médical, à vérifier à la source)
-  - Phrase forte + question (faits à vérifier le jour du script) : « Maigrir avec une piqûre, c'est pas de la triche. » / Triche ou traitement ?
-- À replacer : Full body ou split ? → full body si 3 séances ou moins
-- Jeu 31/12 : Résolutions du 1er janvier : utile ou ridicule ? → utile avec un plan précis
+- Mar 29/12 : 5 compléments, du pire au meilleur (format classement) ✅ face-cam/scripts/2026-12-29-mar-classement-complements.md (teaser : résolutions)
+- Mer 30/12 : Résolutions du 1er janvier : utile ou ridicule ? → utile avec un plan précis
   - Phrase forte + question (faits à vérifier le jour du script) : « Ta résolution du 1er janvier, c'est la même que l'an dernier. » / Utile ou ridicule ?
+- À replacer : Full body ou split ? → full body si 3 séances ou moins
+- Jeu 31/12 : Injections pour maigrir : triche ou vrai traitement ? → traitement médical, pas une triche, mais ne remplace pas le sport (ACTU : Wegovy et Mounjaro remboursés sous conditions depuis le 15/06/2026 ; jamais de conseil médical, à vérifier à la source) (À VALIDER par le user : médicament)
+  - Phrase forte + question (faits à vérifier le jour du script) : « Maigrir avec une piqûre, c'est pas de la triche. » / Triche ou traitement ?
 
 ### 01/01 au 07/01
 - Ven 01/01 : Une soirée alcool ruine tes progrès ? → une non, chaque semaine oui

@@ -29,6 +29,7 @@ New skill needed? Use `find-skills`.
   2. Le spectateur se reconnaît-il (sa vie, son corps, sa salle, son assiette) ? Une stat sur les GENS plutôt qu'une étude de labo.
   3. Chaque phrase donne-t-elle envie d'entendre la suivante ? Phrases courtes, images concrètes, zéro ton de cours, une seule étude ou presque.
   4. La question finale se répond-elle en un mot, avec deux camps qui existent vraiment ?
+- Compléments (règle user 29/12) : seulement ceux qu'on trouve à la base dans l'alimentation. Jamais de produit associé au dopage (boosters de testostérone, SARMs, stéroïdes…), même pour le critiquer.
 - Position vraie et sourcée. On attaque une idée, jamais une personne ni un corps.
 - Légende : la phrase 1 fait choisir un camp. Reste de la règle légende inchangé.
 - Lire `SUJETS.md` avant de proposer, le compléter après chaque script.
