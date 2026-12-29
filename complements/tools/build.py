@@ -52,10 +52,10 @@ for n,b,wi,sw in EX:
     # case qui s'allume quand le numéro est dit
     tw.append(f'tl.to("#c_{n}",{{scale:1.12,duration:.14,ease:"back.out(2)"}},{tn:.3f});tl.fromTo("#g_{n}",{{opacity:0}},{{opacity:1,duration:.12}},{tn:.3f});tl.to("#c_{n}",{{scale:1,duration:.2}},{tn+1.5:.3f});tl.to("#g_{n}",{{opacity:0,duration:.25}},{tn+1.5:.3f});')
 el.append(f'<div id="q1" class="clip thumb q" data-start="0" data-duration="{ss("b1d"):.3f}" data-track-index="60" style="top:{y(1)}px"><span>?</span></div>')
-t9=ss('n5')-.3
-el.append(f'<div id="hook" class="clip hook" data-start="0" data-duration="1.72" data-track-index="70"><img src="assets/ex/e3.png"><svg id="hx" viewBox="0 0 372 279"><path d="M40 30L332 249M332 30L40 249" stroke="#F62225" stroke-width="26" stroke-linecap="round"/></svg></div>')
+TU=[w for w in WD if w[0]=='intro' and w[1]=='du'][0][2]
+el.append(f'<div id="hook" class="clip hook" data-start="0" data-duration="{P[0]["end"]+.05:.3f}" data-track-index="70"><img src="assets/ex/e3.png"><svg id="hx" viewBox="0 0 372 279"><path d="M40 30L332 249M332 30L40 249" stroke="#F62225" stroke-width="26" stroke-linecap="round"/></svg></div>')
 tw.append(f'tl.fromTo("#hx",{{scale:1.6,opacity:0}},{{scale:1,opacity:1,duration:.14,ease:"power3.out"}},{wt("intro",4)-.02:.3f});')
-for k,n in enumerate((5,4,3,2,1)):tw.append(f'tl.fromTo("#c_{n}",{{scale:1}},{{scale:1.13,duration:.12,yoyo:true,repeat:1,immediateRender:false}},{4.46+k*.24:.3f});')
+for k,n in enumerate((5,4,3,2,1)):tw.append(f'tl.fromTo("#c_{n}",{{scale:1}},{{scale:1.13,duration:.12,yoyo:true,repeat:1,immediateRender:false}},{TU+k*.24:.3f});')
 lad=''.join(f'<div class="slot" style="top:{y(n)}px"></div><div id="g_{n}" class="glow" style="top:{y(n)}px"></div><div id="c_{n}" class="cell" style="top:{y(n)}px;background:{COL[n]}">{n}</div>' for n in COL)
 cp=''.join(f'<div id="c{i}" class="clip cap" data-start="{s}" data-duration="{d}" data-track-index="{3+i%2}">{html.escape(t)}</div>' for i,(s,d,t) in enumerate(caps))
 open(B+'compositions/overlay.html','w').write(f'''<template>

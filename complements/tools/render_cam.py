@@ -1,7 +1,7 @@
-# plan.json -> assets/facecam.mp4 (1080x1920 30 i/s, cadre fixe par plan, SPEED 1.12, -14 LUFS). Gestes : n°3 (doigt sous l'échelle), n°1 (doigt sur la case 1)
+# plan.json -> assets/facecam.mp4 (1080x1920 30 i/s, cadre fixe par plan, SPEED 1.05, -14 LUFS). Gestes : n°3 (doigt sous l'échelle), n°1 (doigt sur la case 1)
 import json,subprocess,wave,numpy as np,os
 from concurrent.futures import ThreadPoolExecutor as T
-B='/home/user/Vid-o/complements/';SP=1.12;P=json.load(open(B+'plan.json'));os.makedirs(B+'raw/seg',exist_ok=True)
+B='/home/user/Vid-o/complements/';SP=1.05;P=json.load(open(B+'plan.json'));os.makedirs(B+'raw/seg',exist_ok=True)
 KEEP={k for k in os.environ.get('ONLY','').split(',') if k}
 SPC={'n1':(.85,600,950)}
 fc=0;alt=0;prev=None
