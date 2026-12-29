@@ -1,25 +1,25 @@
 # Mar 29/12 : 5 compléments, du pire au meilleur (~55 s, format classement, DA top 10 : formats/top-10, réf top10-epaules)
 Remplace « La whey : utile ou arnaque » (teaser du 28/12 tenu : la whey est n°3). Aucun script sur ce sujet trouvé sur les branches le 29/12.
 
-**1.** « Je te classe les compléments, du pire au meilleur. Et je t'ai mis que des choses qu'on trouve déjà dans les aliments qu'on mange. Et le premier, y a encore plein de gens qui osent pas y toucher. »
-**2.** « En 5, le magnésium. Beaucoup de gens en prennent pour les crampes. Sauf qu'il y a des chercheurs qui l'ont testé contre un faux comprimé, chez des gens de plus de 50 ans, et au bout du compte, ils avaient autant de crampes. »
-**3.** « En 4, le collagène. Pour la peau, je te laisse voir avec ton dermato. Mais pour prendre du muscle, ils l'ont comparé à la whey sur des débutants, et au bout de dix semaines, c'est la whey qui gagne. »
-**4.** « Si t'as un des deux dans ton placard, enregistre la vidéo, tu la ressortiras avant de recommander. Les trois qui restent, là, ça devient intéressant. »
-**5.** « En 3, la whey, justement. Je sais, je vais pas me faire que des amis. Mais en fait, ça vient du lait, c'est de la protéine en poudre, c'est tout. C'est pratique quand t'as pas le temps de manger. Par contre, si t'en manges déjà assez dans ta journée, en rajouter, ça va pas changer grand-chose. »
-**6.** « En 2, le café. Eh oui, la caféine, ça compte aussi. Avant la séance, en général, t'as un peu plus de force et tu tiens plus longtemps. Par contre, si tu t'entraînes à 20 h, bon... tu risques de regarder le plafond une partie de la nuit. »
-**7.** « Et en premier, la créatine. Y en a dans la viande et dans le poisson, ton corps en fabrique même tout seul. Et y a 63 études là-dessus : les gens qui en prennent avec leur muscu gagnent plus de force que ceux qui font juste la muscu. »
-**8.** « Voilà. La whey troisième, t'es d'accord ou pas ? Dis-moi en commentaire. Et abonne-toi, demain on parle de tes résolutions du 1er janvier, et ça va pas plaire à tout le monde. »
+**1.** « Voici mon classement de cinq compléments alimentaires pour la musculation, du moins utile au plus utile. Et le numéro 1, il y a encore beaucoup de gens qui ont peur d'en prendre. »
+**2.** « Numéro 5, le magnésium. Alors si t'en manques, ça peut être intéressant. Par contre, beaucoup de gens en prennent pour les crampes, et chez les plus de 50 ans, les études montrent que ça change pas grand-chose. »
+**3.** « Numéro 4, le collagène. Il faut pas le confondre avec la whey, c'est pas du tout le même rôle. Le collagène, on le retrouve notamment dans tes tendons. Il y a des résultats encourageants, mais pour l'instant, les preuves sont pas encore assez solides. Donc pour moi, c'est pas la priorité. »
+**4.** « Si tu prends déjà un de ces deux-là, enregistre la vidéo, comme ça tu pourras y revenir avant ton prochain achat. Et maintenant, place au top 3. »
+**5.** « Numéro 3, la whey. Je sais que là, il y en a qui vont pas être d'accord avec moi. En fait, la whey, c'est simplement de la protéine qui vient du lait. Donc si t'as du mal à manger assez de protéines, c'est super pratique. Par contre, si t'en manges déjà assez dans tes repas, en rajouter, ça va pas t'apporter grand-chose de plus. »
+**6.** « Numéro 2, la caféine. Avant ta séance, ça peut t'aider à avoir un peu plus de force et à tenir un peu plus longtemps. Par contre, évite d'en prendre trop tard, parce qu'en moyenne, ça fait perdre à peu près une demi-heure de sommeil. »
+**7.** « Et le numéro 1, c'est la créatine. On en trouve naturellement dans la viande et dans le poisson, et c'est un des compléments les plus étudiés. Avec la musculation, ça t'aide à gagner plus de force que la musculation toute seule, et c'est bien toléré quand on est en bonne santé. »
+**8.** « Du coup, la whey seulement en troisième, est-ce que t'es d'accord avec moi, oui ou non ? Dis-le-moi en commentaire. Et abonne-toi, parce que demain, on va parler des résolutions du 1er janvier. »
 
 ## Sources (résumés lus via Europe PMC le 29/12)
 | N° | Source | PMID |
 |---|---|---|
-| 5 | Kuusipalo 2026, Trials : 121 personnes de 50 à 85 ans, crampes de jambe, aucune différence magnésium / placebo. Voir aussi Garrison 2020, Cochrane | 41680812, 32956536 |
-| 4 | Jacinto 2022, Int J Sport Nutr Exerc Metab : 22 débutants, 10 semaines, muscle plus épais avec la whey (biceps +10,1 % contre +6,0 %), force identique | 35042187 |
+| 5 | Garrison 2020, Cochrane : 11 essais, effet utile contre les crampes « peu probable » chez les personnes âgées ; aucun essai trouvé sur les crampes à l'effort. Kuusipalo 2026, Trials : 50-85 ans, pas de différence avec le placebo | 32956536, 41680812 |
+| 4 | Bischof 2024, Sports Med : 19 études, 768 personnes, petits gains (masse maigre, tendons, force), certitude faible à modérée | 39060741 |
 | 3 | Morton 2018, Br J Sports Med : 49 études, aide au gain de muscle, plafond vers 1,6 g/kg/jour | 28698222 |
-| 2 | Grgic 2020, Br J Sports Med : 21 méta-analyses. Guest 2021, ISSN : effets variables, sommeil et anxiété | 30926628, 33388079 |
+| 2 | Bilondi 2024, Heliyon : 9 méta-analyses, petit gain de force. Grgic 2020, Br J Sports Med. Sommeil : Chang 2025, Sleep Med : 22 essais, 35 min de sommeil en moins en moyenne | 39170391, 30926628, 41124973 |
 | 1 | Wang 2026, J Int Soc Sports Nutr : 63 études, 1 489 personnes. Kreider 2017 : bien tolérée chez les personnes en bonne santé | 42765482, 28615996 |
 
-Limites : l'ORDRE est l'avis du user, pas une étude. Magnésium : seulement les crampes, chez les plus de 50 ans ; ne pas dire qu'il ne sert à rien (carence, courbatures = autre sujet). Collagène : petite étude, muscle seulement. Maladie des reins, grossesse, traitement : renvoyer vers un médecin en commentaire. Retirés à la demande du user : booster de testostérone, BCAA, phrase sur le dopage.
+Limites : l'ORDRE est l'avis du user, pas une étude. Ne PAS comparer collagène et whey (user 29/12 : rôles différents). Créatine : gain de force net, mais gain de muscle mesuré à l'imagerie petit (Burke 2023, PMID 37432300) : ne pas promettre de gros muscles. Maladie des reins, grossesse, traitement : renvoyer vers un médecin en commentaire.
 
 ---
 **Légende Insta**
