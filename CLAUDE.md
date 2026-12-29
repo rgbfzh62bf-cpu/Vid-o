@@ -37,6 +37,7 @@ New skill needed? Use `find-skills`.
 
 ## Scripts naturels (règle user 29/12, TOUS les scripts)
 - On doit croire que le user a cherché ses phrases lui-même, jamais que c'est une IA. Écrire comme il parle au quotidien (ses messages) et dans ses vidéos : phrases complètes et simples, reliées par « en fait », « du coup », « par contre », « donc », « notamment » ; « Voici mon… », « place au top 3 » ; négation sans « ne ». Pas de phrase tronquée (« La whey troisième, t'es d'accord ? », « Voilà. ») : dire « est-ce que t'es d'accord avec moi ? ».
+- Jamais « moi, je » / « moi, j'en » (user 29/12) : dire « je », « personnellement » ou « d'ailleurs ».
 - Interdit : phrases toutes de la même longueur, slogans à la chaîne, « Et pourtant, … » répété, oppositions « ce n'est pas X, c'est Y », listes par trois, mots de cours (« études réunies », « produits analysés »).
 - Naturel mais PROPRE (user 29/12) : jamais de mot vulgaire ou trop familier (« bouffe », « truc », « se faire insulter », « bah », « chelou »). Dire « les aliments », « les repas », « ce qu'on mange ». Ton d'un coach qui parle à un client.
 - Mettre une image du quotidien (placard, plafond, midi) et un avis. Jamais d'anecdote inventée sur lui ou ses clients : lui en demander une vraie. Dire ce qu'il consomme ou fait vraiment, et ce qu'il ne fait pas (user 29/12).
