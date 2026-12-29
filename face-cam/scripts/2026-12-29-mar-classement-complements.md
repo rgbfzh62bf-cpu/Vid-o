@@ -1,12 +1,12 @@
 # Mar 29/12 : 5 compléments, du pire au meilleur (~55 s, format classement, DA top 10 : formats/top-10, réf top10-epaules)
 Remplace « La whey : utile ou arnaque » (teaser du 28/12 tenu : la whey est n°3). Aucun script sur ce sujet trouvé sur les branches le 29/12.
 
-**1.** « Je te classe les compléments, du pire au meilleur. Que des trucs qu'on trouve déjà dans la bouffe, à la base. Et le premier, y a encore plein de gens qui osent pas y toucher. »
-**2.** « En 5, le magnésium. Tout le monde en prend pour les crampes. Sauf que y a des chercheurs qui l'ont testé contre un faux comprimé, chez des gens de plus de 50 ans, et au bout du compte, ils avaient autant de crampes. »
+**1.** « Je te classe les compléments, du pire au meilleur. Et je t'ai mis que des choses qu'on trouve déjà dans les aliments qu'on mange. Et le premier, y a encore plein de gens qui osent pas y toucher. »
+**2.** « En 5, le magnésium. Beaucoup de gens en prennent pour les crampes. Sauf qu'il y a des chercheurs qui l'ont testé contre un faux comprimé, chez des gens de plus de 50 ans, et au bout du compte, ils avaient autant de crampes. »
 **3.** « En 4, le collagène. Pour la peau, je te laisse voir avec ton dermato. Mais pour prendre du muscle, ils l'ont comparé à la whey sur des débutants, et au bout de dix semaines, c'est la whey qui gagne. »
 **4.** « Si t'as un des deux dans ton placard, enregistre la vidéo, tu la ressortiras avant de recommander. Les trois qui restent, là, ça devient intéressant. »
-**5.** « En 3, la whey, justement. Je sais, je vais me faire insulter. Mais en fait, ça vient du lait, c'est de la protéine en poudre, c'est tout. C'est pratique quand t'as pas le temps de manger. Par contre, si t'en manges déjà assez dans ta journée, en rajouter, ça va pas changer grand-chose. »
-**6.** « En 2, le café. Bah oui, la caféine, ça compte. Avant la séance, en général, t'as un peu plus de force et tu tiens plus longtemps. Par contre, si tu t'entraînes à 20 h, bon... tu risques de regarder le plafond une partie de la nuit. »
+**5.** « En 3, la whey, justement. Je sais, je vais pas me faire que des amis. Mais en fait, ça vient du lait, c'est de la protéine en poudre, c'est tout. C'est pratique quand t'as pas le temps de manger. Par contre, si t'en manges déjà assez dans ta journée, en rajouter, ça va pas changer grand-chose. »
+**6.** « En 2, le café. Eh oui, la caféine, ça compte aussi. Avant la séance, en général, t'as un peu plus de force et tu tiens plus longtemps. Par contre, si tu t'entraînes à 20 h, bon... tu risques de regarder le plafond une partie de la nuit. »
 **7.** « Et en premier, la créatine. Y en a dans la viande et dans le poisson, ton corps en fabrique même tout seul. Et y a 63 études là-dessus : les gens qui en prennent avec leur muscu gagnent plus de force que ceux qui font juste la muscu. »
 **8.** « Voilà. La whey troisième, t'es d'accord ou pas ? Dis-moi en commentaire. Et abonne-toi, demain on parle de tes résolutions du 1er janvier, et ça va pas plaire à tout le monde. »
 

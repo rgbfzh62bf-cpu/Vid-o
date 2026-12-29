@@ -38,6 +38,7 @@ New skill needed? Use `find-skills`.
 ## Scripts naturels (règle user 29/12, TOUS les scripts)
 - On doit croire que le user a cherché ses phrases lui-même, jamais que c'est une IA. Écrire comme il parle : « y a », « t'as », « en fait », « du coup », « par contre », négation sans « ne ».
 - Interdit : phrases toutes de la même longueur, slogans à la chaîne, « Et pourtant, … » répété, oppositions « ce n'est pas X, c'est Y », listes par trois, mots de cours (« études réunies », « produits analysés »).
+- Naturel mais PROPRE (user 29/12) : jamais de mot vulgaire ou trop familier (« bouffe », « truc », « se faire insulter », « bah », « chelou »). Dire « les aliments », « les repas », « ce qu'on mange ». Ton d'un coach qui parle à un client.
 - Mettre une image du quotidien (placard, plafond, midi) et un avis. Jamais d'anecdote inventée sur lui ou ses clients : lui en demander une vraie.
 - Test : lire à voix haute. Une phrase qu'on ne dirait pas à un pote à la salle = réécrire. Les chiffres restent exacts.
 - Au tournage, il peut reformuler : seuls chiffres, ordre et question finale sont fixes. Les sous-titres suivent ce qu'il a dit.
