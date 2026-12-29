@@ -10,6 +10,12 @@ Remplace « La whey : utile ou arnaque » (teaser du 28/12 tenu : la whey est n�
 **7.** « Et le numéro 1, c'est la créatine. On en trouve naturellement dans la viande et dans le poisson, et c'est un des compléments les plus étudiés. Avec la musculation, ça t'aide à gagner plus de force que la musculation toute seule, et c'est bien toléré quand on est en bonne santé. »
 **8.** « Du coup, la whey seulement en troisième, est-ce que t'es d'accord avec moi, oui ou non ? Dis-le-moi en commentaire. Et abonne-toi, parce que demain, on va parler des résolutions du 1er janvier. »
 
+**Phrases vécues à ajouter (user 29/12 : a créatine et collagène chez lui, ne prend pas de whey ; à dire seulement si c'est vrai)**
+- Bloc 3, à la fin : « D'ailleurs, moi j'en ai chez moi, mais c'est pas ce que j'achèterais en premier. »
+- Bloc 5, à la fin : « D'ailleurs, moi, j'en prends pas. »
+- Bloc 7, au début, pot de créatine montré à la caméra : « Et le numéro 1, c'est celui-là : la créatine. »
+**Tournage** : debout, cadre du top 10 épaules, user à droite. Seul objet montré : la créatine. Images dans l'échelle pour les cinq.
+
 ## Sources (résumés lus via Europe PMC le 29/12)
 | N° | Source | PMID |
 |---|---|---|
