@@ -21,8 +21,7 @@ Décision user 24/12 : objectif = vues, débats en commentaires, abonnés. L'anc
 - Lun 28/12 : Physiques parfaits sur Insta : motivant ou démoralisant ? (stats de la vraie vie) ✅ face-cam/scripts/2026-12-28-lun-physiques-insta.md (teaser : whey)
 - En réserve : Si tu cherches les courbatures, tu t'entraînes mal, face-cam/scripts/2026-12-28-lun-hypertrophie.md
 - À replacer : Génétique ou travail ? → la génétique fixe le plafond, presque personne ne l'atteint
-- Mar 29/12 : La whey : utile ou arnaque ? → pratique, jamais indispensable (ACTU : lactosérum +63 % depuis janvier 2026 selon agro-media.fr, à vérifier à la source)
-  - Phrase forte + question (faits à vérifier le jour du script) : « Ta whey, c'est un reste de fromage vendu au prix fort. » / Tu en prends ou tu t'en passes ?
+- Mar 29/12 : 5 compléments, du pire au meilleur (format classement) ✅ face-cam/scripts/2026-12-29-mar-classement-complements.md (teaser : piqûres pour maigrir)
 - Mer 30/12 : Injections pour maigrir : triche ou vrai traitement ? → traitement médical, pas une triche, mais ne remplace pas le sport (ACTU : Wegovy et Mounjaro remboursés sous conditions depuis le 15/06/2026 ; jamais de conseil médical, à vérifier à la source)
   - Phrase forte + question (faits à vérifier le jour du script) : « Maigrir avec une piqûre, c'est pas de la triche. » / Triche ou traitement ?
 - À replacer : Full body ou split ? → full body si 3 séances ou moins
@@ -37,7 +36,7 @@ Décision user 24/12 : objectif = vues, débats en commentaires, abonnés. L'anc
 - À replacer : Jour de repos : obligatoire ou excuse ? → obligatoire
 - Dim 03/01 : Les débutants de janvier : tu les aides ou ils te gênent ? → on les aide
 - Lun 04/01 : Gros physique naturel : possible ou mensonge ? → possible, en années, impossible à prouver à l'œil
-- Mar 05/01 : Créatine : tout le monde devrait en prendre ? → utile, pas obligatoire
+- Mar 05/01 : À REMPLACER (la créatine est déjà n°1 du classement du 29/12)
 - Mer 06/01 : Aller à l'échec à chaque série ? → non, en être proche suffit
 - Jeu 07/01 : « La muscu rend les femmes trop musclées » → faux
 
