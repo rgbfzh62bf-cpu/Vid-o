@@ -2,7 +2,7 @@
 Remplace « La whey : utile ou arnaque » (teaser du 28/12 tenu : la whey est n°3). Aucun script sur ce sujet trouvé sur les branches le 29/12.
 
 **1.** « Voici mon classement de cinq compléments alimentaires pour la musculation, du moins utile au plus utile. Et je vais te dire lesquels je prends, et lesquels je prends pas. »
-**2.** « Numéro 5, le magnésium. Si t'en manques, ça peut être intéressant. D'ailleurs, moi, j'ai plus de zinc magnésium, il faut que je m'en rachète. Par contre, beaucoup de gens en prennent pour les crampes, et chez les plus de 50 ans, les études montrent que ça change pas grand-chose. »
+**2.** « Numéro 5, le magnésium. Si t'en manques, ça peut être intéressant. D'ailleurs, moi, en ce moment, j'en ai plus. Par contre, beaucoup de gens en prennent pour les crampes, et chez les plus de 50 ans, les études montrent que ça change pas grand-chose. »
 **3.** « Numéro 4, le collagène. Il faut pas le confondre avec la whey, c'est pas du tout le même rôle. Le collagène, on le retrouve notamment dans tes tendons. J'en ai chez moi, mais pour l'instant, les preuves sont pas encore assez solides. Donc c'est pas ce que j'achèterais en premier. »
 **4.** « Si tu prends déjà un de ces deux-là, enregistre la vidéo, comme ça tu pourras y revenir avant ton prochain achat. Et maintenant, place au top 3. »
 **5.** « Numéro 3, la whey. Et moi, j'en prends pas. Je sais que là, il y en a qui vont pas être d'accord avec moi. En fait, la whey, c'est simplement de la protéine qui vient du lait. Donc si t'as du mal à manger assez de protéines, c'est super pratique. Par contre, si t'en manges déjà assez dans tes repas, en rajouter, ça va pas t'apporter grand-chose de plus. »
