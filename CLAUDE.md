@@ -44,6 +44,12 @@ New skill needed? Use `find-skills`.
 - Test : lire à voix haute. Une phrase qu'on ne dirait pas à un pote à la salle = réécrire. Les chiffres restent exacts.
 - Au tournage, il peut reformuler : seuls chiffres, ordre et question finale sont fixes. Les sous-titres suivent ce qu'il a dit.
 
+## Stats à 24 h (règle user 29/12, TOUTES les vidéos postées)
+- Rappeler au user d'envoyer les stats de chaque vidéo 24 h après sa publication. Dès qu'il dit « posté » : noter vidéo + heure dans NOTES.md et programmer le rappel avec `send_later` (24 h après, `initiation: human_request`).
+- 1re réponse de chaque session : regarder dans NOTES.md si une vidéo postée depuis plus de 24 h n'a pas ses stats, et les demander.
+- Demander : capture d'écran vidéo de la page Statistiques (vues, durée moyenne, abandon, courbe de rétention, partages, enregistrements, abonnés gagnés).
+- À réception : noter dans NOTES.md, comparer au top 10 épaules (25 916 vues, 34 s, 51 % d'abandon) et dire quoi changer.
+
 ## Formats sauvegardés
 - « Les stats de la vraie vie » (RÈGLE user 28/12, PRIME sur toute règle contraire, dont « phrase signature = titre écran seulement » d'autres branches) : la vidéo commence TOUJOURS par cette phrase, DITE à l'oral, mot pour mot, en tout premier : « Les stats de la vraie vie que t'as complètement oubliées à cause des réseaux sociaux. » La stat choc vient juste après. Script sans cette phrase = pas livrable. Au montage : vérifier dans la transcription que la vidéo finale commence par elle ; si elle manque dans le rush, prévenir le user avant de monter.
 - « Ne jamais faire / Plutôt faire » : lire `formats/ne-jamais-faire/DA.md` et partir de `formats/ne-jamais-faire/template/`. DA identique, seuls texte et temps changent.
