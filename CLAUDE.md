@@ -23,7 +23,7 @@ New skill needed? Use `find-skills`.
 ## Sujets à débat (règle user 24/12, redite 28/12, TOUTES les prochaines vidéos, tous formats)
 - But : maximum de vues et de commentaires « d'accord / pas d'accord ». Chaque sujet oppose deux camps, toujours lié à l'activité du user (coach sportif : muscu, sport, nutrition). Jamais deux fois le même sujet.
 - Chercher aussi l'ACTUALITÉ (WebSearch) : au moins 1 sujet d'actu par semaine, info datée et vérifiée le jour du script.
-- Structure : position tranchée, camp d'en face, preuve sourcée, conseil, question à deux camps, teaser. Format stats : la phrase signature passe avant tout. Format classement (user 29/12) : FIN SÈCHE sur le n°1, sans question ni teaser ; l'appel au commentaire et à l'abonnement se place au milieu, la question va dans la légende et le commentaire épinglé.
+- Structure : position tranchée, camp d'en face, preuve sourcée, conseil, question à deux camps, teaser. Format stats : la phrase signature passe avant tout. Format classement (user 29/12) : FIN SÈCHE sur le n°1, sans question ni teaser ; la question va dans la légende et le commentaire épinglé.
 - TEST avant de donner un script (user 28/12, demandé plusieurs fois). Un « non » = réécrire, ne pas livrer :
   1. Quelqu'un peut-il répondre « pas d'accord » à la phrase forte ? Si tout le monde est d'accord, changer l'angle.
   2. Le spectateur se reconnaît-il (sa vie, son corps, sa salle, son assiette) ? Une stat sur les GENS plutôt qu'une étude de labo.
@@ -39,6 +39,7 @@ New skill needed? Use `find-skills`.
 - On doit croire que le user a cherché ses phrases lui-même, jamais que c'est une IA. Écrire comme il parle au quotidien (ses messages) et dans ses vidéos : phrases complètes et simples, reliées par « en fait », « du coup », « par contre », « donc », « notamment » ; « Voici mon… », « place au top 3 » ; négation sans « ne ». Pas de phrase tronquée (« La whey troisième, t'es d'accord ? », « Voilà. ») : dire « est-ce que t'es d'accord avec moi ? ».
 - Jamais « moi, je » / « moi, j'en » (user 29/12) : dire « je », « personnellement » ou « d'ailleurs ».
 - Varier les mots quand une idée revient (user 29/12) : « je consomme », « je prends », « j'utilise », « ça fait partie de ma routine ».
+- Appels à l'action À L'ORAL (user 29/12, PRIME sur le reste, tous formats) : ne rien imposer. Pas de « abonne-toi », « enregistre », « dis-moi en commentaire » : ça fait youtubeur. 1 maximum par vidéo, 2 au grand maximum, glissé dans une phrase utile (« garde ça en tête avant ton prochain achat », « je sais qu'il y en a qui vont pas être d'accord »). Les vrais appels vont dans la légende et le commentaire épinglé.
 - Interdit : phrases toutes de la même longueur, slogans à la chaîne, « Et pourtant, … » répété, oppositions « ce n'est pas X, c'est Y », listes par trois, mots de cours (« études réunies », « produits analysés »).
 - Naturel mais PROPRE (user 29/12) : jamais de mot vulgaire ou trop familier (« bouffe », « truc », « se faire insulter », « bah », « chelou »). Dire « les aliments », « les repas », « ce qu'on mange ». Ton d'un coach qui parle à un client.
 - Mettre une image du quotidien (placard, plafond, midi) et un avis. Jamais d'anecdote inventée sur lui ou ses clients : lui en demander une vraie. Dire ce qu'il consomme ou fait vraiment, et ce qu'il ne fait pas (user 29/12).
