@@ -34,6 +34,13 @@ New skill needed? Use `find-skills`.
 - Lire `SUJETS.md` avant de proposer, le compléter après chaque script.
 - AVANT de donner un script : vérifier sur TOUTES les branches (git grep scripts, légendes, SUJETS.md) que ni le sujet NI LE MESSAGE n'ont déjà été tournés, et le dire au user (règle user 28/12).
 
+## Scripts naturels (règle user 29/12, TOUS les scripts)
+- On doit croire que le user a cherché ses phrases lui-même, jamais que c'est une IA. Écrire comme il parle : « y a », « t'as », « en fait », « du coup », « par contre », négation sans « ne ».
+- Interdit : phrases toutes de la même longueur, slogans à la chaîne, « Et pourtant, … » répété, oppositions « ce n'est pas X, c'est Y », listes par trois, mots de cours (« études réunies », « produits analysés »).
+- Mettre une image du quotidien (placard, plafond, midi) et un avis. Jamais d'anecdote inventée sur lui ou ses clients : lui en demander une vraie.
+- Test : lire à voix haute. Une phrase qu'on ne dirait pas à un pote à la salle = réécrire. Les chiffres restent exacts.
+- Au tournage, il peut reformuler : seuls chiffres, ordre et question finale sont fixes. Les sous-titres suivent ce qu'il a dit.
+
 ## Formats sauvegardés
 - « Les stats de la vraie vie » (RÈGLE user 28/12, PRIME sur toute règle contraire, dont « phrase signature = titre écran seulement » d'autres branches) : la vidéo commence TOUJOURS par cette phrase, DITE à l'oral, mot pour mot, en tout premier : « Les stats de la vraie vie que t'as complètement oubliées à cause des réseaux sociaux. » La stat choc vient juste après. Script sans cette phrase = pas livrable. Au montage : vérifier dans la transcription que la vidéo finale commence par elle ; si elle manque dans le rush, prévenir le user avant de monter.
 - « Ne jamais faire / Plutôt faire » : lire `formats/ne-jamais-faire/DA.md` et partir de `formats/ne-jamais-faire/template/`. DA identique, seuls texte et temps changent.

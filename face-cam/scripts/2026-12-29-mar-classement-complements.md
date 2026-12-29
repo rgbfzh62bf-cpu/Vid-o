@@ -1,14 +1,14 @@
 # Mar 29/12 : 5 compléments, du pire au meilleur (~55 s, format classement, DA top 10 : formats/top-10, réf top10-epaules)
 Remplace « La whey : utile ou arnaque » (teaser du 28/12 tenu : la whey est n°3). Aucun script sur ce sujet trouvé sur les branches le 29/12.
 
-**1.** « Voici mon vrai classement des compléments, du pire au meilleur. Et le numéro 1, c'est celui qui fait peur à plein de gens. »
-**2.** « Numéro 5 : le booster de testostérone. Sur 50 produits analysés, 90 % promettent d'augmenter ta testo. Un sur quatre a des données pour le prouver. Garde ton argent. »
-**3.** « Numéro 4 : les BCAA. Tu les as déjà dans ton poulet, tes œufs et ta whey. Tu paies deux fois la même chose. »
-**3 bis.** « Si tu achètes un de ces deux-là, enregistre cette vidéo avant ta prochaine commande. Parce que les trois suivants, eux, ils marchent. »
-**4.** « Numéro 3 : la whey. Et là, je vais me faire des ennemis. Ça marche, mais c'est juste de la protéine en poudre. Si t'en manges déjà assez, elle ne t'apporte rien de plus. »
-**5.** « Numéro 2 : la caféine. Plus de force, plus d'endurance. Mais prise trop tard, c'est ton sommeil qui paie. Et pourtant, le numéro 1 fait encore mieux pour ta muscu. »
-**6.** « Et le numéro 1 : la créatine. 63 études réunies : avec la muscu, tu gagnes plus de force qu'avec la muscu seule. Et pourtant, plein de gens en ont encore peur. »
-**7.** « La whey seulement troisième : d'accord ou pas d'accord ? Dis-le-moi en commentaire. Et abonne-toi : demain, on parle des piqûres pour maigrir, triche ou traitement ? »
+**1.** « Je te classe les compléments, du pire au meilleur. Et le premier, y a encore plein de gens qui osent pas y toucher. »
+**2.** « En 5, les boosters de testo. Y a des chercheurs qui en ont regardé 50. Neuf sur dix te promettent de faire monter ta testo, et y en a à peu près un sur quatre où t'as des études qui vont dans ce sens. Franchement, garde tes sous. »
+**3.** « En 4, les BCAA. En fait, y en a déjà dans ton poulet, dans tes œufs, dans ta whey. Donc tu rachètes un truc que t'as déjà mangé à midi. »
+**4.** « Si t'as un des deux dans ton placard, enregistre la vidéo, tu la ressortiras avant de recommander. Les trois qui restent, là, ça devient intéressant. »
+**5.** « En 3, la whey. Je sais, je vais me faire insulter. Mais c'est de la protéine en poudre, c'est tout. C'est pratique quand t'as pas le temps de manger. Par contre, si t'en manges déjà assez dans ta journée, en rajouter, ça va pas changer grand-chose. »
+**6.** « En 2, la caféine. Avant la séance, en général, t'as un peu plus de force et tu tiens plus longtemps. Par contre, si tu t'entraînes à 20 h, bon... tu risques de regarder le plafond une partie de la nuit. »
+**7.** « Et en premier, la créatine. Y a 63 études là-dessus : les gens qui en prennent avec leur muscu gagnent plus de force que ceux qui font juste la muscu. Et t'en as encore qui pensent que c'est du dopage. »
+**8.** « Voilà. La whey troisième, t'es d'accord ou pas ? Dis-moi en commentaire. Et abonne-toi, demain je te parle des piqûres pour maigrir, et là non plus, ça va pas plaire à tout le monde. »
 
 ## Sources (résumés lus via Europe PMC le 29/12)
 | N° | Source | PMID |
@@ -19,7 +19,7 @@ Remplace « La whey : utile ou arnaque » (teaser du 28/12 tenu : la whey est n�
 | 2 | Grgic 2020, Br J Sports Med : 21 méta-analyses. Guest 2021, ISSN : effets variables, sommeil et anxiété | 30926628, 33388079 |
 | 1 | Wang 2026, J Int Soc Sports Nutr : 63 études, 1 489 personnes. Kreider 2017 : bien tolérée chez les personnes en bonne santé | 42765482, 28615996 |
 
-Limites : l'ORDRE est l'avis du user, pas une étude. BCAA : ne pas dire « ne servent à rien ». « Fait peur » et « fait encore mieux pour ta muscu » = avis du coach, pas une comparaison directe en étude. Maladie des reins, grossesse, traitement : renvoyer vers un médecin en commentaire.
+Limites : l'ORDRE est l'avis du user, pas une étude. BCAA : ne pas dire « ne servent à rien ». « Osent pas y toucher » et « pensent que c'est du dopage » = opinion (la créatine n'est pas un produit dopant). Maladie des reins, grossesse, traitement : renvoyer vers un médecin en commentaire.
 
 ---
 **Légende Insta**
