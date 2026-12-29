@@ -1,11 +1,12 @@
 # Suivi des formats (mis à jour à chaque relevé de stats 24 h)
+OBJECTIF N°1 (user 29/12) : gagner des ABONNÉS, avant les vues. Juger chaque format en abonnés pour 1 000 vues (top 10 épaules : ~12 ; physiques : 0 pour 2 135 vues).
 Repère : réel habituel du compte ≈ 2 400 vues à 24 h.
 
 | Format | Vues connues | Statut |
 |---|---|---|
 | Classement / top 10 | épaules 25 916 (3 semaines ; courbe plate à ~34 %, +312 abonnés). Biceps, triceps, quadriceps, dos, gras : vues à demander | À CONFIRMER, priorité |
 | Bonhomme dessiné | obliques 10 100 ; autres : vues à demander | À CONFIRMER |
-| Stats de la vraie vie | 1re ~10 000 ; suivantes 1 500 à 3 000 ; physiques 1 549 à 18 h | EN PAUSE (29/12) |
+| Stats de la vraie vie | 1re ~10 000 ; suivantes 1 500 à 3 000 ; physiques 2 135 à 24 h, 0 abonné | EN PAUSE (29/12) |
 | Ne jamais faire / Plutôt faire | à demander | INCONNU |
 
 ## Règle de décision (seuils de départ, à ajuster avec les chiffres)
