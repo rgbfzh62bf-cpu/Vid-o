@@ -15,3 +15,8 @@ physiques/.hyperframes/
 physiques/assets/hook_cut.webm
 physiques/assets/*.wav
 **/__pycache__/
+complements/raw/
+complements/snapshots/
+complements/.hyperframes/
+complements/assets/facecam.mp4
+renders/complements_*.mp4
