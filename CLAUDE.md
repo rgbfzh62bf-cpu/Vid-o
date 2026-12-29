@@ -50,6 +50,11 @@ New skill needed? Use `find-skills`.
 - Demander : capture d'écran vidéo de la page Statistiques (vues, durée moyenne, abandon, courbe de rétention, partages, enregistrements, abonnés gagnés).
 - À réception : noter dans NOTES.md, comparer au top 10 épaules (25 916 vues, 34 s, 51 % d'abandon) et dire quoi changer.
 
+## Trouver les formats qui marchent (but du user, 29/12)
+- Un format qui marche : le refaire. Moyen : l'améliorer, une seule chose à la fois. Qui ne marche pas : le remplacer, et proposer d'autres formats à la place.
+- Lire `FORMATS.md` avant de proposer une vidéo (seuils, statuts, idées). Le mettre à jour à chaque relevé de stats et dire au user le verdict : garder, améliorer ou remplacer.
+- Ne pas proposer un format EN PAUSE sans raison nouvelle. Dire honnêtement quand la conclusion repose sur peu de vidéos.
+
 ## Formats sauvegardés
 - « Les stats de la vraie vie » (RÈGLE user 28/12, PRIME sur toute règle contraire, dont « phrase signature = titre écran seulement » d'autres branches) : la vidéo commence TOUJOURS par cette phrase, DITE à l'oral, mot pour mot, en tout premier : « Les stats de la vraie vie que t'as complètement oubliées à cause des réseaux sociaux. » La stat choc vient juste après. Script sans cette phrase = pas livrable. Au montage : vérifier dans la transcription que la vidéo finale commence par elle ; si elle manque dans le rush, prévenir le user avant de monter.
 - « Ne jamais faire / Plutôt faire » : lire `formats/ne-jamais-faire/DA.md` et partir de `formats/ne-jamais-faire/template/`. DA identique, seuls texte et temps changent.
