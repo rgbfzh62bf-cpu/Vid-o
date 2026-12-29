@@ -22,7 +22,8 @@ Décision user 24/12 : objectif = vues, débats en commentaires, abonnés. L'anc
 - En réserve : Si tu cherches les courbatures, tu t'entraînes mal, face-cam/scripts/2026-12-28-lun-hypertrophie.md
 - À replacer : Génétique ou travail ? → la génétique fixe le plafond, presque personne ne l'atteint
 - Mar 29/12 : 5 compléments, du pire au meilleur (format classement) ✅ face-cam/scripts/2026-12-29-mar-classement-complements.md
-- Mer 30/12 : Résolutions du 1er janvier : utile ou ridicule ? → utile avec un plan précis
+- Mer 30/12 : Top 10 exercices fessiers (format classement) ✅ face-cam/scripts/2026-12-30-mer-top10-fessiers.md
+- À replacer (actuel jusque début janvier) : Résolutions du 1er janvier : utile ou ridicule ? → utile avec un plan précis
   - Phrase forte + question (faits à vérifier le jour du script) : « Ta résolution du 1er janvier, c'est la même que l'an dernier. » / Utile ou ridicule ?
 - À replacer : Full body ou split ? → full body si 3 séances ou moins
 - Jeu 31/12 : Injections pour maigrir : triche ou vrai traitement ? → traitement médical, pas une triche, mais ne remplace pas le sport (ACTU : Wegovy et Mounjaro remboursés sous conditions depuis le 15/06/2026 ; jamais de conseil médical, à vérifier à la source) (À VALIDER par le user : médicament)

@@ -45,3 +45,4 @@ Doublon = même sujet, même angle, ou plus de 1 conseil déjà donné ailleurs,
 - Gras du ventre seulement (24/12, script)
 - 25/12 au 21/01 : 28 sujets à débat réservés, voir face-cam/CALENDRIER.md
 - 5 compléments du pire au meilleur : magnésium, collagène, whey, café, créatine (script 29/12)
+- Top 10 exercices fessiers : hip thrust 2e, squat 1er (script 30/12)
