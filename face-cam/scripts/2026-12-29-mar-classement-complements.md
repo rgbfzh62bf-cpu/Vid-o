@@ -1,8 +1,8 @@
-# Mar 29/12 : 5 compléments, du pire au meilleur (~55 s, format classement, DA top 10 : formats/top-10, réf top10-epaules)
+# Mar 29/12 : 5 compléments, du pire au meilleur (~75 s, format classement, DA top 10 : formats/top-10, réf top10-epaules)
 Remplace « La whey : utile ou arnaque » (teaser du 28/12 tenu : la whey est n°3). Aucun script sur ce sujet trouvé sur les branches le 29/12.
 
 **1.** « Voici mon classement de cinq compléments alimentaires pour la musculation, du moins utile au plus utile. Et au passage, je vais te dire ce que je consomme vraiment. »
-**2.** « Numéro 5, le magnésium. Malheureusement, je peux pas te le montrer, j'en ai plus, mais voilà à quoi ça ressemble. Si t'en manques, ça peut être intéressant. Par contre, beaucoup de gens en prennent pour les crampes, et chez les plus de 50 ans, les études montrent que ça change pas grand-chose. »
+**2.** « Numéro 5, le magnésium. Malheureusement, je peux pas te le montrer, j'en ai plus, mais voilà à quoi ça ressemble, là c'est avec du zinc. Si t'en manques, ça peut être intéressant. Par contre, beaucoup de gens en prennent pour les crampes, et chez les plus de 50 ans, les études montrent que ça change pas grand-chose. »
 **3.** (montre le pot) « Numéro 4, le collagène. Il faut pas le confondre avec la whey, c'est pas du tout le même rôle. Le collagène, on le retrouve notamment dans tes tendons. J'en consomme, mais pour l'instant, les preuves sont pas encore assez solides. Donc c'est pas ce que j'achèterais en premier. »
 **4.** « Si tu prends déjà un de ces deux-là, enregistre la vidéo, comme ça tu pourras y revenir avant ton prochain achat, et abonne-toi pour la suite. Et maintenant, place au top 3. »
 **5.** « Numéro 3, la whey. Et personnellement, c'est un complément que j'utilise pas. Je sais que là, il y en a qui vont pas être d'accord avec moi, donc dis-le-moi en commentaire. En fait, la whey, c'est simplement de la protéine qui vient du lait. Donc si t'as du mal à manger assez de protéines, c'est super pratique. Par contre, si t'en manges déjà assez dans tes repas, en rajouter, ça va pas t'apporter grand-chose de plus. »
