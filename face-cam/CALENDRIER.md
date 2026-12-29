@@ -21,7 +21,7 @@ Décision user 24/12 : objectif = vues, débats en commentaires, abonnés. L'anc
 - Lun 28/12 : Physiques parfaits sur Insta : motivant ou démoralisant ? (stats de la vraie vie) ✅ face-cam/scripts/2026-12-28-lun-physiques-insta.md (teaser : whey)
 - En réserve : Si tu cherches les courbatures, tu t'entraînes mal, face-cam/scripts/2026-12-28-lun-hypertrophie.md
 - À replacer : Génétique ou travail ? → la génétique fixe le plafond, presque personne ne l'atteint
-- Mar 29/12 : 5 compléments, du pire au meilleur (format classement) ✅ face-cam/scripts/2026-12-29-mar-classement-complements.md (teaser : résolutions)
+- Mar 29/12 : 5 compléments, du pire au meilleur (format classement) ✅ face-cam/scripts/2026-12-29-mar-classement-complements.md
 - Mer 30/12 : Résolutions du 1er janvier : utile ou ridicule ? → utile avec un plan précis
   - Phrase forte + question (faits à vérifier le jour du script) : « Ta résolution du 1er janvier, c'est la même que l'an dernier. » / Utile ou ridicule ?
 - À replacer : Full body ou split ? → full body si 3 séances ou moins
