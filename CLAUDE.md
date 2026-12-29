@@ -23,7 +23,7 @@ New skill needed? Use `find-skills`.
 ## Sujets à débat (règle user 24/12, redite 28/12, TOUTES les prochaines vidéos, tous formats)
 - But : maximum de vues et de commentaires « d'accord / pas d'accord ». Chaque sujet oppose deux camps, toujours lié à l'activité du user (coach sportif : muscu, sport, nutrition). Jamais deux fois le même sujet.
 - Chercher aussi l'ACTUALITÉ (WebSearch) : au moins 1 sujet d'actu par semaine, info datée et vérifiée le jour du script.
-- Structure : position tranchée, camp d'en face, preuve sourcée, conseil, question à deux camps, teaser. Format stats : la phrase signature passe avant tout. Format classement (user 29/12) : FIN SÈCHE sur le n°1, sans question ni teaser ; la question va dans la légende et le commentaire épinglé.
+- Structure : position tranchée, camp d'en face, preuve sourcée, conseil, question à deux camps, teaser. Format stats : la phrase signature passe avant tout. Format classement (user 29/12) : FIN SÈCHE sur le n°1, sans question ni teaser, et le n°1 est NOMMÉ dans les 3 dernières secondes, explications avant (les stats du 29/12 montrent que les gens partent dès la révélation) ; la question va dans la légende et le commentaire épinglé.
 - TEST avant de donner un script (user 28/12, demandé plusieurs fois). Un « non » = réécrire, ne pas livrer :
   1. Quelqu'un peut-il répondre « pas d'accord » à la phrase forte ? Si tout le monde est d'accord, changer l'angle.
   2. Le spectateur se reconnaît-il (sa vie, son corps, sa salle, son assiette) ? Une stat sur les GENS plutôt qu'une étude de labo.

@@ -4,7 +4,7 @@ Repère : réel habituel du compte ≈ 2 400 vues à 24 h.
 
 | Format | Vues connues | Statut |
 |---|---|---|
-| Classement / top 10 | épaules 25 916 (3 semaines ; courbe plate à ~34 %, +312 abonnés). Biceps, triceps, quadriceps, dos, gras : vues à demander | À CONFIRMER, priorité |
+| Classement / top 10 | épaules 25 916 (3 semaines ; courbe plate à ~34 %, +312 abonnés). Top 5 compléments 2 147 à 5 h 30, 0 abonné, 0,5 % d enregistrement, abandon 45 %. Biceps, triceps, quadriceps, dos, gras : vues à demander | À CONFIRMER, priorité |
 | Bonhomme dessiné | obliques 10 100 ; autres : vues à demander | À CONFIRMER |
 | Stats de la vraie vie | 1re ~10 000 ; suivantes 1 500 à 3 000 ; physiques 2 135 à 24 h, 0 abonné | EN PAUSE (29/12) |
 | Ne jamais faire / Plutôt faire | à demander | INCONNU |
