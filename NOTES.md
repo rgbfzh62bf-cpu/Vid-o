@@ -8,3 +8,5 @@
 - DA format « Ne jamais faire / Plutôt faire » sauvegardée : formats/ne-jamais-faire/ (DA.md + template/), lien dans CLAUDE.md.
 - 13/12 : série face caméra quotidienne 30-60 s, thème différent chaque jour. Plan = face-cam/CALENDRIER.md (rotation hebdo + 28 sujets). J1 courbatures : script donné en chat.
 - Scripts du jour : face-cam/scripts/AAAA-MM-JJ-jour-sujet.md (script + légende).
+- 30/12 : squat-2026/ = format « Si tu pouvais remercier une personne de t'avoir motivé… » (réf Drive ScreenRecording_12-30-2026 12-43-39_1.mp4 id 1gOLsNcBXx57t94N8SEiEZSCIWdCR8x16 ; rush IMG_1869.MOV id 1AqPNaUp_oPkN8q2XBL1d12WFefQTX2JD). Plan fixe + texte fixe serif condensé (Newsreader 450, scaleX .82, 69 px), pas de son. Coupe rush : 50.1→53.7 + 57.0→60.6 (2 reps, pause retirée), 1080x1920, eq brightness -0.05 contrast 1.06 saturation 0.9. Musique réf : Tom Odell, Another Love (affichée dans l'UI Insta).
+- RÈGLE (user) : à chaque vidéo de référence avec musique, donner titre + artiste + version (remix ou non) pour la chercher dans Instagram.

@@ -40,7 +40,7 @@
 ### Semaine 3
 - Lun : Fibres rapides vs lentes
 - Mar : Combien d'eau boire quand on fait du sport ?
-- Mer : Full body ou split ?
+- Mer 30/12 : Full body ou split ? ✅ face-cam/scripts/2026-12-30-mer-fullbody-split.md
 - Jeu : « Les femmes vont devenir trop musclées »
 - Ven : Les lipides, pourquoi en manger
 - Sam : Jour de repos : combien par semaine ?

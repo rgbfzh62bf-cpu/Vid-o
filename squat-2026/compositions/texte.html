@@ -1,0 +1,14 @@
+<template>
+  <style>
+    @font-face { font-family: "Newsreader"; src: url("assets/fonts/Newsreader.ttf"); font-weight: 200 800; }
+    #root { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+    #voile { position: absolute; left: 0; top: 900px; width: 1080px; height: 560px; background: radial-gradient(ellipse at center, rgba(0,0,0,.6) 0%, rgba(0,0,0,.4) 45%, rgba(0,0,0,0) 72%); }
+    #phrase { position: absolute; left: 0; top: 1010px; width: 1080px; text-align: center; color: #fff; font: 450 69px/69px "Newsreader", serif; letter-spacing: -.03em; white-space: nowrap; }
+    #phrase span { display: inline-block; transform: scaleX(.82); text-shadow: 0 2px 10px rgba(0,0,0,.45); }
+  </style>
+  <div id="root" data-composition-id="texte" data-width="1080" data-height="1920" data-duration="7.2">
+    <div id="voile"></div>
+    <div id="phrase"><span>Si tu pouvais remercier une<br>personne de t’avoir motivé à<br>aller à la salle en 2026, même<br>quand t’avais pas envie, ce<br>serait qui ?</span></div>
+    <script>window.__timelines = window.__timelines || {}; window.__timelines["texte"] = gsap.timeline({ paused: true });</script>
+  </div>
+</template>
