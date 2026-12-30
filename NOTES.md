@@ -8,3 +8,5 @@
 - DA format « Ne jamais faire / Plutôt faire » sauvegardée : formats/ne-jamais-faire/ (DA.md + template/), lien dans CLAUDE.md.
 - 13/12 : série face caméra quotidienne 30-60 s, thème différent chaque jour. Plan = face-cam/CALENDRIER.md (rotation hebdo + 28 sujets). J1 courbatures : script donné en chat.
 - Scripts du jour : face-cam/scripts/AAAA-MM-JJ-jour-sujet.md (script + légende).
+- 30/12 : republication/ = réels archivés ressortis pour réels d'essai (couleurs/tailles de texte seulement, son d'origine recopié). Outils republication/tools (mk.py = variantes, ren.sh = rendu + son), légendes/ et miniatures/ à côté, mp4 livrés en chat (pas dans git). Régime V5 (sans musique) inchangé. Refaits : abdos sur Insta (physiques), glucides, 5 choses, 5 abdos/tractions/pompes/squats, perte de poids (mofu-erreurs). Vidéos à face cam perdue : rendu d'origine + calque recolorisé au même endroit.
+- 30/12 : MANQUENT cardio 43 études, protéines, top 10 biceps, biceps 3/7, tractions anatomie : rendus hors git et rushs/voix Drive testés effacés → l'user doit renvoyer les mp4.
