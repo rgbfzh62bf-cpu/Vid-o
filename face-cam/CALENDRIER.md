@@ -41,7 +41,7 @@
 - Lun : Fibres rapides vs lentes
 - Mar : Combien d'eau boire quand on fait du sport ?
 - Mer : Full body ou split ?
-- Jeu : « Les femmes vont devenir trop musclées »
+- Jeu 31/12 : « Les femmes vont devenir trop musclées » ✅ face-cam/scripts/2026-12-31-jeu-femmes-trop-musclees.md
 - Ven : Les lipides, pourquoi en manger
 - Sam : Jour de repos : combien par semaine ?
 - Dim : Se comparer sur Instagram
